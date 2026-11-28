@@ -1,6 +1,5 @@
-Portfolios (version 3)
-======================
-
+Portfolios
+==========
 
 .. list-table::
     :header-rows: 0
@@ -11,27 +10,29 @@ Portfolios (version 3)
     * - **Specification**
       - https://d1y2lf8k3vrkfu.cloudfront.net/openapi/en-us/dest/Portfolios_prod_3p.json
 
-Manage portfolios that group together campaigns.
+Create, list and edit portfolios, the grouping of campaigns that carries their
+own budget. Three routes: ``POST /portfolios/list``, ``POST /portfolios`` and
+``PUT /portfolios``, all with media type ``vnd.spPortfolio.v3``. Only the list
+answers ``200``; the two writes answer ``207``, a multi-status.
+
+Budget usage has its own page: :doc:`portfolios_budget_usage`.
 
 .. warning::
 
     **Superseded by the v1 family.** Amazon moved portfolios into the unified
-    v1 generation, under ``/adsApi/v1/``: :doc:`/v1/portfolios` documents
-    ``create/portfolios``, ``query/portfolios`` and ``update/portfolios``,
-    available as ``ad_api.api.v1.Portfolios``. That family brings two things
-    this one does not have: budget sharing between the campaigns of a
-    portfolio, and per marketplace overrides on a global portfolio.
+    v1 generation: :doc:`/v1/portfolios` documents ``create/portfolios``,
+    ``query/portfolios`` and ``update/portfolios``, available as
+    ``ad_api.api.v1.Portfolios``. That family adds budget sharing between the
+    campaigns of a portfolio and per-marketplace overrides on a global
+    portfolio.
 
     This v3 module is deprecated. It still matches the contract it was built
-    on, but new code should target the v1 routes: they share the merged v1
-    contract with the campaign resources and are the ones being extended.
-
+    on, but new code should target the v1 routes.
 
 .. warning::
 
     This replaces :doc:`portfolios`. The version 2 routes answer
     ``404 Method Not Found`` and cannot be reached any more.
-
 
 .. toctree::
     :maxdepth: 1
@@ -40,19 +41,15 @@ Manage portfolios that group together campaigns.
     portfoliosV3/list_portfolios
     portfoliosV3/create_portfolios
     portfoliosV3/edit_portfolios
-    portfoliosV3/get_budget_usage_for_portfolios
 
 In the package this generation is the class ``PortfoliosV3``
-(``ad_api/api/portfolios_v3.py``). ``Portfolios`` is a different class:
-the one in ``ad_api/api/portfolios.py``, which this page does not document.
-Use ``PortfoliosV3`` for these four routes.
+(``ad_api/api/portfolios_v3.py``). ``Portfolios`` is a different class: the one
+in ``ad_api/api/portfolios.py``, which this page does not document.
 
 .. autoclass:: ad_api.api.PortfoliosV3
     :noindex:
-
-    .. note::
-
-        This API **Portfolios** can be used as sandbox environment for testing
+    :members: list_portfolios, create_portfolios, edit_portfolios
+    :exclude-members: get_budget_usage_for_portfolios
 
     ### Endpoint map
 
@@ -75,41 +72,6 @@ Use ``PortfoliosV3`` for these four routes.
          - ``edit_portfolios``
          - ``vnd.spPortfolio.v3``
          - ``207``
-       * - ``POST /portfolios/budget/usage``
-         - ``get_budget_usage_for_portfolios``
-         - ``vnd.portfoliobudgetusage.v1``
-         - ``207``
-
-    ### What changed from version 2
-
-    .. list-table::
-        :header-rows: 1
-
-       * - Version 2
-         - Version 3
-       * - ``GET /v2/portfolios``
-         - ``POST /portfolios/list`` with a filter body
-       * - ``GET /v2/portfolios/extended``
-         - ``POST /portfolios/list`` with ``includeExtendedDataFields``
-       * - ``GET /v2/portfolios/{id}``
-         - ``POST /portfolios/list`` with ``portfolioIdFilter``
-       * - Filters as comma separated query strings
-         - Objects carrying an ``include`` array
-       * - ``policy: "dateRange"``
-         - ``policy: "DATE_RANGE"``
-       * - ``state: "enabled"``
-         - ``state: "ENABLED"``
-       * - ``startDate: "20220418"``
-         - ISO 8601, such as ``2022-04-18``
-       * - The answer was a bare list
-         - ``{"portfolios": [...], "totalResults": n, "nextToken": ...}``
-       * - Writes answered ``200``
-         - Writes answer ``207``, a multi-status
-
-    The last row matters when reading a response. A write that succeeds still
-    answers ``207`` with the created or updated portfolios in ``success``, and
-    the ones that failed in ``error``, each keyed by the ``index`` it held in the
-    request body.
 
     ### list_portfolios body
 
@@ -126,8 +88,8 @@ Use ``PortfoliosV3`` for these four routes.
          - Narrow to those ids. Carries ``include``, a list of portfolio ids.
        * - ``nameFilter``
          - object
-         - Narrow by name. Carries ``include``, a list of names, and
-           ``queryTermMatchType``, either ``BROAD_MATCH`` or ``EXACT_MATCH``.
+         - Narrow by name. Carries ``include`` and ``queryTermMatchType``,
+           either ``BROAD_MATCH`` or ``EXACT_MATCH``.
        * - ``stateFilter``
          - object
          - Narrow by state. Carries ``include``, a list of states.
@@ -182,22 +144,6 @@ Use ``PortfoliosV3`` for these four routes.
     The same members as above, plus ``portfolioId``, which is required. Only
     ``portfolioId`` is mandatory; the rest updates what it names.
 
-    ### get_budget_usage_for_portfolios body
-
-    .. list-table::
-        :header-rows: 1
-
-       * - Field
-         - Type
-         - Meaning
-       * - ``portfolioIds``
-         - array
-         - The portfolios to measure.
-
-    The answer splits into ``success`` and ``error``. A successful entry holds
-    ``portfolioId``, ``index``, ``budget``, ``budgetUsagePercent`` and
-    ``usageUpdatedTimestamp``.
-
     ### Example listing portfolios
 
     .. code-block:: python
@@ -231,18 +177,6 @@ Use ``PortfoliosV3`` for these four routes.
         ]})
         print(res.payload)
 
-    ### Example reading budget usage
-
-    .. code-block:: python
-
-        from ad_api.api import PortfoliosV3
-
-        client = PortfoliosV3(account='my_account', debug=False)
-
-        res = client.get_budget_usage_for_portfolios(
-            body={"portfolioIds": ["123456789012345"]})
-        print(res.payload)
-
     ### Status codes
 
     .. list-table::
@@ -253,7 +187,7 @@ Use ``PortfoliosV3`` for these four routes.
        * - ``200``
          - ``list_portfolios`` answered. The other routes do not use it.
        * - ``207``
-         - Multi-status, the success code for the three write routes. Read
+         - Multi-status, the success code for the two write routes. Read
            ``success`` and ``error``, not the status alone.
        * - ``400``
          - Bad request. The body names the member that failed.
@@ -280,9 +214,9 @@ Use ``PortfoliosV3`` for these four routes.
          - ``amount`` in the answer
        * - ``NO_CAP``
          - Absent. Nineteen of twenty portfolios carried only ``currencyCode``
-           and ``policy`` under ``budget``.
+           and ``currencyCode`` under ``budget``.
        * - ``DATE_RANGE``
          - Present. The one such portfolio answered ``10.0``.
 
-    So ``NO_CAP`` means no ceiling and no figure. ``currencyCode`` stays, because
-    it still describes the account's money.
+    So ``NO_CAP`` means no ceiling and no figure. ``currencyCode`` stays,
+    because it still describes the account's money.

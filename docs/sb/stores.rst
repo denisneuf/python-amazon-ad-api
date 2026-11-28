@@ -1,8 +1,14 @@
 Stores
 ======
 
-Documentation: https://advertising.amazon.com/API/docs/en-us/sponsored-brands/3-0/openapi
-Specification: https://d3a0d0y2hgofx6.cloudfront.net/openapi/en-us/sponsored-brands/3-0/openapi.yaml
+.. list-table::
+    :header-rows: 0
+    :widths: 18 82
+
+    * - **Vendor docs**
+      - https://advertising.amazon.com/API/docs/en-us/sponsored-brands/3-0/openapi/prod
+    * - **Specification**
+      - https://d3a0d0y2hgofx6.cloudfront.net/openapi/en-us/sponsored-brands/3-0/openapi.yaml
 
 .. autoclass:: ad_api.api.sb.Stores
     :members:
@@ -62,5 +68,3 @@ Specification: https://d3a0d0y2hgofx6.cloudfront.net/openapi/en-us/sponsored-bra
     ``list_stores`` and ``get_store`` were removed: both used ``/v2/stores``, which
     no longer exists. ``/v2/stores`` answers ``404 Method Not Found`` and
     ``/v2/stores/{id}`` answers ``404 Could not find resource``.
-
-    Documentation: https://advertising.amazon.com/API/docs/en-us/sponsored-brands/3-0/openapi#tag/Stores

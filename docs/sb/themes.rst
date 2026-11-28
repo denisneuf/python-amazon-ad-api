@@ -1,6 +1,15 @@
 Themes
 ======
 
+.. list-table::
+    :header-rows: 0
+    :widths: 18 82
+
+    * - **Vendor docs**
+      - https://advertising.amazon.com/API/docs/en-us/sponsored-brands/3-0/openapi/prod
+    * - **Specification**
+      - https://d3a0d0y2hgofx6.cloudfront.net/openapi/en-us/sponsored-brands/3-0/openapi.yaml
+
 Sponsored Brands theme targets.
 
 .. note::
@@ -9,8 +18,6 @@ Sponsored Brands theme targets.
     the contract and the module docstrings; they are not probed, because they
     change campaign data.
 
-Documentation: https://advertising.amazon.com/API/docs/en-us/sponsored-brands/3-0/openapi
-Specification: https://d3a0d0y2hgofx6.cloudfront.net/openapi/en-us/sponsored-brands/3-0/openapi.yaml
 
 .. autoclass:: ad_api.api.sb.Themes
     :members:
@@ -124,5 +131,3 @@ Specification: https://d3a0d0y2hgofx6.cloudfront.net/openapi/en-us/sponsored-bra
             "campaignId": "YOUR_CAMPAIGN_ID",
             "state": "paused",
         }])
-
-    Documentation: https://advertising.amazon.com/API/docs/en-us/sponsored-brands/3-0/openapi

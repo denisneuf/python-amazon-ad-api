@@ -67,6 +67,7 @@ list the identifiers themselves, so they cannot require one, and they declare
       - ``v0``
       - ``4/4``
       - ``done``
+
 Routes completed
 ----------------
 
@@ -157,6 +158,7 @@ Routes completed
       - ``v0``
       - ``2/2``
       - ``completed``
+
 With ``Amazon-Ads-AccountId`` the v1 campaign routes answer only when the body
 carries ``campaignIdFilter``; without it the service replies 400 "Multi marketplace
 query requests only support query by primary resource id". ``Amazon-Advertising-API-Scope``

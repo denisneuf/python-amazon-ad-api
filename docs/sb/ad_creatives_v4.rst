@@ -1,10 +1,17 @@
 Ad Creatives
 ============
 
+.. list-table::
+    :header-rows: 0
+    :widths: 18 82
+
+    * - **Vendor docs**
+      - https://advertising.amazon.com/API/docs/en-us/sponsored-brands/3-0/openapi/prod
+    * - **Specification**
+      - https://d3a0d0y2hgofx6.cloudfront.net/openapi/en-us/sponsored-brands/4-0/openapi.json
+
 Sponsored Brands 4.0 ad creatives.
 
-Documentation: https://advertising.amazon.com/API/docs/en-us/sponsored-brands/3-0/openapi/prod
-Specification: https://d3a0d0y2hgofx6.cloudfront.net/openapi/en-us/sponsored-brands/4-0/openapi.json
 
 .. autoclass:: ad_api.api.sb.AdCreativesV4
     :members:
@@ -76,5 +83,3 @@ Specification: https://d3a0d0y2hgofx6.cloudfront.net/openapi/en-us/sponsored-bra
 
         response = creatives.list_ad_creatives(body={})
         print(response.payload)
-
-    Documentation: https://advertising.amazon.com/API/docs/en-us/sponsored-brands/4-0/openapi

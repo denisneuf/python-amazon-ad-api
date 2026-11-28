@@ -1,14 +1,21 @@
 Targeting Categories
 ====================
 
+.. list-table::
+    :header-rows: 0
+    :widths: 18 82
+
+    * - **Vendor docs**
+      - https://advertising.amazon.com/API/docs/en-us/sponsored-brands/3-0/openapi/prod
+    * - **Specification**
+      - https://d3a0d0y2hgofx6.cloudfront.net/openapi/en-us/sponsored-brands/4-0/openapi.json
+
 Sponsored Brands targetable categories: the category tree, the refinements of a
 category, and the number of products inside one.
 
 All four routes are reads, and all four were probed against a live account. This is
 the only family in the package with no unverified route.
 
-Documentation: https://advertising.amazon.com/API/docs/en-us/sponsored-brands/3-0/openapi/prod
-Specification: https://d3a0d0y2hgofx6.cloudfront.net/openapi/en-us/sponsored-brands/3-0/openapi.yaml
 
 .. autoclass:: ad_api.api.sb.TargetingCategories
     :members:
@@ -137,5 +144,3 @@ Specification: https://d3a0d0y2hgofx6.cloudfront.net/openapi/en-us/sponsored-bra
 
         # how many products sit in one category
         print(tc.get_product_count(category='1909624031').payload)
-
-    Documentation: https://advertising.amazon.com/API/docs/en-us/sponsored-brands/4-0/openapi

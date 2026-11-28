@@ -1,6 +1,15 @@
 Budget Rules
 ============
 
+.. list-table::
+    :header-rows: 0
+    :widths: 18 82
+
+    * - **Vendor docs**
+      - https://advertising.amazon.com/API/docs/en-us/sponsored-brands/3-0/openapi/prod
+    * - **Specification**
+      - https://d3a0d0y2hgofx6.cloudfront.net/openapi/en-us/sponsored-brands/4-0/openapi.json
+
 Sponsored Brands budget rules: the rules themselves, their association with
 campaigns, budget usage and budget recommendations.
 
@@ -9,8 +18,6 @@ campaigns, budget usage and budget recommendations.
     ``get_budget_rules_recommendation``, comes from 3.0 and is marked as such
     below.
 
-Documentation: https://advertising.amazon.com/API/docs/en-us/sponsored-brands/3-0/openapi/prod
-Specification: https://d3a0d0y2hgofx6.cloudfront.net/openapi/en-us/sponsored-brands/3-0/openapi.yaml
 
 .. autoclass:: ad_api.api.sb.BudgetRules
     :members:
@@ -191,5 +198,3 @@ Specification: https://d3a0d0y2hgofx6.cloudfront.net/openapi/en-us/sponsored-bra
 
         # budget usage
         print(rules.get_budget_usage(campaignIds=['95988386496299']).payload)
-
-    Documentation: https://advertising.amazon.com/API/docs/en-us/sponsored-brands/4-0/openapi
