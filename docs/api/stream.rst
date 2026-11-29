@@ -15,6 +15,7 @@ update it, read one and list them. All four live on
 .. toctree::
     :maxdepth: 1
     :titlesonly:
+    :hidden:
 
     stream/create_subscription
     stream/update_subscription

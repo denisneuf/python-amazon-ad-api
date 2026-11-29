@@ -13,6 +13,7 @@ Brand Benchmarks
 .. toctree::
     :maxdepth: 1
     :titlesonly:
+    :hidden:
 
     brand_benchmarks/list_advertiser_report_metadata
     brand_benchmarks/get_advertiser_report

@@ -22,6 +22,7 @@ To retrieve your profile IDs, call the listProfiles operation, and include a val
 .. toctree::
     :maxdepth: 1
     :titlesonly:
+    :hidden:
 
     profiles/list_profiles
     profiles/get_profile

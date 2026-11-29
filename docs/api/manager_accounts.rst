@@ -16,6 +16,7 @@ A Manager Account lets you manage a group of Amazon Advertising accounts.
 .. toctree::
     :maxdepth: 1
     :titlesonly:
+    :hidden:
 
     manager_accounts/list_manager_accounts
     manager_accounts/create_manager_account

@@ -22,6 +22,7 @@ The reporting families of the v0 tree.
 
 .. toctree::
     :maxdepth: 1
+    :hidden:
 
     Version 3 reporting <../api/reports>
     Brand Metrics (beta) <../api/brand_metrics>

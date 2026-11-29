@@ -15,19 +15,14 @@ no longer callable.
 
 .. list-table::
     :header-rows: 1
-    :widths: 34 14 52
+    :widths: 46 14
 
     * - Page
       - In this library
-      - Notes
     * - :doc:`Version 3 <../sp>`
       - yes
-      - 22 resources across campaigns, ad groups, keywords, targeting, budget
-        rules and recommendations.
     * - :doc:`Version 2 <../sp_v2>`
       - no
-      - Deprecated. Three groups kept as pages so the tree matches the vendor
-        sidebar; the routes no longer answer.
 
 .. toctree::
     :maxdepth: 1

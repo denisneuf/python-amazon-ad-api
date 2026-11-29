@@ -31,6 +31,7 @@ Note that you must pass a header named Amazon-Advertising-Api-Scope with each ca
 .. toctree::
     :maxdepth: 1
     :titlesonly:
+    :hidden:
 
     attribution/get_advertisers
     attribution/get_publishers

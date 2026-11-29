@@ -22,6 +22,7 @@ header. The version argument defaults to 1.
 .. toctree::
     :maxdepth: 1
     :titlesonly:
+    :hidden:
 
     exports/ads_export
     exports/campaigns_export

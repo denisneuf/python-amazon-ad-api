@@ -26,6 +26,7 @@ Account management (beta), Profiles, Manager accounts, Test accounts, User invit
 
 .. toctree::
     :maxdepth: 1
+    :hidden:
 
     Account management <../api/account>
     Profiles <../api/profiles>

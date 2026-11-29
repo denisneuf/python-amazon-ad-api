@@ -30,6 +30,7 @@ different family; the routes here are the store ones.
 .. toctree::
     :maxdepth: 1
     :titlesonly:
+    :hidden:
 
     stores/get_asin_engagement_for_store
     stores/get_insights_for_store_api

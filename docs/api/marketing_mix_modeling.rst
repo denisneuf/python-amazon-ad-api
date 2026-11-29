@@ -42,9 +42,6 @@ No brandGroupId can be guessed: the identifier comes from ``brandGroups/list``,
 which answers one entry per brand group with ``brandGroupName``, ``countryCode``
 and ``permittedMetricsTypes``. Every route below it takes that id.
 
-Report lifecycle
-----------------
-
 ``create_report`` answers a handle, not data. It carries ``reportId`` and
 ``status``; poll ``get_report`` until ``SUCCEEDED``. The status set is
 ``PENDING``, ``PROCESSING``, ``SUCCEEDED``, ``FAILED`` and ``CANCELED``, which is
@@ -59,9 +56,6 @@ The report body takes two date formats that the contract bounds differently:
 ``startDate`` and ``endDate`` are inclusive, and with ``timeUnit`` set to
 ``WEEKLY`` the start must be a Sunday or Monday and the end a Saturday or Sunday.
 ``dueDate`` only prioritises the job in the queue.
-
-Configuration
--------------
 
 ``configuration`` requires four members and each one changes the output shape:
 
@@ -84,9 +78,6 @@ Configuration
     * - ``timeUnit``
       - DAILY, WEEKLY
       - Time granularity, and it bounds the report dates when ``WEEKLY``.
-
-Overrides
-----------
 
 An override forces a product or a campaign into or out of a brand group report by
 its ``identifierType`` (``ASIN`` or ``CAMPAIGN_ID``) and ``identifier`` value. It

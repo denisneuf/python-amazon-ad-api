@@ -31,6 +31,7 @@ The GET is keyed by that request id and answers the account once it exists:
 .. toctree::
     :maxdepth: 1
     :titlesonly:
+    :hidden:
 
     advertising_test_account/create_test_account
     advertising_test_account/get_test_account

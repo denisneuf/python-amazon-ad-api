@@ -14,6 +14,7 @@ Brand Metrics (beta)
 .. toctree::
     :maxdepth: 1
     :titlesonly:
+    :hidden:
 
     brand_metrics/post_report
     brand_metrics/get_report

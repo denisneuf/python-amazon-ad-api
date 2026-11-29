@@ -24,6 +24,7 @@ paths. ``POST /dsp/audiences`` (audience creation) lives in a separate contract,
 .. toctree::
     :maxdepth: 1
     :titlesonly:
+    :hidden:
 
     audiences/list_audiences_taxonomy
     audiences/list_audiences

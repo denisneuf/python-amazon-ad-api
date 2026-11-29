@@ -14,6 +14,7 @@ Version 3 reporting
 .. toctree::
     :maxdepth: 1
     :titlesonly:
+    :hidden:
 
     reports/post_report
     reports/get_report
