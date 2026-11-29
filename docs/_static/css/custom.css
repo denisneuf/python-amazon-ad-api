@@ -1,3 +1,15 @@
 .strike {
   text-decoration: line-through;
 }
+
+.cov {
+  display: inline-block;
+  padding: 0.1em 0.55em;
+  border-radius: 0.5em;
+  font-size: 0.85em;
+  font-weight: 600;
+  color: #fff;
+}
+.cov-complete { background-color: #28a745; }
+.cov-partial  { background-color: #0b6fb8; }
+.cov-empty    { background-color: #c9302c; }

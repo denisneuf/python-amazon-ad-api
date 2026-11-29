@@ -28,9 +28,9 @@ implemented or not, is on :doc:`v0/not_implemented`.
     Billing & invoices <v0/billing>
     Portfolios <v0/portfolios>
     Recommendations & insights <v0/recommendations>
-    Stores <api/stores_v2>
     Assets <api/creative_assets>
     Products <v0/products>
     Change history <api/history>
     Localization <v0/localization>
     Coverage <v0/not_implemented>
+    Full Vendor tree <v0/full_vendor_tree>

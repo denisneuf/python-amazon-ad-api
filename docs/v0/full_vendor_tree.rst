@@ -1,0 +1,323 @@
+Full Vendor tree
+================
+
+Every entry, top to bottom, in the vendor's own order. A bold row is an entry
+of the vendor tree at the first level. An italic row is a sub-section of the
+only two families the vendor nests one level deeper, Amazon DSP and Ads data
+manager; the rows below it belong to that sub-section. Every other row is an
+entry of the family above it. *yes* means this library has a page and at least
+one route behind it; *no* means nothing is implemented; *retired* means Amazon
+no longer serves it.
+
+Every entry, top to bottom, in the vendor's own order.
+A bold row is an entry of the vendor tree at the first level. An italic row is a
+sub-section of the only two families the vendor nests one level deeper, Amazon
+DSP and Ads data manager; the rows below it belong to that sub-section. Every
+other row is an entry of the family above it. *yes* means this library has a page
+and at least one route behind it; *no* means nothing is implemented.
+
+.. list-table::
+    :header-rows: 1
+    :widths: 62 38
+
+    * - Section of the vendor tree
+      - In this library
+
+    * - **Accounts**
+      - 
+    * - Account management (beta)
+      - yes
+    * - Profiles
+      - yes
+    * - Manager accounts
+      - yes
+    * - Test accounts
+      - yes
+    * - User invitations
+      - yes
+    * - User permissions
+      - yes
+    * - DSP Advertiser Accounts
+      - yes
+    * - **Reporting**
+      - 
+    * - Version 3 reporting
+      - yes
+    * - Brand Metrics (beta)
+      - yes
+    * - Brand Benchmarks
+      - yes
+    * - Store insights
+      - yes
+    * - Marketing Mix Modeling
+      - yes
+    * - **Ads data manager**
+      - 
+    * - *Audiences*
+      - 
+    * - List audience datasets
+      - no
+    * - Create audience dataset
+      - no
+    * - Get audience dataset
+      - no
+    * - Ingest audiences
+      - no
+    * - *Data rooms*
+      - 
+    * - Get data room
+      - no
+    * - Create data room
+      - no
+    * - Get data room metadata
+      - no
+    * - *Datasets*
+      - 
+    * - List dataset details
+      - no
+    * - Delete dataset
+      - no
+    * - Get dataset metrics
+      - no
+    * - Get dataset aggregates
+      - no
+    * - *Identity Deletion*
+      - 
+    * - Delete identity
+      - no
+    * - *Sharing Rules*
+      - 
+    * - Create sharing rule
+      - no
+    * - List sharing rules
+      - no
+    * - Revoke sharing rule
+      - no
+    * - *Terms*
+      - 
+    * - Get terms
+      - no
+    * - Set terms acceptance
+      - no
+    * - **Exports**
+      - 
+    * - Exports
+      - yes
+    * - **Retail Ad Service**
+      - 
+    * - Campaign management
+      - no
+    * - **Sponsored Products**
+      - 
+    * - Version 3
+      - yes
+    * - Version 2
+      - retired
+    * - **Sponsored Brands**
+      - 
+    * - Version 4
+      - yes
+    * - Version 3
+      - retired
+    * - Category benchmark
+      - no
+    * - **Sponsored Display**
+      - 
+    * - Campaign management
+      - yes
+    * - **Sponsored TV**
+      - 
+    * - Campaign management beta
+      - no
+    * - **Amazon DSP**
+      - 
+    * - *Campaign management*
+      - 
+    * - Overview
+      - no
+    * - Ad Group and Campaign
+      - no
+    * - Conversion Tracking - Products
+      - no
+    * - Targeting
+      - no
+    * - Campaign flights
+      - no
+    * - Target KPI recommendations
+      - no
+    * - Bid adjustments
+      - no
+    * - Inherited settings
+      - no
+    * - *Discovery*
+      - 
+    * - Product and Product Category
+      - no
+    * - Apps
+      - no
+    * - Domain lists
+      - no
+    * - Advertised product categories
+      - no
+    * - IAB content categories
+      - no
+    * - Inventory source exchanges
+      - no
+    * - Geo locations
+      - no
+    * - Third-party target segments
+      - no
+    * - *Creative management*
+      - 
+    * - DSP ad creative
+      - no
+    * - DSP ad creative association
+      - no
+    * - *Deal management*
+      - 
+    * - Deals management
+      - no
+    * - Deals performance and exchanges
+      - no
+    * - Deal proposals
+      - no
+    * - Deal advertiser permissions
+      - no
+    * - Inventory groups
+      - no
+    * - Measurement beta
+      - no
+    * - *Audiences*
+      - 
+    * - Audience Create
+      - no
+    * - Audience Edit, Delete, & Discovery
+      - yes
+    * - Combined audiences
+      - no
+    * - Conversions
+      - no
+    * - Frequency Savings Insight
+      - no
+    * - Frequency groups
+      - no
+    * - Frequency groups associations
+      - no
+    * - Guidance
+      - no
+    * - Performance+ insights (beta)
+      - no
+    * - *Seats*
+      - 
+    * - Seats
+      - no
+    * - Seat IDs
+      - no
+    * - Quick actions
+      - no
+    * - **Amazon Marketing Cloud**
+      - 
+    * - AMC administration
+      - no
+    * - AMC reporting
+      - no
+    * - Rule-based audiences
+      - no
+    * - Advertiser data upload
+      - no
+    * - Custom models
+      - no
+    * - **Amazon Marketing Stream**
+      - 
+    * - DSP Stream Subscription
+      - no
+    * - Stream Subscription
+      - yes
+    * - **Amazon Attribution**
+      - 
+    * - Amazon Attribution
+      - yes
+    * - **Billing & invoices**
+      - 
+    * - Billing
+      - yes
+    * - Account budgets
+      - yes
+    * - **Portfolios**
+      - 
+    * - Budget Usage
+      - yes
+    * - Portfolios
+      - yes
+    * - **Recommendations & insights**
+      - 
+    * - Partner opportunities
+      - no
+    * - Overlapping audiences
+      - yes
+    * - Persona builder
+      - no
+    * - Campaign diagnostics
+      - no
+    * - **Brand Home**
+      - 
+    * - Store pages and stores
+      - no
+    * - **Stores**
+      - retired
+    * - **Posts**
+      - 
+    * - Posts
+      - retired
+    * - **Assets**
+      - 
+    * - Creative assets
+      - yes
+    * - **Products**
+      - 
+    * - Product metadata
+      - yes
+    * - Product eligibility
+      - yes
+    * - **Discovery**
+      - 
+    * - Targetable entities
+      - no
+    * - Locations
+      - no
+    * - **Pre-moderation**
+      - 
+    * - Unified pre-moderation
+      - no
+    * - **Moderation**
+      - 
+    * - Moderation results
+      - no
+    * - **Change history**
+      - 
+    * - Change history
+      - yes
+    * - **Ad library**
+      - 
+    * - Ads and affiliates
+      - no
+    * - **Media Planning**
+      - 
+    * - Plan management (closed beta)
+      - no
+    * - Reach and performance forecasting
+      - no
+    * - Historic reach
+      - no
+    * - **Localization**
+      - 
+    * - Localization
+      - yes
+    * - Validation configuration
+      - yes
+    * - **Data provider**
+      - 
+    * - Record management
+      - no
+    * - Hashed records
+      - no

@@ -1,251 +1,210 @@
 Coverage against the vendor tree
 ================================
 
-Every entry of the vendor's v0 tree, top to bottom, in its own order. A bold row
-is a section of that tree, not a page. Every other row belongs to the section
-introduced by the closest bold row above it, and the table keeps the same left
-margin for every row so nothing can be read as a child of the row above. *yes*
-means this library has a page and at least one route behind it; *no* means
-nothing is implemented.
+What the v0 tree of the vendor publishes against what this library implements,
+counted three ways: the summary, the same count per family, and the full tree in
+the vendor's own order.
+
+**Stats**
+
 
 .. list-table::
     :header-rows: 1
-    :widths: 62 38
+    :widths: 40 16 16 28
 
-    * - Section of the vendor tree
-      - In this library
+    * - Measure
+      - Count
+      - Percentage
+      - What it means
+    * - Entries of the vendor tree
+      - 104
+      - 100 %
+      - every entry Amazon publishes that is still callable; retired entries are listed but not counted
+    * - Entries with a page and a route
+      - 31
+      - 29.8 %
+      - *global coverage*: an Amazon DSP sub-entry weighs as much as all of Accounts
+    * - Families with something implemented
+      - 16 of 25
+      - 64.0 %
+      - *reach*: the family has at least one page
+    * - Families complete
+      - 13 of 25
+      - 52.0 %
+      - *completeness*: every entry of the family is implemented
 
-    * - **Overview**
-      - 
-    * - **Accounts**
-      - 
-    * - Account management (beta)
-      - yes
-    * - Profiles
-      - yes
-    * - Manager accounts
-      - yes
-    * - Test accounts
-      - yes
-    * - User invitations
-      - yes
-    * - User permissions
-      - yes
-    * - DSP Advertiser Accounts
-      - yes
-    * - **Reporting**
-      - 
-    * - Version 3 reporting
-      - yes
-    * - Brand Metrics (beta)
-      - yes
-    * - Brand Benchmarks
-      - yes
-    * - Store insights
-      - yes
-    * - Marketing Mix Modeling
-      - yes
-    * - **Ads data manager**
-      - no
-    * - **Exports**
-      - yes
-    * - **Retail Ad Service**
-      - 
-    * - Campaign management
-      - no
-    * - Retailer identity
-      - no
-    * - **Sponsored Products**
-      - 
-    * - Version 3
-      - yes
-    * - Version 2
-      - no
-    * - **Sponsored Brands**
-      - 
-    * - Version 4
-      - yes
-    * - Version 3
-      - yes
-    * - Category benchmark
-      - no
-    * - **Sponsored Display**
-      - 
-    * - Campaign management
-      - yes
-    * - **Sponsored TV**
-      - 
-    * - Campaign management beta
-      - no
-    * - **Amazon DSP**
-      - 
-    * - **Campaign management**
-      - 
-    * - Overview
-      - no
-    * - Ad Group and Campaign
-      - no
-    * - Conversion Tracking - Products
-      - no
-    * - Targeting
-      - no
-    * - Campaign flights
-      - no
-    * - Target KPI recommendations
-      - no
-    * - Bid adjustments
-      - no
-    * - Inherited settings
-      - no
-    * - **Discovery**
-      - 
-    * - Product and Product Category
-      - no
-    * - Apps
-      - no
-    * - Domain lists
-      - no
-    * - Advertised product categories
-      - no
-    * - IAB content categories
-      - no
-    * - Inventory source exchanges
-      - no
-    * - Geo locations
-      - no
-    * - Third-party target segments
-      - no
-    * - **Creative management**
-      - 
-    * - DSP ad creative
-      - no
-    * - DSP ad creative association
-      - no
-    * - **Deal management**
-      - 
-    * - Deals management
-      - no
-    * - Deals performance and exchanges
-      - no
-    * - Deal proposals
-      - no
-    * - Deal advertiser permissions
-      - no
-    * - Inventory groups
-      - no
-    * - Measurement beta
-      - no
-    * - **Audiences**
-      - 
-    * - Audience Create
-      - no
-    * - Audience Edit, Delete, & Discovery
-      - yes
-    * - Combined audiences
-      - no
-    * - Conversions
-      - no
-    * - Frequency Savings Insight
-      - no
-    * - Frequency groups
-      - no
-    * - Frequency groups associations
-      - no
-    * - Guidance
-      - no
-    * - Performance+ insights (beta)
-      - no
-    * - **Seats**
-      - 
-    * - Seats
-      - no
-    * - Seat IDs
-      - no
-    * - Quick actions
-      - no
-    * - **Amazon Marketing Cloud**
-      - 
-    * - AMC administration
-      - no
-    * - AMC reporting
-      - no
-    * - Rule-based audiences
-      - no
-    * - Advertiser data upload
-      - no
-    * - Custom models
-      - no
-    * - **Amazon Marketing Stream**
-      - yes
-    * - **Amazon Attribution**
-      - yes
-    * - **Billing & invoices**
-      - 
-    * - Billing
-      - yes
-    * - Account budgets
-      - yes
-    * - **Portfolios**
-      - 
-    * - Budget Usage
-      - yes
+**Coverage by family**
+
+
+.. list-table::
+    :header-rows: 1
+    :widths: 44 12 12 32
+
+    * - Family
+      - Implemented
+      - Entries
+      - Status
+    * - Accounts
+      - 7
+      - 7
+      - .. raw:: html
+
+         <span class="cov cov-complete">complete</span>
+    * - Reporting
+      - 5
+      - 5
+      - .. raw:: html
+
+         <span class="cov cov-complete">complete</span>
+    * - Ads data manager
+      - 0
+      - 17
+      - .. raw:: html
+
+         <span class="cov cov-empty">empty</span>
+    * - Exports
+      - 1
+      - 1
+      - .. raw:: html
+
+         <span class="cov cov-complete">complete</span>
+    * - Retail Ad Service
+      - 0
+      - 1
+      - .. raw:: html
+
+         <span class="cov cov-empty">empty</span>
+    * - Sponsored Products
+      - 1
+      - 1
+      - .. raw:: html
+
+         <span class="cov cov-complete">complete</span>
+    * - Sponsored Brands
+      - 2
+      - 2
+      - .. raw:: html
+
+         <span class="cov cov-complete">complete</span>
+    * - Sponsored Display
+      - 1
+      - 1
+      - .. raw:: html
+
+         <span class="cov cov-complete">complete</span>
+    * - Sponsored TV
+      - 0
+      - 1
+      - .. raw:: html
+
+         <span class="cov cov-empty">empty</span>
+    * - Amazon DSP
+      - 1
+      - 36
+      - .. raw:: html
+
+         <span class="cov cov-partial">partial</span>
+    * - Amazon Marketing Cloud
+      - 0
+      - 5
+      - .. raw:: html
+
+         <span class="cov cov-empty">empty</span>
+    * - Amazon Marketing Stream
+      - 1
+      - 2
+      - .. raw:: html
+
+         <span class="cov cov-partial">partial</span>
+    * - Amazon Attribution
+      - 1
+      - 1
+      - .. raw:: html
+
+         <span class="cov cov-complete">complete</span>
+    * - Billing & invoices
+      - 2
+      - 2
+      - .. raw:: html
+
+         <span class="cov cov-complete">complete</span>
     * - Portfolios
-      - yes
-    * - **Recommendations & insights**
-      - 
-    * - Partner opportunities
-      - no
-    * - Overlapping audiences
-      - yes
-    * - Persona builder
-      - no
-    * - Campaign diagnostics
-      - no
+      - 2
+      - 2
+      - .. raw:: html
+
+         <span class="cov cov-complete">complete</span>
+    * - Recommendations & insights
+      - 1
+      - 4
+      - .. raw:: html
+
+         <span class="cov cov-partial">partial</span>
     * - Brand Home
-      - no
-    * - Stores
-      - no
-    * - Posts
-      - no
+      - 0
+      - 1
+      - .. raw:: html
+
+         <span class="cov cov-empty">empty</span>
     * - Assets
-      - yes
-    * - **Products**
-      - 
-    * - Product metadata
-      - yes
-    * - Product eligibility
-      - yes
-    * - **Discovery**
-      - 
-    * - Targetable entities
-      - no
-    * - Locations
-      - no
+      - 1
+      - 1
+      - .. raw:: html
+
+         <span class="cov cov-complete">complete</span>
+    * - Products
+      - 2
+      - 2
+      - .. raw:: html
+
+         <span class="cov cov-complete">complete</span>
+    * - Discovery
+      - 0
+      - 2
+      - .. raw:: html
+
+         <span class="cov cov-empty">empty</span>
     * - Pre-moderation
-      - no
+      - 0
+      - 1
+      - .. raw:: html
+
+         <span class="cov cov-empty">empty</span>
     * - Moderation
-      - no
+      - 0
+      - 1
+      - .. raw:: html
+
+         <span class="cov cov-empty">empty</span>
     * - Change history
-      - yes
+      - 1
+      - 1
+      - .. raw:: html
+
+         <span class="cov cov-complete">complete</span>
     * - Ad library
-      - no
-    * - **Media Planning**
-      - 
-    * - Plan management (closed beta)
-      - no
-    * - Reach and performance forecasting
-      - no
-    * - Historic reach
-      - no
-    * - **Localization**
-      - 
+      - 0
+      - 1
+      - .. raw:: html
+
+         <span class="cov cov-empty">empty</span>
+    * - Media Planning
+      - 0
+      - 3
+      - .. raw:: html
+
+         <span class="cov cov-empty">empty</span>
     * - Localization
-      - yes
-    * - Validation configuration
-      - yes
-    * - **Data provider**
-      - 
-    * - Record management
-      - no
-    * - Hashed records
-      - no
+      - 2
+      - 2
+      - .. raw:: html
+
+         <span class="cov cov-complete">complete</span>
+    * - Data provider
+      - 0
+      - 2
+      - .. raw:: html
+
+         <span class="cov cov-empty">empty</span>
+
+See :doc:`full_vendor_tree` for every entry of the tree, top to bottom.
