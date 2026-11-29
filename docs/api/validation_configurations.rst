@@ -7,13 +7,14 @@ Validation configurations
     :widths: 18 82
 
     * - **Vendor docs**
-      - not indexed by Amazon; the vendor page has not been found yet.
+      - https://advertising.amazon.com/API/docs/en-us/validation-configuration
     * - **Specification**
       - https://d1y2lf8k3vrkfu.cloudfront.net/openapi/en-us/dest/ValidationConfigurationsAPI_prod_3p.json
 
 .. toctree::
     :maxdepth: 1
     :titlesonly:
+    :hidden:
 
     validation_configurations/retrieve_validation_campaigns
     validation_configurations/retrieve_validation_targeting_clauses

@@ -4,7 +4,7 @@ from ad_api.base import Client, sp_endpoint, fill_query_params, ApiResponse, Uti
 class Stream(Client):
     """Amazon Marketing Stream
 
-    Documentation: https://advertising.amazon.com/API/docs/en-us/amazon-marketing-stream/openapi
+    Documentation: https://advertising.amazon.com/API/docs/en-us/amazon-marketing-stream/openapi#tag/Stream-Subscription
     """
 
     @sp_endpoint('/streams/subscriptions', method='POST')

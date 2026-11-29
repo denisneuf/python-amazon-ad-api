@@ -17,6 +17,7 @@ campaign.
 .. toctree::
     :maxdepth: 1
     :titlesonly:
+    :hidden:
 
     account_budgets/get_feature_flags
     account_budgets/update_feature_flags

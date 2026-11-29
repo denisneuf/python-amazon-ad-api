@@ -9,12 +9,21 @@ Campaign management, Discovery, Creative management, Deal management, Audiences,
 
     * - Page
       - In this library
-    * - :doc:`Audiences <../api/audiences>`
+    * - Campaign management
+      - no
+    * - Discovery
+      - no
+    * - Creative management
+      - no
+    * - Deal management
+      - no
+    * - :doc:`Audiences <amazon_dsp/audiences>`
       - yes
-    * - Everything else in the DSP tree
+    * - Seats
       - no
 
 .. toctree::
     :maxdepth: 1
+    :hidden:
 
-    Audience Create, Edit, Delete & Discovery <../api/audiences>
+    Audiences <amazon_dsp/audiences>

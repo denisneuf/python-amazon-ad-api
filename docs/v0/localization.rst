@@ -16,6 +16,7 @@ Localization and Validation configuration.
 
 .. toctree::
     :maxdepth: 1
+    :hidden:
 
     Localization <../api/localization>
     Validation configuration <../api/validation_configurations>

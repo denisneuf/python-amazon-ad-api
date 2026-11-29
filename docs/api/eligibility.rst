@@ -16,6 +16,7 @@ Check advertising eligibility of products.
 .. toctree::
     :maxdepth: 1
     :titlesonly:
+    :hidden:
 
     eligibility/get_eligibility
     eligibility/get_eligibility_assistant

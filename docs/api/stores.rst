@@ -6,7 +6,7 @@ Store insights
     :widths: 18 82
 
     * - **Vendor docs**
-      - https://advertising.amazon.com/API/docs/en-us/reference/2/stores
+      - https://advertising.amazon.com/API/docs/en-us/stores/open-api
     * - **Specification**
       - https://d1y2lf8k3vrkfu.cloudfront.net/openapi/en-us/dest/Stores_prod_3p.json
 

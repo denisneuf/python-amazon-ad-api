@@ -16,6 +16,7 @@ decide who gets charged.
 .. toctree::
     :maxdepth: 1
     :titlesonly:
+    :hidden:
 
     billing/list_billing_status
     billing/list_billing_notifications

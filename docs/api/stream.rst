@@ -1,12 +1,12 @@
-Amazon Marketing Stream
-=======================
+Stream Subscription
+===================
 
 .. list-table::
     :header-rows: 0
     :widths: 18 82
 
     * - **Vendor docs**
-      - https://advertising.amazon.com/API/docs/en-us/amazon-marketing-stream/openapi
+      - https://advertising.amazon.com/API/docs/en-us/amazon-marketing-stream/openapi#tag/Stream-Subscription
 
 Subscriptions to the Amazon Marketing Stream data feed: create a subscription,
 update it, read one and list them. All four live on

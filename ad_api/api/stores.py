@@ -46,7 +46,7 @@ class Stores(Client):
         Returns:
             | ApiResponse
 
-        Documentation: https://advertising.amazon.com/API/docs/en-us/stores
+        Documentation: https://advertising.amazon.com/API/docs/en-us/stores/open-api
         """
         content_type = 'application/vnd.GetInsightsForStoreRequest.v'+ str(version) +'+json'
         headers = {'Content-Type': content_type}

@@ -16,6 +16,7 @@ Product metadata and Product eligibility.
 
 .. toctree::
     :maxdepth: 1
+    :hidden:
 
     Product metadata <../api/metadata>
     Product eligibility <../api/eligibility>

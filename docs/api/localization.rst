@@ -17,6 +17,7 @@ This API provides operations to localize data used when creating advertising cam
 .. toctree::
     :maxdepth: 1
     :titlesonly:
+    :hidden:
 
     localization/get_currency_extended
     localization/get_currency

@@ -16,6 +16,7 @@ The Amazon Product Selector API allows integrators to receive product metadata s
 .. toctree::
     :maxdepth: 1
     :titlesonly:
+    :hidden:
 
     metadata/get_products_metadata
 

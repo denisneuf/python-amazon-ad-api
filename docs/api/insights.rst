@@ -17,6 +17,7 @@ Returns the audiences that overlap with the one given, ranked by affinity.
 .. toctree::
     :maxdepth: 1
     :titlesonly:
+    :hidden:
 
     insights/get_insights
 

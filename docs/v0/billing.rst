@@ -16,6 +16,7 @@ Billing and Account budgets.
 
 .. toctree::
     :maxdepth: 1
+    :hidden:
 
     Billing <../api/billing>
     Account budgets <../api/account_budgets>
