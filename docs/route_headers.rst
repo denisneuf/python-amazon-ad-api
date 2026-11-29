@@ -94,10 +94,6 @@ Routes completed
       - ``v0``
       - ``2/2``
       - ``completed``
-    * - ``audiences.py``
-      - ``v0``
-      - ``2/2``
-      - ``completed``
     * - ``billing.py``
       - ``v0``
       - ``19/19``
