@@ -146,6 +146,42 @@ Routes completed
       - ``v0``
       - ``2/2``
       - ``completed``
+    * - ``st/ad_groups.py``
+      - ``st``
+      - ``4/4``
+      - ``completed``
+    * - ``st/ads.py``
+      - ``st``
+      - ``4/4``
+      - ``completed``
+    * - ``st/campaigns.py``
+      - ``st``
+      - ``4/4``
+      - ``completed``
+    * - ``st/creatives.py``
+      - ``st``
+      - ``3/3``
+      - ``completed``
+    * - ``st/creatives_moderations.py``
+      - ``st``
+      - ``2/2``
+      - ``completed``
+    * - ``st/creatives_preview.py``
+      - ``st``
+      - ``1/1``
+      - ``completed``
+    * - ``st/forecasts.py``
+      - ``st``
+      - ``1/1``
+      - ``completed``
+    * - ``st/locations.py``
+      - ``st``
+      - ``3/3``
+      - ``completed``
+    * - ``st/targets.py``
+      - ``st``
+      - ``4/4``
+      - ``completed``
     * - ``v1/campaigns.py``
       - ``v1``
       - ``4/4``

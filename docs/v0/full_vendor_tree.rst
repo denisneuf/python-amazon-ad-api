@@ -109,26 +109,182 @@ and at least one route behind it; *no* means nothing is implemented.
       - no
     * - **Sponsored Products**
       - 
-    * - Version 3
+    * - *Version 3*
+      - 
+    * - Ad groups
       - yes
-    * - Version 2
+    * - Budget Recommendation New Campaigns
+      - yes
+    * - Budget Usage
+      - yes
+    * - Budget recommendations and missed opportunities
+      - yes
+    * - BudgetRules
+      - yes
+    * - BudgetRulesRecommendation
+      - yes
+    * - Campaign Optimization Rules
+      - yes
+    * - Campaign negative keywords
+      - yes
+    * - Campaign negative targeting clauses
+      - yes
+    * - Campaigns
+      - yes
+    * - Consolidated Recommendations
+      - yes
+    * - Keyword Group Targeting Recommendations
+      - yes
+    * - Keyword Targets
+      - yes
+    * - Keywords
+      - yes
+    * - Multi Country Theme-based bid recommendations
+      - yes
+    * - Negative keywords
+      - yes
+    * - Negative targeting clauses
+      - yes
+    * - Optimization Rules
+      - yes
+    * - Product Recommendation Service
+      - yes
+    * - Product Targeting
+      - yes
+    * - Product ads
+      - yes
+    * - TargetPromotionGroups
+      - yes
+    * - Targeting clauses
+      - yes
+    * - Theme-based bid recommendations
+      - yes
+    * - *Version 2*
       - retired
     * - **Sponsored Brands**
       - 
-    * - Version 4
+    * - *Version 4*
+      - 
+    * - Ad Migrations
       - yes
-    * - Version 3
-      - retired
+    * - Ad creatives
+      - yes
+    * - Ad groups
+      - yes
+    * - Ads
+      - yes
+    * - Budget rules
+      - yes
+    * - Budget usage
+      - yes
+    * - Campaigns
+      - yes
+    * - Forecasts
+      - yes
+    * - Insights
+      - yes
+    * - Optimization rules
+      - yes
+    * - Product targeting categories
+      - yes
+    * - Recommendations
+      - yes
+    * - V3 Campaign Migration
+      - yes
+    * - *Version 3*
+      - 
+    * - Bid recommendations
+      - yes
+    * - Brands
+      - yes
+    * - Budget Rules Recommendations
+      - yes
+    * - Keyword Recommendations
+      - yes
+    * - Keywords
+      - yes
+    * - Landing page asins
+      - yes
+    * - Media
+      - yes
+    * - Negative keywords
+      - yes
+    * - Negative product targeting
+      - yes
+    * - Product targeting
+      - yes
+    * - Reports
+      - yes
+    * - Stores
+      - yes
+    * - Targeting recommendations
+      - yes
+    * - Theme targeting
+      - yes
     * - Category benchmark
       - no
     * - **Sponsored Display**
       - 
-    * - Campaign management
+    * - *Campaign management*
+      - 
+    * - Ad Groups
+      - yes
+    * - Bid Recommendations
+      - yes
+    * - Brand Safety List
+      - yes
+    * - Budget Recommendations
+      - yes
+    * - Budget Rules
+      - yes
+    * - Budget Usage
+      - yes
+    * - Campaigns
+      - yes
+    * - Creatives
+      - yes
+    * - Forecasts
+      - yes
+    * - Headline Recommendations
+      - yes
+    * - Locations (beta)
+      - yes
+    * - Negative Targeting
+      - yes
+    * - Optimization Rules (beta)
+      - yes
+    * - Product Ads
+      - yes
+    * - Reports
+      - yes
+    * - Snapshots
+      - yes
+    * - Targeting
+      - yes
+    * - Targeting Recommendations
       - yes
     * - **Sponsored TV**
       - 
-    * - Campaign management beta
-      - no
+    * - *Campaign management beta*
+      - 
+    * - AdGroups
+      - yes
+    * - Ads
+      - yes
+    * - Campaigns
+      - yes
+    * - Creatives
+      - yes
+    * - CreativesModerations
+      - yes
+    * - CreativesPreview
+      - yes
+    * - Forecasts
+      - yes
+    * - Locations
+      - yes
+    * - TargetingClauses
+      - yes
     * - **Amazon DSP**
       - 
     * - *Campaign management*
