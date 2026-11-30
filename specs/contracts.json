@@ -579,5 +579,14 @@
     "sha256": "3d7693b3d4e2d5beca65949a17b9bdf77a957b9246b995fb54d8c4a6bcbb75cc",
     "size": 172770,
     "url": "https://d1y2lf8k3vrkfu.cloudfront.net/openapi/en-us/dest/SponsoredTV_prod_3p.json"
+  },
+  "Brand Home": {
+    "file": "BrandHome_prod_3p.json",
+    "modules": [
+      "brand_home.py"
+    ],
+    "sha256": "8cbb22a590aa4fcf14da8a174c17537ad707b6efd52199645700ffc179789eaf",
+    "size": 9050,
+    "url": "https://d1y2lf8k3vrkfu.cloudfront.net/openapi/en-us/dest/BrandHome_prod_3p.json"
   }
 }

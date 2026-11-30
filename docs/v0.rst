@@ -31,6 +31,7 @@ implemented or not, is on :doc:`v0/not_implemented`.
     Recommendations & insights <v0/recommendations>
     Assets <api/creative_assets>
     Products <v0/products>
+    Brand Home <v0/brand_home>
     Change history <api/history>
     Localization <v0/localization>
     Coverage <v0/not_implemented>
