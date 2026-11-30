@@ -31,7 +31,7 @@ section in this library.
       - In this library
       - Page
     * - Campaign management
-      - no
+      - yes
       - :doc:`Campaign management <retail_ad_service/campaign_management>`
     * - Retailer identity
       - yes

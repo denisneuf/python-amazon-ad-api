@@ -21,16 +21,16 @@ the vendor's own order.
       - 100 %
       - every entry Amazon publishes that is still callable; retired entries are listed but not counted
     * - Entries with a page and a route
-      - 36
-      - 19.3 %
+      - 40
+      - 21.9 %
       - *global coverage*: an Amazon DSP sub-entry weighs as much as all of Accounts
     * - Families with something implemented
       - 19 of 25
       - 76.0 %
       - *reach*: the family has at least one page
     * - Families complete
-      - 15 of 25
-      - 60.0 %
+      - 16 of 25
+      - 64.0 %
       - *completeness*: every entry of the family is implemented
 
 **Coverage by family**
@@ -69,11 +69,11 @@ the vendor's own order.
 
          <span class="cov cov-complete">complete</span>
     * - Retail Ad Service
-      - 1
+      - 5
       - 5
       - .. raw:: html
 
-         <span class="cov cov-partial">partial</span>
+         <span class="cov cov-complete">complete</span>
     * - Sponsored Products
       - 24
       - 24

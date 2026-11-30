@@ -108,13 +108,13 @@ and at least one route behind it; *no* means nothing is implemented.
     * - *Campaign management*
       - 
     * - AdGroups
-      - no
+      - yes
     * - Campaigns
-      - no
+      - yes
     * - ProductAds
-      - no
+      - yes
     * - Targets
-      - no
+      - yes
     * - *Retailer identity*
       - 
     * - ListRetailers

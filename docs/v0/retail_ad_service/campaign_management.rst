@@ -14,21 +14,40 @@ Campaign management
 The API that enables advertisers to run campaigns through Amazon Ads on
 retailers launched on Amazon Retail Ad Service.
 
-Four entities, each with create, update, delete and list: AdGroups,
-Campaigns, ProductAds and Targets. The list routes are read only and take an
-optional body of filters; create, update and delete change the account.
+.. warning::
 
-.. list-table::
-    :header-rows: 1
-    :widths: 46 14
+    Every route of this family has answered ``403`` with
+    ``Invalid key=value pair (missing equal-sign) in Authorization header``.
+    That text comes from a gateway that expects an AWS SigV4 signature, not
+    from the service, and it does not change with the identity header, with
+    or without a body. No ``200`` has been seen on this family. The modules
+    follow the contract; the gate is outside it.
 
-    * - Route
-      - In this library
-    * - AdGroups
-      - no
-    * - Campaigns
-      - no
-    * - ProductAds
-      - no
-    * - Targets
-      - no
+
+.. toctree::
+    :maxdepth: 1
+    :titlesonly:
+    :hidden:
+
+    campaign_management/campaigns
+    campaign_management/ad_groups
+    campaign_management/product_ads
+    campaign_management/targets
+
+.. autoclass:: ad_api.api.RasCampaignManagement
+    :noindex:
+
+    ### Example, the read side
+
+    .. code-block:: python
+
+        from ad_api.api import RasCampaignManagement
+
+        ras = RasCampaignManagement(account='default')
+        campaigns = ras.list_campaigns(body={'maxResults': 100})
+        for campaign in campaigns.payload['campaigns']:
+            print(campaign['campaignId'], campaign['name'], campaign['state'])
+
+    The create, update and delete methods answer ``207 MultiStatus``: read
+    ``success`` and ``error`` in the payload, one entry per entity with its
+    index, before reporting that anything was written.
