@@ -1,485 +1,390 @@
+"""Ads Data Manager /adm.
+
+Contract: Ads Data Manager 3.0, every route under ``/adm``. The family
+identifies the caller with ``Amazon-Ads-AccountId``, so each route declares
+that header.
+
+Three routes carry a vendor media type: the two Datasets ones use
+``admmetrics.v1`` and the audiences ingest route uses ``admAudiences.v1``.
+Those build the schema in the body of the method, as Sponsored TV does with
+``stCampaign.v<version>``, and send it as ``Accept`` and ``Content-Type``.
+
+The routes that delete a DataSet or an identity, and the one that revokes a
+sharing rule, are final. Nothing in the client calls them on its own.
+"""
+
 from ad_api.base import Client, sp_endpoint, ApiResponse, Utils, fill_query_params
 
 
 class AdsDataManager(Client):
     r"""Ads Data Manager - /adm"""
 
-    @sp_endpoint('/adm/audiences', method='GET',
-                 headers=['Amazon-Ads-AccountId'])
+    # ------------------------------------------------------------------
+    # Audiences
+    # ------------------------------------------------------------------
+
+    @sp_endpoint('/adm/audiences', method='GET', headers=['Amazon-Ads-AccountId'])
     def list_audience_datasets(self, **kwargs) -> ApiResponse:
         r"""
-        list_audience_datasets(selector=None, nextToken=None, limit=None) -> ApiResponse
-
         Lists all Audience DataSets. Read only.
 
-        Requires one of these permissions, per the identity used:
-            manager    MasterAccount_Manager, ManagerAccount_Dev,
-                       ads_data_manager_view, ads_data_manager_edit,
-                       MasterAccount_Viewer
-            advertiser audiences_edit, audiences_view, ads_data_manager_edit,
-                       ads_data_manager_view, event_manager_edit,
-                       event_manager_view
+        Keyword Args
 
-        Kwargs:
+        - ``selector`` (str): ``'account_id'``. [optional]
+        - ``nextToken`` (str): pagination token. [optional]
+        - ``limit`` (int): page size. [optional]
 
-        **selector**: *string* [optional] 'account_id'
-            | Amazon-Ads-AccountId, the header the contract declares and the
-            | client already sends.
-
-        **nextToken**: *string* (query)
-
-        **limit**: *integer* (query)
-
-        Returns ApiResponse
-
-            | **dataSets**: *list*
-            | **nextToken**: *string*
+        Returns
+            ApiResponse with ``dataSets`` and ``nextToken``.
         """
         return self._request(kwargs.pop('path'), params=kwargs)
 
-    @sp_endpoint('/adm/audiences/{}', method='GET',
-                 headers=['Amazon-Ads-AccountId'])
+    @sp_endpoint('/adm/audiences/{}', method='GET', headers=['Amazon-Ads-AccountId'])
     def get_audience_dataset(self, dataSetId, **kwargs) -> ApiResponse:
         r"""
-        get_audience_dataset(dataSetId, selector=None) -> ApiResponse
-
         Gets one Audience DataSet. Read only.
 
-        path **dataSetId**: *string* | Required.
+        Path Parameters
 
-        Kwargs:
+        - ``dataSetId`` (str): the DataSet. [required]
 
-        **selector**: *string* [optional] 'account_id'
+        Keyword Args
 
-        Returns ApiResponse
+        - ``selector`` (str): ``'account_id'``. [optional]
 
-            | **dataSetId**, **name**, **clientName**, **countryCode**,
-            | **createdBy**, **dateCreated**, **dataSetType**,
-            | **lastModified**, **lastModifiedBy**, **schema** (list),
-            | **description**, **idRetention**, **metadata**, **partitionedBy**,
-            | **teeEnabled**
+        Returns
+            ApiResponse with ``dataSetId``, ``name``, ``clientName``,
+            ``countryCode``, ``createdBy``, ``dateCreated``, ``dataSetType``,
+            ``lastModified``, ``lastModifiedBy``, ``schema``, ``description``,
+            ``idRetention``, ``metadata``, ``partitionedBy`` and ``teeEnabled``.
         """
         return self._request(fill_query_params(kwargs.pop('path'), dataSetId), params=kwargs)
 
-    @sp_endpoint('/adm/audiences', method='POST',
-                 headers=['Amazon-Ads-AccountId'])
+    @sp_endpoint('/adm/audiences', method='POST', headers=['Amazon-Ads-AccountId'])
     def create_audience_dataset(self, **kwargs) -> ApiResponse:
         r"""
-        create_audience_dataset(body, selector=None) -> ApiResponse
+        Creates an Audience DataSet. It holds no members until they are ingested.
 
-        Creates an Audience DataSet. The dataset is empty until members are
-        ingested into it.
+        Request Body [Required]
+            | **name** (str): the DataSet name.
+            | **countryCode** (str): ISO 3166-1 alpha-2.
+            | **description** (str). [optional]
+            | **idRetention** (bool). [optional]
+            | **teeEnabled** (bool). [optional]
 
-        Kwargs:
+        Keyword Args
 
-        **selector**: *string* [optional] 'account_id'
+        - ``selector`` (str): ``'account_id'``. [optional]
 
-        **body**: *dict or str* (data) REQUIRED
-            | {
-            |   "name": "string",               [required]
-            |   "countryCode": "ES",            [required] ISO 3166-1 alpha-2
-            |   "description": "string",
-            |   "idRetention": true,
-            |   "teeEnabled": false
-            | }
-
-        Returns ApiResponse
-
-            | **dataSetId**, **name**, **countryCode**, **dataSetType**,
-            | **schema**, **createdBy**, **dateCreated**, **lastModified**,
-            | **partitionedBy**, **idRetention**, **teeEnabled**
+        Returns
+            ApiResponse with the new ``dataSetId`` and the DataSet as stored.
         """
-        body = kwargs.pop('body')
-        return self._request(kwargs.pop('path'), data=Utils.convert_body(body, False),
-                             params=kwargs)
+        body = Utils.convert_body(kwargs.pop('body'), False)
+        return self._request(kwargs.pop('path'), data=body, params=kwargs)
 
-    @sp_endpoint('/adm/audiences/{}/members', method='POST',
-                 headers=['Amazon-Ads-AccountId'])
-    def ingest_audiences(self, dataSetId, **kwargs) -> ApiResponse:
+    @sp_endpoint('/adm/audiences/{}/members', method='POST', headers=['Amazon-Ads-AccountId'])
+    def ingest_audiences(self, dataSetId, version: int = 1, **kwargs) -> ApiResponse:
         r"""
-        ingest_audiences(dataSetId, body, selector=None) -> ApiResponse
+        Adds or removes members of one Audience DataSet.
 
-        Adds or removes members of one Audience DataSet. Each member carries an
-        action, so a delete travels in the same request as a create.
+        Path Parameters
 
-        path **dataSetId**: *string* | Required.
+        - ``dataSetId`` (str): the DataSet. [required]
 
-        Kwargs:
+        Request Body [Required]
+            | **members** (list): each entry has **action** (``CREATE`` or
+            |   ``DELETE``), **externalUserId**, **userIdentity** and an
+            |   optional **userConsent**.
 
-        **selector**: *string* [optional] 'account_id'
+        Keyword Args
 
-        **body**: *dict or str* (data) REQUIRED
-            | {
-            |   "members": [                       [required]
-            |     {
-            |       "action": "CREATE",                    CREATE | DELETE
-            |       "externalUserId": "string",
-            |       "userIdentity": {...},                  hashed PII / maid
-            |       "userConsent": {"consent": ..., "geo": ...}
-            |     }
-            |   ]
-            | }
-            | The endpoint uses application/vnd.admAudiences.v1+json for both
-            | the request and the response.
+        - ``version`` (int): media type version. Defaults to 1.
+        - ``selector`` (str): ``'account_id'``. [optional]
 
-        Returns ApiResponse
-
-            | **ingressId**: *string*
-            | **errors**: *list*
+        Returns
+            ApiResponse with ``ingressId`` and the rejected ``errors``.
         """
-        schema = 'application/vnd.admAudiences.v1+json'
+        schema = 'application/vnd.admAudiences.v' + str(version) + '+json'
         headers = {'Accept': schema, 'Content-Type': schema}
         body = Utils.convert_body(kwargs.pop('body'), False)
-        return self._request(fill_query_params(kwargs.pop('path'), dataSetId),
-                             data=body, params=kwargs, headers=headers)
+        return self._request(fill_query_params(kwargs.pop('path'), dataSetId), data=body, params=kwargs, headers=headers)
 
-    @sp_endpoint('/adm/terms', method='GET',
-                 headers=['Amazon-Ads-AccountId'])
+    # ------------------------------------------------------------------
+    # Terms
+    # ------------------------------------------------------------------
+
+    @sp_endpoint('/adm/terms', method='GET', headers=['Amazon-Ads-AccountId'])
     def get_terms(self, **kwargs) -> ApiResponse:
         r"""
-        get_terms(selector=None) -> ApiResponse
+        Gets the Ads Data Manager Terms and Conditions. Read only.
 
-        Gets the Customer's Ads Data Manager Terms and Conditions. Read only.
+        Keyword Args
 
-        Kwargs:
+        - ``selector`` (str): ``'account_id'``. [optional]
 
-        **selector**: *string* [optional] 'account_id'
-
-        Returns ApiResponse
-
-            | **hasAccepted**: *boolean* [required]
-            | **agreementToken**: *string*  the token set_terms_acceptance needs
-            | **agreementContent**: *string*  the agreement, as HTML
+        Returns
+            ApiResponse with ``hasAccepted``, the ``agreementToken`` that
+            acceptance needs and the ``agreementContent`` as HTML.
         """
         return self._request(kwargs.pop('path'), params=kwargs)
 
-    @sp_endpoint('/adm/terms', method='PATCH',
-                 headers=['Amazon-Ads-AccountId'])
+    @sp_endpoint('/adm/terms', method='PATCH', headers=['Amazon-Ads-AccountId'])
     def set_terms_acceptance(self, **kwargs) -> ApiResponse:
         r"""
-        set_terms_acceptance(body, selector=None) -> ApiResponse
+        Accepts the Ads Data Manager Terms. This is a legal acceptance on the
+        account; nothing calls it for you.
 
-        Sets the Customer's Ads Data Manager Terms and Conditions acceptance.
-        This is a legal acceptance on the account; nothing calls it for you.
+        Request Body [Required]
+            | **agreementToken** (str): from ``get_terms``.
+            | **hasAccepted** (bool): true.
 
-        Kwargs:
+        Keyword Args
 
-        **selector**: *string* [optional] 'account_id'
+        - ``selector`` (str): ``'account_id'``. [optional]
 
-        **body**: *dict or str* (data) REQUIRED
-            | {
-            |   "agreementToken": "string",   [required] from get_terms
-            |   "hasAccepted": true            [required]
-            | }
-
-        Returns ApiResponse
-            204 No Content on success.
+        Returns
+            ApiResponse, 204 No Content on success.
         """
-        body = kwargs.pop('body')
-        return self._request(kwargs.pop('path'), data=Utils.convert_body(body, False), params=kwargs)
-    # ------------------------------------------------------------------ #
-    # Data rooms                                                          #
-    # ------------------------------------------------------------------ #
+        body = Utils.convert_body(kwargs.pop('body'), False)
+        return self._request(kwargs.pop('path'), data=body, params=kwargs)
 
-    @sp_endpoint('/adm/datarooms', method='GET',
-                 headers=['Amazon-Ads-AccountId'])
+    # ------------------------------------------------------------------
+    # Data rooms
+    # ------------------------------------------------------------------
+
+    @sp_endpoint('/adm/datarooms', method='GET', headers=['Amazon-Ads-AccountId'])
     def get_dataroom(self, **kwargs) -> ApiResponse:
         r"""
-        get_dataroom(selector=None) -> ApiResponse
+        Gets the Data room assigned to the account. Read only. Answers 404 while
+        the room does not exist.
 
-        Gets the Data room assigned to the account. Read only.
+        Keyword Args
 
-        Kwargs:
+        - ``selector`` (str): ``'account_id'``. [optional]
 
-        **selector**: *string* [optional] 'account_id'
-
-        Returns ApiResponse
-
-            | **accountId**: *string* [required]
-            | **assignedToAccountId**: *string*
-            | **creationDateTime**: *string* [required]
-            | **region**: *string*  an AwsRegion value
+        Returns
+            ApiResponse with ``accountId``, ``assignedToAccountId``,
+            ``creationDateTime`` and ``region``.
         """
         return self._request(kwargs.pop('path'), params=kwargs)
 
-    @sp_endpoint('/adm/datarooms', method='POST',
-                 headers=['Amazon-Ads-AccountId'])
+    @sp_endpoint('/adm/datarooms', method='POST', headers=['Amazon-Ads-AccountId'])
     def create_dataroom(self, **kwargs) -> ApiResponse:
         r"""
-        create_dataroom(selector=None) -> ApiResponse
+        Creates the Data room for the account. No body: the service assigns the
+        region.
 
-        Creates the Data room for the account. Nothing is sent in the body;
-        the service assigns the region.
+        Keyword Args
 
-        Kwargs:
+        - ``selector`` (str): ``'account_id'``. [optional]
 
-        **selector**: *string* [optional] 'account_id'
-
-        Returns ApiResponse
-
-            | **accountId**: *string* [required]
-            | **assignedToAccountId**: *string*
-            | **creationDateTime**: *string* [required]
-            | **region**: *string*  an AwsRegion value
+        Returns
+            ApiResponse with ``accountId``, ``assignedToAccountId``,
+            ``creationDateTime`` and ``region``.
         """
         return self._request(kwargs.pop('path'), params=kwargs)
 
-    @sp_endpoint('/adm/datarooms/metadata', method='GET',
-                 headers=['Amazon-Ads-AccountId'])
+    @sp_endpoint('/adm/datarooms/metadata', method='GET', headers=['Amazon-Ads-AccountId'])
     def get_dataroom_metadata(self, **kwargs) -> ApiResponse:
         r"""
-        get_dataroom_metadata(selector=None) -> ApiResponse
+        Gets the Data room counters. Read only.
 
-        Gets the Data room metadata, which describes where the data lives.
-        Read only.
+        Keyword Args
 
-        Kwargs:
+        - ``selector`` (str): ``'account_id'``. [optional]
 
-        **selector**: *string* [optional] 'account_id'
-
-        Returns ApiResponse
+        Returns
+            ApiResponse with ``totalDataSets``, ``dataSetsInUse``,
+            ``activeDestinations`` and ``linkedAccounts``.
         """
         return self._request(kwargs.pop('path'), params=kwargs)
 
-    # ------------------------------------------------------------------ #
-    # Datasets                                                            #
-    # ------------------------------------------------------------------ #
+    # ------------------------------------------------------------------
+    # Datasets
+    # ------------------------------------------------------------------
 
-    @sp_endpoint('/adm/datasets/list', method='POST',
-                 headers=['Amazon-Ads-AccountId'])
-    def list_dataset_details(self, **kwargs) -> ApiResponse:
+    @sp_endpoint('/adm/datasets/list', method='POST', headers=['Amazon-Ads-AccountId'])
+    def list_dataset_details(self, version: int = 1, **kwargs) -> ApiResponse:
         r"""
-        list_dataset_details(selector=None, search=None, order=None, nextToken=None,
-                             maxResults=None, body=None) -> ApiResponse
-
         Lists the DataSets registered in the account. Read only.
 
-        Kwargs:
+        Request Body [Optional]
+            | **datasetIds** (list): narrow to these ids.
 
-        **selector**: *string* [optional] 'account_id'
+        Keyword Args
 
-        **search**: *string* (query)  free text over the dataset names
+        - ``version`` (int): media type version. Defaults to 1.
+        - ``search`` (str): free text over the names. [optional]
+        - ``order`` (str): sort order. [optional]
+        - ``nextToken`` (str): pagination token. [optional]
+        - ``maxResults`` (int): page size. [optional]
+        - ``selector`` (str): ``'account_id'``. [optional]
 
-        **order**: *string* (query)  sort order
-
-        **nextToken**: *string* (query)
-
-        **maxResults**: *integer* (query)
-
-        **body**: *dict, list or str* [optional] (data)
-            | {
-            |   "datasetIds": ["string"]     [optional] narrow to these ids
-            | }
-
-        Returns ApiResponse
-
-            | **dataSets**: *list*
-            | **nextToken**: *string*
+        Returns
+            ApiResponse with ``datasets`` and ``nextToken``.
         """
-        schema = 'application/vnd.admmetrics.v1+json'
+        schema = 'application/vnd.admmetrics.v' + str(version) + '+json'
         headers = {'Accept': schema, 'Content-Type': schema}
         body = Utils.convert_body(kwargs.pop('body', {}), False)
-        return self._request(kwargs.pop('path'), data=body, params=kwargs,
-                             headers=headers)
+        return self._request(kwargs.pop('path'), data=body, params=kwargs, headers=headers)
 
-    @sp_endpoint('/adm/datasets/{}', method='DELETE',
-                 headers=['Amazon-Ads-AccountId'])
+    @sp_endpoint('/adm/datasets/{}', method='DELETE', headers=['Amazon-Ads-AccountId'])
     def delete_dataset(self, dataSetId, **kwargs) -> ApiResponse:
         r"""
-        delete_dataset(dataSetId, selector=None) -> ApiResponse
+        Deletes a DataSet and the data in it. Final; nothing calls it.
 
-        Deletes a DataSet. This drops the data it holds; there is no undo.
+        Path Parameters
 
-        path **dataSetId**: *string* | Required.
+        - ``dataSetId`` (str): the DataSet. [required]
 
-        Kwargs:
+        Keyword Args
 
-        **selector**: *string* [optional] 'account_id'
+        - ``selector`` (str): ``'account_id'``. [optional]
 
-        Returns ApiResponse
-            204 No Content on success.
+        Returns
+            ApiResponse, 204 No Content on success.
         """
-        return self._request(fill_query_params(kwargs.pop('path'), dataSetId),
-                             params=kwargs)
+        return self._request(fill_query_params(kwargs.pop('path'), dataSetId), params=kwargs)
 
-    @sp_endpoint('/adm/datasets/{}/metrics', method='GET',
-                 headers=['Amazon-Ads-AccountId'])
+    @sp_endpoint('/adm/datasets/{}/metrics', method='GET', headers=['Amazon-Ads-AccountId'])
     def get_dataset_metrics(self, dataSetId, **kwargs) -> ApiResponse:
         r"""
-        get_dataset_metrics(dataSetId, selector=None) -> ApiResponse
-
         Gets the counters and the match rate of one DataSet. Read only.
 
-        path **dataSetId**: *string* | Required.
+        Path Parameters
 
-        Kwargs:
+        - ``dataSetId`` (str): the DataSet. [required]
 
-        **selector**: *string* [optional] 'account_id'
+        Keyword Args
 
-        Returns ApiResponse
+        - ``selector`` (str): ``'account_id'``. [optional]
 
-            | **dataSetId**, **dataSetType**, **dataSetSource**,
-            | **acceptedCount**, **invalidRecordCount**,
-            | **matchRecordPercentage**, **dateCreated**, **lastModified**,
-            | **description**, **countryCode**, **metadata**
+        Returns
+            ApiResponse with ``dataSetId``, ``dataSetType``, ``dataSetSource``,
+            ``acceptedCount``, ``invalidRecordCount``, ``matchRecordPercentage``,
+            ``dateCreated``, ``lastModified``, ``description``, ``countryCode``
+            and ``metadata``.
         """
-        return self._request(fill_query_params(kwargs.pop('path'), dataSetId),
-                             params=kwargs)
+        return self._request(fill_query_params(kwargs.pop('path'), dataSetId), params=kwargs)
 
-    @sp_endpoint('/adm/datasets/{}/metrics/aggregates', method='POST',
-                 headers=['Amazon-Ads-AccountId'])
-    def get_dataset_aggregates(self, dataSetId, **kwargs) -> ApiResponse:
+    @sp_endpoint('/adm/datasets/{}/metrics/aggregates', method='POST', headers=['Amazon-Ads-AccountId'])
+    def get_dataset_aggregates(self, dataSetId, version: int = 1, **kwargs) -> ApiResponse:
         r"""
-        get_dataset_aggregates(dataSetId, body, selector=None) -> ApiResponse
-
         Gets the time series of one DataSet between two dates. Read only.
 
-        path **dataSetId**: *string* | Required.
+        Path Parameters
 
-        Kwargs:
+        - ``dataSetId`` (str): the DataSet. [required]
 
-        **selector**: *string* [optional] 'account_id'
+        Request Body [Required]
+            | **startDate** (str): first day, ISO date.
+            | **endDate** (str): last day, ISO date.
+            | **metrics** (list): ``CONSENTED``, ``RECEIVED``, ``RESOLVED``
+            |   or ``VALID`. [optional]
 
-        **body**: *dict or str* (data) REQUIRED
-            | {
-            |   "startDate": "2026-11-01",      [string]
-            |   "endDate": "2026-11-30",        [string]
-            |   "metrics": ["VALID"]            [optional] CONSENTED,
-            |                                   RECEIVED, RESOLVED, VALID
-            | }
+        Keyword Args
 
-        Returns ApiResponse
+        - ``version`` (int): media type version. Defaults to 1.
+        - ``selector`` (str): ``'account_id'``. [optional]
 
-            | **metrics**: *object*  a DatasetTimeSeries
+        Returns
+            ApiResponse with ``metrics``, the DatasetTimeSeries.
         """
-        schema = 'application/vnd.admmetrics.v1+json'
+        schema = 'application/vnd.admmetrics.v' + str(version) + '+json'
         headers = {'Accept': schema, 'Content-Type': schema}
         body = Utils.convert_body(kwargs.pop('body'), False)
-        return self._request(fill_query_params(kwargs.pop('path'), dataSetId),
-                             data=body, params=kwargs, headers=headers)
+        return self._request(fill_query_params(kwargs.pop('path'), dataSetId), data=body, params=kwargs, headers=headers)
 
-    # ------------------------------------------------------------------ #
-    # Identity Deletion                                                    #
-    # ------------------------------------------------------------------ #
+    # ------------------------------------------------------------------
+    # Identity Deletion
+    # ------------------------------------------------------------------
 
-    @sp_endpoint('/adm/identities/delete', method='POST',
-                 headers=['Amazon-Ads-AccountId'])
+    @sp_endpoint('/adm/identities/delete', method='POST', headers=['Amazon-Ads-AccountId'])
     def delete_identities(self, **kwargs) -> ApiResponse:
         r"""
-        delete_identities(body, selector=None) -> ApiResponse
+        Deletes end-user identities from the DataSets. Final; nothing calls it.
 
-        Deletes the identities an advertiser uploaded. This one cannot be
-        undone; the client never calls it on its own.
+        Request Body [Required]
+            | **targetIdentities** (list): each entry is ``{"externalUserId": ...}``
+            |   or ``{"identity": {...}}`` with hashed PII.
 
-        Kwargs:
+        Keyword Args
 
-        **selector**: *string* [optional] 'account_id'
+        - ``selector`` (str): ``'account_id'``. [optional]
 
-        **body**: *dict or str* (data) REQUIRED
-            | {
-            |   "targetIdentities": [           [required] one or more
-            |     {"externalUserId": "string"},          or
-            |     {"identity": {...}}                     hashed PII / maid
-            |   ]
-            | }
-
-        Returns ApiResponse
+        Returns
+            ApiResponse with the result of the deletion.
         """
-        body = kwargs.pop('body')
-        return self._request(kwargs.pop('path'), data=Utils.convert_body(body, False),
-                             params=kwargs)
+        body = Utils.convert_body(kwargs.pop('body'), False)
+        return self._request(kwargs.pop('path'), data=body, params=kwargs)
 
-    # ------------------------------------------------------------------ #
-    # Sharing Rules                                                        #
-    # ------------------------------------------------------------------ #
+    # ------------------------------------------------------------------
+    # Sharing Rules
+    # ------------------------------------------------------------------
 
-    @sp_endpoint('/adm/sharingRules', method='POST',
-                 headers=['Amazon-Ads-AccountId'])
+    @sp_endpoint('/adm/sharingRules', method='POST', headers=['Amazon-Ads-AccountId'])
     def create_sharing_rule(self, **kwargs) -> ApiResponse:
         r"""
-        create_sharing_rule(body, selector=None) -> ApiResponse
-
         Shares one DataSet with another account or application.
 
-        Kwargs:
+        Request Body [Required]
+            | **application** (str): ``AMAZON_MARKETING_CLOUD``, ``AUDIENCE_HUB``,
+            |   ``DSP_AUDIENCES``, ``EVENTS_MANAGER``, ``GEO_LOCATIONS`` or
+            |   ``PG_DEALS``.
+            | **dataSetId** (str).
+            | **destinationAccountId** (str).
+            | **marketplaceId** (str).
+            | **metadata** (object): application metadata.
+            | **accountEntityId** (str). [optional]
 
-        **selector**: *string* [optional] 'account_id'
+        Keyword Args
 
-        **body**: *dict or str* (data) REQUIRED
-            | {
-            |   "application": "AMAZON_MARKETING_CLOUD",  [required]
-            |   "dataSetId": "string",                    [required]
-            |   "destinationAccountId": "string",         [required]
-            |   "marketplaceId": "string",                [required]
-            |   "metadata": {...},                        [required]
-            |   "accountEntityId": "string"               [optional]
-            | }
-            | ApplicationId: AMAZON_MARKETING_CLOUD, AUDIENCE_HUB,
-            | DSP_AUDIENCES, EVENTS_MANAGER, GEO_LOCATIONS, PG_DEALS
-            | SharingRuleMetadata: an audienceMetadata union member
+        - ``selector`` (str): ``'account_id'``. [optional]
 
-        Returns ApiResponse
-
-            | **sharingRuleId**, **status**, **application**, **dataSetId**,
-            | **destinationAccountId**, **marketplaceId**, **creationTime**,
-            | **activationTime**, **dataSetName**, **destinationEntityName**,
-            | **revokedBy**, **revokedTime**, **metadata**
+        Returns
+            ApiResponse with the ``sharingRuleId``, its ``status`` and the rule.
         """
-        body = kwargs.pop('body')
-        return self._request(kwargs.pop('path'), data=Utils.convert_body(body, False),
-                             params=kwargs)
+        body = Utils.convert_body(kwargs.pop('body'), False)
+        return self._request(kwargs.pop('path'), data=body, params=kwargs)
 
-    @sp_endpoint('/adm/sharingRules/list', method='POST',
-                 headers=['Amazon-Ads-AccountId'])
+    @sp_endpoint('/adm/sharingRules/list', method='POST', headers=['Amazon-Ads-AccountId'])
     def list_sharing_rules(self, **kwargs) -> ApiResponse:
         r"""
-        list_sharing_rules(selector=None, body=None) -> ApiResponse
-
         Lists the sharing rules of the account. Read only.
 
-        Kwargs:
+        Request Body [Optional]
+            | **datasetIds**, **statuses** (lists), **destinationAccountId**,
+            |   **application**, **activatedAfter**, **activatedBefore**,
+            |   **nextToken**, **maxResults**.
+            | Status values: ``ACTIVE``, ``PENDING``, ``SHADOW``,
+            |   ``REVOKED_BY_DATASET``, ``REVOKED_BY_SHARING_GRANT``,
+            |   ``REVOKED_BY_USER``.
 
-        **selector**: *string* [optional] 'account_id'
+        Keyword Args
 
-        **body**: *dict or str* [optional] (data)
-            | {
-            |   "datasetIds": ["string"],
-            |   "destinationAccountId": "string",
-            |   "application": "AUDIENCE_HUB",
-            |   "statuses": ["ACTIVE"],
-            |   "activatedAfter": "string",
-            |   "activatedBefore": "string",
-            |   "nextToken": "string",
-            |   "maxResults": 100
-            | }
-            | Status values: ACTIVE, PENDING, REVOKED_BY_DATASET,
-            | REVOKED_BY_SHARING_GRANT, REVOKED_BY_USER, SHADOW
+        - ``selector`` (str): ``'account_id'``. [optional]
 
-        Returns ApiResponse
-
-            | **sharingRules**: *list*
-            | **nextToken**: *string*
+        Returns
+            ApiResponse with ``sharingRules`` and ``nextToken``.
         """
         body = Utils.convert_body(kwargs.pop('body', {}), False)
         return self._request(kwargs.pop('path'), data=body, params=kwargs)
 
-    @sp_endpoint('/adm/sharingRules/{}/revoke', method='PATCH',
-                 headers=['Amazon-Ads-AccountId'])
+    @sp_endpoint('/adm/sharingRules/{}/revoke', method='PATCH', headers=['Amazon-Ads-AccountId'])
     def revoke_sharing_rule(self, sharingRuleId, **kwargs) -> ApiResponse:
         r"""
-        revoke_sharing_rule(sharingRuleId, selector=None) -> ApiResponse
+        Revokes one sharing rule. Final; the DataSet stops being visible to the
+        destination.
 
-        Revokes one sharing rule. The DataSet stops being visible to the
-        destination; this is not reversible.
+        Path Parameters
 
-        path **sharingRuleId**: *string* | Required.
+        - ``sharingRuleId`` (str): the rule. [required]
 
-        Kwargs:
+        Keyword Args
 
-        **selector**: *string* [optional] 'account_id'
+        - ``selector`` (str): ``'account_id'``. [optional]
 
-        Returns ApiResponse
-            204 No Content on success.
+        Returns
+            ApiResponse, 204 No Content on success.
         """
-        return self._request(fill_query_params(kwargs.pop('path'), sharingRuleId),
-                             params=kwargs)
+        return self._request(fill_query_params(kwargs.pop('path'), sharingRuleId), params=kwargs)
