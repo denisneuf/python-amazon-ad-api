@@ -2,63 +2,51 @@ from ad_api.base import Client, sp_endpoint, ApiResponse, Utils
 
 
 class RasRetailerIdentity(Client):
-    r"""
-    RasRetailerIdentity(account='default', marketplace: Marketplaces = Marketplaces.EU, credentials=None, debug=False)
-
-    Amazon Ads API v0 - Retail Ad Service, Retailer Identity
-
-    One route, read only:
-
-        POST /ras/v1/retailers/list
-
-    What it is for: the retailers an advertiser can target in Retail Ad Service
-    campaign management. The contract says it plainly: "This API allows
-    advertisers to retrieve retailer details for use in Retail Ad Service
-    campaign management APIs."
-
-    Contract: ``specs/RetailerIdentityAPIforRetailAdService_prod_3p.json``
-    (Retailer Identity API for Retail Ad Service 3.0, 5 300 B).
-
-    Identity
-    --------
-    The only route declares two headers, both required and both the ones the
-    client already sends:
-
-        Amazon-Advertising-API-ClientId
-        Amazon-Advertising-API-Scope
-
-    No ``securitySchemes``, so the contract names no other way in.
-    """
+    """ """
 
     @sp_endpoint('/ras/v1/retailers/list', method='POST',
                  headers=['Amazon-Advertising-API-Scope'])
     def list_retailers(self, **kwargs) -> ApiResponse:
         r"""
-        list_retailers(body: dict = None) -> ApiResponse
+        list_retailers(body: (dict, str) = None) -> ApiResponse
 
-        Amazon Ads API v0 - List retailers (operationId: RASv1ListRetailers)
+        Returns an array of all active retailers. The retailers an advertiser
+        can target in Retail Ad Service campaign management bodies.
 
-        Request Body [All optional, application/json]
-            | **retailerIdFilter** (dict)
-                | **include** (list<string>) : [required] 0..100 retailer ids
-            | **countryCodeFilter** (dict)
-                | **include** (list<string>) : [required] ISO 3166-1 alpha-2, 0..100
-            | **maxResults** (int) : 1..200, default 10
-            | **nextToken** (string)
+        Requires one of these permissions: [] (the contract declares none).
 
-        Returns
-            ApiResponse
-                | **retailers** (list<Retailer>) : 0..200
-                    | **retailerId** (string)
-                    | **name** (string)
-                    | **domain** (string)
-                    | **countryCode** (string) : ISO 3166-1 alpha-2
-                    | **status** (string) : ACTIVE | INACTIVE | RETIRED
-                | **nextToken** (string)
-                | **totalResults** (int64)
+        Kwargs:
+
+        **retailerIdFilter**: *dict* (body) [optional]
+            | { **include**: *list<string>* [required] 0..100 retailer ids }
+
+        **countryCodeFilter**: *dict* (body) [optional]
+            | { **include**: *list<string>* [required] ISO 3166-1 alpha-2, 0..100 }
+
+        **maxResults**: *integer* (body) [optional] 1..200, default 10
+
+        **nextToken**: *string* (body) [optional]
+
+        **body**: *dict or str* (data) [optional]
+            | {
+            |   "retailerIdFilter": {"include": ["string"]},
+            |   "countryCodeFilter": {"include": ["US"]},
+            |   "maxResults": 10,
+            |   "nextToken": "string"
+            | }
+
+            No member is required: an empty body answers the default page.
+            The probe sends ``{"maxResults": 200}`` and gets the whole list.
+
+        Returns ApiResponse
+
+            | **retailers**: *list* 0..200
+            |     **retailerId**, **name**, **domain**, **countryCode**,
+            |     **status** (ACTIVE | INACTIVE | RETIRED)
+            | **nextToken**: *string*
+            | **totalResults**: *integer*
+
         """
-        return self._request(
-            kwargs.pop('path'),
-            data=Utils.convert_body(kwargs.pop('body', None), False),
-            params=kwargs,
-        )
+        body = kwargs.pop('body', None)
+        data = Utils.convert_body(body, wrap=False) if body is not None else None
+        return self._request(kwargs.pop('path'), data=data, params=kwargs)
