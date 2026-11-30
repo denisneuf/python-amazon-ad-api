@@ -2,7 +2,7 @@ from ad_api.base import Client, sp_endpoint, ApiResponse, Utils
 
 
 class RasRetailerIdentity(Client):
-    """ """
+    r"""Retail Ad Service - Retailer identity - /ras/v1"""
 
     @sp_endpoint('/ras/v1/retailers/list', method='POST',
                  headers=['Amazon-Advertising-API-Scope'])

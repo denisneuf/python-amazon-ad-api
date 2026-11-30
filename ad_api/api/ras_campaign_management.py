@@ -5,7 +5,7 @@ _HEADERS = {'Accept': 'application/json'}
 
 
 class RasCampaignManagement(Client):
-    """ ​ """
+    r"""Retail Ad Service - Campaign management - /ras/v1"""
 
     # ------------------------------------------------------------------
     # Campaigns
