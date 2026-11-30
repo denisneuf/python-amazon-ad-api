@@ -2,7 +2,7 @@ from ad_api.base import Client, sp_endpoint, ApiResponse, Utils, fill_query_para
 
 
 class AdsDataManager(Client):
-    """ ​ """
+    r"""Ads Data Manager - /adm"""
 
     @sp_endpoint('/adm/audiences', method='GET',
                  headers=['Amazon-Ads-AccountId'])
@@ -94,8 +94,7 @@ class AdsDataManager(Client):
                              params=kwargs)
 
     @sp_endpoint('/adm/audiences/{}/members', method='POST',
-                 headers={'Content-Type': 'application/vnd.admAudiences.v1+json',
-                          'Accept': 'application/vnd.admAudiences.v1+json'})
+                 headers=['Amazon-Ads-AccountId'])
     def ingest_audiences(self, dataSetId, **kwargs) -> ApiResponse:
         r"""
         ingest_audiences(dataSetId, body, selector=None) -> ApiResponse
@@ -128,9 +127,11 @@ class AdsDataManager(Client):
             | **ingressId**: *string*
             | **errors**: *list*
         """
-        body = kwargs.pop('body')
+        schema = 'application/vnd.admAudiences.v1+json'
+        headers = {'Accept': schema, 'Content-Type': schema}
+        body = Utils.convert_body(kwargs.pop('body'), False)
         return self._request(fill_query_params(kwargs.pop('path'), dataSetId),
-                             params=kwargs, data=Utils.convert_body(body, False))
+                             data=body, params=kwargs, headers=headers)
 
     @sp_endpoint('/adm/terms', method='GET',
                  headers=['Amazon-Ads-AccountId'])
@@ -245,8 +246,7 @@ class AdsDataManager(Client):
     # ------------------------------------------------------------------ #
 
     @sp_endpoint('/adm/datasets/list', method='POST',
-                 headers={'Content-Type': 'application/vnd.admmetrics.v1+json',
-                          'Accept': 'application/vnd.admmetrics.v1+json'})
+                 headers=['Amazon-Ads-AccountId'])
     def list_dataset_details(self, **kwargs) -> ApiResponse:
         r"""
         list_dataset_details(selector=None, search=None, order=None, nextToken=None,
@@ -276,10 +276,11 @@ class AdsDataManager(Client):
             | **dataSets**: *list*
             | **nextToken**: *string*
         """
-        body = kwargs.pop('body', None)
-        return self._request(kwargs.pop('path'), params=kwargs,
-                             **({'data': Utils.convert_body(body, False)}
-                                if body is not None else {}))
+        schema = 'application/vnd.admmetrics.v1+json'
+        headers = {'Accept': schema, 'Content-Type': schema}
+        body = Utils.convert_body(kwargs.pop('body', {}), False)
+        return self._request(kwargs.pop('path'), data=body, params=kwargs,
+                             headers=headers)
 
     @sp_endpoint('/adm/datasets/{}', method='DELETE',
                  headers=['Amazon-Ads-AccountId'])
@@ -326,8 +327,7 @@ class AdsDataManager(Client):
                              params=kwargs)
 
     @sp_endpoint('/adm/datasets/{}/metrics/aggregates', method='POST',
-                 headers={'Content-Type': 'application/vnd.admmetrics.v1+json',
-                          'Accept': 'application/vnd.admmetrics.v1+json'})
+                 headers=['Amazon-Ads-AccountId'])
     def get_dataset_aggregates(self, dataSetId, **kwargs) -> ApiResponse:
         r"""
         get_dataset_aggregates(dataSetId, body, selector=None) -> ApiResponse
@@ -352,10 +352,11 @@ class AdsDataManager(Client):
 
             | **metrics**: *object*  a DatasetTimeSeries
         """
-        body = kwargs.pop('body')
+        schema = 'application/vnd.admmetrics.v1+json'
+        headers = {'Accept': schema, 'Content-Type': schema}
+        body = Utils.convert_body(kwargs.pop('body'), False)
         return self._request(fill_query_params(kwargs.pop('path'), dataSetId),
-                             params=kwargs,
-                             data=Utils.convert_body(body, False))
+                             data=body, params=kwargs, headers=headers)
 
     # ------------------------------------------------------------------ #
     # Identity Deletion                                                    #
@@ -459,10 +460,8 @@ class AdsDataManager(Client):
             | **sharingRules**: *list*
             | **nextToken**: *string*
         """
-        body = kwargs.pop('body', None)
-        return self._request(kwargs.pop('path'), params=kwargs,
-                             **({'data': Utils.convert_body(body, False)}
-                                if body is not None else {}))
+        body = Utils.convert_body(kwargs.pop('body', {}), False)
+        return self._request(kwargs.pop('path'), data=body, params=kwargs)
 
     @sp_endpoint('/adm/sharingRules/{}/revoke', method='PATCH',
                  headers=['Amazon-Ads-AccountId'])
