@@ -1,7 +1,7 @@
 Credential Headers (Beta)
 =========================
 
-Which routes need which credentials, as of 2.2.0. Every module below was
+Which routes need which credentials, as of 2.2.7. Every module below was
 checked route by route; the count is how many of its routes carry the mark.
 
 The OAuth trio is required by every route, wherever it comes from -- the
@@ -85,6 +85,10 @@ Routes completed
     * - ``advertising_test_account.py``
       - ``v0``
       - ``2/2``
+      - ``completed``
+    * - ``ads_data_manager.py``
+      - ``v0``
+      - ``17/17``
       - ``completed``
     * - ``attribution.py``
       - ``v0``
@@ -195,6 +199,24 @@ With ``Amazon-Ads-AccountId`` the v1 campaign routes answer only when the body
 carries ``campaignIdFilter``; without it the service replies 400 "Multi marketplace
 query requests only support query by primary resource id". ``Amazon-Advertising-API-Scope``
 has no such restriction.
+
+Ads Data Manager and the manager header
+---------------------------------------
+
+``AdsDataManager`` is the one family whose contract does not name the headers
+the client sends. Its 17 routes declare ``Amazon-Ads-Manager-Account-ID``
+(note the spelling: ``ID`` in capitals), which is **not** the same name as
+``Amazon-Advertising-API-Manager-Account``, the header the client builds from
+``manager_account_id``. Thirteen of the routes also declare
+``Amazon-Ads-AccountId``; the three that list, create or read one Audience
+DataSet declare only the manager name, and no route declares
+``Amazon-Advertising-API-Scope``.
+
+The module therefore declares ``headers=['Amazon-Ads-AccountId']`` on all 17
+and works because the service accepts the advertiser id wherever it declares the
+manager one. What is not proven is whether ``Amazon-Ads-Manager-Account-ID``
+carries the same value the client already holds in ``manager_account_id``: the
+two names differ and the client has never sent the contract's one.
 
 Routes pending
 --------------
