@@ -13,10 +13,10 @@ class Reports(Client):
     The three routes carry ``headers=['Amazon-Advertising-API-Scope']``.
 
     ``Amazon-Ads-AccountId`` is declared optional for DSP advertiser accounts and
-    does not replace the profile: measured on 2026-11-27 with ``leadtech_fr``, every
-    combination without the profile answers 400 ``profile ID required`` on POST,
-    GET and DELETE, and adding the account id on top of the profile changes
-    nothing on a seller account. ``Amazon-Advertising-API-Manager-Account`` is not
+    does not replace the profile: measured on 2026-11-27, every combination
+    without the profile answers 400 ``profile ID required`` on POST, GET and
+    DELETE, and adding the account id on top of the profile changes nothing on
+    a seller account. ``Amazon-Advertising-API-Manager-Account`` is not
     part of this contract.
 
     A ``GET`` on a report still being generated answers 404, not a status: the

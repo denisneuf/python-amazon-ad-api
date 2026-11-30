@@ -22,8 +22,7 @@ Three routes exist, all POST. There is no GET on a path and no DELETE:
 The contract marks the whole request body optional: ``requestBody`` carries no
 ``required: true`` and ``QueryPortfolioRequest`` marks no member as required.
 The service disagrees. **Omitting the body answers 400** ``Invalid JSON: input is
-empty``; sending ``{}`` answers 200 with the default page. Measured 2026-11-22
-against ``leadtech_fr``.
+empty``; sending ``{}`` answers 200 with the default page. Measured 2026-11-22.
 
 This differs from the other query routes, which accept an omitted body. The
 method therefore sends ``{}`` when the caller passes no body. A caller may
@@ -36,7 +35,7 @@ raises ``KeyError: 'body'`` before any request is built.
 .. rubric:: Marketplace picks the host
 
 Unlike ``locationIndexes`` and ``managerAccounts``, this route **does** answer
-only from the host of the account's partition. ``leadtech_fr`` queried with
+only from the host of the account's partition. An EU account queried with
 ``Marketplaces.NA`` and with ``Marketplaces.JP`` is rejected; the same call with
 ``Marketplaces.EU`` returns the portfolio. The client therefore has to be built
 with the account's own marketplace, not a fixed ``NA``.

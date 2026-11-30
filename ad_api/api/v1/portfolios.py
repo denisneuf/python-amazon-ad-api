@@ -138,7 +138,7 @@ class Portfolios(Client):
         # on the requestBody, and no required member in QueryPortfolioRequest.
         # The service disagrees. Omitting the body answers 400
         # "Invalid JSON: input is empty"; sending `{}` answers 200 with the
-        # default page. Measured 2026-11-22 against leadtech_fr. So an empty
+        # default page. Measured 2026-11-22. So an empty
         # body is sent when the caller passes none, and the caller's body is
         # sent as-is otherwise.
         data = Utils.convert_body(body if body is not None else {}, False)

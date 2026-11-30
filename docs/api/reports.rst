@@ -273,16 +273,16 @@ one of them optional:
 service does not read it. The package marks the three routes with
 ``Amazon-Advertising-API-Scope`` and nothing else.
 
-Measured on 2026-11-27 with the account ``leadtech_fr`` in EU, every combination
-of the three headers against the three routes:
+Measured on 2026-11-27 in EU, every combination of the three headers against
+the three routes:
 
 * without ``Amazon-Advertising-API-Scope``, all three routes answer 400
   ``profile ID required``, whatever else is sent. ``Amazon-Ads-AccountId``
   alone and ``Amazon-Advertising-API-Manager-Account`` alone fail the same way,
   so neither replaces the profile.
 * with the profile, adding ``Amazon-Ads-AccountId`` changes nothing on a seller
-  account: same status, same payload. The DSP case is untested because
-  ``leadtech_fr`` has no DSP advertiser account to point it at.
+  account: same status, same payload. The DSP case is untested, because the
+  account used has no DSP advertiser to point it at.
 
 A report that is still being generated is not a 404 by accident. While the
 status is ``PENDING`` or ``PROCESSING``, the ``GET`` answers 404 ``Not Found``;
