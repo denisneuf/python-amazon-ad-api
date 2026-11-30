@@ -597,5 +597,14 @@
     "sha256": "724129a8a4a68c42a971ab3f58cdd0f8c1e7d88240895ff3c8cbddd89fed3c69",
     "size": 5300,
     "url": "https://d1y2lf8k3vrkfu.cloudfront.net/openapi/en-us/dest/RetailerIdentityAPIforRetailAdService_prod_3p.json"
+  },
+  "Amazon Ads API v1 - Portfolios": {
+    "file": "AmazonAdsAPIALLPortfoliosContract_prod_3p.json",
+    "modules": [
+      "v1/portfolios.py"
+    ],
+    "sha256": "6cdc3910ad3f43f5095d1bcb6125409159b89e7795669006bb0d2c95ceae120e",
+    "size": 46267,
+    "url": "https://d1y2lf8k3vrkfu.cloudfront.net/openapi/en-us/dest/AmazonAdsAPIALLPortfoliosContract_prod_3p.json"
   }
 }
