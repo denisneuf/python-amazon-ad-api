@@ -32,6 +32,7 @@ from .stream import Stream
 from .exports import Exports
 from .stores import Stores
 from .brand_home import BrandHome
+from .ras_retailer_identity import RasRetailerIdentity
 
 __all__ = [
     "v1",
@@ -70,5 +71,6 @@ __all__ = [
     "Exports",
     "Stores",
     "BrandHome",
+    "RasRetailerIdentity",
     "Account"
 ]
