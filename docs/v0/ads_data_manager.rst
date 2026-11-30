@@ -16,8 +16,22 @@ first-party data once and reuse it across the ad products.
 
 .. note::
 
-    The methods identify the caller with ``Amazon-Ads-AccountId``;
-    ``Amazon-Advertising-API-Scope`` is not what this family reads.
+    The contract does not use the same identity header on every route, and it
+    never names the three the client knows:
+
+    * ``Amazon-Ads-Manager-Account-ID`` (with the ``ID`` in capitals) is
+      declared on all 17 routes. It is **not** the header the client sends:
+      credentials carry ``Amazon-Advertising-API-Manager-Account``, which is a
+      different name, and no route of this family declares it.
+    * ``Amazon-Ads-AccountId`` is declared on 13 of them: every Datasets route,
+      the audiences ingest route, Data rooms get and metadata, Identity
+      Deletion, Sharing Rules and both Terms routes.
+    * The three routes that list, create or read an Audience DataSet
+      (``GET /adm/audiences``, ``POST /adm/audiences`` and
+      ``GET /adm/audiences/{dataSetId}``) do **not** declare
+      ``Amazon-Ads-AccountId``: on those the only identity header in the
+      contract is the manager one above.
+    * ``Amazon-Advertising-API-Scope`` is not declared on any route.
 
 .. toctree::
     :maxdepth: 1

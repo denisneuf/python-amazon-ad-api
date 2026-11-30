@@ -280,7 +280,7 @@ class AdsDataManager(Client):
             | **startDate** (str): first day, ISO date.
             | **endDate** (str): last day, ISO date.
             | **metrics** (list): ``CONSENTED``, ``RECEIVED``, ``RESOLVED``
-            |   or ``VALID`. [optional]
+            |   or ``VALID``. [optional]
 
         Keyword Args
 
