@@ -243,13 +243,8 @@ one, lives in the documentation:
 
 | Family | Modules | Docs |
 |---|---|---|
-| Common resources (profiles, billing, portfolios, audiences, exports, attribution, insights, localization, change history) | 30 | [api](https://python-amazon-ad-api.readthedocs.io/en/latest/api.html) |
-| Amazon Ads API v1 (unified) | 19 | [v1](https://python-amazon-ad-api.readthedocs.io/en/latest/v1.html) |
-| Sponsored Products 3.0 | 21 | [sp](https://python-amazon-ad-api.readthedocs.io/en/latest/sp.html) |
-| Sponsored Brands 4.0 | 13 | [sb_v4](https://python-amazon-ad-api.readthedocs.io/en/latest/sb_v4.html) |
-| Sponsored Brands 3.0 | 16 | [sb_v3](https://python-amazon-ad-api.readthedocs.io/en/latest/sb_v3.html) |
-| Sponsored Display 3.0 | 14 | [sd](https://python-amazon-ad-api.readthedocs.io/en/latest/sd.html) |
-| Sponsored TV | 9 | [st](https://python-amazon-ad-api.readthedocs.io/en/latest/st.html) |
+| Amazon Ads API v0 | 30 | [v0](https://python-amazon-ad-api.readthedocs.io/en/latest/v0.html) |
+| Amazon Ads API v1 | 19 | [v1](https://python-amazon-ad-api.readthedocs.io/en/latest/v1.html) |
 
 Coverage against the whole vendor tree, entries implemented and pending, is on
 [Coverage](https://python-amazon-ad-api.readthedocs.io/en/latest/v0/not_implemented.html)
@@ -347,4 +342,4 @@ We are not affiliated with Amazon but they used our api :)
 
 
 ---
-*Last release: v1.6.0*
+*Last release: v2.2.3*
