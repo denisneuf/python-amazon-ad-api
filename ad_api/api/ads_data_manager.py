@@ -61,6 +61,77 @@ class AdsDataManager(Client):
         """
         return self._request(fill_query_params(kwargs.pop('path'), dataSetId), params=kwargs)
 
+    @sp_endpoint('/adm/audiences', method='POST',
+                 headers=['Amazon-Ads-AccountId'])
+    def create_audience_dataset(self, **kwargs) -> ApiResponse:
+        r"""
+        create_audience_dataset(body, selector=None) -> ApiResponse
+
+        Creates an Audience DataSet. The dataset is empty until members are
+        ingested into it.
+
+        Kwargs:
+
+        **selector**: *string* [optional] 'account_id'
+
+        **body**: *dict or str* (data) REQUIRED
+            | {
+            |   "name": "string",               [required]
+            |   "countryCode": "ES",            [required] ISO 3166-1 alpha-2
+            |   "description": "string",
+            |   "idRetention": true,
+            |   "teeEnabled": false
+            | }
+
+        Returns ApiResponse
+
+            | **dataSetId**, **name**, **countryCode**, **dataSetType**,
+            | **schema**, **createdBy**, **dateCreated**, **lastModified**,
+            | **partitionedBy**, **idRetention**, **teeEnabled**
+        """
+        body = kwargs.pop('body')
+        return self._request(kwargs.pop('path'), data=Utils.convert_body(body, False),
+                             params=kwargs)
+
+    @sp_endpoint('/adm/audiences/{}/members', method='POST',
+                 headers={'Content-Type': 'application/vnd.admAudiences.v1+json',
+                          'Accept': 'application/vnd.admAudiences.v1+json'})
+    def ingest_audiences(self, dataSetId, **kwargs) -> ApiResponse:
+        r"""
+        ingest_audiences(dataSetId, body, selector=None) -> ApiResponse
+
+        Adds or removes members of one Audience DataSet. Each member carries an
+        action, so a delete travels in the same request as a create.
+
+        path **dataSetId**: *string* | Required.
+
+        Kwargs:
+
+        **selector**: *string* [optional] 'account_id'
+
+        **body**: *dict or str* (data) REQUIRED
+            | {
+            |   "members": [                       [required]
+            |     {
+            |       "action": "CREATE",                    CREATE | DELETE
+            |       "externalUserId": "string",
+            |       "userIdentity": {...},                  hashed PII / maid
+            |       "userConsent": {"consent": ..., "geo": ...}
+            |     }
+            |   ]
+            | }
+            | The endpoint uses application/vnd.admAudiences.v1+json for both
+            | the request and the response.
+
+        Returns ApiResponse
+
+            | **ingressId**: *string*
+            | **errors**: *list*
+        """
+        body = kwargs.pop('body')
+        return self._request(fill_query_params(kwargs.pop('path'), dataSetId),
+                             params=kwargs, data=Utils.convert_body(body, False))
+
     @sp_endpoint('/adm/terms', method='GET',
                  headers=['Amazon-Ads-AccountId'])
     def get_terms(self, **kwargs) -> ApiResponse:

@@ -58,11 +58,11 @@ and at least one route behind it; *no* means nothing is implemented.
     * - List audience datasets
       - yes
     * - Create audience dataset
-      - no
+      - yes
     * - Get audience dataset
       - yes
     * - Ingest audiences
-      - no
+      - yes
     * - *Data rooms*
       - 
     * - Get data room

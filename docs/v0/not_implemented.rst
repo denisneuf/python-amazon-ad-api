@@ -57,11 +57,11 @@ the vendor's own order.
 
          <span class="cov cov-complete">complete</span>
     * - Ads data manager
-      - 15
+      - 17
       - 17
       - .. raw:: html
 
-         <span class="cov cov-partial">partial</span>
+         <span class="cov cov-complete">complete</span>
     * - Exports
       - 1
       - 1
