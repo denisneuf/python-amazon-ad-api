@@ -33,6 +33,7 @@ from .exports import Exports
 from .stores import Stores
 from .brand_home import BrandHome
 from .ras_retailer_identity import RasRetailerIdentity
+from .ras_campaign_management import RasCampaignManagement
 
 __all__ = [
     "v1",
@@ -72,5 +73,6 @@ __all__ = [
     "Stores",
     "BrandHome",
     "RasRetailerIdentity",
+    "RasCampaignManagement",
     "Account"
 ]
