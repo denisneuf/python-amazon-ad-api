@@ -23,14 +23,14 @@ the vendor's own order.
     * - Entries with a page and a route
       - 40
       - 21.9 %
-      - *global coverage*: an Amazon DSP sub-entry weighs as much as all of Accounts
+      - *global coverage*: entries with a documentation page, and an Amazon DSP sub-entry weighs as much as all of Accounts
     * - Families with something implemented
-      - 19 of 25
-      - 76.0 %
+      - 19 of 29
+      - 65.5 %
       - *reach*: the family has at least one page
     * - Families complete
-      - 16 of 25
-      - 64.0 %
+      - 15 of 29
+      - 51.7 %
       - *completeness*: every entry of the family is implemented
 
 **Coverage by family**
