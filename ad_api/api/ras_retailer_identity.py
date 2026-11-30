@@ -8,6 +8,7 @@ class RasRetailerIdentity(Client):
                  headers=['Amazon-Advertising-API-Scope'])
     def list_retailers(self, **kwargs) -> ApiResponse:
         r"""
+        headers = {'Accept': 'application/json'}
         list_retailers(body: (dict, str) = None) -> ApiResponse
 
         Returns an array of all active retailers. The retailers an advertiser
@@ -47,6 +48,6 @@ class RasRetailerIdentity(Client):
             | **totalResults**: *integer*
 
         """
+        headers = {'Accept': 'application/json'}
         body = kwargs.pop('body', None)
-        data = Utils.convert_body(body, wrap=False) if body is not None else None
-        return self._request(kwargs.pop('path'), data=data, params=kwargs)
+        return self._request(kwargs.pop('path'), params=kwargs, headers=headers, **({'data': Utils.convert_body(body, False)} if body is not None else {}))
