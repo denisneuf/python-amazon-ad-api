@@ -105,3 +105,311 @@ class AdsDataManager(Client):
         """
         body = kwargs.pop('body')
         return self._request(kwargs.pop('path'), data=Utils.convert_body(body, False), params=kwargs)
+    # ------------------------------------------------------------------ #
+    # Data rooms                                                          #
+    # ------------------------------------------------------------------ #
+
+    @sp_endpoint('/adm/datarooms', method='GET',
+                 headers=['Amazon-Ads-AccountId'])
+    def get_dataroom(self, **kwargs) -> ApiResponse:
+        r"""
+        get_dataroom(selector=None) -> ApiResponse
+
+        Gets the Data room assigned to the account. Read only.
+
+        Kwargs:
+
+        **selector**: *string* [optional] 'account_id'
+
+        Returns ApiResponse
+
+            | **accountId**: *string* [required]
+            | **assignedToAccountId**: *string*
+            | **creationDateTime**: *string* [required]
+            | **region**: *string*  an AwsRegion value
+        """
+        return self._request(kwargs.pop('path'), params=kwargs)
+
+    @sp_endpoint('/adm/datarooms', method='POST',
+                 headers=['Amazon-Ads-AccountId'])
+    def create_dataroom(self, **kwargs) -> ApiResponse:
+        r"""
+        create_dataroom(selector=None) -> ApiResponse
+
+        Creates the Data room for the account. Nothing is sent in the body;
+        the service assigns the region.
+
+        Kwargs:
+
+        **selector**: *string* [optional] 'account_id'
+
+        Returns ApiResponse
+
+            | **accountId**: *string* [required]
+            | **assignedToAccountId**: *string*
+            | **creationDateTime**: *string* [required]
+            | **region**: *string*  an AwsRegion value
+        """
+        return self._request(kwargs.pop('path'), params=kwargs)
+
+    @sp_endpoint('/adm/datarooms/metadata', method='GET',
+                 headers=['Amazon-Ads-AccountId'])
+    def get_dataroom_metadata(self, **kwargs) -> ApiResponse:
+        r"""
+        get_dataroom_metadata(selector=None) -> ApiResponse
+
+        Gets the Data room metadata, which describes where the data lives.
+        Read only.
+
+        Kwargs:
+
+        **selector**: *string* [optional] 'account_id'
+
+        Returns ApiResponse
+        """
+        return self._request(kwargs.pop('path'), params=kwargs)
+
+    # ------------------------------------------------------------------ #
+    # Datasets                                                            #
+    # ------------------------------------------------------------------ #
+
+    @sp_endpoint('/adm/datasets/list', method='POST',
+                 headers={'Content-Type': 'application/vnd.admmetrics.v1+json',
+                          'Accept': 'application/vnd.admmetrics.v1+json'})
+    def list_dataset_details(self, **kwargs) -> ApiResponse:
+        r"""
+        list_dataset_details(selector=None, search=None, order=None, nextToken=None,
+                             maxResults=None, body=None) -> ApiResponse
+
+        Lists the DataSets registered in the account. Read only.
+
+        Kwargs:
+
+        **selector**: *string* [optional] 'account_id'
+
+        **search**: *string* (query)  free text over the dataset names
+
+        **order**: *string* (query)  sort order
+
+        **nextToken**: *string* (query)
+
+        **maxResults**: *integer* (query)
+
+        **body**: *dict, list or str* [optional] (data)
+            | {
+            |   "datasetIds": ["string"]     [optional] narrow to these ids
+            | }
+
+        Returns ApiResponse
+
+            | **dataSets**: *list*
+            | **nextToken**: *string*
+        """
+        body = kwargs.pop('body', None)
+        return self._request(kwargs.pop('path'), params=kwargs,
+                             **({'data': Utils.convert_body(body, False)}
+                                if body is not None else {}))
+
+    @sp_endpoint('/adm/datasets/{}', method='DELETE',
+                 headers=['Amazon-Ads-AccountId'])
+    def delete_dataset(self, dataSetId, **kwargs) -> ApiResponse:
+        r"""
+        delete_dataset(dataSetId, selector=None) -> ApiResponse
+
+        Deletes a DataSet. This drops the data it holds; there is no undo.
+
+        path **dataSetId**: *string* | Required.
+
+        Kwargs:
+
+        **selector**: *string* [optional] 'account_id'
+
+        Returns ApiResponse
+            204 No Content on success.
+        """
+        return self._request(fill_query_params(kwargs.pop('path'), dataSetId),
+                             params=kwargs)
+
+    @sp_endpoint('/adm/datasets/{}/metrics', method='GET',
+                 headers=['Amazon-Ads-AccountId'])
+    def get_dataset_metrics(self, dataSetId, **kwargs) -> ApiResponse:
+        r"""
+        get_dataset_metrics(dataSetId, selector=None) -> ApiResponse
+
+        Gets the counters and the match rate of one DataSet. Read only.
+
+        path **dataSetId**: *string* | Required.
+
+        Kwargs:
+
+        **selector**: *string* [optional] 'account_id'
+
+        Returns ApiResponse
+
+            | **dataSetId**, **dataSetType**, **dataSetSource**,
+            | **acceptedCount**, **invalidRecordCount**,
+            | **matchRecordPercentage**, **dateCreated**, **lastModified**,
+            | **description**, **countryCode**, **metadata**
+        """
+        return self._request(fill_query_params(kwargs.pop('path'), dataSetId),
+                             params=kwargs)
+
+    @sp_endpoint('/adm/datasets/{}/metrics/aggregates', method='POST',
+                 headers={'Content-Type': 'application/vnd.admmetrics.v1+json',
+                          'Accept': 'application/vnd.admmetrics.v1+json'})
+    def get_dataset_aggregates(self, dataSetId, **kwargs) -> ApiResponse:
+        r"""
+        get_dataset_aggregates(dataSetId, body, selector=None) -> ApiResponse
+
+        Gets the time series of one DataSet between two dates. Read only.
+
+        path **dataSetId**: *string* | Required.
+
+        Kwargs:
+
+        **selector**: *string* [optional] 'account_id'
+
+        **body**: *dict or str* (data) REQUIRED
+            | {
+            |   "startDate": "2026-11-01",      [string]
+            |   "endDate": "2026-11-30",        [string]
+            |   "metrics": ["VALID"]            [optional] CONSENTED,
+            |                                   RECEIVED, RESOLVED, VALID
+            | }
+
+        Returns ApiResponse
+
+            | **metrics**: *object*  a DatasetTimeSeries
+        """
+        body = kwargs.pop('body')
+        return self._request(fill_query_params(kwargs.pop('path'), dataSetId),
+                             params=kwargs,
+                             data=Utils.convert_body(body, False))
+
+    # ------------------------------------------------------------------ #
+    # Identity Deletion                                                    #
+    # ------------------------------------------------------------------ #
+
+    @sp_endpoint('/adm/identities/delete', method='POST',
+                 headers=['Amazon-Ads-AccountId'])
+    def delete_identities(self, **kwargs) -> ApiResponse:
+        r"""
+        delete_identities(body, selector=None) -> ApiResponse
+
+        Deletes the identities an advertiser uploaded. This one cannot be
+        undone; the client never calls it on its own.
+
+        Kwargs:
+
+        **selector**: *string* [optional] 'account_id'
+
+        **body**: *dict or str* (data) REQUIRED
+            | {
+            |   "targetIdentities": [           [required] one or more
+            |     {"externalUserId": "string"},          or
+            |     {"identity": {...}}                     hashed PII / maid
+            |   ]
+            | }
+
+        Returns ApiResponse
+        """
+        body = kwargs.pop('body')
+        return self._request(kwargs.pop('path'), data=Utils.convert_body(body, False),
+                             params=kwargs)
+
+    # ------------------------------------------------------------------ #
+    # Sharing Rules                                                        #
+    # ------------------------------------------------------------------ #
+
+    @sp_endpoint('/adm/sharingRules', method='POST',
+                 headers=['Amazon-Ads-AccountId'])
+    def create_sharing_rule(self, **kwargs) -> ApiResponse:
+        r"""
+        create_sharing_rule(body, selector=None) -> ApiResponse
+
+        Shares one DataSet with another account or application.
+
+        Kwargs:
+
+        **selector**: *string* [optional] 'account_id'
+
+        **body**: *dict or str* (data) REQUIRED
+            | {
+            |   "application": "AMAZON_MARKETING_CLOUD",  [required]
+            |   "dataSetId": "string",                    [required]
+            |   "destinationAccountId": "string",         [required]
+            |   "marketplaceId": "string",                [required]
+            |   "metadata": {...},                        [required]
+            |   "accountEntityId": "string"               [optional]
+            | }
+            | ApplicationId: AMAZON_MARKETING_CLOUD, AUDIENCE_HUB,
+            | DSP_AUDIENCES, EVENTS_MANAGER, GEO_LOCATIONS, PG_DEALS
+            | SharingRuleMetadata: an audienceMetadata union member
+
+        Returns ApiResponse
+
+            | **sharingRuleId**, **status**, **application**, **dataSetId**,
+            | **destinationAccountId**, **marketplaceId**, **creationTime**,
+            | **activationTime**, **dataSetName**, **destinationEntityName**,
+            | **revokedBy**, **revokedTime**, **metadata**
+        """
+        body = kwargs.pop('body')
+        return self._request(kwargs.pop('path'), data=Utils.convert_body(body, False),
+                             params=kwargs)
+
+    @sp_endpoint('/adm/sharingRules/list', method='POST',
+                 headers=['Amazon-Ads-AccountId'])
+    def list_sharing_rules(self, **kwargs) -> ApiResponse:
+        r"""
+        list_sharing_rules(selector=None, body=None) -> ApiResponse
+
+        Lists the sharing rules of the account. Read only.
+
+        Kwargs:
+
+        **selector**: *string* [optional] 'account_id'
+
+        **body**: *dict or str* [optional] (data)
+            | {
+            |   "datasetIds": ["string"],
+            |   "destinationAccountId": "string",
+            |   "application": "AUDIENCE_HUB",
+            |   "statuses": ["ACTIVE"],
+            |   "activatedAfter": "string",
+            |   "activatedBefore": "string",
+            |   "nextToken": "string",
+            |   "maxResults": 100
+            | }
+            | Status values: ACTIVE, PENDING, REVOKED_BY_DATASET,
+            | REVOKED_BY_SHARING_GRANT, REVOKED_BY_USER, SHADOW
+
+        Returns ApiResponse
+
+            | **sharingRules**: *list*
+            | **nextToken**: *string*
+        """
+        body = kwargs.pop('body', None)
+        return self._request(kwargs.pop('path'), params=kwargs,
+                             **({'data': Utils.convert_body(body, False)}
+                                if body is not None else {}))
+
+    @sp_endpoint('/adm/sharingRules/{}/revoke', method='PATCH',
+                 headers=['Amazon-Ads-AccountId'])
+    def revoke_sharing_rule(self, sharingRuleId, **kwargs) -> ApiResponse:
+        r"""
+        revoke_sharing_rule(sharingRuleId, selector=None) -> ApiResponse
+
+        Revokes one sharing rule. The DataSet stops being visible to the
+        destination; this is not reversible.
+
+        path **sharingRuleId**: *string* | Required.
+
+        Kwargs:
+
+        **selector**: *string* [optional] 'account_id'
+
+        Returns ApiResponse
+            204 No Content on success.
+        """
+        return self._request(fill_query_params(kwargs.pop('path'), sharingRuleId),
+                             params=kwargs)
