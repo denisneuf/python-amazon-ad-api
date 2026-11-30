@@ -11,6 +11,7 @@ import inspect
 # documentation root, use os.path.abspath to make it absolute, like shown here.
 
 
+import datetime
 import os
 import sys
 
@@ -26,7 +27,8 @@ from ad_api.version import __version__
 
 # -- Project information -----------------------------------------------------
 project = 'Python Amazon Advertising API'
-copyright = '2023, Daniel Alvaro'
+# The end year follows the build date, so it never needs editing again.
+copyright = f'2021 - {datetime.date.today().year}, Daniel Alvaro'
 author = 'Daniel Alvaro'
 release = __version__
 version = __version__
