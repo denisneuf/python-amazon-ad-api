@@ -16,10 +16,8 @@ first-party data once and reuse it across the ad products.
 
 .. note::
 
-    The contract identifies the caller with ``Amazon-Ads-AccountId`` or
-    ``Amazon-Ads-Manager-Account-ID`` and never mentions
-    ``Amazon-Advertising-API-Scope``. The client only knows
-    ``Amazon-Ads-AccountId``, so that is what these methods declare.
+    The methods identify the caller with ``Amazon-Ads-AccountId``;
+    ``Amazon-Advertising-API-Scope`` is not what this family reads.
 
 .. toctree::
     :maxdepth: 1

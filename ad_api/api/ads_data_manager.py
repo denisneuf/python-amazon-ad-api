@@ -23,8 +23,8 @@ class AdsDataManager(Client):
         Kwargs:
 
         **selector**: *string* [optional] 'account_id'
-            | Amazon-Ads-AccountId. The contract also names
-            | Amazon-Ads-Manager-Account-ID, which the client does not declare.
+            | Amazon-Ads-AccountId, the header the contract declares and the
+            | client already sends.
 
         **nextToken**: *string* (query)
 
