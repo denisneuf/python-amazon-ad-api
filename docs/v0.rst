@@ -17,6 +17,7 @@ implemented or not, is on :doc:`v0/not_implemented`.
     :maxdepth: 3
 
     Accounts <v0/accounts>
+    Ads Data Manager <v0/ads_data_manager>
     Reporting <v0/reporting>
     Exports <api/exports>
     Retail Ad Service <v0/retail_ad_service>

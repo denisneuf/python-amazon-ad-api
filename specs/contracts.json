@@ -615,5 +615,14 @@
     "sha256": "76d71bd672e0a329d913ca3b9aacbb451a21e891e5f263d138a39c85211e4fa5",
     "size": 131320,
     "url": "https://d1y2lf8k3vrkfu.cloudfront.net/openapi/en-us/dest/AmazonAdvertiserAPIforRetailAdService_prod_3p.json"
+  },
+  "Ads data manager": {
+    "file": "AdsDataManager_prod_3p.json",
+    "modules": [
+      "ads_data_manager.py"
+    ],
+    "sha256": "26dc56839e62e45c2ed0c9bd41f728f8c80f638fde95ab5688a40b2b26cc9470",
+    "size": 115490,
+    "url": "https://d1y2lf8k3vrkfu.cloudfront.net/openapi/en-us/dest/AdsDataManager_prod_3p.json"
   }
 }
