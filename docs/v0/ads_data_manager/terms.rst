@@ -1,6 +1,8 @@
 Terms
 =====
 
-.. autoclass:: ad_api.api.AdsDataManager
+.. automethod:: ad_api.api.AdsDataManager.get_terms
     :noindex:
-    :members: get_terms, set_terms_acceptance
+
+.. automethod:: ad_api.api.AdsDataManager.set_terms_acceptance
+    :noindex:
