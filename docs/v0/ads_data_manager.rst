@@ -25,6 +25,10 @@ first-party data once and reuse it across the ad products.
     :hidden:
 
     ads_data_manager/audiences
+    ads_data_manager/datarooms
+    ads_data_manager/datasets
+    ads_data_manager/identity_deletion
+    ads_data_manager/sharing_rules
     ads_data_manager/terms
 
 .. autoclass:: ad_api.api.AdsDataManager

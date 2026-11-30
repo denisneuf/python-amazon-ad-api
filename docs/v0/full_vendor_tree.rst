@@ -66,39 +66,39 @@ and at least one route behind it; *no* means nothing is implemented.
     * - *Data rooms*
       - 
     * - Get data room
-      - no
+      - yes
     * - Create data room
-      - no
+      - yes
     * - Get data room metadata
-      - no
+      - yes
     * - *Datasets*
       - 
     * - List dataset details
-      - no
+      - yes
     * - Delete dataset
-      - no
+      - yes
     * - Get dataset metrics
-      - no
+      - yes
     * - Get dataset aggregates
-      - no
+      - yes
     * - *Identity Deletion*
       - 
     * - Delete identity
-      - no
+      - yes
     * - *Sharing Rules*
       - 
     * - Create sharing rule
-      - no
+      - yes
     * - List sharing rules
-      - no
+      - yes
     * - Revoke sharing rule
-      - no
+      - yes
     * - *Terms*
       - 
     * - Get terms
       - yes
     * - Set terms acceptance
-      - no
+      - yes
     * - **Exports**
       - 
     * - Exports
