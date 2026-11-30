@@ -417,7 +417,9 @@ and at least one route behind it; *no* means nothing is implemented.
       - no
     * - **Brand Home**
       - 
-    * - Store pages and stores
+    * - ListStores
+      - yes
+    * - ListPages
       - yes
     * - **Stores**
       - retired
