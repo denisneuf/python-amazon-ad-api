@@ -34,6 +34,7 @@ from .stores import Stores
 from .brand_home import BrandHome
 from .ras_retailer_identity import RasRetailerIdentity
 from .ras_campaign_management import RasCampaignManagement
+from .ads_data_manager import AdsDataManager
 
 __all__ = [
     "v1",
@@ -74,5 +75,6 @@ __all__ = [
     "BrandHome",
     "RasRetailerIdentity",
     "RasCampaignManagement",
+    "AdsDataManager",
     "Account"
 ]
