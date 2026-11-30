@@ -31,6 +31,7 @@ from .recommendations import Recommendations
 from .stream import Stream
 from .exports import Exports
 from .stores import Stores
+from .brand_home import BrandHome
 
 __all__ = [
     "v1",
@@ -68,5 +69,6 @@ __all__ = [
     "Stream",
     "Exports",
     "Stores",
+    "BrandHome",
     "Account"
 ]
