@@ -6,13 +6,13 @@ Retail Ad Service
     :widths: 18 82
 
     * - **Vendor docs**
-      - https://advertising.amazon.com/API/docs/en-us/retail-ad-service/retailer-identity
+      - https://advertising.amazon.com/API/docs/en-us/retail-ad-service
     * - **Specification**
       - https://d1y2lf8k3vrkfu.cloudfront.net/openapi/en-us/dest/RetailerIdentityAPIforRetailAdService_prod_3p.json
 
 
-The retailers an advertiser can target in Retail Ad Service campaign
-management APIs.
+Retail Ad Service, as the vendor's tree splits it, with the state of each
+section in this library.
 
 
 .. toctree::
@@ -20,26 +20,19 @@ management APIs.
     :titlesonly:
     :hidden:
 
-    retail_ad_service/list_retailers
+    Campaign management <retail_ad_service/campaign_management>
+    Retailer identity <retailer_identity>
 
-.. autoclass:: ad_api.api.RasRetailerIdentity
-    :noindex:
+.. list-table::
+    :header-rows: 1
+    :widths: 34 22 44
 
-    .. note::
-
-        One route, read only: POST /ras/v1/retailers/list. The body is optional
-        and every member is a filter; an empty body answers the default page of
-        10 retailers. maxResults goes up to 200 and the answer carries
-        totalResults and nextToken.
-
-    ### Example
-
-    .. code-block:: python
-
-        from ad_api.api import RasRetailerIdentity
-
-        retailers = RasRetailerIdentity(account='default').list_retailers(
-            body={'countryCodeFilter': {'include': ['US']}, 'maxResults': 200}
-        )
-        for retailer in retailers.payload['retailers']:
-            print(retailer['retailerId'], retailer['name'], retailer['status'])
+    * - Section of the vendor tree
+      - In this library
+      - Page
+    * - Campaign management
+      - no
+      - :doc:`Campaign management <retail_ad_service/campaign_management>`
+    * - Retailer identity
+      - yes
+      - :doc:`Retailer Identity API for Retail Ad Service <retailer_identity>`

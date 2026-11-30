@@ -17,12 +17,12 @@ the vendor's own order.
       - Percentage
       - What it means
     * - Entries of the vendor tree
-      - 183
+      - 186
       - 100 %
       - every entry Amazon publishes that is still callable; retired entries are listed but not counted
     * - Entries with a page and a route
       - 36
-      - 19.7 %
+      - 19.3 %
       - *global coverage*: an Amazon DSP sub-entry weighs as much as all of Accounts
     * - Families with something implemented
       - 19 of 25
@@ -70,7 +70,7 @@ the vendor's own order.
          <span class="cov cov-complete">complete</span>
     * - Retail Ad Service
       - 1
-      - 2
+      - 5
       - .. raw:: html
 
          <span class="cov cov-partial">partial</span>

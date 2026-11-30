@@ -105,9 +105,19 @@ and at least one route behind it; *no* means nothing is implemented.
       - yes
     * - **Retail Ad Service**
       - 
-    * - Campaign management
+    * - *Campaign management*
+      - 
+    * - AdGroups
       - no
-    * - Retailer identity
+    * - Campaigns
+      - no
+    * - ProductAds
+      - no
+    * - Targets
+      - no
+    * - *Retailer identity*
+      - 
+    * - ListRetailers
       - yes
     * - **Sponsored Products**
       - 
