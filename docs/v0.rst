@@ -19,6 +19,7 @@ implemented or not, is on :doc:`v0/not_implemented`.
     Accounts <v0/accounts>
     Reporting <v0/reporting>
     Exports <api/exports>
+    Retail Ad Service <v0/retail_ad_service>
     Sponsored Products <v0/sponsored_products>
     Sponsored Brands <v0/sponsored_brands>
     Sponsored Display <v0/sponsored_display>

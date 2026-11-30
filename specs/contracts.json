@@ -588,5 +588,14 @@
     "sha256": "8cbb22a590aa4fcf14da8a174c17537ad707b6efd52199645700ffc179789eaf",
     "size": 9050,
     "url": "https://d1y2lf8k3vrkfu.cloudfront.net/openapi/en-us/dest/BrandHome_prod_3p.json"
+  },
+  "Retailer identity": {
+    "file": "RetailerIdentityAPIforRetailAdService_prod_3p.json",
+    "modules": [
+      "ras_retailer_identity.py"
+    ],
+    "sha256": "724129a8a4a68c42a971ab3f58cdd0f8c1e7d88240895ff3c8cbddd89fed3c69",
+    "size": 5300,
+    "url": "https://d1y2lf8k3vrkfu.cloudfront.net/openapi/en-us/dest/RetailerIdentityAPIforRetailAdService_prod_3p.json"
   }
 }

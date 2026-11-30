@@ -107,6 +107,8 @@ and at least one route behind it; *no* means nothing is implemented.
       - 
     * - Campaign management
       - no
+    * - Retailer identity
+      - yes
     * - **Sponsored Products**
       - 
     * - *Version 3*
