@@ -67,9 +67,7 @@ lives under ``/adsApi/v1/``. This page covers ``/brand/stores/v1/`` only.
 Identity and media types
 ------------------------
 
-Both routes answer 200; this is what the service accepts (measured 2026-11-30,
-``leadtech_fr``, ``probe_brand_home_stores_list.py`` and
-``probe_brand_home_store_pages_list.py``):
+Both routes answer 200; this is what the service accepts (measured 2026-11-30):
 
 .. list-table::
     :header-rows: 1
@@ -100,9 +98,8 @@ Both routes answer 200; this is what the service accepts (measured 2026-11-30,
 Getting the advertiser entity id
 --------------------------------
 
-``stores/list`` wants the advertiser entity (``ENTITY3412Q8SIECJWW`` on
-``leadtech_fr``), not the ``account_id`` of the credentials
-(``amzn1.ads-account.g....``). The service derives it from the identity headers
+``stores/list`` wants the advertiser entity id, not the ``account_id`` of the
+credentials (the ``amzn1.ads-account.g....`` form). The service derives it from the identity headers
 and rejects any other value with ``Got entityId from identifier = X while
 entityId derived from headers = Y``. The Y in that message is truncated at 17
 characters, so send a wrong value once and read the next answer: the full id
@@ -117,11 +114,11 @@ Example
 
     from ad_api.api import BrandHome
 
-    bh = BrandHome(account='leadtech_fr')
+    bh = BrandHome(account='default')
 
     # the advertiser entity, not the account_id of the credentials
     stores = bh.list_stores(body={
-        'identifier': 'ENTITY3412Q8SIECJWW',
+        'identifier': '<the advertiser entity id>',
         'identifierType': 'ENTITY_ID',
     })
     for store in stores.payload['stores']:

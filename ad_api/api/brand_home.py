@@ -29,7 +29,7 @@ class BrandHome(Client):
         stores/list      application/vnd.bhstoreslist.v1+json
         storePages/list  application/vnd.bhstorepageslist.v1+json
 
-    Measured against the service (2026-11-30, leadtech_fr)
+    Measured against the service (2026-11-30)
     ---------------------------------------------------------
     Both routes answer 200. What the service accepts:
 
@@ -43,13 +43,11 @@ class BrandHome(Client):
       ``BRAND_AID_ID`` answers 400 "not supported".
     * **``identifier``**: required on both, and it must match the entity id the
       service derives from the identity headers. Stores take the advertiser
-      entity (``ENTITY3412Q8SIECJWW``); pages take the ``storeId`` returned by
-      stores (``106FD13E-...``).
+      entity; pages take the ``storeId`` that ``list_stores`` returns.
 
     Getting the advertiser entity id: the service truncates it in the error
-    ("entityId derived from headers = ENTITY3412Q8SIE" for a 21-char id), so
-    send a wrong value once and read the next message, which carries the full
-    one.
+    message, so send a wrong value once and read the next answer, which carries
+    the full one.
 
     ``identifierType``, in the contract and in practice
     ---------------------------------------------------
@@ -66,7 +64,7 @@ class BrandHome(Client):
         Amazon Ads API v0 - Brand Home ListStores (operationId: ListStores)
 
         Request Body [identifier and identifierType are REQUIRED by the service]
-            | **identifier** (string) : [required] advertiser entityId, ENTITY3412Q8SIECJWW in leadtech_fr
+            | **identifier** (string) : [required] advertiser entityId, as the service derives it from the headers
             | **identifierType** (string) : [required] ENTITY_ID (the only value the service accepts here)
             | **maxResults** (int) [optional] : 1..30, default 30
             | **nextToken** (string) [optional]
