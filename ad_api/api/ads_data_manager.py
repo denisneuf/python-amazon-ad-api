@@ -23,11 +23,8 @@ class AdsDataManager(Client):
         Kwargs:
 
         **selector**: *string* [optional] 'account_id'
-            | Only Amazon-Ads-AccountId is declared, so it is the one sent when
-            | no selector is given. This family answers 401 to
-            | Amazon-Advertising-API-Scope and to
-            | Amazon-Advertising-API-Manager-Account; only the advertiser id is
-            | accepted through the headers the client already knows.
+            | Amazon-Ads-AccountId. The contract also names
+            | Amazon-Ads-Manager-Account-ID, which the client does not declare.
 
         **nextToken**: *string* (query)
 

@@ -16,12 +16,10 @@ first-party data once and reuse it across the ad products.
 
 .. note::
 
-    This family does not read ``Amazon-Advertising-API-Scope``. It identifies
-    the caller with ``Amazon-Ads-AccountId``: 401 to the profile, 401 to
-    ``Amazon-Advertising-API-Manager-Account``, 200 with the advertiser id.
-    ``Amazon-Ads-Manager-Account-Id`` also answers, but the client does not
-    declare that header yet, so only ``account_id`` works for now.
-
+    The contract identifies the caller with ``Amazon-Ads-AccountId`` or
+    ``Amazon-Ads-Manager-Account-ID`` and never mentions
+    ``Amazon-Advertising-API-Scope``. The client only knows
+    ``Amazon-Ads-AccountId``, so that is what these methods declare.
 
 .. toctree::
     :maxdepth: 1
