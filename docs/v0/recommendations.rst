@@ -7,7 +7,7 @@ Recommendations & insights
 
     * - Page
       - In this library
-    * - :doc:`Partner opportunities <../api/partner_opportunities>`
+    * - :doc:`Partner opportunities <partner_opportunities>`
       - yes
     * - :doc:`Overlapping audiences <../api/insights>`
       - yes
