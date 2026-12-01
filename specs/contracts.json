@@ -624,5 +624,14 @@
     "sha256": "26dc56839e62e45c2ed0c9bd41f728f8c80f638fde95ab5688a40b2b26cc9470",
     "size": 115490,
     "url": "https://d1y2lf8k3vrkfu.cloudfront.net/openapi/en-us/dest/AdsDataManager_prod_3p.json"
+  },
+  "Partner opportunities": {
+    "file": "PartnerOpportunities_prod_3p.json",
+    "modules": [
+      "partner_opportunities.py"
+    ],
+    "sha256": "0f428bb0c864aa3d4c53cc25584d1ae30c2db7dbb5c4ce4b89c28b72146b4538",
+    "size": 41876,
+    "url": "https://d1y2lf8k3vrkfu.cloudfront.net/openapi/en-us/dest/PartnerOpportunities_prod_3p.json"
   }
 }
