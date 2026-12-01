@@ -23,11 +23,6 @@ Amazon Marketing Stream
     DSP Stream Subscription <../api/dsp_stream_subscription>
     Stream Subscription <../api/stream_subscription>
 
-Two branches, two headers
-------------------------
-
-The contract has two tags and each one takes a different identity.
-
 **Stream Subscription**, ``/streams/subscriptions``
     The tag names one identity header: ``Amazon-Ads-AccountId``. Measured
     against the service, that header does not identify the caller here: sending
