@@ -424,7 +424,7 @@ and at least one route behind it; *no* means nothing is implemented.
     * - Overlapping audiences
       - yes
     * - Persona builder
-      - no
+      - yes
     * - Campaign diagnostics
       - no
     * - **Brand Home**

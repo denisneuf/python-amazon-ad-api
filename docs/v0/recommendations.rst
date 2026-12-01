@@ -11,8 +11,8 @@ Recommendations & insights
       - yes
     * - :doc:`Overlapping audiences <../api/insights>`
       - yes
-    * - Persona builder
-      - no
+    * - :doc:`Persona builder <../api/persona_builder>`
+      - yes
     * - Campaign diagnostics
       - no
 
@@ -22,3 +22,4 @@ Recommendations & insights
 
     Partner opportunities <../api/partner_opportunities>
     Overlapping audiences <../api/insights>
+    Persona builder <../api/persona_builder>
