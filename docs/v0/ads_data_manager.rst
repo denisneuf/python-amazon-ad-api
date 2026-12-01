@@ -16,22 +16,32 @@ first-party data once and reuse it across the ad products.
 
 .. note::
 
-    The contract does not use the same identity header on every route, and it
-    never names the three the client knows:
+    The contract declares two identity headers, and it lists both on all 17
+    routes:
 
-    * ``Amazon-Ads-Manager-Account-ID`` (with the ``ID`` in capitals) is
-      declared on all 17 routes. It is **not** the header the client sends:
-      credentials carry ``Amazon-Advertising-API-Manager-Account``, which is a
-      different name, and no route of this family declares it.
-    * ``Amazon-Ads-AccountId`` is declared on 13 of them: every Datasets route,
-      the audiences ingest route, Data rooms get and metadata, Identity
-      Deletion, Sharing Rules and both Terms routes.
-    * The three routes that list, create or read an Audience DataSet
-      (``GET /adm/audiences``, ``POST /adm/audiences`` and
-      ``GET /adm/audiences/{dataSetId}``) do **not** declare
-      ``Amazon-Ads-AccountId``: on those the only identity header in the
-      contract is the manager one above.
-    * ``Amazon-Advertising-API-Scope`` is not declared on any route.
+    * ``Amazon-Ads-Manager-Account-ID``, with the ``ID`` in capitals. It is not
+      a name the client sends: credentials carry
+      ``Amazon-Advertising-API-Manager-Account``, which is a different string.
+      Measured against the service, it accepts the value of
+      ``manager_account_id`` under this name too, and rejects an invented
+      value, so the header is read rather than ignored.
+    * ``Amazon-Ads-AccountId``. On some routes it identifies a DSP Rodeo entity
+      or advertiser account, on others a global ad account, and each needs its
+      own permission set.
+
+    Where the two appear differs from route to route. Some declare both in the
+    OpenAPI ``parameters`` array; the audiences routes that list, create or
+    read a DataSet declare only the manager one there and name
+    ``Amazon-Ads-AccountId`` in the operation description instead. Read
+    together, both headers are present on every route of the family.
+
+    What the module supports today is ``Amazon-Ads-AccountId``: it is what the
+    client sends and what the 17 routes accept. ``Amazon-Ads-Manager-Account-ID``
+    stays unimplemented until there is a way to supply it, which matters for a
+    caller that has a manager id and no advertiser account.
+
+    ``Amazon-Advertising-API-Scope``, the legacy profile header, is declared on
+    none of these routes and is not what this family reads.
 
 .. toctree::
     :maxdepth: 1
