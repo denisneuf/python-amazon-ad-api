@@ -462,7 +462,7 @@ and at least one route behind it; *no* means nothing is implemented.
     * - **Moderation**
       - 
     * - Moderation results
-      - no
+      - yes
     * - **Change history**
       - 
     * - Change history

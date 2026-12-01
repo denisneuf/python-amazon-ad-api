@@ -171,11 +171,11 @@ the vendor's own order.
 
          <span class="cov cov-complete">complete</span>
     * - Moderation
-      - 0
+      - 1
       - 1
       - .. raw:: html
 
-         <span class="cov cov-empty">empty</span>
+         <span class="cov cov-complete">complete</span>
     * - Change history
       - 1
       - 1

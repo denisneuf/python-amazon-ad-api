@@ -36,6 +36,7 @@ implemented or not, is on :doc:`v0/not_implemented`.
     Brand Home <v0/brand_home>
     Change history <api/history>
     Pre-moderation <api/pre_moderation>
+    Moderation <api/moderation>
     Localization <v0/localization>
     Coverage <v0/not_implemented>
     Full Vendor tree <v0/full_vendor_tree>
