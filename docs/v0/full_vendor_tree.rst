@@ -458,7 +458,7 @@ and at least one route behind it; *no* means nothing is implemented.
     * - **Pre-moderation**
       - 
     * - Unified pre-moderation
-      - no
+      - yes
     * - **Moderation**
       - 
     * - Moderation results
