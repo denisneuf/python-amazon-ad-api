@@ -398,7 +398,7 @@ and at least one route behind it; *no* means nothing is implemented.
     * - **Amazon Marketing Stream**
       - 
     * - DSP Stream Subscription
-      - no
+      - yes
     * - Stream Subscription
       - yes
     * - **Amazon Attribution**

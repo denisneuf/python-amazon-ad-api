@@ -111,11 +111,11 @@ the vendor's own order.
 
          <span class="cov cov-empty">empty</span>
     * - Amazon Marketing Stream
-      - 1
+      - 2
       - 2
       - .. raw:: html
 
-         <span class="cov cov-partial">partial</span>
+         <span class="cov cov-complete">complete</span>
     * - Amazon Attribution
       - 1
       - 1
