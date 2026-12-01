@@ -13,8 +13,8 @@ Recommendations & insights
       - yes
     * - :doc:`Persona builder <../api/persona_builder>`
       - yes
-    * - Campaign diagnostics
-      - no
+    * - :doc:`Campaign diagnostics <../api/campaign_diagnostics>`
+      - yes
 
 .. toctree::
     :maxdepth: 1
@@ -23,3 +23,4 @@ Recommendations & insights
     Partner opportunities <../api/partner_opportunities>
     Overlapping audiences <../api/insights>
     Persona builder <../api/persona_builder>
+    Campaign diagnostics <../api/campaign_diagnostics>

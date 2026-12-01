@@ -426,7 +426,7 @@ and at least one route behind it; *no* means nothing is implemented.
     * - Persona builder
       - yes
     * - Campaign diagnostics
-      - no
+      - yes
     * - **Brand Home**
       - 
     * - ListStores
