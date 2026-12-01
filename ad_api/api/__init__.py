@@ -40,6 +40,7 @@ from .persona_builder import PersonaBuilder
 from .campaign_diagnostics import CampaignDiagnostics
 from .pre_moderation import PreModeration
 from .moderation import Moderation
+from .ad_library import AdLibrary
 
 __all__ = [
     "v1",
@@ -86,5 +87,6 @@ __all__ = [
     "CampaignDiagnostics",
     "PreModeration",
     "Moderation",
+    "AdLibrary",
     "Account"
 ]
