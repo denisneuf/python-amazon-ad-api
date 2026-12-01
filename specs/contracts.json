@@ -40,8 +40,8 @@
       "v1/selling_accounts.py",
       "v1/targets.py"
     ],
-    "sha256": "f62c308475d174e2d9fc60900bee89b88f48a081d4af3c13cf2086a2d46fd317",
-    "size": 1297974,
+    "sha256": "18affd0a87d9bc0e2526d6ca2b9d5b006bb85c50299015d04d7552a219fa0f41",
+    "size": 1298583,
     "url": "https://d1y2lf8k3vrkfu.cloudfront.net/openapi/en-us/dest/AmazonAdsAPIALLMerged_prod_3p.json"
   },
   "Amazon Attribution": {
@@ -85,8 +85,8 @@
     "modules": [
       "audiences.py"
     ],
-    "sha256": "28d0e2d60639e05a79411fa3b48b19ce2164647dba06651d677832326623d2ea",
-    "size": 38878,
+    "sha256": "46ad9012d4ffa1c40983c7e95249655b92e3b2e737562fca44fa3df642e4a99f",
+    "size": 39172,
     "url": "https://d1y2lf8k3vrkfu.cloudfront.net/openapi/en-us/dest/Audiences_prod_3p.json"
   },
   "Billing": {
@@ -94,8 +94,8 @@
     "modules": [
       "billing.py"
     ],
-    "sha256": "d0cd75f40fa7f753aff0ed45860c992ffb4125eaafe91b092aa1b3fe6cdb23fe",
-    "size": 143393,
+    "sha256": "60a0bd6b7c50f522f8f6ece78b3d8b67573d5c8c8d198c587bc26c0365d20901",
+    "size": 143369,
     "url": "https://d1y2lf8k3vrkfu.cloudfront.net/openapi/en-us/dest/AdvertisingBilling_prod_3p.json"
   },
   "Brand metrics": {
