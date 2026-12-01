@@ -2,6 +2,15 @@ Amazon Marketing Stream
 =======================
 
 .. list-table::
+    :header-rows: 0
+    :widths: 18 82
+
+    * - **Vendor docs**
+      - https://advertising.amazon.com/API/docs/en-us/amazon-marketing-stream/openapi
+    * - **Specification**
+      - https://dtrnk0o2zy01c.cloudfront.net/openapi/en-us/dest/AmazonMarketingStream_prod_3p.json
+
+.. list-table::
     :header-rows: 1
     :widths: 34 22 44
 
