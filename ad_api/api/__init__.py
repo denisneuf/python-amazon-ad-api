@@ -37,6 +37,7 @@ from .ras_campaign_management import RasCampaignManagement
 from .ads_data_manager import AdsDataManager
 from .partner_opportunities import PartnerOpportunities
 from .persona_builder import PersonaBuilder
+from .campaign_diagnostics import CampaignDiagnostics
 
 __all__ = [
     "v1",
@@ -80,5 +81,6 @@ __all__ = [
     "AdsDataManager",
     "PartnerOpportunities",
     "PersonaBuilder",
+    "CampaignDiagnostics",
     "Account"
 ]
