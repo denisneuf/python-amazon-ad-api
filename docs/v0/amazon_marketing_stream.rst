@@ -2,35 +2,26 @@ Amazon Marketing Stream
 =======================
 
 .. list-table::
-    :header-rows: 0
-    :widths: 18 82
-
-    * - **Vendor docs**
-      - https://advertising.amazon.com/API/docs/en-us/amazon-marketing-stream/openapi
-    * - **Specification**
-      - https://dtrnk0o2zy01c.cloudfront.net/openapi/en-us/dest/AmazonMarketingStream_prod_3p.json
-
-Subscriptions to the Amazon Marketing Stream data feed. The contract has eight
-routes in two branches: subscriptions to the sponsored ads stream under
-``/streams/subscriptions``, and subscriptions to the DSP stream under
-``/dsp/streams/subscriptions``. Both are implemented, four methods each.
-
-.. list-table::
     :header-rows: 1
-    :widths: 46 14
+    :widths: 34 22 44
 
-    * - Page
+    * - Section of the vendor tree
       - In this library
-    * - :doc:`DSP Stream Subscription <../api/stream>`
+      - Page
+    * - DSP Stream Subscription
       - yes
-    * - :doc:`Stream Subscription <../api/stream>`
+      - :doc:`DSP Stream Subscription <../api/dsp_stream_subscription>`
+    * - Stream Subscription
       - yes
+      - :doc:`Stream Subscription <../api/stream_subscription>`
 
 .. toctree::
     :maxdepth: 1
+    :titlesonly:
     :hidden:
 
-    Stream Subscription <../api/stream>
+    DSP Stream Subscription <../api/dsp_stream_subscription>
+    Stream Subscription <../api/stream_subscription>
 
 .. note::
 
