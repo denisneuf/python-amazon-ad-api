@@ -37,6 +37,7 @@ Budget usage has its own page: :doc:`portfolios_budget_usage`.
 .. toctree::
     :maxdepth: 1
     :titlesonly:
+    :hidden:
 
     portfoliosV3/list_portfolios
     portfoliosV3/create_portfolios

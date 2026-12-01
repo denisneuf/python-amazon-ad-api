@@ -27,6 +27,7 @@ billions.
 .. toctree::
     :maxdepth: 1
     :titlesonly:
+    :hidden:
 
     portfoliosV3/get_budget_usage_for_portfolios
 
