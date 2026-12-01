@@ -27,13 +27,3 @@ Stream permission. The code follows the contract.
     stream/update_dsp_subscription
     stream/get_dsp_subscription
     stream/list_dsp_subscriptions
-
-.. toctree::
-    :maxdepth: 1
-    :titlesonly:
-    :hidden:
-
-    stream/create_dsp_subscription
-    stream/update_dsp_subscription
-    stream/get_dsp_subscription
-    stream/list_dsp_subscriptions
