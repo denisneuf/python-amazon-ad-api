@@ -420,7 +420,7 @@ and at least one route behind it; *no* means nothing is implemented.
     * - **Recommendations & insights**
       - 
     * - Partner opportunities
-      - no
+      - yes
     * - Overlapping audiences
       - yes
     * - Persona builder

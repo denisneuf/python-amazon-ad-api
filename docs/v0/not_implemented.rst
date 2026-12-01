@@ -135,7 +135,7 @@ the vendor's own order.
 
          <span class="cov cov-complete">complete</span>
     * - Recommendations & insights
-      - 1
+      - 2
       - 4
       - .. raw:: html
 

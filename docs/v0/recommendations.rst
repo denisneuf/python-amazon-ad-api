@@ -7,8 +7,8 @@ Recommendations & insights
 
     * - Page
       - In this library
-    * - Partner opportunities
-      - no
+    * - :doc:`Partner opportunities <../api/partner_opportunities>`
+      - yes
     * - :doc:`Overlapping audiences <../api/insights>`
       - yes
     * - Persona builder
@@ -20,4 +20,5 @@ Recommendations & insights
     :maxdepth: 1
     :hidden:
 
+    Partner opportunities <partner_opportunities>
     Overlapping audiences <../api/insights>
