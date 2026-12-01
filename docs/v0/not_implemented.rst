@@ -139,7 +139,7 @@ the vendor's own order.
       - 4
       - .. raw:: html
 
-         <span class="cov cov-partial">partial</span>
+         <span class="cov cov-complete">complete</span>
     * - Brand Home
       - 2
       - 2
