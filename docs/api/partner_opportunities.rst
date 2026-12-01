@@ -16,6 +16,17 @@ caller with ``Amazon-Advertising-API-Manager-Account``, the header the client
 already sends from ``manager_account_id``.
 
 
+.. toctree::
+    :maxdepth: 1
+    :titlesonly:
+    :hidden:
+
+    partner_opportunities/list_opportunities
+    partner_opportunities/summarize_opportunities
+    partner_opportunities/apply_opportunity
+    partner_opportunities/get_application_status
+    partner_opportunities/get_opportunity_file
+
 .. autoclass:: ad_api.api.PartnerOpportunities
     :noindex:
 
@@ -109,7 +120,7 @@ already sends from ``manager_account_id``.
          - Meaning
        * - ``opportunities``
          - array
-         - Each is a ``PartnerOpportunitiesOpportunityV1`.
+         - Each is a ``PartnerOpportunitiesOpportunityV1``.
        * - ``totalResults``
          - number
          - All the opportunities the filter matches.
@@ -154,7 +165,7 @@ already sends from ``manager_account_id``.
        * - ``marketplace``
          - string
          - Plain text marketplace, such as ``ES`` or ``US``. The enum carries
-           both ``UK`` and ``GB`.
+           both ``UK`` and ``GB``.
        * - ``recommendationIds``
          - array
          - The recommendations to apply or to read back.
