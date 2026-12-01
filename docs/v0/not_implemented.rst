@@ -183,11 +183,11 @@ the vendor's own order.
 
          <span class="cov cov-complete">complete</span>
     * - Ad library
-      - 0
+      - 1
       - 1
       - .. raw:: html
 
-         <span class="cov cov-empty">empty</span>
+         <span class="cov cov-complete">complete</span>
     * - Media Planning
       - 0
       - 3

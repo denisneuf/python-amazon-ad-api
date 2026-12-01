@@ -37,6 +37,7 @@ implemented or not, is on :doc:`v0/not_implemented`.
     Change history <api/history>
     Pre-moderation <api/pre_moderation>
     Moderation <api/moderation>
+    Ad library <api/ad_library>
     Localization <v0/localization>
     Coverage <v0/not_implemented>
     Full Vendor tree <v0/full_vendor_tree>
