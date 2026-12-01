@@ -27,3 +27,16 @@ Stream permission. The code follows the contract.
     stream/update_dsp_subscription
     stream/get_dsp_subscription
     stream/list_dsp_subscriptions
+
+.. automethod:: ad_api.api.Stream.create_dsp_subscription
+    :no-index:
+
+.. automethod:: ad_api.api.Stream.update_dsp_subscription
+    :no-index:
+
+.. automethod:: ad_api.api.Stream.get_dsp_subscription
+    :no-index:
+
+.. automethod:: ad_api.api.Stream.list_dsp_subscriptions
+    :no-index:
+

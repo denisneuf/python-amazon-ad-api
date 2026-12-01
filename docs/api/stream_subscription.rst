@@ -24,3 +24,16 @@ header too, but the service answers 400 "profile ID required" with it.
     stream/update_subscription
     stream/get_subscription
     stream/list_subscriptions
+
+.. automethod:: ad_api.api.Stream.create_subscription
+    :no-index:
+
+.. automethod:: ad_api.api.Stream.update_subscription
+    :no-index:
+
+.. automethod:: ad_api.api.Stream.get_subscription
+    :no-index:
+
+.. automethod:: ad_api.api.Stream.list_subscriptions
+    :no-index:
+
