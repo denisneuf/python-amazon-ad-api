@@ -3,7 +3,7 @@ sphinx>=8.2.3,<10
 sphinx_rtd_theme
 sphinxcontrib-napoleon
 sphinx-jinja2-compat>=0.4.1
-sphinx-toolbox>=4.3.1
+sphinx-toolbox>=4.4.0
 autoclasstoc>=1.7
 pydata-sphinx-theme
 
