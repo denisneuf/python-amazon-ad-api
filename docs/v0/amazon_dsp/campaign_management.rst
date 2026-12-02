@@ -19,7 +19,7 @@ row.
       - no
       - https://advertising.amazon.com/API/docs/en-us/reference/dsp/dsp-campaign-management-overview
     * - :doc:`Ad Group and Campaign <campaign_management/ad_group_and_campaign>`
-      - no
+      - yes
       - https://advertising.amazon.com/API/docs/en-us/dsp-ad-group-and-campaign
     * - :doc:`Conversion Tracking - Products <campaign_management/conversion_tracking_products>`
       - no

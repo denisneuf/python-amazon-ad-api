@@ -56,6 +56,7 @@ from .dsp_guidance import DspGuidance
 from .dsp_frequency_associations import DspFrequencyAssociations
 from .dsp_conversions import DspConversions
 from .dsp_measurement import DspMeasurement
+from .dsp_ad_group_and_campaign import DspAdGroupAndCampaign
 
 __all__ = [
     "v1",
@@ -118,5 +119,6 @@ __all__ = [
     "DspFrequencyAssociations",
     "DspConversions",
     "DspMeasurement",
+    "DspAdGroupAndCampaign",
     "Account"
 ]

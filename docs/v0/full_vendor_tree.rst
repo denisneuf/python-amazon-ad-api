@@ -302,7 +302,7 @@ and at least one route behind it; *no* means nothing is implemented.
     * - :doc:`Campaign management <amazon_dsp/campaign_management>`
       - no
     * - :doc:`Ad Group and Campaign <amazon_dsp/campaign_management/ad_group_and_campaign>`
-      - no
+      - yes
     * - :doc:`Conversion Tracking - Products <amazon_dsp/campaign_management/conversion_tracking_products>`
       - no
     * - :doc:`Targeting <amazon_dsp/campaign_management/targeting>`

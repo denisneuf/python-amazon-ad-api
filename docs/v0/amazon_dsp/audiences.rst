@@ -1,9 +1,11 @@
 Audiences
 =========
 
-The Audiences section of the Amazon DSP tree, in the vendor's order. Only
-*Audience Edit, Delete, & Discovery* has a page in this library, and within it
-only the two routes that do not belong to DSP.
+The Audiences section of the Amazon DSP tree, in the vendor's order. Every row
+points at its page below, and *Audience Edit, Delete, & Discovery* is the only
+one whose page is outside DSP: inside it, only the two routes that do not belong
+to DSP are implemented.
+
 
 .. list-table::
     :header-rows: 1
@@ -16,22 +18,29 @@ only the two routes that do not belong to DSP.
     * - :doc:`Audience Edit, Delete, & Discovery <../../api/audiences>`
       - yes
     * - Combined audiences
-      - no
+      - :doc:`yes <../../api/dsp_combined_audiences>`
     * - Conversions
-      - no
+      - :doc:`yes <../../api/dsp_conversions>`
     * - Frequency Savings Insight
-      - no
+      - :doc:`yes <../../api/dsp_frequency_insights>`
     * - Frequency groups
-      - no
+      - :doc:`yes <../../api/dsp_frequency_groups>`
     * - Frequency groups associations
-      - no
+      - :doc:`yes <../../api/dsp_frequency_associations>`
     * - Guidance
-      - no
+      - :doc:`yes <../../api/dsp_guidance>`
     * - Performance+ insights (beta)
-      - no
+      - :doc:`yes <../../api/dsp_campaign_insights>`
 
 .. toctree::
     :maxdepth: 1
     :hidden:
 
     Audience Edit, Delete, & Discovery <../../api/audiences>
+    Combined audiences <../../api/dsp_combined_audiences>
+    Conversions <../../api/dsp_conversions>
+    Frequency Savings Insight <../../api/dsp_frequency_insights>
+    Frequency groups <../../api/dsp_frequency_groups>
+    Frequency groups associations <../../api/dsp_frequency_associations>
+    Guidance <../../api/dsp_guidance>
+    Performance+ insights (beta) <../../api/dsp_campaign_insights>
