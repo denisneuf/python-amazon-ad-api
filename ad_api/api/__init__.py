@@ -53,6 +53,7 @@ from .dsp_combined_audiences import DspCombinedAudiences
 from .dsp_frequency_insights import DspFrequencyInsights
 from .dsp_frequency_groups import DspFrequencyGroups
 from .dsp_guidance import DspGuidance
+from .dsp_frequency_associations import DspFrequencyAssociations
 
 __all__ = [
     "v1",
@@ -112,5 +113,6 @@ __all__ = [
     "DspFrequencyInsights",
     "DspFrequencyGroups",
     "DspGuidance",
+    "DspFrequencyAssociations",
     "Account"
 ]
