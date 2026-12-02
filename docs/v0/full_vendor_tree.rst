@@ -379,6 +379,8 @@ and at least one route behind it; *no* means nothing is implemented.
       - yes
     * - :doc:`Seat IDs <amazon_dsp/seats/seat_list>`
       - yes
+    * - Quick actions
+      - no
     * - **Amazon Marketing Cloud**
       - 
     * - AMC administration
