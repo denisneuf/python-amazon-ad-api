@@ -22,22 +22,22 @@ row.
       - yes
       - https://advertising.amazon.com/API/docs/en-us/dsp-ad-group-and-campaign
     * - :doc:`Conversion Tracking - Products <campaign_management/conversion_tracking_products>`
-      - no
+      - yes
       - https://advertising.amazon.com/API/docs/en-us/dsp-ad-group-cvrtracking-products
     * - :doc:`Targeting <campaign_management/targeting>`
-      - no
+      - yes
       - https://advertising.amazon.com/API/docs/en-us/dsp-universal-targeting
     * - :doc:`Campaign flights <campaign_management/campaign_flights>`
-      - no
+      - yes
       - https://advertising.amazon.com/API/docs/en-us/dsp-ad-group-campaign-flights
     * - :doc:`Target KPI recommendations <campaign_management/target_kpi_recommendations>`
-      - no
+      - yes
       - https://advertising.amazon.com/API/docs/en-us/target-kpi-recommendations
     * - :doc:`Bid adjustments <campaign_management/bid_adjustments>`
-      - no
+      - yes
       - https://advertising.amazon.com/API/docs/en-us/dsp-bid-adjustments
     * - :doc:`Inherited settings <campaign_management/inherited_settings>`
-      - no
+      - yes
       - https://advertising.amazon.com/API/docs/en-us/dsp-inherited-settings
     * - :doc:`Discovery <campaign_management/discovery>`
       - no

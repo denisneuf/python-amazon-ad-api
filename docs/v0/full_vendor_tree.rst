@@ -304,35 +304,35 @@ and at least one route behind it; *no* means nothing is implemented.
     * - :doc:`Ad Group and Campaign <amazon_dsp/campaign_management/ad_group_and_campaign>`
       - yes
     * - :doc:`Conversion Tracking - Products <amazon_dsp/campaign_management/conversion_tracking_products>`
-      - no
+      - yes
     * - :doc:`Targeting <amazon_dsp/campaign_management/targeting>`
-      - no
+      - yes
     * - :doc:`Campaign flights <amazon_dsp/campaign_management/campaign_flights>`
-      - no
+      - yes
     * - :doc:`Target KPI recommendations <amazon_dsp/campaign_management/target_kpi_recommendations>`
-      - no
+      - yes
     * - :doc:`Bid adjustments <amazon_dsp/campaign_management/bid_adjustments>`
-      - no
+      - yes
     * - :doc:`Inherited settings <amazon_dsp/campaign_management/inherited_settings>`
-      - no
+      - yes
     * - :doc:`Discovery <amazon_dsp/campaign_management/discovery>`
       - 
     * - :doc:`Product and Product Category <amazon_dsp/campaign_management/discovery/product_and_product_category>`
-      - no
+      - yes
     * - :doc:`Apps <amazon_dsp/campaign_management/discovery/apps>`
-      - no
+      - yes
     * - :doc:`Domain lists <amazon_dsp/campaign_management/discovery/domain_lists>`
-      - no
+      - yes
     * - :doc:`Advertised product categories <amazon_dsp/campaign_management/discovery/advertised_product_categories>`
-      - no
+      - yes
     * - :doc:`IAB content categories <amazon_dsp/campaign_management/discovery/iab_content_categories>`
-      - no
+      - yes
     * - :doc:`Inventory source exchanges <amazon_dsp/campaign_management/discovery/inventory_source_exchanges>`
-      - no
+      - yes
     * - :doc:`Geo locations <amazon_dsp/campaign_management/discovery/geo_locations>`
-      - no
+      - yes
     * - :doc:`Third-party target segments <amazon_dsp/campaign_management/discovery/third_party_target_segments>`
-      - no
+      - yes
     * - *Creative management*
       - 
     * - DSP ad creative

@@ -14,28 +14,28 @@ code in this library yet.
       - In this library
       - Vendor docs
     * - :doc:`Product and Product Category <discovery/product_and_product_category>`
-      - no
+      - yes
       - https://advertising.amazon.com/API/docs/en-us/dsp-category-discovery
     * - :doc:`Apps <discovery/apps>`
-      - no
+      - yes
       - https://advertising.amazon.com/API/docs/en-us/dsp-discovery-apps
     * - :doc:`Domain lists <discovery/domain_lists>`
-      - no
+      - yes
       - https://advertising.amazon.com/API/docs/en-us/dsp-discovery-domain-lists
     * - :doc:`Advertised product categories <discovery/advertised_product_categories>`
-      - no
+      - yes
       - https://advertising.amazon.com/API/docs/en-us/dsp-discovery-advertised-product-categories
     * - :doc:`IAB content categories <discovery/iab_content_categories>`
-      - no
+      - yes
       - https://advertising.amazon.com/API/docs/en-us/dsp-discovery-iab-content
     * - :doc:`Inventory source exchanges <discovery/inventory_source_exchanges>`
-      - no
+      - yes
       - https://advertising.amazon.com/API/docs/en-us/dsp-discovery-inventory-source-exchanges
     * - :doc:`Geo locations <discovery/geo_locations>`
-      - no
+      - yes
       - https://advertising.amazon.com/API/docs/en-us/dsp-discovery-geo
     * - :doc:`Third-party target segments <discovery/third_party_target_segments>`
-      - no
+      - yes
       - https://advertising.amazon.com/API/docs/en-us/dsp-thirdparty-target-segments
 
 .. toctree::

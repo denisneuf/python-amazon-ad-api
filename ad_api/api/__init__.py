@@ -57,6 +57,20 @@ from .dsp_frequency_associations import DspFrequencyAssociations
 from .dsp_conversions import DspConversions
 from .dsp_measurement import DspMeasurement
 from .dsp_ad_group_and_campaign import DspAdGroupAndCampaign
+from .dsp_inherited_settings import DspInheritedSettings
+from .dsp_discovery_third_party_target_segments import DspDiscoveryThirdPartyTargetSegments
+from .dsp_discovery_geo_locations import DspDiscoveryGeoLocations
+from .dsp_discovery_inventory_source_exchanges import DspDiscoveryInventorySourceExchanges
+from .dsp_discovery_iab_content import DspDiscoveryIabContentCategories
+from .dsp_discovery_advertised_product_categories import DspDiscoveryAdvertisedProductCategories
+from .dsp_discovery_domain_lists import DspDiscoveryDomainLists
+from .dsp_discovery_apps import DspDiscoveryApps
+from .dsp_discovery_products import DspDiscoveryProducts
+from .dsp_bid_adjustments import DspBidAdjustments
+from .dsp_target_kpi_recommendations import DspTargetKpiRecommendations
+from .dsp_campaign_flights import DspCampaignFlights
+from .dsp_targeting import DspTargeting
+from .dsp_conversion_tracking_products import DspConversionTrackingProducts
 
 __all__ = [
     "v1",
@@ -120,5 +134,19 @@ __all__ = [
     "DspConversions",
     "DspMeasurement",
     "DspAdGroupAndCampaign",
+    "DspInheritedSettings",
+    "DspDiscoveryThirdPartyTargetSegments",
+    "DspDiscoveryGeoLocations",
+    "DspDiscoveryInventorySourceExchanges",
+    "DspDiscoveryIabContentCategories",
+    "DspDiscoveryAdvertisedProductCategories",
+    "DspDiscoveryDomainLists",
+    "DspDiscoveryApps",
+    "DspDiscoveryProducts",
+    "DspBidAdjustments",
+    "DspTargetKpiRecommendations",
+    "DspCampaignFlights",
+    "DspTargeting",
+    "DspConversionTrackingProducts",
     "Account"
 ]
