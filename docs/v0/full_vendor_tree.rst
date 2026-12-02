@@ -300,22 +300,20 @@ and at least one route behind it; *no* means nothing is implemented.
     * - **Amazon DSP**
       - 
     * - :doc:`Campaign management <amazon_dsp/campaign_management>`
-      - 
-    * - Overview
       - no
-    * - Ad Group and Campaign
+    * - :doc:`Ad Group and Campaign <amazon_dsp/campaign_management/ad_group_and_campaign>`
       - no
-    * - Conversion Tracking - Products
+    * - :doc:`Conversion Tracking - Products <amazon_dsp/campaign_management/conversion_tracking_products>`
       - no
-    * - Targeting
+    * - :doc:`Targeting <amazon_dsp/campaign_management/targeting>`
       - no
-    * - Campaign flights
+    * - :doc:`Campaign flights <amazon_dsp/campaign_management/campaign_flights>`
       - no
-    * - Target KPI recommendations
+    * - :doc:`Target KPI recommendations <amazon_dsp/campaign_management/target_kpi_recommendations>`
       - no
-    * - Bid adjustments
+    * - :doc:`Bid adjustments <amazon_dsp/campaign_management/bid_adjustments>`
       - no
-    * - Inherited settings
+    * - :doc:`Inherited settings <amazon_dsp/campaign_management/inherited_settings>`
       - no
     * - :doc:`Discovery <amazon_dsp/campaign_management/discovery>`
       - 
