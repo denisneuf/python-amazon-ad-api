@@ -99,8 +99,8 @@ the vendor's own order.
 
          <span class="cov cov-complete">complete</span>
     * - Amazon DSP
-      - 9
-      - 36
+      - 39
+      - 41
       - .. raw:: html
 
          <span class="cov cov-partial">partial</span>
