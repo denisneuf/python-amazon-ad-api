@@ -45,9 +45,8 @@ What Amazon recommends changing on an ad group, an advertiser or a campaign.
 
     ### The media types have their own shape
 
-    The released version is ``1.0``, but the media type is not the simple
-    ``.v<n>+json`` of the rest of DSP: the name carries it twice, as ``V1``
-    and as ``.v1.0``. Each route names its scope in
+    The media type is not the simple ``.v<n>+json`` of the rest of DSP: the
+    name carries the version twice, as ``V1`` and as ``.v1.0``. Each route names its scope in
     the request type; all three share one response type:
 
     | Ad groups | ``vnd.dspRecommendationsListAdGroupGuidanceV1Request.v1.0`` |
@@ -55,8 +54,8 @@ What Amazon recommends changing on an ad group, an advertiser or a campaign.
     | Campaigns | ``vnd.dspRecommendationsListCampaignGuidanceV1Request.v1.0`` |
     | Answer | ``vnd.dspRecommendationsListGuidanceV1Response.v1.0`` |
 
-    Each method takes ``version`` (default ``1``) and puts it after the ``V``:
-    ``version="2"`` gives ``...GuidanceV2Request.v1.0+json``.
+    Each method takes ``version`` (default ``1.0``) and uses it for both halves:
+    ``version="2.0"`` gives ``...GuidanceV2Request.v2.0+json``.
 
     ### The headers
 
