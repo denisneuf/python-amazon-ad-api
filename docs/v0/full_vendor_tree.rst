@@ -474,11 +474,11 @@ and at least one route behind it; *no* means nothing is implemented.
     * - **Media Planning**
       - 
     * - Plan management (closed beta)
-      - no
+      - yes
     * - Reach and performance forecasting
       - yes
     * - Historic reach
-      - no
+      - yes
     * - **Localization**
       - 
     * - Localization

@@ -1,8 +1,8 @@
 Media Planning
 ===============
 
-Planning tools: browse the catalogs a plan is built from, and forecast the reach
-and the performance of a plan before spending on it.
+Planning tools: build a plan from the catalogues, forecast its reach and its
+performance, and read the reach curves of past campaigns.
 
 .. list-table::
     :header-rows: 1
@@ -10,28 +10,22 @@ and the performance of a plan before spending on it.
 
     * - Page
       - In this library
+    * - :doc:`Plan management (closed beta) <../api/plan_management>`
+      - yes
     * - :doc:`Reach and performance forecasting <../api/forecast>`
       - yes
-    * - Plan management (closed beta)
-      - no
-    * - Historic reach
-      - no
+    * - :doc:`Historic reach <../api/historic_reach>`
+      - yes
 
 .. toctree::
     :maxdepth: 1
     :hidden:
 
+    Plan management (closed beta) <../api/plan_management>
     Reach and performance forecasting <../api/forecast>
+    Historic reach <../api/historic_reach>
 
-The other two are listed here and not implemented:
-
-- **Plan management (closed beta)**: 35 routes under ``/mediaPlan/v1``,
-  ``MediaPlanningAPI_prod_3p.json``. Closed beta, and the account tested answers
-  ``401`` with ``Unauthorized exception while handling 3P Request:
-  Unauthorized``. Restricted access, not a retired API.
-- **Historic reach**: 5 routes, ``MediaInsightsHub_prod_3p.json``, under
-  ``/mediaPlan/v2`` and ``/mediaPlan/historicalReachCurves``. The same account
-  answers ``401``: ``Customer ... does not have access to profile ... for
-  advertiser ... and entity ... Missing rights: null``.
-
-Both need access granted on the account before there is anything to implement.
+**Closed beta is not retired.** *Plan management* answers ``401 Unauthorized
+exception while handling 3P Request: Unauthorized`` to this account because it
+is not in the beta, not because the routes are gone. Accounts with access get
+the thirty-five routes under ``/mediaPlan/v1``.
