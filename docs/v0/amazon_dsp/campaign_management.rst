@@ -2,8 +2,9 @@ Campaign management
 ===================
 
 The Campaign management section of the Amazon DSP tree, in the vendor's order.
-None of the seven has code in this library yet; the table says which page the
-vendor publishes for each one, and the toctree is ready for their pages.
+Its first child is a section of its own, Discovery; the seven that follow sit
+beside it. None has code in this library yet; the table says which page the
+vendor publishes for each one.
 
 
 .. list-table::
@@ -13,6 +14,9 @@ vendor publishes for each one, and the toctree is ready for their pages.
     * - Page
       - In this library
       - Vendor docs
+    * - :doc:`Discovery <campaign_management/discovery>`
+      - no
+      - https://advertising.amazon.com/API/docs/en-us/reference/dsp/dsp-discovery-overview
     * - Ad Group and Campaign
       - no
       - https://advertising.amazon.com/API/docs/en-us/dsp-ad-group-and-campaign
@@ -39,3 +43,11 @@ vendor publishes for each one, and the toctree is ready for their pages.
     :maxdepth: 1
     :hidden:
 
+    Discovery <campaign_management/discovery>
+
+
+.. toctree::
+    :maxdepth: 1
+    :titlesonly:
+
+    campaign_management/discovery
