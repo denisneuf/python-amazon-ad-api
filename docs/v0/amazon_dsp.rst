@@ -36,6 +36,8 @@ Seats, and the DSP families that sit beside them, in the vendor's order.
       - yes
     * - :doc:`Seats <amazon_dsp/seats>`
       - yes
+    * - :doc:`Quick actions <amazon_dsp/quick_actions>`
+      - yes
 
 .. toctree::
     :maxdepth: 1
@@ -54,6 +56,7 @@ Seats, and the DSP families that sit beside them, in the vendor's order.
     Guidance <../api/dsp_guidance>
     Performance+ insights (beta) <../api/dsp_campaign_insights>
     Seats <amazon_dsp/seats>
+    Quick actions <amazon_dsp/quick_actions>
 
 No DSP family can be tested here: the account has no DSP entity, so every route
 answers as if the caller had no access. The code follows each contract route by
