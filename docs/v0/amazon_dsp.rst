@@ -41,20 +41,19 @@ Seats, and the first-level entries that sit beside them.
     :maxdepth: 1
     :hidden:
 
-    Audiences <amazon_dsp/audiences>
-    Audience Create <amazon_dsp/audience_create>
+    Campaign management <amazon_dsp/campaign_management>
     Creative management <amazon_dsp/creative_management>
     Deal management <amazon_dsp/deal_management>
+    Audiences <amazon_dsp/audiences>
     Seats <amazon_dsp/seats>
-    Campaign management <amazon_dsp/campaign_management>
+    Measurement (beta) <../api/dsp_measurement>
     Performance+ insights (beta) <../api/dsp_campaign_insights>
     Combined audiences <../api/dsp_combined_audiences>
     Frequency Savings Insight <../api/dsp_frequency_insights>
     Frequency groups <../api/dsp_frequency_groups>
-    Guidance <../api/dsp_guidance>
     Frequency groups associations <../api/dsp_frequency_associations>
+    Guidance <../api/dsp_guidance>
     Conversions <../api/dsp_conversions>
-    Measurement (beta) <../api/dsp_measurement>
 
 No DSP family can be tested here: the account has no DSP entity, so every route
 answers as if the caller had no access. The code follows each contract route by
