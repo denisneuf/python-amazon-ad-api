@@ -10,9 +10,9 @@ Seats, and the first-level entries that sit beside them.
 
     * - Page
       - In this library
-    * - Campaign management
+    * - :doc:`Campaign management <amazon_dsp/campaign_management>`
       - no
-    * - Discovery
+    * - :doc:`Discovery <amazon_dsp/discovery>`
       - no
     * - Creative management
       - no
@@ -44,6 +44,8 @@ Seats, and the first-level entries that sit beside them.
     :hidden:
 
     Audiences <amazon_dsp/audiences>
+    Campaign management <amazon_dsp/campaign_management>
+    Discovery <amazon_dsp/discovery>
     Performance+ insights (beta) <../api/dsp_campaign_insights>
     Combined audiences <../api/dsp_combined_audiences>
     Frequency Savings Insight <../api/dsp_frequency_insights>
