@@ -21,16 +21,16 @@ the vendor's own order.
       - 100 %
       - every entry Amazon publishes that is still callable; retired entries are listed but not counted
     * - Entries with a page and a route
-      - 136
-      - 74.3 %
+      - 138
+      - 75.4 %
       - *global coverage*: entries with a documentation page, and an Amazon DSP sub-entry weighs as much as all of Accounts
     * - Families with something implemented
-      - 23 of 27
-      - 85.2 %
+      - 24 of 27
+      - 88.9 %
       - *reach*: the family has at least one page
     * - Families complete
-      - 22 of 27
-      - 81.5 %
+      - 23 of 27
+      - 85.2 %
       - *completeness*: every entry of the family is implemented
 
 **Coverage by family**
@@ -159,11 +159,11 @@ the vendor's own order.
 
          <span class="cov cov-complete">complete</span>
     * - Discovery
-      - 0
+      - 2
       - 2
       - .. raw:: html
 
-         <span class="cov cov-empty">empty</span>
+         <span class="cov cov-complete">complete</span>
     * - Pre-moderation
       - 1
       - 1

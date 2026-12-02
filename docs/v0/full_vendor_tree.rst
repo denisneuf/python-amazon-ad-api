@@ -452,9 +452,9 @@ and at least one route behind it; *no* means nothing is implemented.
     * - **Discovery**
       - 
     * - Targetable entities
-      - no
+      - yes
     * - Locations
-      - no
+      - yes
     * - **Pre-moderation**
       - 
     * - Unified pre-moderation
