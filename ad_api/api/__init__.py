@@ -44,6 +44,8 @@ from .ad_library import AdLibrary
 from .targetable_entities import TargetableEntities
 from .locations import Locations
 from .forecast import Forecast
+from .plan_management import MediaPlan
+from .historic_reach import HistoricReach
 
 __all__ = [
     "v1",
@@ -94,5 +96,7 @@ __all__ = [
     "TargetableEntities",
     "Locations",
     "Forecast",
+    "MediaPlan",
+    "HistoricReach",
     "Account"
 ]
