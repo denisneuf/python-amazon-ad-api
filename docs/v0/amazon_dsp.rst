@@ -1,9 +1,8 @@
 Amazon DSP
 ==========
 
-Campaign management, Creative management, Deal management, Measurement, Audiences
-and Seats, in the vendor's order. The families inside Audiences are listed on
-its own page.
+Campaign management, Creative management, Deal management, Measurement, Audiences,
+Seats, and the DSP families that sit beside them, in the vendor's order.
 
 .. list-table::
     :header-rows: 1
@@ -21,6 +20,20 @@ its own page.
       - yes
     * - :doc:`Audiences <amazon_dsp/audiences>`
       - yes
+    * - :doc:`Combined audiences <../api/dsp_combined_audiences>`
+      - yes
+    * - :doc:`Conversions <../api/dsp_conversions>`
+      - yes
+    * - :doc:`Frequency Savings Insight <../api/dsp_frequency_insights>`
+      - yes
+    * - :doc:`Frequency groups <../api/dsp_frequency_groups>`
+      - yes
+    * - :doc:`Frequency groups associations <../api/dsp_frequency_associations>`
+      - yes
+    * - :doc:`Guidance <../api/dsp_guidance>`
+      - yes
+    * - :doc:`Performance+ insights (beta) <../api/dsp_campaign_insights>`
+      - yes
     * - :doc:`Seats <amazon_dsp/seats>`
       - yes
 
@@ -33,6 +46,13 @@ its own page.
     Deal management <amazon_dsp/deal_management>
     Measurement (beta) <../api/dsp_measurement>
     Audiences <amazon_dsp/audiences>
+    Combined audiences <../api/dsp_combined_audiences>
+    Conversions <../api/dsp_conversions>
+    Frequency Savings Insight <../api/dsp_frequency_insights>
+    Frequency groups <../api/dsp_frequency_groups>
+    Frequency groups associations <../api/dsp_frequency_associations>
+    Guidance <../api/dsp_guidance>
+    Performance+ insights (beta) <../api/dsp_campaign_insights>
     Seats <amazon_dsp/seats>
 
 No DSP family can be tested here: the account has no DSP entity, so every route
