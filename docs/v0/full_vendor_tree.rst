@@ -337,7 +337,7 @@ and at least one route behind it; *no* means nothing is implemented.
       - yes
     * - :doc:`DSP ad creative <amazon_dsp/creative_management/creatives>`
       - yes
-    * - :doc:`DSP ad creative association <amazon_dsp/creative_management/dsp_ad_creative_association>`
+    * - DSP ad creative association
       - no
     * - :doc:`Deal management <amazon_dsp/deal_management>`
       - yes
