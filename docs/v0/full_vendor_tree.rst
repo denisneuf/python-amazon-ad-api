@@ -364,7 +364,7 @@ and at least one route behind it; *no* means nothing is implemented.
     * - Combined audiences
       - yes
     * - Conversions
-      - no
+      - yes
     * - Frequency Savings Insight
       - yes
     * - Frequency groups
