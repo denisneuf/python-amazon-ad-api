@@ -297,10 +297,10 @@ and at least one route behind it; *no* means nothing is implemented.
       - yes
     * - TargetingClauses
       - yes
-    * - **Amazon DSP**
+    * - :doc:`**Amazon DSP** <amazon_dsp>`
       - 
     * - :doc:`Campaign management <amazon_dsp/campaign_management>`
-      - no
+      - yes
     * - :doc:`Ad Group and Campaign <amazon_dsp/campaign_management/ad_group_and_campaign>`
       - yes
     * - :doc:`Conversion Tracking - Products <amazon_dsp/campaign_management/conversion_tracking_products>`
@@ -334,13 +334,13 @@ and at least one route behind it; *no* means nothing is implemented.
     * - :doc:`Third-party target segments <amazon_dsp/campaign_management/discovery/third_party_target_segments>`
       - yes
     * - :doc:`Creative management <amazon_dsp/creative_management>`
-      - 
+      - yes
     * - :doc:`DSP ad creative <amazon_dsp/creative_management/creatives>`
       - yes
     * - :doc:`DSP ad creative association <amazon_dsp/creative_management/dsp_ad_creative_association>`
       - no
     * - :doc:`Deal management <amazon_dsp/deal_management>`
-      - 
+      - yes
     * - :doc:`Deals management <amazon_dsp/deal_management/deals_management>`
       - yes
     * - :doc:`Deals performance and exchanges <amazon_dsp/deal_management/deals>`
@@ -354,7 +354,7 @@ and at least one route behind it; *no* means nothing is implemented.
     * - :doc:`Measurement (beta) <../api/dsp_measurement>`
       - yes
     * - :doc:`Audiences <amazon_dsp/audiences>`
-      - 
+      - yes
     * - :doc:`Audience Create <amazon_dsp/audience_create>`
       - yes
     * - :doc:`Audience Edit, Delete, & Discovery <../api/audiences>`
@@ -374,7 +374,7 @@ and at least one route behind it; *no* means nothing is implemented.
     * - :doc:`Performance+ insights (beta) <../api/dsp_campaign_insights>`
       - yes
     * - :doc:`Seats <amazon_dsp/seats>`
-      - 
+      - yes
     * - Seats
       - no
     * - :doc:`Seat IDs <amazon_dsp/seats/seat_list>`
