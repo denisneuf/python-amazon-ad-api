@@ -41,6 +41,8 @@ from .campaign_diagnostics import CampaignDiagnostics
 from .pre_moderation import PreModeration
 from .moderation import Moderation
 from .ad_library import AdLibrary
+from .targetable_entities import TargetableEntities
+from .locations import Locations
 
 __all__ = [
     "v1",
@@ -88,5 +90,7 @@ __all__ = [
     "PreModeration",
     "Moderation",
     "AdLibrary",
+    "TargetableEntities",
+    "Locations",
     "Account"
 ]
