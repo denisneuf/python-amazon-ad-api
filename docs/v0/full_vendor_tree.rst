@@ -297,89 +297,89 @@ and at least one route behind it; *no* means nothing is implemented.
       - yes
     * - TargetingClauses
       - yes
-    * - :doc:`**Amazon DSP** <amazon_dsp>`
+    * - **Amazon DSP**
       - 
-    * - :doc:`Campaign management <amazon_dsp/campaign_management>`
+    * - Campaign management
       - yes
-    * - :doc:`Ad Group and Campaign <amazon_dsp/campaign_management/ad_group_and_campaign>`
+    * - Ad Group and Campaign
       - yes
-    * - :doc:`Conversion Tracking - Products <amazon_dsp/campaign_management/conversion_tracking_products>`
+    * - Conversion Tracking - Products
       - yes
-    * - :doc:`Targeting <amazon_dsp/campaign_management/targeting>`
+    * - Targeting
       - yes
-    * - :doc:`Campaign flights <amazon_dsp/campaign_management/campaign_flights>`
+    * - Campaign flights
       - yes
-    * - :doc:`Target KPI recommendations <amazon_dsp/campaign_management/target_kpi_recommendations>`
+    * - Target KPI recommendations
       - yes
-    * - :doc:`Bid adjustments <amazon_dsp/campaign_management/bid_adjustments>`
+    * - Bid adjustments
       - yes
-    * - :doc:`Inherited settings <amazon_dsp/campaign_management/inherited_settings>`
+    * - Inherited settings
       - yes
-    * - :doc:`Discovery <amazon_dsp/campaign_management/discovery>`
+    * - Discovery
       - 
-    * - :doc:`Product and Product Category <amazon_dsp/campaign_management/discovery/product_and_product_category>`
+    * - Product and Product Category
       - yes
-    * - :doc:`Apps <amazon_dsp/campaign_management/discovery/apps>`
+    * - Apps
       - yes
-    * - :doc:`Domain lists <amazon_dsp/campaign_management/discovery/domain_lists>`
+    * - Domain lists
       - yes
-    * - :doc:`Advertised product categories <amazon_dsp/campaign_management/discovery/advertised_product_categories>`
+    * - Advertised product categories
       - yes
-    * - :doc:`IAB content categories <amazon_dsp/campaign_management/discovery/iab_content_categories>`
+    * - IAB content categories
       - yes
-    * - :doc:`Inventory source exchanges <amazon_dsp/campaign_management/discovery/inventory_source_exchanges>`
+    * - Inventory source exchanges
       - yes
-    * - :doc:`Geo locations <amazon_dsp/campaign_management/discovery/geo_locations>`
+    * - Geo locations
       - yes
-    * - :doc:`Third-party target segments <amazon_dsp/campaign_management/discovery/third_party_target_segments>`
+    * - Third-party target segments
       - yes
-    * - :doc:`Creative management <amazon_dsp/creative_management>`
+    * - Creative management
       - yes
-    * - :doc:`DSP ad creative <amazon_dsp/creative_management/creatives>`
+    * - DSP ad creative
       - yes
     * - DSP ad creative association
       - no
-    * - :doc:`Deal management <amazon_dsp/deal_management>`
+    * - Deal management
       - yes
-    * - :doc:`Deals management <amazon_dsp/deal_management/deals_management>`
+    * - Deals management
       - yes
-    * - :doc:`Deals performance and exchanges <amazon_dsp/deal_management/deals>`
+    * - Deals performance and exchanges
       - yes
-    * - :doc:`Deal proposals <amazon_dsp/deal_management/deal_proposals>`
+    * - Deal proposals
       - yes
-    * - :doc:`Deal advertiser permissions <amazon_dsp/deal_management/deal_advertiser_permissions>`
+    * - Deal advertiser permissions
       - yes
-    * - :doc:`Inventory groups <amazon_dsp/deal_management/inventory_groups>`
+    * - Inventory groups
       - yes
-    * - :doc:`Measurement (beta) <../api/dsp_measurement>`
+    * - Measurement (beta)
       - yes
-    * - :doc:`Audiences <amazon_dsp/audiences>`
+    * - Audiences
       - yes
-    * - :doc:`Audience Create <amazon_dsp/audience_create>`
+    * - Audience Create
       - yes
-    * - :doc:`Audience Edit, Delete, & Discovery <../api/audiences>`
+    * - Audience Edit, Delete, & Discovery
       - yes
-    * - :doc:`Combined audiences <../api/dsp_combined_audiences>`
+    * - Combined audiences
       - yes
-    * - :doc:`Conversions <../api/dsp_conversions>`
+    * - Conversions
       - yes
-    * - :doc:`Frequency Savings Insight <../api/dsp_frequency_insights>`
+    * - Frequency Savings Insight
       - yes
-    * - :doc:`Frequency groups <../api/dsp_frequency_groups>`
+    * - Frequency groups
       - yes
-    * - :doc:`Frequency groups associations <../api/dsp_frequency_associations>`
+    * - Frequency groups associations
       - yes
-    * - :doc:`Guidance <../api/dsp_guidance>`
+    * - Guidance
       - yes
-    * - :doc:`Performance+ insights (beta) <../api/dsp_campaign_insights>`
+    * - Performance+ insights (beta)
       - yes
-    * - :doc:`Seats <amazon_dsp/seats>`
+    * - Seats
       - yes
-    * - :doc:`Seats <amazon_dsp/seats/seats>`
+    * - Seats
       - yes
-    * - :doc:`Seat IDs <amazon_dsp/seats/seat_list>`
+    * - Seat IDs
       - yes
-    * - :doc:`Quick actions <amazon_dsp/quick_actions>`
+    * - Quick actions
       - yes
     * - **Amazon Marketing Cloud**
       - 
@@ -395,7 +395,7 @@ and at least one route behind it; *no* means nothing is implemented.
       - no
     * - **Amazon Marketing Stream**
       - 
-    * - :doc:`DSP Stream Subscription <../api/dsp_stream_subscription>`
+    * - DSP Stream Subscription
       - yes
     * - Stream Subscription
       - yes
