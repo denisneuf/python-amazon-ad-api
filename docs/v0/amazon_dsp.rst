@@ -26,6 +26,8 @@ Seats, and the first-level entries that sit beside them.
       - yes
     * - :doc:`Combined audiences <../api/dsp_combined_audiences>`
       - yes
+    * - :doc:`Frequency Savings Insight <../api/dsp_frequency_insights>`
+      - yes
 
 .. toctree::
     :maxdepth: 1
@@ -34,6 +36,7 @@ Seats, and the first-level entries that sit beside them.
     Audiences <amazon_dsp/audiences>
     Performance+ insights (beta) <../api/dsp_campaign_insights>
     Combined audiences <../api/dsp_combined_audiences>
+    Frequency Savings Insight <../api/dsp_frequency_insights>
 
 No DSP family can be tested here: the account has no DSP entity, so every route
 answers as if the caller had no access. The code follows each contract route by

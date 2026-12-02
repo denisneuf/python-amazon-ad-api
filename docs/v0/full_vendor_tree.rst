@@ -366,7 +366,7 @@ and at least one route behind it; *no* means nothing is implemented.
     * - Conversions
       - no
     * - Frequency Savings Insight
-      - no
+      - yes
     * - Frequency groups
       - no
     * - Frequency groups associations

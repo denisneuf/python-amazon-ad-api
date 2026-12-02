@@ -50,6 +50,7 @@ from .record_management import RecordManagement
 from .hashed_records import HashedRecords
 from .dsp_campaign_insights import DspCampaignInsights
 from .dsp_combined_audiences import DspCombinedAudiences
+from .dsp_frequency_insights import DspFrequencyInsights
 
 __all__ = [
     "v1",
@@ -106,5 +107,6 @@ __all__ = [
     "HashedRecords",
     "DspCampaignInsights",
     "DspCombinedAudiences",
+    "DspFrequencyInsights",
     "Account"
 ]
