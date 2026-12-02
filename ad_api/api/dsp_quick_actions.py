@@ -31,24 +31,25 @@ on the read and the start.
 from ad_api.base import Client, sp_endpoint, fill_query_params, ApiResponse, Utils
 
 
+def _identity_headers(kwargs):
+    """The advertiser and marketplace headers, which no other DSP route takes."""
+    advertiser = kwargs.pop("advertiserId", None)
+    marketplace = kwargs.pop("marketplaceId", None)
+    if not advertiser or not marketplace:
+        raise ValueError(
+            "advertiserId and marketplaceId are required: the contract makes "
+            "Amazon-Advertising-API-AdvertiserId and "
+            "Amazon-Advertising-API-MarketplaceId mandatory on every route "
+            "of this family.")
+    return {"Amazon-Advertising-API-AdvertiserId": advertiser,
+            "Amazon-Advertising-API-MarketplaceId": marketplace}
+
+
 class DspQuickActions(Client):
     r"""Quick actions - /dsp/v1/quickactions
 
     Documentation: https://advertising.amazon.com/API/docs/en-us/dsp-quick-actions
     """
-
-    def _identity_headers(self, kwargs):
-        """The advertiser and marketplace headers, which no other DSP route takes."""
-        advertiser = kwargs.pop("advertiserId", None)
-        marketplace = kwargs.pop("marketplaceId", None)
-        if not advertiser or not marketplace:
-            raise ValueError(
-                "advertiserId and marketplaceId are required: the contract makes "
-                "Amazon-Advertising-API-AdvertiserId and "
-                "Amazon-Advertising-API-MarketplaceId mandatory on every route "
-                "of this family.")
-        return {"Amazon-Advertising-API-AdvertiserId": advertiser,
-                "Amazon-Advertising-API-MarketplaceId": marketplace}
 
     @sp_endpoint('/dsp/v1/quickactions/batchCreateExecutions', method='POST',
                  headers=['Amazon-Ads-AccountId'])
@@ -68,7 +69,7 @@ class DspQuickActions(Client):
         media_type = 'application/vnd.dspbatchcreateexecutionsrequest.v' + version + '+json'
         accept = 'application/vnd.dspbatchcreateexecutionsresponse.v' + version.split('.')[0] + '+json'
         headers = {"Accept": accept, "Content-Type": media_type}
-        headers.update(self._identity_headers({"advertiserId": advertiserId, "marketplaceId": marketplaceId}))
+        headers.update(_identity_headers({"advertiserId": advertiserId, "marketplaceId": marketplaceId}))
         body = Utils.convert_body(kwargs.pop('body'), False)
         return self._request(kwargs.pop('path'),
                              data=body, params=kwargs, headers=headers)
@@ -91,7 +92,7 @@ class DspQuickActions(Client):
         media_type = 'application/vnd.dspbatchgetexecutionsrequest.v' + version + '+json'
         accept = 'application/vnd.dspbatchgetexecutionsresponse.v' + version.split('.')[0] + '+json'
         headers = {"Accept": accept, "Content-Type": media_type}
-        headers.update(self._identity_headers({"advertiserId": advertiserId, "marketplaceId": marketplaceId}))
+        headers.update(_identity_headers({"advertiserId": advertiserId, "marketplaceId": marketplaceId}))
         body = Utils.convert_body(kwargs.pop('body'), False)
         return self._request(kwargs.pop('path'),
                              data=body, params=kwargs, headers=headers)
@@ -118,7 +119,7 @@ class DspQuickActions(Client):
         """
         media_type = 'application/vnd.dspexecution.v' + version.split('.')[0] + '+json'
         headers = {"Accept": media_type, "Content-Type": media_type}
-        headers.update(self._identity_headers({"advertiserId": advertiserId, "marketplaceId": marketplaceId}))
+        headers.update(_identity_headers({"advertiserId": advertiserId, "marketplaceId": marketplaceId}))
         return self._request(fill_query_params(kwargs.pop('path'), actionId),
                              params=kwargs, headers=headers)
 
@@ -144,7 +145,7 @@ class DspQuickActions(Client):
         """
         media_type = 'application/vnd.dspexecution.v' + version.split('.')[0] + '+json'
         headers = {"Accept": media_type}
-        headers.update(self._identity_headers({"advertiserId": advertiserId, "marketplaceId": marketplaceId}))
+        headers.update(_identity_headers({"advertiserId": advertiserId, "marketplaceId": marketplaceId}))
         return self._request(fill_query_params(kwargs.pop('path'), actionId, executionId),
                              params=kwargs, headers=headers)
 
@@ -171,6 +172,6 @@ class DspQuickActions(Client):
         """
         media_type = 'application/vnd.dspexecution.v' + version.split('.')[0] + '+json'
         headers = {"Accept": media_type}
-        headers.update(self._identity_headers({"advertiserId": advertiserId, "marketplaceId": marketplaceId}))
+        headers.update(_identity_headers({"advertiserId": advertiserId, "marketplaceId": marketplaceId}))
         return self._request(fill_query_params(kwargs.pop('path'), actionId, executionId),
                              params=kwargs, headers=headers)
