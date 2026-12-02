@@ -10,8 +10,8 @@ The Deal management section of the Amazon DSP tree.
     * - Page
       - In this library
       - Vendor docs
-    * - Deals management
-      - no
+    * - :doc:`Deals management <deal_management/deals_management>`
+      - yes
       - https://advertising.amazon.com/API/docs/en-us/deals-management
     * - :doc:`Deals performance and exchanges <deal_management/deals>`
       - yes
@@ -30,6 +30,7 @@ The Deal management section of the Amazon DSP tree.
     :maxdepth: 1
     :hidden:
 
+    Deals management <deal_management/deals_management>
     Deals performance and exchanges <deal_management/deals>
     Deal proposals <deal_management/deal_proposals>
     Deal advertiser permissions <deal_management/deal_advertiser_permissions>

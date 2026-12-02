@@ -341,8 +341,8 @@ and at least one route behind it; *no* means nothing is implemented.
       - no
     * - *Deal management*
       - 
-    * - Deals management
-      - no
+    * - :doc:`Deals management <amazon_dsp/deal_management/deals_management>`
+      - yes
     * - :doc:`Deals performance and exchanges <amazon_dsp/deal_management/deals>`
       - yes
     * - :doc:`Deal proposals <amazon_dsp/deal_management/deal_proposals>`
