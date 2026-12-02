@@ -1,7 +1,9 @@
 Seats
 =====
 
-The Seats section of the Amazon DSP tree.
+The Seats section of the Amazon DSP tree: the seats an advertiser holds and
+their identifiers.
+
 
 .. list-table::
     :header-rows: 1
@@ -10,15 +12,9 @@ The Seats section of the Amazon DSP tree.
     * - Page
       - In this library
       - Vendor docs
-    * - Seats
-      - no
-      - https://advertising.amazon.com/API/docs/en-us/seats
     * - :doc:`Seat IDs <seats/seat_list>`
       - yes
-      - https://advertising.amazon.com/API/docs/en-us/seat-ids
-    * - Quick actions
-      - no
-      - https://advertising.amazon.com/API/docs/en-us/quick-actions
+      - https://advertising.amazon.com/API/docs/en-us/dsp-seat-ids
 
 .. toctree::
     :maxdepth: 1

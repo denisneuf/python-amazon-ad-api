@@ -6,7 +6,7 @@ Seat IDs
     :widths: 18 82
 
     * - **Vendor docs**
-      - https://advertising.amazon.com/API/docs/en-us/seat-ids
+      - https://advertising.amazon.com/API/docs/en-us/dsp-seat-ids
     * - **Specification**
       - https://d1y2lf8k3vrkfu.cloudfront.net/openapi/en-us/dest/SeatIDs_prod_3p.json
 
