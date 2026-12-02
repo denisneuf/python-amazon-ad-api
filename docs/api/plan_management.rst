@@ -21,6 +21,47 @@ beta.
     :maxdepth: 1
     :titlesonly:
 
+    plan_management/list_media_plans
+    plan_management/get_media_plan
+    plan_management/create_media_plan
+    plan_management/update_media_plan
+    plan_management/delete_media_plans
+    plan_management/list_planning_items
+    plan_management/get_planning_item
+    plan_management/create_planning_item
+    plan_management/update_planning_item
+    plan_management/delete_planning_items
+    plan_management/list_targets
+    plan_management/get_target
+    plan_management/create_target
+    plan_management/update_target
+    plan_management/delete_targets
+    plan_management/list_marketing_goals
+    plan_management/get_marketing_goal
+    plan_management/create_marketing_goal
+    plan_management/update_marketing_goal
+    plan_management/delete_marketing_goals
+    plan_management/list_audience_opportunities
+    plan_management/get_audience_opportunity
+    plan_management/create_audience_opportunity
+    plan_management/update_audience_opportunity
+    plan_management/delete_audience_opportunities
+    plan_management/list_budget_allocations
+    plan_management/get_budget_allocation
+    plan_management/create_budget_allocation
+    plan_management/update_budget_allocation
+    plan_management/delete_budget_allocations
+    plan_management/list_audience_sizes
+    plan_management/get_audience_size
+    plan_management/list_behavioral_insights
+    plan_management/get_behavioral_insight
+    plan_management/list_demographic_insights
+    plan_management/get_demographic_insight
+    plan_management/list_traffic_insights
+    plan_management/get_traffic_insight
+    plan_management/list_performance_forecasts
+    plan_management/get_performance_forecast
+    plan_management/export_media_plans
 .. autoclass:: ad_api.api.MediaPlan
     :noindex:
 
