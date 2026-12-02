@@ -60,6 +60,7 @@ from .dsp_ad_group_and_campaign import DspAdGroupAndCampaign
 from .dsp_inherited_settings import DspInheritedSettings
 from .dsp_discovery_third_party_target_segments import DspDiscoveryThirdPartyTargetSegments
 from .dsp_seats import DspSeats
+from .dsp_audience_create import DspAudienceCreate
 from .dsp_inventory_groups import DspInventoryGroups
 from .dsp_deal_permissions import DspDealAdvertiserPermissions
 from .dsp_deal_proposals import DspDealProposals
@@ -143,6 +144,7 @@ __all__ = [
     "DspInheritedSettings",
     "DspDiscoveryThirdPartyTargetSegments",
     "DspSeats",
+    "DspAudienceCreate",
     "DspInventoryGroups",
     "DspDealAdvertiserPermissions",
     "DspDealProposals",

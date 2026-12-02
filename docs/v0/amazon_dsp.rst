@@ -42,6 +42,7 @@ Seats, and the first-level entries that sit beside them.
     :hidden:
 
     Audiences <amazon_dsp/audiences>
+    Audience Create <amazon_dsp/audience_create>
     Creative management <amazon_dsp/creative_management>
     Deal management <amazon_dsp/deal_management>
     Seats <amazon_dsp/seats>

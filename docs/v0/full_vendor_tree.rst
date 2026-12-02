@@ -355,8 +355,8 @@ and at least one route behind it; *no* means nothing is implemented.
       - yes
     * - *Audiences*
       - 
-    * - Audience Create
-      - no
+    * - :doc:`Audience Create <amazon_dsp/audience_create>`
+      - yes
     * - Audience Edit, Delete, & Discovery
       - yes
     * - Combined audiences
