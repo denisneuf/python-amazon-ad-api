@@ -316,7 +316,7 @@ and at least one route behind it; *no* means nothing is implemented.
     * - Inherited settings
       - yes
     * - Discovery
-      - 
+      - yes
     * - Product and Product Category
       - yes
     * - Apps

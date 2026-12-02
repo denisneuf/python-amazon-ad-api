@@ -99,11 +99,11 @@ the vendor's own order.
 
          <span class="cov cov-complete">complete</span>
     * - Amazon DSP
-      - 40
+      - 41
       - 41
       - .. raw:: html
 
-         <span class="cov cov-partial">partial</span>
+         <span class="cov cov-complete">complete</span>
     * - Amazon Marketing Cloud
       - 0
       - 5
