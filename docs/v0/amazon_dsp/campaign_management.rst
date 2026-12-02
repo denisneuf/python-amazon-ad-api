@@ -2,9 +2,10 @@ Campaign management
 ===================
 
 The Campaign management section of the Amazon DSP tree, in the vendor's order.
-Its first child is a section of its own, Discovery; the seven that follow sit
-beside it. None has code in this library yet; the table says which page the
-vendor publishes for each one.
+Discovery is a section of its own and hangs from here; the seven beside it are
+its siblings. None has code in this library yet: the table says which vendor page
+publishes each one, and every row with a page gets its own document below the
+row.
 
 
 .. list-table::
@@ -14,40 +15,43 @@ vendor publishes for each one.
     * - Page
       - In this library
       - Vendor docs
+    * - Overview
+      - no
+      - https://advertising.amazon.com/API/docs/en-us/reference/dsp/dsp-campaign-management-overview
+    * - :doc:`Ad Group and Campaign <campaign_management/ad_group_and_campaign>`
+      - no
+      - https://advertising.amazon.com/API/docs/en-us/dsp-ad-group-and-campaign
+    * - :doc:`Conversion Tracking - Products <campaign_management/conversion_tracking_products>`
+      - no
+      - https://advertising.amazon.com/API/docs/en-us/dsp-ad-group-cvrtracking-products
+    * - :doc:`Targeting <campaign_management/targeting>`
+      - no
+      - https://advertising.amazon.com/API/docs/en-us/dsp-universal-targeting
+    * - :doc:`Campaign flights <campaign_management/campaign_flights>`
+      - no
+      - https://advertising.amazon.com/API/docs/en-us/dsp-ad-group-campaign-flights
+    * - :doc:`Target KPI recommendations <campaign_management/target_kpi_recommendations>`
+      - no
+      - https://advertising.amazon.com/API/docs/en-us/target-kpi-recommendations
+    * - :doc:`Bid adjustments <campaign_management/bid_adjustments>`
+      - no
+      - https://advertising.amazon.com/API/docs/en-us/dsp-bid-adjustments
+    * - :doc:`Inherited settings <campaign_management/inherited_settings>`
+      - no
+      - https://advertising.amazon.com/API/docs/en-us/dsp-inherited-settings
     * - :doc:`Discovery <campaign_management/discovery>`
       - no
       - https://advertising.amazon.com/API/docs/en-us/reference/dsp/dsp-discovery-overview
-    * - Ad Group and Campaign
-      - no
-      - https://advertising.amazon.com/API/docs/en-us/dsp-ad-group-and-campaign
-    * - Conversion Tracking - Products
-      - no
-      - https://advertising.amazon.com/API/docs/en-us/dsp-ad-group-cvrtracking-products
-    * - Targeting
-      - no
-      - https://advertising.amazon.com/API/docs/en-us/dsp-universal-targeting
-    * - Campaign flights
-      - no
-      - https://advertising.amazon.com/API/docs/en-us/dsp-ad-group-campaign-flights
-    * - Target KPI recommendations
-      - no
-      - https://advertising.amazon.com/API/docs/en-us/target-kpi-recommendations
-    * - Bid adjustments
-      - no
-      - https://advertising.amazon.com/API/docs/en-us/dsp-bid-adjustments
-    * - Inherited settings
-      - no
-      - https://advertising.amazon.com/API/docs/en-us/dsp-inherited-settings
 
 .. toctree::
     :maxdepth: 1
     :hidden:
 
-    Discovery <campaign_management/discovery>
-
-
-.. toctree::
-    :maxdepth: 1
-    :titlesonly:
-
+    campaign_management/ad_group_and_campaign
+    campaign_management/conversion_tracking_products
+    campaign_management/targeting
+    campaign_management/campaign_flights
+    campaign_management/target_kpi_recommendations
+    campaign_management/bid_adjustments
+    campaign_management/inherited_settings
     campaign_management/discovery

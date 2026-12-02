@@ -299,7 +299,7 @@ and at least one route behind it; *no* means nothing is implemented.
       - yes
     * - **Amazon DSP**
       - 
-    * - *Campaign management*
+    * - :doc:`Campaign management <amazon_dsp/campaign_management>`
       - 
     * - Overview
       - no
@@ -317,7 +317,7 @@ and at least one route behind it; *no* means nothing is implemented.
       - no
     * - Inherited settings
       - no
-    * - *Discovery*
+    * - :doc:`Discovery <amazon_dsp/campaign_management/discovery>`
       - 
     * - Product and Product Category
       - no
