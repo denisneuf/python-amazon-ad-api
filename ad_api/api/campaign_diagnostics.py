@@ -18,7 +18,7 @@ class CampaignDiagnostics(Client):
 
     Documentation: https://advertising.amazon.com/API/docs/en-us/campaign-diagnostics
 
-    .. deprecated::
+    .. deprecated:: 2.3.0
 
         Retired on 1 December 2025. New callers cannot onboard since 20 June 2025.
     """
