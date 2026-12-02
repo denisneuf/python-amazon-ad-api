@@ -48,6 +48,7 @@ from .plan_management import MediaPlan
 from .historic_reach import HistoricReach
 from .record_management import RecordManagement
 from .hashed_records import HashedRecords
+from .dsp_campaign_insights import DspCampaignInsights
 
 __all__ = [
     "v1",
@@ -102,5 +103,6 @@ __all__ = [
     "HistoricReach",
     "RecordManagement",
     "HashedRecords",
+    "DspCampaignInsights",
     "Account"
 ]

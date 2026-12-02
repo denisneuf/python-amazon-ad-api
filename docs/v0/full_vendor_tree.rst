@@ -374,7 +374,7 @@ and at least one route behind it; *no* means nothing is implemented.
     * - Guidance
       - no
     * - Performance+ insights (beta)
-      - no
+      - yes
     * - *Seats*
       - 
     * - Seats
