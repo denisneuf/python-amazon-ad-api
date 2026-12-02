@@ -37,8 +37,8 @@ row.
       - yes
       - https://advertising.amazon.com/API/docs/en-us/dsp-inherited-settings
     * - :doc:`Discovery <campaign_management/discovery>`
-      - no
-      - https://advertising.amazon.com/API/docs/en-us/reference/dsp/dsp-discovery-overview
+      - yes
+      - https://advertising.amazon.com/API/docs/en-us/dsp-category-discovery
 
 .. toctree::
     :maxdepth: 1
