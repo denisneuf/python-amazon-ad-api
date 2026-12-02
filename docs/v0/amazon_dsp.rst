@@ -30,6 +30,8 @@ Seats, and the first-level entries that sit beside them.
       - yes
     * - :doc:`Frequency groups <../api/dsp_frequency_groups>`
       - yes
+    * - :doc:`Guidance <../api/dsp_guidance>`
+      - yes
 
 .. toctree::
     :maxdepth: 1
@@ -40,6 +42,7 @@ Seats, and the first-level entries that sit beside them.
     Combined audiences <../api/dsp_combined_audiences>
     Frequency Savings Insight <../api/dsp_frequency_insights>
     Frequency groups <../api/dsp_frequency_groups>
+    Guidance <../api/dsp_guidance>
 
 No DSP family can be tested here: the account has no DSP entity, so every route
 answers as if the caller had no access. The code follows each contract route by

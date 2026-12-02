@@ -1,0 +1,79 @@
+Guidance
+========
+
+
+.. list-table::
+    :header-rows: 0
+    :widths: 18 82
+
+    * - **Vendor docs**
+      - https://advertising.amazon.com/API/docs/en-us/dsp-guidance
+    * - **Specification**
+      - https://d1y2lf8k3vrkfu.cloudfront.net/openapi/en-us/dest/DSPGuidance_prod_3p.json
+
+What Amazon recommends changing on an ad group, an advertiser or a campaign.
+
+
+.. toctree::
+    :maxdepth: 1
+    :titlesonly:
+
+    dsp_guidance/list_ad_group_guidance
+    dsp_guidance/list_advertiser_guidance
+    dsp_guidance/list_campaign_guidance
+
+.. autoclass:: ad_api.api.DspGuidance
+    :noindex:
+
+    ### Endpoint map
+
+    .. list-table::
+        :header-rows: 1
+
+       * - Path
+         - Method
+         - Answer
+       * - ``POST /dsp/v1/guidance/adGroups/list``
+         - ``list_ad_group_guidance``
+         - ``200``
+       * - ``POST /dsp/v1/guidance/advertisers/list``
+         - ``list_advertiser_guidance``
+         - ``200``
+       * - ``POST /dsp/v1/guidance/campaigns/list``
+         - ``list_campaign_guidance``
+         - ``200``
+
+    ### The media types have their own shape
+
+    Unlike the rest of DSP, the version is **``1.0``** and it appears twice in
+    the name: once as ``V1`` and once as ``.v1.0``. Each route names its scope in
+    the request type; all three share one response type:
+
+    | Ad groups | ``vnd.dspRecommendationsListAdGroupGuidanceV1Request.v1.0`` |
+    | Advertisers | ``vnd.dspRecommendationsListAdvertiserGuidanceV1Request.v1.0`` |
+    | Campaigns | ``vnd.dspRecommendationsListCampaignGuidanceV1Request.v1.0`` |
+    | Answer | ``vnd.dspRecommendationsListGuidanceV1Response.v1.0`` |
+
+    Each method builds both halves from its ``version`` argument, which defaults
+    to ``1.0``.
+
+    ### The headers
+
+    ``Amazon-Advertising-API-ClientId`` and ``Amazon-Ads-AccountId`` are
+    **required**; ``Amazon-Advertising-API-Scope`` and ``Accept-Language`` are
+    optional. The language goes through ``accept_language=``, which the methods
+    put in the header themselves.
+
+    Errors answer ``vnd.dsprecommendationserror.v1.0+json``, not the same type
+    as the body.
+
+    ### Example
+
+    .. code-block:: python
+
+        from ad_api.api import DspGuidance
+
+        client = DspGuidance(account='my_account', debug=False)
+
+        res = client.list_campaign_guidance(
+            body={...}, accept_language='es-ES')

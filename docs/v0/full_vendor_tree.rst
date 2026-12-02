@@ -372,7 +372,7 @@ and at least one route behind it; *no* means nothing is implemented.
     * - Frequency groups associations
       - no
     * - Guidance
-      - no
+      - yes
     * - Performance+ insights (beta)
       - yes
     * - *Seats*
