@@ -476,7 +476,7 @@ and at least one route behind it; *no* means nothing is implemented.
     * - Plan management (closed beta)
       - no
     * - Reach and performance forecasting
-      - no
+      - yes
     * - Historic reach
       - no
     * - **Localization**
