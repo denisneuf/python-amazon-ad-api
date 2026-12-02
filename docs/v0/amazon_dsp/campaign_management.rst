@@ -15,9 +15,6 @@ row.
     * - Page
       - In this library
       - Vendor docs
-    * - Overview
-      - no
-      - https://advertising.amazon.com/API/docs/en-us/reference/dsp/dsp-campaign-management-overview
     * - :doc:`Ad Group and Campaign <campaign_management/ad_group_and_campaign>`
       - yes
       - https://advertising.amazon.com/API/docs/en-us/dsp-ad-group-and-campaign

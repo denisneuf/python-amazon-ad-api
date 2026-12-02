@@ -12,16 +12,16 @@ identifiers.
     * - Page
       - In this library
       - Vendor docs
-    * - :doc:`Seat IDs <seats/seat_list>`
-      - yes
-      - https://advertising.amazon.com/API/docs/en-us/dsp-seat-ids
     * - :doc:`Seats <seats/seats>`
       - yes
       - https://advertising.amazon.com/API/docs/en-us/dsp-seats
+    * - :doc:`Seat IDs <seats/seat_list>`
+      - yes
+      - https://advertising.amazon.com/API/docs/en-us/dsp-seat-ids
 
 .. toctree::
     :maxdepth: 1
     :hidden:
 
-    Seat IDs <seats/seat_list>
     Seats <seats/seats>
+    Seat IDs <seats/seat_list>
