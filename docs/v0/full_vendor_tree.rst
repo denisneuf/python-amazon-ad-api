@@ -488,6 +488,6 @@ and at least one route behind it; *no* means nothing is implemented.
     * - **Data provider**
       - 
     * - Record management
-      - no
+      - yes
     * - Hashed records
-      - no
+      - yes

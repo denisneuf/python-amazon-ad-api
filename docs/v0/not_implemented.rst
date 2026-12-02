@@ -21,16 +21,16 @@ the vendor's own order.
       - 100 %
       - every entry Amazon publishes that is still callable; retired entries are listed but not counted
     * - Entries with a page and a route
-      - 141
-      - 77.0 %
+      - 143
+      - 78.1 %
       - *global coverage*: entries with a documentation page, and an Amazon DSP sub-entry weighs as much as all of Accounts
     * - Families with something implemented
-      - 25 of 27
-      - 92.6 %
+      - 26 of 27
+      - 96.3 %
       - *reach*: the family has at least one page
     * - Families complete
-      - 24 of 27
-      - 88.9 %
+      - 25 of 27
+      - 92.6 %
       - *completeness*: every entry of the family is implemented
 
 **Coverage by family**
@@ -201,10 +201,10 @@ the vendor's own order.
 
          <span class="cov cov-complete">complete</span>
     * - Data provider
-      - 0
+      - 2
       - 2
       - .. raw:: html
 
-         <span class="cov cov-empty">empty</span>
+         <span class="cov cov-complete">complete</span>
 
 See :doc:`full_vendor_tree` for every entry of the tree, top to bottom.

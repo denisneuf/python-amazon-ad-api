@@ -40,6 +40,7 @@ implemented or not, is on :doc:`v0/not_implemented`.
     Ad library <api/ad_library>
     Discovery <v0/discovery>
     Media Planning <v0/media_planning>
+    Data provider <v0/data_provider>
     Localization <v0/localization>
     Coverage <v0/not_implemented>
     Full Vendor tree <v0/full_vendor_tree>
