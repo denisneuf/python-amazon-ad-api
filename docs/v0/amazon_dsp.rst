@@ -36,6 +36,8 @@ Seats, and the first-level entries that sit beside them.
       - yes
     * - :doc:`Conversions <../api/dsp_conversions>`
       - yes
+    * - :doc:`Measurement (beta) <../api/dsp_measurement>`
+      - yes
 
 .. toctree::
     :maxdepth: 1
@@ -49,6 +51,7 @@ Seats, and the first-level entries that sit beside them.
     Guidance <../api/dsp_guidance>
     Frequency groups associations <../api/dsp_frequency_associations>
     Conversions <../api/dsp_conversions>
+    Measurement (beta) <../api/dsp_measurement>
 
 No DSP family can be tested here: the account has no DSP entity, so every route
 answers as if the caller had no access. The code follows each contract route by

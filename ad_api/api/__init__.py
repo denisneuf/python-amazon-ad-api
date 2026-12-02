@@ -55,6 +55,7 @@ from .dsp_frequency_groups import DspFrequencyGroups
 from .dsp_guidance import DspGuidance
 from .dsp_frequency_associations import DspFrequencyAssociations
 from .dsp_conversions import DspConversions
+from .dsp_measurement import DspMeasurement
 
 __all__ = [
     "v1",
@@ -116,5 +117,6 @@ __all__ = [
     "DspGuidance",
     "DspFrequencyAssociations",
     "DspConversions",
+    "DspMeasurement",
     "Account"
 ]
