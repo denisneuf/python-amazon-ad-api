@@ -333,13 +333,13 @@ and at least one route behind it; *no* means nothing is implemented.
       - yes
     * - :doc:`Third-party target segments <amazon_dsp/campaign_management/discovery/third_party_target_segments>`
       - yes
-    * - *Creative management*
+    * - :doc:`Creative management <amazon_dsp/creative_management>`
       - 
-    * - :doc:`DSP ad creative <amazon_dsp/creative_management/dsp_ad_creative>`
+    * - :doc:`DSP ad creative <amazon_dsp/creative_management/creatives>`
       - yes
     * - :doc:`DSP ad creative association <amazon_dsp/creative_management/dsp_ad_creative_association>`
       - no
-    * - *Deal management*
+    * - :doc:`Deal management <amazon_dsp/deal_management>`
       - 
     * - :doc:`Deals management <amazon_dsp/deal_management/deals_management>`
       - yes
@@ -351,33 +351,33 @@ and at least one route behind it; *no* means nothing is implemented.
       - yes
     * - :doc:`Inventory groups <amazon_dsp/deal_management/inventory_groups>`
       - yes
-    * - Measurement beta
+    * - :doc:`Measurement (beta) <../api/dsp_measurement>`
       - yes
-    * - *Audiences*
+    * - :doc:`Audiences <amazon_dsp/audiences>`
       - 
     * - :doc:`Audience Create <amazon_dsp/audience_create>`
       - yes
-    * - Audience Edit, Delete, & Discovery
+    * - :doc:`Audience Edit, Delete, & Discovery <../api/audiences>`
       - yes
-    * - Combined audiences
+    * - :doc:`Combined audiences <../api/dsp_combined_audiences>`
       - yes
-    * - Conversions
+    * - :doc:`Conversions <../api/dsp_conversions>`
       - yes
-    * - Frequency Savings Insight
+    * - :doc:`Frequency Savings Insight <../api/dsp_frequency_insights>`
       - yes
-    * - Frequency groups
+    * - :doc:`Frequency groups <../api/dsp_frequency_groups>`
       - yes
-    * - Frequency groups associations
+    * - :doc:`Frequency groups associations <../api/dsp_frequency_associations>`
       - yes
-    * - Guidance
+    * - :doc:`Guidance <../api/dsp_guidance>`
       - yes
-    * - Performance+ insights (beta)
+    * - :doc:`Performance+ insights (beta) <../api/dsp_campaign_insights>`
       - yes
-    * - *Seats*
+    * - :doc:`Seats <amazon_dsp/seats>`
       - 
     * - Seats
       - no
-    * - :doc:`Seat IDs <amazon_dsp/seats/seat_ids>`
+    * - :doc:`Seat IDs <amazon_dsp/seats/seat_list>`
       - yes
     * - Quick actions
       - no
@@ -395,7 +395,7 @@ and at least one route behind it; *no* means nothing is implemented.
       - no
     * - **Amazon Marketing Stream**
       - 
-    * - DSP Stream Subscription
+    * - :doc:`DSP Stream Subscription <../api/dsp_stream_subscription>`
       - yes
     * - Stream Subscription
       - yes

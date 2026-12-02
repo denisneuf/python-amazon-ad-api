@@ -13,7 +13,7 @@ The Seats section of the Amazon DSP tree.
     * - Seats
       - no
       - https://advertising.amazon.com/API/docs/en-us/seats
-    * - :doc:`Seat IDs <seats/seat_ids>`
+    * - :doc:`Seat IDs <seats/seat_list>`
       - yes
       - https://advertising.amazon.com/API/docs/en-us/seat-ids
     * - Quick actions
@@ -24,4 +24,4 @@ The Seats section of the Amazon DSP tree.
     :maxdepth: 1
     :hidden:
 
-    Seat IDs <seats/seat_ids>
+    Seat IDs <seats/seat_list>
