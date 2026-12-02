@@ -59,6 +59,12 @@ from .dsp_measurement import DspMeasurement
 from .dsp_ad_group_and_campaign import DspAdGroupAndCampaign
 from .dsp_inherited_settings import DspInheritedSettings
 from .dsp_discovery_third_party_target_segments import DspDiscoveryThirdPartyTargetSegments
+from .dsp_seats import DspSeats
+from .dsp_inventory_groups import DspInventoryGroups
+from .dsp_deal_permissions import DspDealAdvertiserPermissions
+from .dsp_deal_proposals import DspDealProposals
+from .dsp_deals import DspDeals
+from .dsp_creatives import DspCreatives
 from .dsp_discovery_geo_locations import DspDiscoveryGeoLocations
 from .dsp_discovery_inventory_source_exchanges import DspDiscoveryInventorySourceExchanges
 from .dsp_discovery_iab_content import DspDiscoveryIabContentCategories
@@ -136,6 +142,12 @@ __all__ = [
     "DspAdGroupAndCampaign",
     "DspInheritedSettings",
     "DspDiscoveryThirdPartyTargetSegments",
+    "DspSeats",
+    "DspInventoryGroups",
+    "DspDealAdvertiserPermissions",
+    "DspDealProposals",
+    "DspDeals",
+    "DspCreatives",
     "DspDiscoveryGeoLocations",
     "DspDiscoveryInventorySourceExchanges",
     "DspDiscoveryIabContentCategories",

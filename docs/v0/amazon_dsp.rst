@@ -12,13 +12,13 @@ Seats, and the first-level entries that sit beside them.
       - In this library
     * - :doc:`Campaign management <amazon_dsp/campaign_management>`
       - no
-    * - Creative management
+    * - :doc:`Creative management <amazon_dsp/creative_management>`
       - no
-    * - Deal management
+    * - :doc:`Deal management <amazon_dsp/deal_management>`
       - no
     * - :doc:`Audiences <amazon_dsp/audiences>`
       - yes
-    * - Seats
+    * - :doc:`Seats <amazon_dsp/seats>`
       - no
     * - :doc:`Performance+ insights (beta) <../api/dsp_campaign_insights>`
       - yes
@@ -42,6 +42,9 @@ Seats, and the first-level entries that sit beside them.
     :hidden:
 
     Audiences <amazon_dsp/audiences>
+    Creative management <amazon_dsp/creative_management>
+    Deal management <amazon_dsp/deal_management>
+    Seats <amazon_dsp/seats>
     Campaign management <amazon_dsp/campaign_management>
     Performance+ insights (beta) <../api/dsp_campaign_insights>
     Combined audiences <../api/dsp_combined_audiences>

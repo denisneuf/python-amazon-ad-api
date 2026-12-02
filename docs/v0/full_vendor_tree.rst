@@ -335,22 +335,22 @@ and at least one route behind it; *no* means nothing is implemented.
       - yes
     * - *Creative management*
       - 
-    * - DSP ad creative
-      - no
-    * - DSP ad creative association
+    * - :doc:`DSP ad creative <amazon_dsp/creative_management/dsp_ad_creative>`
+      - yes
+    * - :doc:`DSP ad creative association <amazon_dsp/creative_management/dsp_ad_creative_association>`
       - no
     * - *Deal management*
       - 
     * - Deals management
       - no
-    * - Deals performance and exchanges
-      - no
-    * - Deal proposals
-      - no
-    * - Deal advertiser permissions
-      - no
-    * - Inventory groups
-      - no
+    * - :doc:`Deals performance and exchanges <amazon_dsp/deal_management/deals>`
+      - yes
+    * - :doc:`Deal proposals <amazon_dsp/deal_management/deal_proposals>`
+      - yes
+    * - :doc:`Deal advertiser permissions <amazon_dsp/deal_management/deal_advertiser_permissions>`
+      - yes
+    * - :doc:`Inventory groups <amazon_dsp/deal_management/inventory_groups>`
+      - yes
     * - Measurement beta
       - yes
     * - *Audiences*
@@ -377,8 +377,8 @@ and at least one route behind it; *no* means nothing is implemented.
       - 
     * - Seats
       - no
-    * - Seat IDs
-      - no
+    * - :doc:`Seat IDs <amazon_dsp/seats/seat_ids>`
+      - yes
     * - Quick actions
       - no
     * - **Amazon Marketing Cloud**
