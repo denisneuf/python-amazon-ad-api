@@ -43,6 +43,7 @@ from .moderation import Moderation
 from .ad_library import AdLibrary
 from .targetable_entities import TargetableEntities
 from .locations import Locations
+from .forecast import Forecast
 
 __all__ = [
     "v1",
@@ -92,5 +93,6 @@ __all__ = [
     "AdLibrary",
     "TargetableEntities",
     "Locations",
+    "Forecast",
     "Account"
 ]
