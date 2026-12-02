@@ -1,8 +1,9 @@
 Amazon DSP
 ==========
 
-Campaign management, Discovery, Creative management, Deal management, Audiences,
-Seats, and the first-level entries that sit beside them.
+Campaign management, Creative management, Deal management, Measurement, Audiences
+and Seats, in the vendor's order. The families inside Audiences are listed on
+its own page.
 
 .. list-table::
     :header-rows: 1
@@ -11,30 +12,16 @@ Seats, and the first-level entries that sit beside them.
     * - Page
       - In this library
     * - :doc:`Campaign management <amazon_dsp/campaign_management>`
-      - no
+      - yes
     * - :doc:`Creative management <amazon_dsp/creative_management>`
-      - no
+      - yes
     * - :doc:`Deal management <amazon_dsp/deal_management>`
-      - no
+      - yes
+    * - :doc:`Measurement (beta) <../api/dsp_measurement>`
+      - yes
     * - :doc:`Audiences <amazon_dsp/audiences>`
       - yes
     * - :doc:`Seats <amazon_dsp/seats>`
-      - no
-    * - :doc:`Performance+ insights (beta) <../api/dsp_campaign_insights>`
-      - yes
-    * - :doc:`Combined audiences <../api/dsp_combined_audiences>`
-      - yes
-    * - :doc:`Frequency Savings Insight <../api/dsp_frequency_insights>`
-      - yes
-    * - :doc:`Frequency groups <../api/dsp_frequency_groups>`
-      - yes
-    * - :doc:`Guidance <../api/dsp_guidance>`
-      - yes
-    * - :doc:`Frequency groups associations <../api/dsp_frequency_associations>`
-      - yes
-    * - :doc:`Conversions <../api/dsp_conversions>`
-      - yes
-    * - :doc:`Measurement (beta) <../api/dsp_measurement>`
       - yes
 
 .. toctree::
@@ -44,16 +31,9 @@ Seats, and the first-level entries that sit beside them.
     Campaign management <amazon_dsp/campaign_management>
     Creative management <amazon_dsp/creative_management>
     Deal management <amazon_dsp/deal_management>
+    Measurement (beta) <../api/dsp_measurement>
     Audiences <amazon_dsp/audiences>
     Seats <amazon_dsp/seats>
-    Measurement (beta) <../api/dsp_measurement>
-    Performance+ insights (beta) <../api/dsp_campaign_insights>
-    Combined audiences <../api/dsp_combined_audiences>
-    Frequency Savings Insight <../api/dsp_frequency_insights>
-    Frequency groups <../api/dsp_frequency_groups>
-    Frequency groups associations <../api/dsp_frequency_associations>
-    Guidance <../api/dsp_guidance>
-    Conversions <../api/dsp_conversions>
 
 No DSP family can be tested here: the account has no DSP entity, so every route
 answers as if the caller had no access. The code follows each contract route by
