@@ -62,6 +62,7 @@ from .dsp_discovery_third_party_target_segments import DspDiscoveryThirdPartyTar
 from .dsp_seats import DspSeats
 from .dsp_seats_management import DspSeatsManagement
 from .dsp_quick_actions import DspQuickActions
+from .dsp_ad_creative_association import DspAdCreativeAssociation
 from .dsp_audience_create import DspAudienceCreate
 from .dsp_deals_management import DspDealsManagement
 from .dsp_inventory_groups import DspInventoryGroups
@@ -149,6 +150,7 @@ __all__ = [
     "DspSeats",
     "DspSeatsManagement",
     "DspQuickActions",
+    "DspAdCreativeAssociation",
     "DspAudienceCreate",
     "DspDealsManagement",
     "DspInventoryGroups",

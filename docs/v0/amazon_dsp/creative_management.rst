@@ -22,3 +22,4 @@ The Creative management section of the Amazon DSP tree.
     :hidden:
 
     DSP ad creative <creative_management/creatives>
+    DSP ad creative association <creative_management/dsp_ad_creative_association>

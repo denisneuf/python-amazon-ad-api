@@ -338,7 +338,7 @@ and at least one route behind it; *no* means nothing is implemented.
     * - DSP ad creative
       - yes
     * - DSP ad creative association
-      - no
+      - yes
     * - Deal management
       - yes
     * - Deals management
