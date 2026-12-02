@@ -46,6 +46,8 @@ from .locations import Locations
 from .forecast import Forecast
 from .plan_management import MediaPlan
 from .historic_reach import HistoricReach
+from .record_management import RecordManagement
+from .hashed_records import HashedRecords
 
 __all__ = [
     "v1",
@@ -98,5 +100,7 @@ __all__ = [
     "Forecast",
     "MediaPlan",
     "HistoricReach",
+    "RecordManagement",
+    "HashedRecords",
     "Account"
 ]
