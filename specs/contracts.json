@@ -386,6 +386,15 @@
     "size": 12637,
     "url": "https://d1y2lf8k3vrkfu.cloudfront.net/openapi/en-us/dest/AmazonAdsAPIExports_prod_3p.json"
   },
+  "Hashed records": {
+    "file": "HashedRecords_prod_3p.json",
+    "modules": [
+      "data_provider.py"
+    ],
+    "sha256": "660d670a23e529e4eb802ee3924e269b665f044b754d37eea4991e2d78a2cad7",
+    "size": 7871,
+    "url": "https://d1y2lf8k3vrkfu.cloudfront.net/openapi/en-us/dest/HashedRecords_prod_3p.json"
+  },
   "Historic reach": {
     "file": "MediaInsightsHub_prod_3p.json",
     "modules": [
@@ -538,6 +547,15 @@
     "sha256": "5bc4a9e6ecef2b66f0a466b0c89abae875349445bc19e646a13a067e84da9336",
     "size": 66035,
     "url": "https://d1y2lf8k3vrkfu.cloudfront.net/openapi/en-us/dest/ReachPlanningService_prod_3p.json"
+  },
+  "Record management": {
+    "file": "data-provider-openapi.yaml",
+    "modules": [
+      "data_provider.py"
+    ],
+    "sha256": "e0d1b4eee7094e86b975f11fac9e29d4515262c91d5b8c6ffba0cfffd08ea59c",
+    "size": 37321,
+    "url": "https://d3a0d0y2hgofx6.cloudfront.net/openapi/en-us/data-provider/openapi.yaml"
   },
   "Reporting  (version 3)": {
     "file": "OfflineReport_prod_3p.json",
