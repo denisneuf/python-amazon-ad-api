@@ -375,6 +375,8 @@ and at least one route behind it; *no* means nothing is implemented.
       - yes
     * - :doc:`Seats <amazon_dsp/seats>`
       - yes
+    * - :doc:`Seats <amazon_dsp/seats/seats>`
+      - yes
     * - :doc:`Seat IDs <amazon_dsp/seats/seat_list>`
       - yes
     * - **Amazon Marketing Cloud**
