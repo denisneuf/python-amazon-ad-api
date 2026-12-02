@@ -1,9 +1,9 @@
 Discovery
 =========
 
-The Discovery section of the Amazon DSP tree, in the vendor's order. Its eight
-pages are the children of every targeting list a campaign can use. None has code
-in this library yet.
+The Discovery section, nested under Campaign management in the vendor's tree.
+Its eight children are the targeting lists every campaign draws from. None has
+code in this library yet.
 
 
 .. list-table::
@@ -13,28 +13,28 @@ in this library yet.
     * - Page
       - In this library
       - Vendor docs
-    * - Product and Product Category
+    * - :doc:`Product and Product Category <discovery/product_and_product_category>`
       - no
       - https://advertising.amazon.com/API/docs/en-us/dsp-category-discovery
-    * - Apps
+    * - :doc:`Apps <discovery/apps>`
       - no
       - https://advertising.amazon.com/API/docs/en-us/dsp-discovery-apps
-    * - Domain lists
+    * - :doc:`Domain lists <discovery/domain_lists>`
       - no
       - https://advertising.amazon.com/API/docs/en-us/dsp-discovery-domain-lists
-    * - Advertised product categories
+    * - :doc:`Advertised product categories <discovery/advertised_product_categories>`
       - no
       - https://advertising.amazon.com/API/docs/en-us/dsp-discovery-advertised-product-categories
-    * - IAB content categories
+    * - :doc:`IAB content categories <discovery/iab_content_categories>`
       - no
       - https://advertising.amazon.com/API/docs/en-us/dsp-discovery-iab-content
-    * - Inventory source exchanges
+    * - :doc:`Inventory source exchanges <discovery/inventory_source_exchanges>`
       - no
       - https://advertising.amazon.com/API/docs/en-us/dsp-discovery-inventory-source-exchanges
-    * - Geo locations
+    * - :doc:`Geo locations <discovery/geo_locations>`
       - no
       - https://advertising.amazon.com/API/docs/en-us/dsp-discovery-geo
-    * - Third-party target segments
+    * - :doc:`Third-party target segments <discovery/third_party_target_segments>`
       - no
       - https://advertising.amazon.com/API/docs/en-us/dsp-thirdparty-target-segments
 
@@ -42,3 +42,11 @@ in this library yet.
     :maxdepth: 1
     :hidden:
 
+    discovery/product_and_product_category
+    discovery/apps
+    discovery/domain_lists
+    discovery/advertised_product_categories
+    discovery/iab_content_categories
+    discovery/inventory_source_exchanges
+    discovery/geo_locations
+    discovery/third_party_target_segments

@@ -317,21 +317,21 @@ and at least one route behind it; *no* means nothing is implemented.
       - no
     * - :doc:`Discovery <amazon_dsp/campaign_management/discovery>`
       - 
-    * - Product and Product Category
+    * - :doc:`Product and Product Category <amazon_dsp/campaign_management/discovery/product_and_product_category>`
       - no
-    * - Apps
+    * - :doc:`Apps <amazon_dsp/campaign_management/discovery/apps>`
       - no
-    * - Domain lists
+    * - :doc:`Domain lists <amazon_dsp/campaign_management/discovery/domain_lists>`
       - no
-    * - Advertised product categories
+    * - :doc:`Advertised product categories <amazon_dsp/campaign_management/discovery/advertised_product_categories>`
       - no
-    * - IAB content categories
+    * - :doc:`IAB content categories <amazon_dsp/campaign_management/discovery/iab_content_categories>`
       - no
-    * - Inventory source exchanges
+    * - :doc:`Inventory source exchanges <amazon_dsp/campaign_management/discovery/inventory_source_exchanges>`
       - no
-    * - Geo locations
+    * - :doc:`Geo locations <amazon_dsp/campaign_management/discovery/geo_locations>`
       - no
-    * - Third-party target segments
+    * - :doc:`Third-party target segments <amazon_dsp/campaign_management/discovery/third_party_target_segments>`
       - no
     * - *Creative management*
       - 
