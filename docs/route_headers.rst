@@ -194,6 +194,10 @@ Routes completed
       - ``v0``
       - ``2/2``
       - ``completed``
+    * - ``sb/benchmarks.py``
+      - ``sb``
+      - ``3/3``
+      - ``completed``
 
 With ``Amazon-Ads-AccountId`` the v1 campaign routes answer only when the body
 carries ``campaignIdFilter``; without it the service replies 400 "Multi marketplace
@@ -257,11 +261,6 @@ when none is; the last column groups what is left to do.
       - ``0/10``
       - ``pending``
       - ``10 unmarked``
-    * - sb/benchmarks.py
-      - ``sb``
-      - ``0/3``
-      - ``pending``
-      - ``3 unmarked``
     * - sb/bid_recommendations.py
       - ``sb``
       - ``0/1``

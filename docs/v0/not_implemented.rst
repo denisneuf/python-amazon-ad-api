@@ -81,11 +81,11 @@ the vendor's own order.
 
          <span class="cov cov-complete">complete</span>
     * - Sponsored Brands
-      - 27
+      - 28
       - 28
       - .. raw:: html
 
-         <span class="cov cov-partial">partial</span>
+         <span class="cov cov-complete">complete</span>
     * - Sponsored Display
       - 18
       - 18

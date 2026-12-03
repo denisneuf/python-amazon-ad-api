@@ -234,7 +234,7 @@ and at least one route behind it; *no* means nothing is implemented.
     * - Theme targeting
       - yes
     * - Category benchmark
-      - no
+      - yes
     * - **Sponsored Display**
       - 
     * - *Campaign management*

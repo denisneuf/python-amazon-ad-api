@@ -5,7 +5,7 @@ class Benchmarks(Client):
     """
     Use the Amazon Advertising API for Sponsored Brands for campaign, ad group, keyword, negative keyword, drafts, Stores, landing pages, and Brands management operations. For more information about Sponsored Brands, see the Sponsored Brands Support Center. For onboarding information, see the account setup topic.
     """
-    @sp_endpoint('/benchmarks/brands/{}/categories/{}', method='POST')
+    @sp_endpoint('/benchmarks/brands/{}/categories/{}', method='POST', headers=['Amazon-Advertising-API-Scope'])
     def list_brand_and_category(self, brandName, categoryId, version: int = 1, **kwargs) -> ApiResponse:
 
 
@@ -18,7 +18,7 @@ class Benchmarks(Client):
         return self._request(fill_query_params(kwargs.pop('path'), brandName, categoryId), data=Utils.convert_body(kwargs.pop('body'), False), params=kwargs, headers=headers)
 
 
-    @sp_endpoint('/benchmarks/brands', method='GET')
+    @sp_endpoint('/benchmarks/brands', method='GET', headers=['Amazon-Advertising-API-Scope'])
     def list_brands(self, **kwargs) -> ApiResponse:
         """
         Gets an array of Brand data objects for the Brand associated with the profile ID passed in the header. For more information about Brands, see [Brand Services](https://brandservices.amazon.com/).
@@ -37,7 +37,7 @@ class Benchmarks(Client):
         return self._request(kwargs.pop('path'), params=kwargs)
 
 
-    @sp_endpoint('/benchmarks/brandsAndCategories', method='POST')
+    @sp_endpoint('/benchmarks/brandsAndCategories', method='POST', headers=['Amazon-Advertising-API-Scope'])
     def list_brands_and_categories(self, version: int = 1, **kwargs) -> ApiResponse:
         """
         Creates Sponsored Brands campaigns.
