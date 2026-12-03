@@ -5,7 +5,7 @@ Amazon Marketing Stream API
     :maxdepth: 1
 
     stream_subscription
-    dsp_stream_subscription
+    dsp/stream_subscription
 
 .. autoclass:: ad_api.api.Stream
     :noindex:

@@ -236,7 +236,7 @@ when none is; the last column groups what is left to do.
       - Routes marked
       - State
       - Routes to mark
-    * - dsp_advertiser.py
+    * - dsp/advertiser.py
       - ``dsp``
       - ``0/2``
       - ``pending``

@@ -15,19 +15,19 @@ points at its page, and *Audience Create* is a child section of its own.
       - yes
     * - :doc:`Audience Edit, Delete, & Discovery <../../api/audiences>`
       - yes
-    * - :doc:`Combined audiences <../../api/dsp_combined_audiences>`
+    * - :doc:`Combined audiences <../../api/dsp/combined_audiences>`
       - yes
-    * - :doc:`Conversions <../../api/dsp_conversions>`
+    * - :doc:`Conversions <../../api/dsp/conversions>`
       - yes
-    * - :doc:`Frequency Savings Insight <../../api/dsp_frequency_insights>`
+    * - :doc:`Frequency Savings Insight <../../api/dsp/frequency_insights>`
       - yes
-    * - :doc:`Frequency groups <../../api/dsp_frequency_groups>`
+    * - :doc:`Frequency groups <../../api/dsp/frequency_groups>`
       - yes
-    * - :doc:`Frequency groups associations <../../api/dsp_frequency_associations>`
+    * - :doc:`Frequency groups associations <../../api/dsp/frequency_associations>`
       - yes
-    * - :doc:`Guidance <../../api/dsp_guidance>`
+    * - :doc:`Guidance <../../api/dsp/guidance>`
       - yes
-    * - :doc:`Performance+ insights (beta) <../../api/dsp_campaign_insights>`
+    * - :doc:`Performance+ insights (beta) <../../api/dsp/campaign_insights>`
       - yes
 
 .. toctree::
@@ -36,10 +36,10 @@ points at its page, and *Audience Create* is a child section of its own.
 
     Audience Create <audience_create>
     Audience Edit, Delete, & Discovery <../../api/audiences>
-    Combined audiences <../../api/dsp_combined_audiences>
-    Conversions <../../api/dsp_conversions>
-    Frequency Savings Insight <../../api/dsp_frequency_insights>
-    Frequency groups <../../api/dsp_frequency_groups>
-    Frequency groups associations <../../api/dsp_frequency_associations>
-    Guidance <../../api/dsp_guidance>
-    Performance+ insights (beta) <../../api/dsp_campaign_insights>
+    Combined audiences <../../api/dsp/combined_audiences>
+    Conversions <../../api/dsp/conversions>
+    Frequency Savings Insight <../../api/dsp/frequency_insights>
+    Frequency groups <../../api/dsp/frequency_groups>
+    Frequency groups associations <../../api/dsp/frequency_associations>
+    Guidance <../../api/dsp/guidance>
+    Performance+ insights (beta) <../../api/dsp/campaign_insights>

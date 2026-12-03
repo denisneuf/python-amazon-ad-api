@@ -16,23 +16,23 @@ Seats, and the DSP families that sit beside them, in the vendor's order.
       - yes
     * - :doc:`Deal management <amazon_dsp/deal_management>`
       - yes
-    * - :doc:`Measurement (beta) <../api/dsp_measurement>`
+    * - :doc:`Measurement (beta) <../api/dsp/measurement>`
       - yes
     * - :doc:`Audiences <amazon_dsp/audiences>`
       - yes
-    * - :doc:`Combined audiences <../api/dsp_combined_audiences>`
+    * - :doc:`Combined audiences <../api/dsp/combined_audiences>`
       - yes
-    * - :doc:`Conversions <../api/dsp_conversions>`
+    * - :doc:`Conversions <../api/dsp/conversions>`
       - yes
-    * - :doc:`Frequency Savings Insight <../api/dsp_frequency_insights>`
+    * - :doc:`Frequency Savings Insight <../api/dsp/frequency_insights>`
       - yes
-    * - :doc:`Frequency groups <../api/dsp_frequency_groups>`
+    * - :doc:`Frequency groups <../api/dsp/frequency_groups>`
       - yes
-    * - :doc:`Frequency groups associations <../api/dsp_frequency_associations>`
+    * - :doc:`Frequency groups associations <../api/dsp/frequency_associations>`
       - yes
-    * - :doc:`Guidance <../api/dsp_guidance>`
+    * - :doc:`Guidance <../api/dsp/guidance>`
       - yes
-    * - :doc:`Performance+ insights (beta) <../api/dsp_campaign_insights>`
+    * - :doc:`Performance+ insights (beta) <../api/dsp/campaign_insights>`
       - yes
     * - :doc:`Seats <amazon_dsp/seats>`
       - yes
@@ -46,15 +46,15 @@ Seats, and the DSP families that sit beside them, in the vendor's order.
     Campaign management <amazon_dsp/campaign_management>
     Creative management <amazon_dsp/creative_management>
     Deal management <amazon_dsp/deal_management>
-    Measurement (beta) <../api/dsp_measurement>
+    Measurement (beta) <../api/dsp/measurement>
     Audiences <amazon_dsp/audiences>
-    Combined audiences <../api/dsp_combined_audiences>
-    Conversions <../api/dsp_conversions>
-    Frequency Savings Insight <../api/dsp_frequency_insights>
-    Frequency groups <../api/dsp_frequency_groups>
-    Frequency groups associations <../api/dsp_frequency_associations>
-    Guidance <../api/dsp_guidance>
-    Performance+ insights (beta) <../api/dsp_campaign_insights>
+    Combined audiences <../api/dsp/combined_audiences>
+    Conversions <../api/dsp/conversions>
+    Frequency Savings Insight <../api/dsp/frequency_insights>
+    Frequency groups <../api/dsp/frequency_groups>
+    Frequency groups associations <../api/dsp/frequency_associations>
+    Guidance <../api/dsp/guidance>
+    Performance+ insights (beta) <../api/dsp/campaign_insights>
     Seats <amazon_dsp/seats>
     Quick actions <amazon_dsp/quick_actions>
 

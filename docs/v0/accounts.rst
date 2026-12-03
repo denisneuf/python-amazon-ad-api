@@ -21,7 +21,7 @@ Account management (beta), Profiles, Manager accounts, Test accounts, User invit
       - yes
     * - :doc:`User permissions <../api/advertising_user_permissions>`
       - yes
-    * - :doc:`DSP Advertiser Accounts <../api/dsp_advertiser>`
+    * - :doc:`DSP Advertiser Accounts <../api/dsp/advertiser>`
       - yes
 
 .. toctree::
@@ -34,4 +34,4 @@ Account management (beta), Profiles, Manager accounts, Test accounts, User invit
     Test accounts <../api/advertising_test_account>
     User invitations <../api/advertising_invitations>
     User permissions <../api/advertising_user_permissions>
-    DSP Advertiser Accounts <../api/dsp_advertiser>
+    DSP Advertiser Accounts <../api/dsp/advertiser>

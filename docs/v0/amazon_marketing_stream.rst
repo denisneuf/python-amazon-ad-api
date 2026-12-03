@@ -19,7 +19,7 @@ Amazon Marketing Stream
       - Page
     * - DSP Stream Subscription
       - yes
-      - :doc:`DSP Stream Subscription <../api/dsp_stream_subscription>`
+      - :doc:`DSP Stream Subscription <../api/dsp/stream_subscription>`
     * - Stream Subscription
       - yes
       - :doc:`Stream Subscription <../api/stream_subscription>`
@@ -29,7 +29,7 @@ Amazon Marketing Stream
     :titlesonly:
     :hidden:
 
-    DSP Stream Subscription <../api/dsp_stream_subscription>
+    DSP Stream Subscription <../api/dsp/stream_subscription>
     Stream Subscription <../api/stream_subscription>
 
 **Stream Subscription**, ``/streams/subscriptions``
