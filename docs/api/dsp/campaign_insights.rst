@@ -15,6 +15,13 @@ Performance insights for campaigns and ad groups, in the Performance+ beta:
 what a shopper trait, a persona or a targeting tactic did.
 
 
+.. toctree::
+    :maxdepth: 1
+    :titlesonly:
+
+    dsp_campaign_insights/get_campaign_insights
+
+
 .. list-table::
     :header-rows: 1
     :widths: 10 30 30 30
@@ -29,7 +36,6 @@ what a shopper trait, a persona or a targeting tactic did.
       - :meth:`ad_api.api.DspCampaignInsights.get_campaign_insights`
 
 .. autoclass:: ad_api.api.DspCampaignInsights
-    :members:
     :noindex:
 
     ### Endpoint map

@@ -14,6 +14,18 @@ Frequency groups associations
 Which frequency groups apply to which advertisers and campaigns.
 
 
+.. toctree::
+    :maxdepth: 1
+    :titlesonly:
+
+    dsp_frequency_associations/associate_advertisers
+    dsp_frequency_associations/list_advertiser_associations
+    dsp_frequency_associations/list_advertisers
+    dsp_frequency_associations/associate_campaigns
+    dsp_frequency_associations/list_campaign_associations
+    dsp_frequency_associations/list_campaigns
+
+
 .. list-table::
     :header-rows: 1
     :widths: 10 30 30 30
@@ -48,7 +60,6 @@ Which frequency groups apply to which advertisers and campaigns.
       - :meth:`ad_api.api.DspFrequencyAssociations.list_campaigns`
 
 .. autoclass:: ad_api.api.DspFrequencyAssociations
-    :members:
     :noindex:
 
     ### Endpoint map

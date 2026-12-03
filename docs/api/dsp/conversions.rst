@@ -15,6 +15,29 @@ Ad tags, conversion definitions, event data and mobile measurement partner
 registrations, all under ``/accounts/{accountId}/dsp/``.
 
 
+.. toctree::
+    :maxdepth: 1
+    :titlesonly:
+
+    dsp_conversions/get_amazon_ad_tag
+    dsp_conversions/list_ad_tag_events
+    dsp_conversions/create_conversion_definitions
+    dsp_conversions/update_conversion_definitions
+    dsp_conversions/delete_conversion_definitions
+    dsp_conversions/import_conversion_event_data
+    dsp_conversions/list_conversion_definitions
+    dsp_conversions/get_ad_tag_event_associations
+    dsp_conversions/create_ad_tag_event_associations
+    dsp_conversions/get_mmp_app_registration
+    dsp_conversions/create_mmp_registrations
+    dsp_conversions/update_mmp_registrations
+    dsp_conversions/delete_mmp_registrations
+    dsp_conversions/list_mmp_registrations
+    dsp_conversions/get_order_conversion_associations
+    dsp_conversions/create_order_conversion_associations
+    dsp_conversions/batch_get_conversion_associations
+
+
 .. list-table::
     :header-rows: 1
     :widths: 10 30 30 30
@@ -93,7 +116,6 @@ registrations, all under ``/accounts/{accountId}/dsp/``.
       - :meth:`ad_api.api.DspConversions.batch_get_conversion_associations`
 
 .. autoclass:: ad_api.api.DspConversions
-    :members:
     :noindex:
 
     ### Endpoint map
