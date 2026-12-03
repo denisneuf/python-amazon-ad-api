@@ -15,6 +15,42 @@ Eligibility checks, studies, their results, surveys and vendor products for the
 measurement programme.
 
 
+.. toctree::
+    :maxdepth: 1
+    :titlesonly:
+
+    dsp_measurement/check_audience_research_eligibility
+    dsp_measurement/check_brand_lift_eligibility
+    dsp_measurement/check_creative_testing_eligibility
+    dsp_measurement/check_omnichannel_metrics_eligibility
+    dsp_measurement/check_planning_eligibility
+    dsp_measurement/list_audience_research_studies
+    dsp_measurement/create_audience_research_study
+    dsp_measurement/update_audience_research_study
+    dsp_measurement/get_audience_research_result
+    dsp_measurement/list_brand_lift_studies
+    dsp_measurement/create_brand_lift_studies
+    dsp_measurement/update_brand_lift_studies
+    dsp_measurement/list_creative_testing_studies
+    dsp_measurement/create_creative_testing_study
+    dsp_measurement/update_creative_testing_study
+    dsp_measurement/get_creative_testing_result
+    dsp_measurement/list_omnichannel_metrics_studies
+    dsp_measurement/create_omnichannel_metrics_studies
+    dsp_measurement/update_omnichannel_metrics_studies
+    dsp_measurement/get_omnichannel_metrics_result
+    dsp_measurement/list_studies
+    dsp_measurement/delete_studies
+    dsp_measurement/get_brand_lift_result
+    dsp_measurement/list_surveys
+    dsp_measurement/create_surveys
+    dsp_measurement/update_surveys
+    dsp_measurement/list_vendor_products
+    dsp_measurement/list_omnichannel_metrics_brands
+    dsp_measurement/get_vendor_product_policies
+    dsp_measurement/list_survey_question_templates
+
+
 .. list-table::
     :header-rows: 1
     :widths: 10 30 30 30
@@ -145,7 +181,6 @@ measurement programme.
       - :meth:`ad_api.api.DspMeasurement.list_survey_question_templates`
 
 .. autoclass:: ad_api.api.DspMeasurement
-    :members:
     :noindex:
 
     ### Endpoint map
