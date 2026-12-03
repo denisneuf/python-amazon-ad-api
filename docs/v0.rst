@@ -26,6 +26,7 @@ implemented or not, is on :doc:`v0/not_implemented`.
     Sponsored Display <v0/sponsored_display>
     Sponsored TV <v0/sponsored_tv>
     Amazon DSP <v0/amazon_dsp>
+    Amazon Marketing Cloud <v0/amazon_marketing_cloud>
     Amazon Marketing Stream <v0/amazon_marketing_stream>
     Amazon Attribution <api/attribution>
     Billing & invoices <v0/billing>

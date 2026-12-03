@@ -384,7 +384,7 @@ and at least one route behind it; *no* means nothing is implemented.
     * - **Amazon Marketing Cloud**
       - 
     * - AMC administration
-      - no
+      - partial
     * - AMC reporting
       - no
     * - Rule-based audiences
@@ -392,7 +392,7 @@ and at least one route behind it; *no* means nothing is implemented.
     * - Advertiser data upload
       - no
     * - Custom models
-      - no
+      - yes
     * - **Amazon Marketing Stream**
       - 
     * - DSP Stream Subscription

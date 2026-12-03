@@ -21,12 +21,12 @@ the vendor's own order.
       - 100 %
       - every entry Amazon publishes that is still callable; retired entries are listed but not counted
     * - Entries with a page and a route
-      - 143
-      - 78.1 %
+      - 145
+      - 79.2 %
       - *global coverage*: entries with a documentation page, and an Amazon DSP sub-entry weighs as much as all of Accounts
     * - Families with something implemented
-      - 26 of 27
-      - 96.3 %
+      - 27 of 27
+      - 100 %
       - *reach*: the family has at least one page
     * - Families complete
       - 25 of 27
@@ -105,11 +105,11 @@ the vendor's own order.
 
          <span class="cov cov-complete">complete</span>
     * - Amazon Marketing Cloud
-      - 0
+      - 2
       - 5
       - .. raw:: html
 
-         <span class="cov cov-empty">empty</span>
+         <span class="cov cov-partial">partial</span>
     * - Amazon Marketing Stream
       - 2
       - 2
