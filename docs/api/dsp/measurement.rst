@@ -15,42 +15,137 @@ Eligibility checks, studies, their results, surveys and vendor products for the
 measurement programme.
 
 
-.. toctree::
-    :maxdepth: 1
-    :titlesonly:
+.. list-table::
+    :header-rows: 1
+    :widths: 10 30 30 30
 
-    dsp_measurement/check_audience_research_eligibility
-    dsp_measurement/check_brand_lift_eligibility
-    dsp_measurement/check_creative_testing_eligibility
-    dsp_measurement/check_omnichannel_metrics_eligibility
-    dsp_measurement/check_planning_eligibility
-    dsp_measurement/list_audience_research_studies
-    dsp_measurement/create_audience_research_study
-    dsp_measurement/update_audience_research_study
-    dsp_measurement/get_audience_research_result
-    dsp_measurement/list_brand_lift_studies
-    dsp_measurement/create_brand_lift_studies
-    dsp_measurement/update_brand_lift_studies
-    dsp_measurement/list_creative_testing_studies
-    dsp_measurement/create_creative_testing_study
-    dsp_measurement/update_creative_testing_study
-    dsp_measurement/get_creative_testing_result
-    dsp_measurement/list_omnichannel_metrics_studies
-    dsp_measurement/create_omnichannel_metrics_studies
-    dsp_measurement/update_omnichannel_metrics_studies
-    dsp_measurement/get_omnichannel_metrics_result
-    dsp_measurement/list_studies
-    dsp_measurement/delete_studies
-    dsp_measurement/get_brand_lift_result
-    dsp_measurement/list_surveys
-    dsp_measurement/create_surveys
-    dsp_measurement/update_surveys
-    dsp_measurement/list_vendor_products
-    dsp_measurement/list_omnichannel_metrics_brands
-    dsp_measurement/get_vendor_product_policies
-    dsp_measurement/list_survey_question_templates
+    * - Method
+      - Endpoint
+      - Parameters
+      - Python
+    * - POST
+      - ``/dsp/measurement/eligibility/audienceResearch``
+      - body
+      - :meth:`ad_api.api.DspMeasurement.check_audience_research_eligibility`
+    * - POST
+      - ``/dsp/measurement/eligibility/brandLift``
+      - body
+      - :meth:`ad_api.api.DspMeasurement.check_brand_lift_eligibility`
+    * - POST
+      - ``/dsp/measurement/eligibility/creativeTesting``
+      - body
+      - :meth:`ad_api.api.DspMeasurement.check_creative_testing_eligibility`
+    * - POST
+      - ``/dsp/measurement/eligibility/omnichannelMetrics``
+      - body
+      - :meth:`ad_api.api.DspMeasurement.check_omnichannel_metrics_eligibility`
+    * - POST
+      - ``/measurement/planning/eligibility``
+      - body
+      - :meth:`ad_api.api.DspMeasurement.check_planning_eligibility`
+    * - GET
+      - ``/dsp/measurement/studies/audienceResearch``
+      - ``maxResults``, ``nextToken``
+      - :meth:`ad_api.api.DspMeasurement.list_audience_research_studies`
+    * - POST
+      - ``/dsp/measurement/studies/audienceResearch``
+      - body
+      - :meth:`ad_api.api.DspMeasurement.create_audience_research_study`
+    * - PUT
+      - ``/dsp/measurement/studies/audienceResearch/{studyId}``
+      - ``studyId`` (path), body
+      - :meth:`ad_api.api.DspMeasurement.update_audience_research_study`
+    * - GET
+      - ``/dsp/measurement/studies/audienceResearch/{studyId}/result``
+      - ``studyId`` (path)
+      - :meth:`ad_api.api.DspMeasurement.get_audience_research_result`
+    * - GET
+      - ``/dsp/measurement/studies/brandLift``
+      - ``maxResults``, ``nextToken``
+      - :meth:`ad_api.api.DspMeasurement.list_brand_lift_studies`
+    * - POST
+      - ``/dsp/measurement/studies/brandLift``
+      - body
+      - :meth:`ad_api.api.DspMeasurement.create_brand_lift_studies`
+    * - PUT
+      - ``/dsp/measurement/studies/brandLift``
+      - body
+      - :meth:`ad_api.api.DspMeasurement.update_brand_lift_studies`
+    * - GET
+      - ``/dsp/measurement/studies/creativeTesting``
+      - ``maxResults``, ``nextToken``
+      - :meth:`ad_api.api.DspMeasurement.list_creative_testing_studies`
+    * - POST
+      - ``/dsp/measurement/studies/creativeTesting``
+      - body
+      - :meth:`ad_api.api.DspMeasurement.create_creative_testing_study`
+    * - PUT
+      - ``/dsp/measurement/studies/creativeTesting/{studyId}``
+      - ``studyId`` (path), body
+      - :meth:`ad_api.api.DspMeasurement.update_creative_testing_study`
+    * - GET
+      - ``/dsp/measurement/studies/creativeTesting/{studyId}/result``
+      - ``studyId`` (path)
+      - :meth:`ad_api.api.DspMeasurement.get_creative_testing_result`
+    * - GET
+      - ``/dsp/measurement/studies/omnichannelMetrics``
+      - ``maxResults``, ``nextToken``
+      - :meth:`ad_api.api.DspMeasurement.list_omnichannel_metrics_studies`
+    * - POST
+      - ``/dsp/measurement/studies/omnichannelMetrics``
+      - body
+      - :meth:`ad_api.api.DspMeasurement.create_omnichannel_metrics_studies`
+    * - PUT
+      - ``/dsp/measurement/studies/omnichannelMetrics``
+      - body
+      - :meth:`ad_api.api.DspMeasurement.update_omnichannel_metrics_studies`
+    * - GET
+      - ``/dsp/measurement/studies/omnichannelMetrics/{studyId}/result``
+      - ``studyId`` (path)
+      - :meth:`ad_api.api.DspMeasurement.get_omnichannel_metrics_result`
+    * - GET
+      - ``/measurement/studies``
+      - ``maxResults``, ``nextToken``
+      - :meth:`ad_api.api.DspMeasurement.list_studies`
+    * - DELETE
+      - ``/measurement/studies``
+      - body
+      - :meth:`ad_api.api.DspMeasurement.delete_studies`
+    * - GET
+      - ``/measurement/studies/brandLift/{studyId}/result``
+      - ``studyId`` (path)
+      - :meth:`ad_api.api.DspMeasurement.get_brand_lift_result`
+    * - GET
+      - ``/measurement/studies/surveys``
+      - ``maxResults``, ``nextToken``
+      - :meth:`ad_api.api.DspMeasurement.list_surveys`
+    * - POST
+      - ``/measurement/studies/surveys``
+      - body
+      - :meth:`ad_api.api.DspMeasurement.create_surveys`
+    * - PUT
+      - ``/measurement/studies/surveys``
+      - body
+      - :meth:`ad_api.api.DspMeasurement.update_surveys`
+    * - POST
+      - ``/measurement/vendorProducts/list``
+      - body
+      - :meth:`ad_api.api.DspMeasurement.list_vendor_products`
+    * - POST
+      - ``/measurement/vendorProducts/omnichannelMetrics/brands/list``
+      - body
+      - :meth:`ad_api.api.DspMeasurement.list_omnichannel_metrics_brands`
+    * - GET
+      - ``/measurement/vendorProducts/policies``
+      - ``maxResults``, ``nextToken``
+      - :meth:`ad_api.api.DspMeasurement.get_vendor_product_policies`
+    * - GET
+      - ``/measurement/vendorProducts/surveyQuestionTemplates``
+      - ``maxResults``, ``nextToken``
+      - :meth:`ad_api.api.DspMeasurement.list_survey_question_templates`
 
 .. autoclass:: ad_api.api.DspMeasurement
+    :members:
     :noindex:
 
     ### Endpoint map

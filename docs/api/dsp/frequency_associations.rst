@@ -14,18 +14,41 @@ Frequency groups associations
 Which frequency groups apply to which advertisers and campaigns.
 
 
-.. toctree::
-    :maxdepth: 1
-    :titlesonly:
+.. list-table::
+    :header-rows: 1
+    :widths: 10 30 30 30
 
-    dsp_frequency_associations/associate_advertisers
-    dsp_frequency_associations/list_advertiser_associations
-    dsp_frequency_associations/list_advertisers
-    dsp_frequency_associations/associate_campaigns
-    dsp_frequency_associations/list_campaign_associations
-    dsp_frequency_associations/list_campaigns
+    * - Method
+      - Endpoint
+      - Parameters
+      - Python
+    * - PUT
+      - ``/frequencyGroups/v1/advertiserAssociations``
+      - body
+      - :meth:`ad_api.api.DspFrequencyAssociations.associate_advertisers`
+    * - POST
+      - ``/frequencyGroups/v1/advertiserAssociations/list``
+      - body
+      - :meth:`ad_api.api.DspFrequencyAssociations.list_advertiser_associations`
+    * - POST
+      - ``/frequencyGroups/v1/advertisers/list``
+      - body
+      - :meth:`ad_api.api.DspFrequencyAssociations.list_advertisers`
+    * - PUT
+      - ``/frequencyGroups/v1/campaignAssociations``
+      - body
+      - :meth:`ad_api.api.DspFrequencyAssociations.associate_campaigns`
+    * - POST
+      - ``/frequencyGroups/v1/campaignAssociations/list``
+      - body
+      - :meth:`ad_api.api.DspFrequencyAssociations.list_campaign_associations`
+    * - POST
+      - ``/frequencyGroups/v1/campaigns/list``
+      - body
+      - :meth:`ad_api.api.DspFrequencyAssociations.list_campaigns`
 
 .. autoclass:: ad_api.api.DspFrequencyAssociations
+    :members:
     :noindex:
 
     ### Endpoint map

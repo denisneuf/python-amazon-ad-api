@@ -14,16 +14,33 @@ Frequency groups
 A cap on how often the same person sees an ad, with the entities it applies to.
 
 
-.. toctree::
-    :maxdepth: 1
-    :titlesonly:
+.. list-table::
+    :header-rows: 1
+    :widths: 10 30 30 30
 
-    dsp_frequency_groups/create_frequency_group
-    dsp_frequency_groups/list_frequency_groups
-    dsp_frequency_groups/get_frequency_group
-    dsp_frequency_groups/update_frequency_group
+    * - Method
+      - Endpoint
+      - Parameters
+      - Python
+    * - POST
+      - ``/frequencyGroups/v1``
+      - body
+      - :meth:`ad_api.api.DspFrequencyGroups.create_frequency_group`
+    * - POST
+      - ``/frequencyGroups/v1/list``
+      - body
+      - :meth:`ad_api.api.DspFrequencyGroups.list_frequency_groups`
+    * - GET
+      - ``/frequencyGroups/v1/{frequencyGroupId}``
+      - ``frequencyGroupId`` (path)
+      - :meth:`ad_api.api.DspFrequencyGroups.get_frequency_group`
+    * - PATCH
+      - ``/frequencyGroups/v1/{frequencyGroupId}``
+      - ``frequencyGroupId`` (path), body
+      - :meth:`ad_api.api.DspFrequencyGroups.update_frequency_group`
 
 .. autoclass:: ad_api.api.DspFrequencyGroups
+    :members:
     :noindex:
 
     ### Endpoint map

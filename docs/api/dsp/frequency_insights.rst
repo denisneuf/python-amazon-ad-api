@@ -15,14 +15,25 @@ How often the same people saw an ad, and what a different frequency cap would
 have cost or saved.
 
 
-.. toctree::
-    :maxdepth: 1
-    :titlesonly:
+.. list-table::
+    :header-rows: 1
+    :widths: 10 30 30 30
 
-    dsp_frequency_insights/list_frequency_distribution_insights
-    dsp_frequency_insights/list_frequency_savings_insights
+    * - Method
+      - Endpoint
+      - Parameters
+      - Python
+    * - POST
+      - ``/dsp/v1/frequencyDistributionInsights/list``
+      - ``filters`` (body), ``maxResults``, ``nextToken``
+      - :meth:`ad_api.api.DspFrequencyInsights.list_frequency_distribution_insights`
+    * - POST
+      - ``/dsp/v1/frequencySavingsInsights/list``
+      - ``filters`` (body), ``maxResults``, ``nextToken``
+      - :meth:`ad_api.api.DspFrequencyInsights.list_frequency_savings_insights`
 
 .. autoclass:: ad_api.api.DspFrequencyInsights
+    :members:
     :noindex:
 
     ### Endpoint map

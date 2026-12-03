@@ -14,15 +14,29 @@ Guidance
 What Amazon recommends changing on an ad group, an advertiser or a campaign.
 
 
-.. toctree::
-    :maxdepth: 1
-    :titlesonly:
+.. list-table::
+    :header-rows: 1
+    :widths: 10 30 30 30
 
-    dsp_guidance/list_ad_group_guidance
-    dsp_guidance/list_advertiser_guidance
-    dsp_guidance/list_campaign_guidance
+    * - Method
+      - Endpoint
+      - Parameters
+      - Python
+    * - POST
+      - ``/dsp/v1/guidance/adGroups/list``
+      - body
+      - :meth:`ad_api.api.DspGuidance.list_ad_group_guidance`
+    * - POST
+      - ``/dsp/v1/guidance/advertisers/list``
+      - body
+      - :meth:`ad_api.api.DspGuidance.list_advertiser_guidance`
+    * - POST
+      - ``/dsp/v1/guidance/campaigns/list``
+      - body
+      - :meth:`ad_api.api.DspGuidance.list_campaign_guidance`
 
 .. autoclass:: ad_api.api.DspGuidance
+    :members:
     :noindex:
 
     ### Endpoint map

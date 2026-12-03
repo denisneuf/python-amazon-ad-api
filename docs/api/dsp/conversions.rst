@@ -1,5 +1,5 @@
 Conversions
-==========
+===========
 
 
 .. list-table::
@@ -15,29 +15,85 @@ Ad tags, conversion definitions, event data and mobile measurement partner
 registrations, all under ``/accounts/{accountId}/dsp/``.
 
 
-.. toctree::
-    :maxdepth: 1
-    :titlesonly:
+.. list-table::
+    :header-rows: 1
+    :widths: 10 30 30 30
 
-    dsp_conversions/get_amazon_ad_tag
-    dsp_conversions/list_ad_tag_events
-    dsp_conversions/create_conversion_definitions
-    dsp_conversions/update_conversion_definitions
-    dsp_conversions/delete_conversion_definitions
-    dsp_conversions/import_conversion_event_data
-    dsp_conversions/list_conversion_definitions
-    dsp_conversions/get_ad_tag_event_associations
-    dsp_conversions/create_ad_tag_event_associations
-    dsp_conversions/get_mmp_app_registration
-    dsp_conversions/create_mmp_registrations
-    dsp_conversions/update_mmp_registrations
-    dsp_conversions/delete_mmp_registrations
-    dsp_conversions/list_mmp_registrations
-    dsp_conversions/get_order_conversion_associations
-    dsp_conversions/create_order_conversion_associations
-    dsp_conversions/batch_get_conversion_associations
+    * - Method
+      - Endpoint
+      - Parameters
+      - Python
+    * - GET
+      - ``.../dsp/amazonAdTag``
+      - ``accountId`` (path)
+      - :meth:`ad_api.api.DspConversions.get_amazon_ad_tag`
+    * - GET
+      - ``.../dsp/adTagEvents/{adTagId}/list``
+      - ``accountId``, ``adTagId`` (path), ``maxResults``, ``nextToken``
+      - :meth:`ad_api.api.DspConversions.list_ad_tag_events`
+    * - POST
+      - ``.../dsp/conversionDefinitions``
+      - ``accountId`` (path), body
+      - :meth:`ad_api.api.DspConversions.create_conversion_definitions`
+    * - PUT
+      - ``.../dsp/conversionDefinitions``
+      - ``accountId`` (path), body
+      - :meth:`ad_api.api.DspConversions.update_conversion_definitions`
+    * - POST
+      - ``.../dsp/conversionDefinitions/delete``
+      - ``accountId`` (path), body
+      - :meth:`ad_api.api.DspConversions.delete_conversion_definitions`
+    * - POST
+      - ``.../dsp/conversionDefinitions/eventData``
+      - ``accountId`` (path), body
+      - :meth:`ad_api.api.DspConversions.import_conversion_event_data`
+    * - POST
+      - ``.../dsp/conversionDefinitions/list``
+      - ``accountId`` (path), body
+      - :meth:`ad_api.api.DspConversions.list_conversion_definitions`
+    * - GET
+      - ``.../{id}/adTagEventAssociations``
+      - ``accountId``, ``id`` (path)
+      - :meth:`ad_api.api.DspConversions.get_ad_tag_event_associations`
+    * - POST
+      - ``.../{id}/adTagEventAssociations``
+      - ``accountId``, ``id`` (path), body
+      - :meth:`ad_api.api.DspConversions.create_ad_tag_event_associations`
+    * - GET
+      - ``.../{id}/mobileMeasurementPartnerAppRegistration``
+      - ``accountId``, ``id`` (path)
+      - :meth:`ad_api.api.DspConversions.get_mmp_app_registration`
+    * - POST
+      - ``.../dsp/mobileMeasurementPartners``
+      - ``accountId`` (path), body
+      - :meth:`ad_api.api.DspConversions.create_mmp_registrations`
+    * - PUT
+      - ``.../dsp/mobileMeasurementPartners``
+      - ``accountId`` (path), body
+      - :meth:`ad_api.api.DspConversions.update_mmp_registrations`
+    * - POST
+      - ``.../dsp/mobileMeasurementPartners/delete``
+      - ``accountId`` (path), body
+      - :meth:`ad_api.api.DspConversions.delete_mmp_registrations`
+    * - POST
+      - ``.../dsp/mobileMeasurementPartners/list``
+      - ``accountId`` (path), body
+      - :meth:`ad_api.api.DspConversions.list_mmp_registrations`
+    * - GET
+      - ``.../orders/{orderId}/conversionDefinitionAssociations``
+      - ``accountId``, ``orderId`` (path)
+      - :meth:`ad_api.api.DspConversions.get_order_conversion_associations`
+    * - POST
+      - ``.../orders/{orderId}/conversionDefinitionAssociations``
+      - ``accountId``, ``orderId`` (path), body
+      - :meth:`ad_api.api.DspConversions.create_order_conversion_associations`
+    * - POST
+      - ``.../batchOrders/conversionDefinitionAssociations``
+      - ``accountId`` (path), body
+      - :meth:`ad_api.api.DspConversions.batch_get_conversion_associations`
 
 .. autoclass:: ad_api.api.DspConversions
+    :members:
     :noindex:
 
     ### Endpoint map

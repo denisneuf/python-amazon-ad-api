@@ -15,14 +15,25 @@ Audiences built from other audiences, so one line item can target the
 intersection or the union of several.
 
 
-.. toctree::
-    :maxdepth: 1
-    :titlesonly:
+.. list-table::
+    :header-rows: 1
+    :widths: 10 30 30 30
 
-    dsp_combined_audiences/create_combined_audience
-    dsp_combined_audiences/get_combined_audience
+    * - Method
+      - Endpoint
+      - Parameters
+      - Python
+    * - POST
+      - ``/dsp/audiences/combinedAudiences``
+      - ``advertiserId`` (query), body
+      - :meth:`ad_api.api.DspCombinedAudiences.create_combined_audience`
+    * - GET
+      - ``/dsp/audiences/combinedAudiences/{audienceId}``
+      - ``audienceId`` (path), ``advertiserId`` (query)
+      - :meth:`ad_api.api.DspCombinedAudiences.get_combined_audience`
 
 .. autoclass:: ad_api.api.DspCombinedAudiences
+    :members:
     :noindex:
 
     ### Endpoint map
