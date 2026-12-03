@@ -22,6 +22,7 @@ setup(
         'ad_api.api.sd',
         'ad_api.api.st',
         'ad_api.api.v1',
+        'ad_api.api.amc',
     ],
     url='https://github.com/denisneuf/python-amazon-ad-api',
     license='MIT',

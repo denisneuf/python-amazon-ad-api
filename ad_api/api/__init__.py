@@ -17,6 +17,8 @@ from . import sp as sponsored_products
 from . import sb as sponsored_brands
 from . import sd as sponsored_display
 from . import st as sponsored_tv
+from . import amc as amazon_marketing_cloud
+from .amc.custom_models import CustomModels
 from .attribution import Attribution
 from .brand_metrics import BrandMetrics
 from .brand_benchmarks import BrandBenchmarks
@@ -92,6 +94,8 @@ __all__ = [
     "sponsored_products",
     "sponsored_brands",
     "sponsored_display",
+    "amc",
+    "amazon_marketing_cloud",
     "Profiles",
     "ManagerAccounts",
     "Billing",
@@ -126,6 +130,8 @@ __all__ = [
     "PartnerOpportunities",
     "PersonaBuilder",
     "CampaignDiagnostics",
+    "CustomModels",
+    "Administration",
     "PreModeration",
     "Moderation",
     "AdLibrary",
