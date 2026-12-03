@@ -26,7 +26,6 @@ from .marketing_mix_modeling import MarketingMixModeling
 from .advertising_test_account import AdvertisingTestAccount
 from .advertising_invitations import AdvertisingInvitations
 from .advertising_user_permissions import AdvertisingUserPermissions
-from .dsp_advertiser import DspAdvertiser
 from .reports import Reports
 from .validation_configurations import ValidationConfigurations
 from .recommendations import Recommendations
@@ -50,40 +49,44 @@ from .plan_management import MediaPlan
 from .historic_reach import HistoricReach
 from .record_management import RecordManagement
 from .hashed_records import HashedRecords
-from .dsp_campaign_insights import DspCampaignInsights
-from .dsp_combined_audiences import DspCombinedAudiences
-from .dsp_frequency_insights import DspFrequencyInsights
-from .dsp_frequency_groups import DspFrequencyGroups
-from .dsp_guidance import DspGuidance
-from .dsp_frequency_associations import DspFrequencyAssociations
-from .dsp_conversions import DspConversions
-from .dsp_measurement import DspMeasurement
-from .dsp_ad_group_and_campaign import DspAdGroupAndCampaign
-from .dsp_inherited_settings import DspInheritedSettings
-from .dsp_discovery_third_party_target_segments import DspDiscoveryThirdPartyTargetSegments
-from .dsp_seats import DspSeats
-from .dsp_seats_management import DspSeatsManagement
-from .dsp_quick_actions import DspQuickActions
-from .dsp_ad_creative_association import DspAdCreativeAssociation
-from .dsp_audience_create import DspAudienceCreate
-from .dsp_deals_management import DspDealsManagement
-from .dsp_inventory_groups import DspInventoryGroups
-from .dsp_deal_permissions import DspDealAdvertiserPermissions
-from .dsp_deal_proposals import DspDealProposals
-from .dsp_deals import DspDeals
-from .dsp_creatives import DspCreatives
-from .dsp_discovery_geo_locations import DspDiscoveryGeoLocations
-from .dsp_discovery_inventory_source_exchanges import DspDiscoveryInventorySourceExchanges
-from .dsp_discovery_iab_content import DspDiscoveryIabContentCategories
-from .dsp_discovery_advertised_product_categories import DspDiscoveryAdvertisedProductCategories
-from .dsp_discovery_domain_lists import DspDiscoveryDomainLists
-from .dsp_discovery_apps import DspDiscoveryApps
-from .dsp_discovery_products import DspDiscoveryProducts
-from .dsp_bid_adjustments import DspBidAdjustments
-from .dsp_target_kpi_recommendations import DspTargetKpiRecommendations
-from .dsp_campaign_flights import DspCampaignFlights
-from .dsp_targeting import DspTargeting
-from .dsp_conversion_tracking_products import DspConversionTrackingProducts
+from .dsp import (
+    DspAdvertiser,
+    DspCampaignInsights,
+    DspCombinedAudiences,
+    DspFrequencyInsights,
+    DspFrequencyGroups,
+    DspGuidance,
+    DspFrequencyAssociations,
+    DspConversions,
+    DspMeasurement,
+    DspAdGroupAndCampaign,
+    DspInheritedSettings,
+    DspDiscoveryThirdPartyTargetSegments,
+    DspSeats,
+    DspSeatsManagement,
+    DspQuickActions,
+    DspAdCreativeAssociation,
+    DspAudienceCreate,
+    DspDealsManagement,
+    DspInventoryGroups,
+    DspDealAdvertiserPermissions,
+    DspDealProposals,
+    DspDeals,
+    DspCreatives,
+    DspDiscoveryGeoLocations,
+    DspDiscoveryInventorySourceExchanges,
+    DspDiscoveryIabContentCategories,
+    DspDiscoveryAdvertisedProductCategories,
+    DspDiscoveryDomainLists,
+    DspDiscoveryApps,
+    DspDiscoveryProducts,
+    DspBidAdjustments,
+    DspTargetKpiRecommendations,
+    DspCampaignFlights,
+    DspTargeting,
+    DspConversionTrackingProducts,
+    amazon_dsp,
+)
 
 __all__ = [
     "v1",
@@ -176,5 +179,6 @@ __all__ = [
     "DspCampaignFlights",
     "DspTargeting",
     "DspConversionTrackingProducts",
+    "amazon_dsp",
     "Account"
 ]
