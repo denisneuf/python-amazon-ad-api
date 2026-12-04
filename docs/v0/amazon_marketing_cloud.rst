@@ -5,7 +5,7 @@ Amazon Marketing Cloud (AMC) is a secure, privacy-safe, and dedicated cloud-base
 in which advertisers can perform analytics across multiple pseudonymized data sets to generate
 aggregated reports.
 
-This library covers two AMC areas:
+This library covers three AMC areas:
 
 .. list-table::
     :header-rows: 1
@@ -17,8 +17,8 @@ This library covers two AMC areas:
       - yes
     * - :doc:`Custom Models <../api/amc/custom_models>`
       - yes
-    * - AMC Reporting
-      - no
+    * - :doc:`AMC Reporting <../api/amc/reporting>`
+      - yes
     * - Rule-based Audiences
       - no
     * - Advertiser Data Upload
@@ -30,3 +30,4 @@ This library covers two AMC areas:
 
     AMC Administration <../api/amc/administration>
     Custom Models <../api/amc/custom_models>
+    AMC Reporting <../api/amc/reporting>

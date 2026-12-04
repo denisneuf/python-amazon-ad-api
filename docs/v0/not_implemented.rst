@@ -105,7 +105,7 @@ the vendor's own order.
 
          <span class="cov cov-complete">complete</span>
     * - Amazon Marketing Cloud
-      - 2
+      - 3
       - 5
       - .. raw:: html
 

@@ -94,6 +94,10 @@ Routes completed
       - ``amc``
       - ``23/23``
       - ``completed``
+    * - ``amc/reporting.py``
+      - ``amc``
+      - ``15/15``
+      - ``completed*``
     * - ``advertising_test_account.py``
       - ``v0``
       - ``2/2``
@@ -230,6 +234,22 @@ and ``Amazon-Advertising-API-MarketplaceId``; ``ClientId`` is added automaticall
 
 The ``completed*`` mark reflects this ambiguity: the contract marks Scope as
 deprecated but still declares the two account headers on every route.
+
+AMC Reporting
+-------------
+
+The contract for AMC Reporting (Workflow Management Service) declares four
+headers on every route: ``Amazon-Advertising-API-ClientId`` (required),
+``Amazon-Advertising-API-AdvertiserId`` (required),
+``Amazon-Advertising-API-MarketplaceId`` (required), and the deprecated
+``Amazon-Advertising-API-Scope``. The module declares
+``headers=['Amazon-Advertising-API-AdvertiserId',
+'Amazon-Advertising-API-MarketplaceId']`` on all 15 routes and passes them
+via the optional parameters ``amazon_advertising_api_advertiser_id`` and
+``amazon_advertising_api_marketplace_id``. ``ClientId`` is added automatically
+by the client. ``Scope`` is declared but deprecated, same as AMC Administration.
+
+All 15 routes are marked completed* (probe con credenciales falsas).
 
 Ads Data Manager and the manager header
 ---------------------------------------
