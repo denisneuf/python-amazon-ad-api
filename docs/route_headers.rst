@@ -42,7 +42,7 @@ Routes that need no identifier
 
 ``refresh_token``, ``client_id`` and ``client_secret`` are enough. These routes
 list the identifiers themselves, so they cannot require one, and they declare
-``headers=[]``: the client sends none of the three. All four are done.
+``headers=[]``: the client sends none of the three. All five are done.
 
 ..  list-table::
     :header-rows: 1
@@ -70,6 +70,10 @@ list the identifiers themselves, so they cannot require one, and they declare
     * - ``amc/administration.py``
       - ``amc``
       - ``1/25``
+      - ``done``
+    * - ``amc/advertiser_data_upload.py``
+      - ``amc``
+      - ``1/13``
       - ``done``
 
 Routes completed
@@ -267,6 +271,38 @@ the optional parameters ``amazon_marketing_cloud_audience_instance_id`` and
 by the client. ``Scope`` is declared but deprecated and not sent.
 
 All 6 routes are marked completed* (probe con credenciales falsas).
+
+AMC Advertiser Data Upload
+--------------------------
+
+The contract for AMC Advertiser Data Upload declares seven headers on every
+route: ``Amazon-Advertising-API-ClientId`` (required),
+``Amazon-Advertising-API-AdvertiserId`` (required),
+``Amazon-Advertising-API-MarketplaceId`` (required),
+``Amazon-Advertising-API-EntityId`` (optional),
+``Amazon-Advertising-API-Scope`` (deprecated, optional),
+``Amazon-Ads-AccountId`` (reserved),
+``Amazon-Ads-PartnerId`` (reserved).
+
+The module declares
+``headers=['Amazon-Advertising-API-AdvertiserId',
+'Amazon-Advertising-API-MarketplaceId',
+'Amazon-Advertising-API-EntityId',
+'Amazon-Advertising-API-Scope',
+'Amazon-Ads-AccountId',
+'Amazon-Ads-PartnerId']``
+on all 13 routes and passes them via the optional parameters
+``amazon_advertising_api_advertiser_id``,
+``amazon_advertising_api_marketplace_id``,
+``amazon_advertising_api_entity_id``,
+``amazon_advertising_api_scope``,
+``amazon_ads_account_id``,
+``amazon_ads_partner_id``.
+``ClientId`` is added automatically by the client.
+``Scope`` is declared but deprecated and sent as optional.
+The two reserved headers are included for contract completeness.
+
+All 13 routes are marked completed* (probe con credenciales falsas).
 
 Ads Data Manager and the manager header
 ---------------------------------------

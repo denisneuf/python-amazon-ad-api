@@ -390,7 +390,7 @@ and at least one route behind it; *no* means nothing is implemented.
     * - Rule-based audiences
       - yes
     * - Advertiser data upload
-      - no
+      - yes
     * - Custom models
       - yes
     * - **Amazon Marketing Stream**
