@@ -18,7 +18,6 @@ from . import sb as sponsored_brands
 from . import sd as sponsored_display
 from . import st as sponsored_tv
 from . import amc as amazon_marketing_cloud
-from .amc.custom_models import CustomModels
 from .attribution import Attribution
 from .brand_metrics import BrandMetrics
 from .brand_benchmarks import BrandBenchmarks
@@ -49,44 +48,8 @@ from .plan_management import MediaPlan
 from .historic_reach import HistoricReach
 from .record_management import RecordManagement
 from .hashed_records import HashedRecords
-from .dsp import (
-    DspAdvertiser,
-    DspCampaignInsights,
-    DspCombinedAudiences,
-    DspFrequencyInsights,
-    DspFrequencyGroups,
-    DspGuidance,
-    DspFrequencyAssociations,
-    DspConversions,
-    DspMeasurement,
-    DspAdGroupAndCampaign,
-    DspInheritedSettings,
-    DspDiscoveryThirdPartyTargetSegments,
-    DspSeats,
-    DspSeatsManagement,
-    DspQuickActions,
-    DspAdCreativeAssociation,
-    DspAudienceCreate,
-    DspDealsManagement,
-    DspInventoryGroups,
-    DspDealAdvertiserPermissions,
-    DspDealProposals,
-    DspDeals,
-    DspCreatives,
-    DspDiscoveryGeoLocations,
-    DspDiscoveryInventorySourceExchanges,
-    DspDiscoveryIabContentCategories,
-    DspDiscoveryAdvertisedProductCategories,
-    DspDiscoveryDomainLists,
-    DspDiscoveryApps,
-    DspDiscoveryProducts,
-    DspBidAdjustments,
-    DspTargetKpiRecommendations,
-    DspCampaignFlights,
-    DspTargeting,
-    DspConversionTrackingProducts,
-    amazon_dsp,
-)
+from . import dsp
+from .dsp import amazon_dsp
 
 __all__ = [
     "v1",
@@ -119,7 +82,6 @@ __all__ = [
     "AdvertisingTestAccount",
     "AdvertisingInvitations",
     "AdvertisingUserPermissions",
-    "DspAdvertiser",
     "Reports",
     "ValidationConfigurations",
     "Recommendations",
@@ -133,8 +95,6 @@ __all__ = [
     "PartnerOpportunities",
     "PersonaBuilder",
     "CampaignDiagnostics",
-    "CustomModels",
-    "Administration",
     "PreModeration",
     "Moderation",
     "AdLibrary",
@@ -145,40 +105,7 @@ __all__ = [
     "HistoricReach",
     "RecordManagement",
     "HashedRecords",
-    "DspCampaignInsights",
-    "DspCombinedAudiences",
-    "DspFrequencyInsights",
-    "DspFrequencyGroups",
-    "DspGuidance",
-    "DspFrequencyAssociations",
-    "DspConversions",
-    "DspMeasurement",
-    "DspAdGroupAndCampaign",
-    "DspInheritedSettings",
-    "DspDiscoveryThirdPartyTargetSegments",
-    "DspSeats",
-    "DspSeatsManagement",
-    "DspQuickActions",
-    "DspAdCreativeAssociation",
-    "DspAudienceCreate",
-    "DspDealsManagement",
-    "DspInventoryGroups",
-    "DspDealAdvertiserPermissions",
-    "DspDealProposals",
-    "DspDeals",
-    "DspCreatives",
-    "DspDiscoveryGeoLocations",
-    "DspDiscoveryInventorySourceExchanges",
-    "DspDiscoveryIabContentCategories",
-    "DspDiscoveryAdvertisedProductCategories",
-    "DspDiscoveryDomainLists",
-    "DspDiscoveryApps",
-    "DspDiscoveryProducts",
-    "DspBidAdjustments",
-    "DspTargetKpiRecommendations",
-    "DspCampaignFlights",
-    "DspTargeting",
-    "DspConversionTrackingProducts",
+    "dsp",
     "amazon_dsp",
     "Account"
 ]
