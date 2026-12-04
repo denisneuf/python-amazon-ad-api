@@ -14,7 +14,7 @@ This library covers two AMC areas:
     * - Page
       - In this library
     * - :doc:`AMC Administration <../api/amc/administration>`
-      - partial
+      - yes
     * - :doc:`Custom Models <../api/amc/custom_models>`
       - yes
     * - AMC Reporting

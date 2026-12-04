@@ -67,6 +67,10 @@ list the identifiers themselves, so they cannot require one, and they declare
       - ``v0``
       - ``4/4``
       - ``done``
+    * - ``amc/administration.py``
+      - ``amc``
+      - ``1/25``
+      - ``done``
 
 Routes completed
 ----------------
@@ -81,6 +85,14 @@ Routes completed
     * - ``account.py``
       - ``v0``
       - ``5/5``
+      - ``completed``
+    * - ``amc/administration.py``
+      - ``amc``
+      - ``25/25``
+      - ``completed*``
+    * - ``amc/custom_models.py``
+      - ``amc``
+      - ``23/23``
       - ``completed``
     * - ``advertising_test_account.py``
       - ``v0``
@@ -203,6 +215,21 @@ With ``Amazon-Ads-AccountId`` the v1 campaign routes answer only when the body
 carries ``campaignIdFilter``; without it the service replies 400 "Multi marketplace
 query requests only support query by primary resource id". ``Amazon-Advertising-API-Scope``
 has no such restriction.
+
+AMC Administration
+------------------
+
+The contract for AMC Administration declares four headers on every route:
+``Amazon-Advertising-API-ClientId`` (required), ``Amazon-Advertising-API-AdvertiserId``
+(required), ``Amazon-Advertising-API-MarketplaceId`` (required), and the deprecated
+``Amazon-Advertising-API-Scope``.
+
+Only ``list_accounts`` (``GET /amc/accounts``) truly needs no identifier and declares
+``headers=[]``. The other 24 routes require ``Amazon-Advertising-API-AdvertiserId``
+and ``Amazon-Advertising-API-MarketplaceId``; ``ClientId`` is added automatically.
+
+The ``completed*`` mark reflects this ambiguity: the contract marks Scope as
+deprecated but still declares the two account headers on every route.
 
 Ads Data Manager and the manager header
 ---------------------------------------

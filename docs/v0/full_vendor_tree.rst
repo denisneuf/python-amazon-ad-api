@@ -384,7 +384,7 @@ and at least one route behind it; *no* means nothing is implemented.
     * - **Amazon Marketing Cloud**
       - 
     * - AMC administration
-      - partial
+      - yes
     * - AMC reporting
       - no
     * - Rule-based audiences

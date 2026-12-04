@@ -13,12 +13,29 @@ AMC Administration
 
 The AMC Administration API allows managing AMC accounts and instances.
 
+The vendor organizes this family into three sections:
+
+.. list-table::
+    :header-rows: 1
+    :widths: 30 70
+
+    * - Section
+      - Description
+    * - `AMC Accounts <amc_accounts.html>`_
+      - List AMC accounts linked to your developer account
+    * - `Collaboration Instance Management <collaboration_instance_management.html>`_
+      - Manage AWS Clean Rooms collaborations, ID mapping tables, jobs, and namespaces
+    * - `Instance Management <instance_management.html>`_
+      - Create, update, delete instances; manage advertisers and AWS account metadata
+
 .. toctree::
     :maxdepth: 1
     :titlesonly:
     :hidden:
 
-    administration/list_accounts
+    administration/amc_accounts
+    administration/collaboration_instance_management
+    administration/instance_management
 
 .. autoclass:: ad_api.api.amc.Administration
     :noindex:
