@@ -1,4 +1,13 @@
 {
+  "AMC Administration": {
+    "file": "AMCAdministration_prod_3p.json",
+    "modules": [
+      "amc/administration.py"
+    ],
+    "sha256": "c6e202f175dbfb953029b95f868d22e59430296e53500f10042630db6750ef0a",
+    "size": 99176,
+    "url": "https://d1y2lf8k3vrkfu.cloudfront.net/openapi/en-us/dest/AMCAdministration_prod_3p.json"
+  },
   "Account budget settings": {
     "file": "Advertisers_prod_3p.json",
     "modules": [
@@ -43,15 +52,6 @@
     "sha256": "26dc56839e62e45c2ed0c9bd41f728f8c80f638fde95ab5688a40b2b26cc9470",
     "size": 115490,
     "url": "https://d1y2lf8k3vrkfu.cloudfront.net/openapi/en-us/dest/AdsDataManager_prod_3p.json"
-  },
-  "AMC Administration": {
-    "file": "AMCAdministration_prod_3p.json",
-    "modules": [
-      "amc/administration.py"
-    ],
-    "sha256": "c6e202f175dbfb953029b95f868d22e59430296e53500f10042630db6750ef0a",
-    "size": 99176,
-    "url": "https://d1y2lf8k3vrkfu.cloudfront.net/openapi/en-us/dest/AMCAdministration_prod_3p.json"
   },
   "Advertising accounts": {
     "file": "AdvertisingAccounts_prod_3p.json",
@@ -836,15 +836,6 @@
     "size": 37321,
     "url": "https://d3a0d0y2hgofx6.cloudfront.net/openapi/en-us/data-provider/openapi.yaml"
   },
-  "Workflow Management Service": {
-    "file": "WorkflowManagementService_prod_3p.json",
-    "modules": [
-      "amc/reporting.py"
-    ],
-    "sha256": "4bec39a030ab1446ae7c960f427aff2cf5c8aa4e1521c8ed7008b27e576b7942",
-    "size": 96570,
-    "url": "https://d1y2lf8k3vrkfu.cloudfront.net/openapi/en-us/dest/WorkflowManagementService_prod_3p.json"
-  },
   "Reporting  (version 3)": {
     "file": "OfflineReport_prod_3p.json",
     "modules": [
@@ -871,6 +862,15 @@
     "sha256": "76d71bd672e0a329d913ca3b9aacbb451a21e891e5f263d138a39c85211e4fa5",
     "size": 131320,
     "url": "https://d1y2lf8k3vrkfu.cloudfront.net/openapi/en-us/dest/AmazonAdvertiserAPIforRetailAdService_prod_3p.json"
+  },
+  "Rule-Based Audiences": {
+    "file": "Rule-BasedAudiences_prod_3p.json",
+    "modules": [
+      "amc/rule_based_audiences.py"
+    ],
+    "sha256": "1d6581442a0405f46db44044bc73e8a3cabe904fc3042709c24a5035d4415267",
+    "size": 30777,
+    "url": "https://d1y2lf8k3vrkfu.cloudfront.net/openapi/en-us/dest/Rule-BasedAudiences_prod_3p.json"
   },
   "Seat IDs": {
     "file": "SeatIDs_prod_3p.json",
@@ -1065,5 +1065,14 @@
     "sha256": "fec38640f4a6e8ff2558f4dc2da703b51679bec8d3c9afa083b4fd1e1870902a",
     "size": 19611,
     "url": "https://d1y2lf8k3vrkfu.cloudfront.net/openapi/en-us/dest/ValidationConfigurationsAPI_prod_3p.json"
+  },
+  "Workflow Management Service": {
+    "file": "WorkflowManagementService_prod_3p.json",
+    "modules": [
+      "amc/reporting.py"
+    ],
+    "sha256": "4bec39a030ab1446ae7c960f427aff2cf5c8aa4e1521c8ed7008b27e576b7942",
+    "size": 96570,
+    "url": "https://d1y2lf8k3vrkfu.cloudfront.net/openapi/en-us/dest/WorkflowManagementService_prod_3p.json"
   }
 }
