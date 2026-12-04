@@ -44,6 +44,15 @@
     "size": 115490,
     "url": "https://d1y2lf8k3vrkfu.cloudfront.net/openapi/en-us/dest/AdsDataManager_prod_3p.json"
   },
+  "AMC Administration": {
+    "file": "AMCAdministration_prod_3p.json",
+    "modules": [
+      "amc/administration.py"
+    ],
+    "sha256": "c6e202f175dbfb953029b95f868d22e59430296e53500f10042630db6750ef0a",
+    "size": 99176,
+    "url": "https://d1y2lf8k3vrkfu.cloudfront.net/openapi/en-us/dest/AMCAdministration_prod_3p.json"
+  },
   "Advertising accounts": {
     "file": "AdvertisingAccounts_prod_3p.json",
     "modules": [
