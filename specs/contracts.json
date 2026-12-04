@@ -836,6 +836,15 @@
     "size": 37321,
     "url": "https://d3a0d0y2hgofx6.cloudfront.net/openapi/en-us/data-provider/openapi.yaml"
   },
+  "Workflow Management Service": {
+    "file": "WorkflowManagementService_prod_3p.json",
+    "modules": [
+      "amc/reporting.py"
+    ],
+    "sha256": "4bec39a030ab1446ae7c960f427aff2cf5c8aa4e1521c8ed7008b27e576b7942",
+    "size": 96570,
+    "url": "https://d1y2lf8k3vrkfu.cloudfront.net/openapi/en-us/dest/WorkflowManagementService_prod_3p.json"
+  },
   "Reporting  (version 3)": {
     "file": "OfflineReport_prod_3p.json",
     "modules": [
