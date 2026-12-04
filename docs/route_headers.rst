@@ -251,6 +251,23 @@ by the client. ``Scope`` is declared but deprecated, same as AMC Administration.
 
 All 15 routes are marked completed* (probe con credenciales falsas).
 
+AMC Rule-Based Audiences
+------------------------
+
+The contract for AMC Rule-Based Audiences declares four headers on every
+route: ``Amazon-Advertising-API-ClientId`` (required),
+``Amazon-Marketing-Cloud-Audience-InstanceId`` (required),
+``Amazon-Advertising-API-EntityId`` (optional), and the deprecated
+``Amazon-Advertising-API-Scope``.
+
+The module declares ``headers=['Amazon-Marketing-Cloud-Audience-InstanceId',
+'Amazon-Advertising-API-EntityId']`` on all 6 routes and passes them via
+the optional parameters ``amazon_marketing_cloud_audience_instance_id`` and
+``amazon_advertising_api_entity_id``. ``ClientId`` is added automatically
+by the client. ``Scope`` is declared but deprecated and not sent.
+
+All 6 routes are marked completed* (probe con credenciales falsas).
+
 Ads Data Manager and the manager header
 ---------------------------------------
 

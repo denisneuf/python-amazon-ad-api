@@ -388,7 +388,7 @@ and at least one route behind it; *no* means nothing is implemented.
     * - AMC reporting
       - yes
     * - Rule-based audiences
-      - no
+      - yes
     * - Advertiser data upload
       - no
     * - Custom models
