@@ -26,6 +26,10 @@ here only as reference: they are closed and point to 4.0.
 
     * - Page
       - Module
+    * - :doc:`Campaigns (deprecated) <sb/campaigns>`
+      - ``ad_api.api.sb.Campaigns``
+    * - :doc:`Ad Groups (deprecated) <sb/ad_groups>`
+      - ``ad_api.api.sb.AdGroups``
     * - :doc:`Keywords <sb/keywords>`
       - ``ad_api.api.sb.Keywords``
     * - :doc:`Negative Keywords <sb/negative_keywords>`
@@ -59,6 +63,8 @@ here only as reference: they are closed and point to 4.0.
     :maxdepth: 1
     :hidden:
 
+    sb/campaigns
+    sb/ad_groups
     sb/keywords
     sb/negative_keywords
     sb/product_targeting

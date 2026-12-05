@@ -31,6 +31,7 @@ Amazon Marketing Stream
 
     DSP Stream Subscription <../api/dsp/stream_subscription>
     Stream Subscription <../api/stream_subscription>
+    Amazon Marketing Stream <../api/stream>
 
 **Stream Subscription**, ``/streams/subscriptions``
     The tag names one identity header: ``Amazon-Ads-AccountId``. Measured

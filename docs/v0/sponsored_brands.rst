@@ -21,5 +21,6 @@ generations are published under this entry.
     :maxdepth: 1
     :hidden:
 
+    Sponsored Brands <../sb>
     Version 4 <../sb_v4>
     Version 3 <../sb_v3>

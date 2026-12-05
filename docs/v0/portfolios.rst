@@ -23,12 +23,15 @@ contract.
       - In this library
     * - :doc:`Budget Usage <../api/portfolios_budget_usage>`
       - yes
-    * - :doc:`Portfolios <../api/portfoliosV3>`
+    * - :doc:`Portfolios (v3) <../api/portfoliosV3>`
       - yes
+    * - :doc:`Portfolios (v2, retired) <../api/portfolios>`
+      - retired
 
 .. toctree::
     :maxdepth: 1
     :hidden:
 
     Budget Usage <../api/portfolios_budget_usage>
-    Portfolios <../api/portfoliosV3>
+    Portfolios (v3) <../api/portfoliosV3>
+    Portfolios (v2, retired) <../api/portfolios>
