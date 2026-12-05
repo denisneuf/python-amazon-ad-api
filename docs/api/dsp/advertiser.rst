@@ -46,8 +46,7 @@ versioned media type: both answer ``application/json``.
     :maxdepth: 1
     :titlesonly:
 
-    dsp_advertiser/list_advertisers
-    dsp_advertiser/get_advertiser
+    advertiser/advertiser
 
 .. automethod:: ad_api.api.dsp.DspAdvertiser.list_advertisers
     :no-index:
