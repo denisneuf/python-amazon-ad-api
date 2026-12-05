@@ -48,27 +48,48 @@ and ``Content-Type``: ``application/vnd.<Operation>.v1+json``.
       - GetUserInvitation
       - :meth:`ad_api.api.AdvertisingInvitations.get_user_invitation`
 
-Bodies
-------
+.. toctree::
+    :maxdepth: 1
+    :titlesonly:
+    :hidden:
 
-``CreateUserInvitations`` takes ``userInvitationRequests``, the only required
-member, and an optional ``notifyInvitedUsers``. Each request carries a ``user``
-with ``emailAddress`` and ``userName``, a ``permissionSet``, and ``countries`` as
-two-letter ISO codes.
+    advertising_invitations/create_user_invitations
+    advertising_invitations/get_user_invitation
+    advertising_invitations/list_user_invitations
+    advertising_invitations/redeem_user_invitation
+    advertising_invitations/update_user_invitations
 
-``UpdateUserInvitations`` takes ``updates``, each with ``invitationId`` and the
-``state`` to move it to. ``REVOKE`` is the state the contract names.
+.. automethod:: ad_api.api.AdvertisingInvitations.create_user_invitations
+    :no-index:
 
-``ListUserInvitations`` takes ``maxResults`` and ``nextToken``, neither required.
+.. automethod:: ad_api.api.AdvertisingInvitations.get_user_invitation
+    :no-index:
 
-``RedeemUserInvitation`` takes ``invitationId``, the only required member.
+.. automethod:: ad_api.api.AdvertisingInvitations.list_user_invitations
+    :no-index:
+
+.. automethod:: ad_api.api.AdvertisingInvitations.redeem_user_invitation
+    :no-index:
+
+.. automethod:: ad_api.api.AdvertisingInvitations.update_user_invitations
+    :no-index:
+
+**Request bodies**
+
+- **CreateUserInvitations** takes ``userInvitationRequests``, the only required
+  member, and an optional ``notifyInvitedUsers``. Each request carries a ``user``
+  with ``emailAddress`` and ``userName``, a ``permissionSet``, and ``countries`` as
+  two-letter ISO codes.
+
+- **UpdateUserInvitations** takes ``updates``, each with ``invitationId`` and the
+  ``state`` to move it to. ``REVOKE`` is the state the contract names.
+
+- **ListUserInvitations** takes ``maxResults`` and ``nextToken``, neither required.
+
+- **RedeemUserInvitation** takes ``invitationId``, the only required member.
 
 .. note::
 
    The contract declares no 2xx response for ``RedeemUserInvitation``: only 400,
    403, 404 and 500. The operation exists and is implemented; the success code
    is simply not written down in the specification.
-
-.. autoclass:: ad_api.api.AdvertisingInvitations
-    :members:
-    :noindex:

@@ -47,8 +47,33 @@ users of the account.
       - ListUsers
       - :meth:`ad_api.api.AdvertisingUserPermissions.list_users`
 
-Media types
------------
+.. toctree::
+    :maxdepth: 1
+    :titlesonly:
+    :hidden:
+
+    advertising_user_permissions/delete_user_permissions
+    advertising_user_permissions/list_users
+    advertising_user_permissions/query_user_permissions
+    advertising_user_permissions/query_user_roles
+    advertising_user_permissions/update_user_permissions
+
+.. automethod:: ad_api.api.AdvertisingUserPermissions.delete_user_permissions
+    :no-index:
+
+.. automethod:: ad_api.api.AdvertisingUserPermissions.list_users
+    :no-index:
+
+.. automethod:: ad_api.api.AdvertisingUserPermissions.query_user_permissions
+    :no-index:
+
+.. automethod:: ad_api.api.AdvertisingUserPermissions.query_user_roles
+    :no-index:
+
+.. automethod:: ad_api.api.AdvertisingUserPermissions.update_user_permissions
+    :no-index:
+
+**Media types**
 
 The two operations that write permissions use the long resource media type:
 
@@ -67,20 +92,15 @@ The three that read use a short one:
 
 In all five the same media type goes on ``Accept`` and on ``Content-Type``.
 
-Bodies
-------
+**Request bodies**
 
-``UpdateUserPermissions`` takes ``userPermissions``, an array of entries with
-``userId``, ``permissionSet`` and ``countryCodes``.
+- **UpdateUserPermissions** takes ``userPermissions``, an array of entries with
+  ``userId``, ``permissionSet`` and ``countryCodes``.
 
-``DeleteUserPermissions`` takes ``users``, an array of ``{userId}``.
+- **DeleteUserPermissions** takes ``users``, an array of ``{userId}``.
 
-``QueryUserPermissions`` and ``QueryUserRoles`` both require ``userId`` and take
-``countryCodesFilter``, ``maxResults`` and ``nextToken``; the first one also
-takes ``accessScopeFilter``.
+- **QueryUserPermissions** and **QueryUserRoles** both require ``userId`` and take
+  ``countryCodesFilter``, ``maxResults`` and ``nextToken``; the first one also
+  takes ``accessScopeFilter``.
 
-``ListUsers`` takes the two filters and the pagination pair, nothing required.
-
-.. autoclass:: ad_api.api.AdvertisingUserPermissions
-    :members:
-    :noindex:
+- **ListUsers** takes the two filters and the pagination pair, nothing required.
