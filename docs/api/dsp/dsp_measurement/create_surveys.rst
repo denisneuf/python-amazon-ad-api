@@ -1,4 +1,4 @@
 create surveys
 ===================================
 
-.. automethod:: ad_api.api.DspMeasurement.create_surveys
+.. automethod:: ad_api.api.dsp.DspMeasurement.create_surveys

@@ -21,7 +21,7 @@ exchanges**, which is a separate family with eight read routes.
     deals_management/create_deal
     deals_management/update_deal
 
-.. autoclass:: ad_api.api.DspDealsManagement
+.. autoclass:: ad_api.api.dsp.DspDealsManagement
     :noindex:
 
     ### Endpoint map

@@ -1,4 +1,4 @@
 create_package
 ==============
 
-.. automethod:: ad_api.api.DspInventoryGroups.create_package
+.. automethod:: ad_api.api.dsp.DspInventoryGroups.create_package

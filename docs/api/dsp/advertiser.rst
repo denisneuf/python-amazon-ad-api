@@ -36,12 +36,21 @@ versioned media type: both answer ``application/json``.
     * - GET
       - ``/dsp/advertisers``
       - ``startIndex``, ``count``, ``advertiserIdFilter``
-      - :meth:`ad_api.api.DspAdvertiser.list_advertisers`
+      - :meth:`ad_api.api.dsp.DspAdvertiser.list_advertisers`
     * - GET
       - ``/dsp/advertisers/{advertiserId}``
       - ``advertiserId`` (path)
-      - :meth:`ad_api.api.DspAdvertiser.get_advertiser`
+      - :meth:`ad_api.api.dsp.DspAdvertiser.get_advertiser`
 
-.. autoclass:: ad_api.api.DspAdvertiser
-    :members:
-    :noindex:
+.. toctree::
+    :maxdepth: 1
+    :titlesonly:
+
+    dsp_advertiser/list_advertisers
+    dsp_advertiser/get_advertiser
+
+.. automethod:: ad_api.api.dsp.DspAdvertiser.list_advertisers
+    :no-index:
+
+.. automethod:: ad_api.api.dsp.DspAdvertiser.get_advertiser
+    :no-index:

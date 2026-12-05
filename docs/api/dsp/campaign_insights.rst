@@ -33,9 +33,9 @@ what a shopper trait, a persona or a targeting tactic did.
     * - POST
       - ``/dsp/v1/campaign/insights``
       - ``requests`` (body)
-      - :meth:`ad_api.api.DspCampaignInsights.get_campaign_insights`
+      - :meth:`ad_api.api.dsp.DspCampaignInsights.get_campaign_insights`
 
-.. autoclass:: ad_api.api.DspCampaignInsights
+.. autoclass:: ad_api.api.dsp.DspCampaignInsights
     :noindex:
 
     ### Endpoint map

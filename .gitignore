@@ -134,3 +134,7 @@ dmypy.json
 
 # Local sphinx preview
 __serve__/
+
+# Sublime Text
+*.sublime-project
+*.sublime-workspace

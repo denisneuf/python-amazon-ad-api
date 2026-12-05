@@ -21,7 +21,7 @@ The flights of a campaign: the windows in which it delivers.
     campaign_flights/delete_flights
     campaign_flights/list_flights
 
-.. autoclass:: ad_api.api.DspCampaignFlights
+.. autoclass:: ad_api.api.dsp.DspCampaignFlights
     :noindex:
 
     ### Endpoint map

@@ -16,21 +16,13 @@ the vendor's own order.
       - Count
       - Percentage
       - What it means
-    * - Entries of the vendor tree
+    * - Entries of the vendor tree (callable)
       - 183
       - 100 %
       - every entry Amazon publishes that is still callable; retired entries are listed but not counted
-    * - Entries with a page and a route
-      - 147
-      - 80.3 %
-      - *global coverage*: entries with a documentation page, and an Amazon DSP sub-entry weighs as much as all of Accounts
-    * - Families with something implemented
+    * - Families complete
       - 27 of 27
       - 100 %
-      - *reach*: the family has at least one page
-    * - Families complete
-      - 25 of 27
-      - 92.6 %
       - *completeness*: every entry of the family is implemented
 
 **Coverage by family**

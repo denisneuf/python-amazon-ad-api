@@ -26,7 +26,7 @@ list them.
     ad_group_and_campaign/update_ad_groups
     ad_group_and_campaign/list_ad_groups
 
-.. autoclass:: ad_api.api.DspAdGroupAndCampaign
+.. autoclass:: ad_api.api.dsp.DspAdGroupAndCampaign
     :noindex:
 
     ### Endpoint map

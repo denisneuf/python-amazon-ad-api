@@ -19,7 +19,7 @@ The seats the caller holds.
 
     seat_list/list_current_seats
 
-.. autoclass:: ad_api.api.DspSeats
+.. autoclass:: ad_api.api.dsp.DspSeats
     :noindex:
 
     ### Endpoint map

@@ -37,29 +37,29 @@ Which frequency groups apply to which advertisers and campaigns.
     * - PUT
       - ``/frequencyGroups/v1/advertiserAssociations``
       - body
-      - :meth:`ad_api.api.DspFrequencyAssociations.associate_advertisers`
+      - :meth:`ad_api.api.dsp.DspFrequencyAssociations.associate_advertisers`
     * - POST
       - ``/frequencyGroups/v1/advertiserAssociations/list``
       - body
-      - :meth:`ad_api.api.DspFrequencyAssociations.list_advertiser_associations`
+      - :meth:`ad_api.api.dsp.DspFrequencyAssociations.list_advertiser_associations`
     * - POST
       - ``/frequencyGroups/v1/advertisers/list``
       - body
-      - :meth:`ad_api.api.DspFrequencyAssociations.list_advertisers`
+      - :meth:`ad_api.api.dsp.DspFrequencyAssociations.list_advertisers`
     * - PUT
       - ``/frequencyGroups/v1/campaignAssociations``
       - body
-      - :meth:`ad_api.api.DspFrequencyAssociations.associate_campaigns`
+      - :meth:`ad_api.api.dsp.DspFrequencyAssociations.associate_campaigns`
     * - POST
       - ``/frequencyGroups/v1/campaignAssociations/list``
       - body
-      - :meth:`ad_api.api.DspFrequencyAssociations.list_campaign_associations`
+      - :meth:`ad_api.api.dsp.DspFrequencyAssociations.list_campaign_associations`
     * - POST
       - ``/frequencyGroups/v1/campaigns/list``
       - body
-      - :meth:`ad_api.api.DspFrequencyAssociations.list_campaigns`
+      - :meth:`ad_api.api.dsp.DspFrequencyAssociations.list_campaigns`
 
-.. autoclass:: ad_api.api.DspFrequencyAssociations
+.. autoclass:: ad_api.api.dsp.DspFrequencyAssociations
     :noindex:
 
     ### Endpoint map

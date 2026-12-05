@@ -1,4 +1,4 @@
 delete studies
 ===================================
 
-.. automethod:: ad_api.api.DspMeasurement.delete_studies
+.. automethod:: ad_api.api.dsp.DspMeasurement.delete_studies

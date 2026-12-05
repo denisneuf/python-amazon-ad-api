@@ -25,7 +25,7 @@ The bid multipliers applied on top of the base bid.
     bid_adjustments/disassociate_ad_group
     bid_adjustments/list_associations
 
-.. autoclass:: ad_api.api.DspBidAdjustments
+.. autoclass:: ad_api.api.dsp.DspBidAdjustments
     :noindex:
 
     ### Endpoint map

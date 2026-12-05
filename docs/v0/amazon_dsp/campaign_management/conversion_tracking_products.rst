@@ -20,7 +20,7 @@ Which products a campaign conversion tracks.
     conversion_tracking_products/create_conversion_tracking_products
     conversion_tracking_products/delete_conversion_tracking_products
 
-.. autoclass:: ad_api.api.DspConversionTrackingProducts
+.. autoclass:: ad_api.api.dsp.DspConversionTrackingProducts
     :noindex:
 
     ### Endpoint map

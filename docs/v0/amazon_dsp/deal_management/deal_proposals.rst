@@ -36,7 +36,7 @@ Proposals, proposed deals and their revisions, with the sources and publisher pr
     deal_proposals/update_deal_revisions
     deal_proposals/delete_deal_revisions
 
-.. autoclass:: ad_api.api.DspDealProposals
+.. autoclass:: ad_api.api.dsp.DspDealProposals
     :noindex:
 
     ### Endpoint map

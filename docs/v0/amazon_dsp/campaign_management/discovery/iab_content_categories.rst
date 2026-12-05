@@ -18,7 +18,7 @@ The IAB content categories a campaign can target.
 
     iab_content_categories/list_iab_content_categories
 
-.. autoclass:: ad_api.api.DspDiscoveryIabContentCategories
+.. autoclass:: ad_api.api.dsp.DspDiscoveryIabContentCategories
     :noindex:
 
     ### Endpoint map

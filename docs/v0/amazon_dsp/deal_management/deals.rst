@@ -25,7 +25,7 @@ The deals of the account, their performance, their exchanges and their attribute
     deals/list_deal_line_items
     deals/list_inventory_source_deals
 
-.. autoclass:: ad_api.api.DspDeals
+.. autoclass:: ad_api.api.dsp.DspDeals
     :noindex:
 
     ### Endpoint map

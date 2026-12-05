@@ -24,7 +24,7 @@ Which creatives run on which ad group, and their moderation status.
     dsp_ad_creative_association/list_eligible_creatives
     dsp_ad_creative_association/list_moderations
 
-.. autoclass:: ad_api.api.DspAdCreativeAssociation
+.. autoclass:: ad_api.api.dsp.DspAdCreativeAssociation
     :noindex:
 
     ### Endpoint map

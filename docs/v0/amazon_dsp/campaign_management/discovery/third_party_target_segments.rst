@@ -18,7 +18,7 @@ The third-party audience segments a campaign can target.
 
     third_party_target_segments/list_third_party_target_segments
 
-.. autoclass:: ad_api.api.DspDiscoveryThirdPartyTargetSegments
+.. autoclass:: ad_api.api.dsp.DspDiscoveryThirdPartyTargetSegments
     :noindex:
 
     ### Endpoint map

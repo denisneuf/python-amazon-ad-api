@@ -35,21 +35,21 @@ A cap on how often the same person sees an ad, with the entities it applies to.
     * - POST
       - ``/frequencyGroups/v1``
       - body
-      - :meth:`ad_api.api.DspFrequencyGroups.create_frequency_group`
+      - :meth:`ad_api.api.dsp.DspFrequencyGroups.create_frequency_group`
     * - POST
       - ``/frequencyGroups/v1/list``
       - body
-      - :meth:`ad_api.api.DspFrequencyGroups.list_frequency_groups`
+      - :meth:`ad_api.api.dsp.DspFrequencyGroups.list_frequency_groups`
     * - GET
       - ``/frequencyGroups/v1/{frequencyGroupId}``
       - ``frequencyGroupId`` (path)
-      - :meth:`ad_api.api.DspFrequencyGroups.get_frequency_group`
+      - :meth:`ad_api.api.dsp.DspFrequencyGroups.get_frequency_group`
     * - PATCH
       - ``/frequencyGroups/v1/{frequencyGroupId}``
       - ``frequencyGroupId`` (path), body
-      - :meth:`ad_api.api.DspFrequencyGroups.update_frequency_group`
+      - :meth:`ad_api.api.dsp.DspFrequencyGroups.update_frequency_group`
 
-.. autoclass:: ad_api.api.DspFrequencyGroups
+.. autoclass:: ad_api.api.dsp.DspFrequencyGroups
     :noindex:
 
     ### Endpoint map

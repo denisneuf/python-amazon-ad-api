@@ -25,7 +25,7 @@ Which advertisers can run on a deal, and which Amazon recommends for it.
     deal_advertiser_permissions/update_recommended_advertisers
     deal_advertiser_permissions/delete_recommended_advertisers
 
-.. autoclass:: ad_api.api.DspDealAdvertiserPermissions
+.. autoclass:: ad_api.api.dsp.DspDealAdvertiserPermissions
     :noindex:
 
     ### Endpoint map

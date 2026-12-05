@@ -21,7 +21,7 @@ Creating seats for advertisers, listing the current ones, and reconciling.
     seats/list_current_advertiser_seats
     seats/reconcile_seats
 
-.. autoclass:: ad_api.api.DspSeatsManagement
+.. autoclass:: ad_api.api.dsp.DspSeatsManagement
     :noindex:
 
     ### Endpoint map

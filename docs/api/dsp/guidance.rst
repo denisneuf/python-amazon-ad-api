@@ -34,17 +34,17 @@ What Amazon recommends changing on an ad group, an advertiser or a campaign.
     * - POST
       - ``/dsp/v1/guidance/adGroups/list``
       - body
-      - :meth:`ad_api.api.DspGuidance.list_ad_group_guidance`
+      - :meth:`ad_api.api.dsp.DspGuidance.list_ad_group_guidance`
     * - POST
       - ``/dsp/v1/guidance/advertisers/list``
       - body
-      - :meth:`ad_api.api.DspGuidance.list_advertiser_guidance`
+      - :meth:`ad_api.api.dsp.DspGuidance.list_advertiser_guidance`
     * - POST
       - ``/dsp/v1/guidance/campaigns/list``
       - body
-      - :meth:`ad_api.api.DspGuidance.list_campaign_guidance`
+      - :meth:`ad_api.api.dsp.DspGuidance.list_campaign_guidance`
 
-.. autoclass:: ad_api.api.DspGuidance
+.. autoclass:: ad_api.api.dsp.DspGuidance
     :noindex:
 
     ### Endpoint map

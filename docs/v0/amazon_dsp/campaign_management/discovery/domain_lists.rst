@@ -18,7 +18,7 @@ The domain lists a campaign can target.
 
     domain_lists/list_domain_lists
 
-.. autoclass:: ad_api.api.DspDiscoveryDomainLists
+.. autoclass:: ad_api.api.dsp.DspDiscoveryDomainLists
     :noindex:
 
     ### Endpoint map

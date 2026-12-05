@@ -26,7 +26,7 @@ Supply packages and inventory groups: the bundles of supply a deal can buy.
     inventory_groups/list_inventory_groups
     inventory_groups/list_inventory_group_ad_groups
 
-.. autoclass:: ad_api.api.DspInventoryGroups
+.. autoclass:: ad_api.api.dsp.DspInventoryGroups
     :noindex:
 
     ### Endpoint map

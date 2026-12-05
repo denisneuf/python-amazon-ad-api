@@ -18,7 +18,7 @@ The bid and budget Amazon recommends for a KPI target.
 
     target_kpi_recommendations/get_target_kpi_recommendations
 
-.. autoclass:: ad_api.api.DspTargetKpiRecommendations
+.. autoclass:: ad_api.api.dsp.DspTargetKpiRecommendations
     :noindex:
 
     ### Endpoint map

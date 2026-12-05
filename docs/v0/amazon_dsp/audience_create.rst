@@ -20,7 +20,7 @@ ones the Amazon Ads v1 families use.
 
     audience_create/create_audiences
 
-.. autoclass:: ad_api.api.DspAudienceCreate
+.. autoclass:: ad_api.api.dsp.DspAudienceCreate
     :noindex:
 
     ### Endpoint map

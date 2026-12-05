@@ -1,4 +1,4 @@
 get campaign insights
 ===================================
 
-.. automethod:: ad_api.api.DspCampaignInsights.get_campaign_insights
+.. automethod:: ad_api.api.dsp.DspCampaignInsights.get_campaign_insights

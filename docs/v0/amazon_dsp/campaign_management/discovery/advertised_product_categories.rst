@@ -18,7 +18,7 @@ The advertised product categories of an advertiser.
 
     advertised_product_categories/list_advertised_product_categories
 
-.. autoclass:: ad_api.api.DspDiscoveryAdvertisedProductCategories
+.. autoclass:: ad_api.api.dsp.DspDiscoveryAdvertisedProductCategories
     :noindex:
 
     ### Endpoint map

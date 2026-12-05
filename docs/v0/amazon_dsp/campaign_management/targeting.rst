@@ -21,7 +21,7 @@ The universal targeting of an ad group.
     targeting/delete_targets_by_object
     targeting/list_targets
 
-.. autoclass:: ad_api.api.DspTargeting
+.. autoclass:: ad_api.api.dsp.DspTargeting
     :noindex:
 
     ### Endpoint map

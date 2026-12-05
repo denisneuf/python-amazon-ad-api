@@ -18,7 +18,7 @@ The exchanges inventory can come from.
 
     inventory_source_exchanges/list_inventory_source_exchanges
 
-.. autoclass:: ad_api.api.DspDiscoveryInventorySourceExchanges
+.. autoclass:: ad_api.api.dsp.DspDiscoveryInventorySourceExchanges
     :noindex:
 
     ### Endpoint map

@@ -34,13 +34,13 @@ have cost or saved.
     * - POST
       - ``/dsp/v1/frequencyDistributionInsights/list``
       - ``filters`` (body), ``maxResults``, ``nextToken``
-      - :meth:`ad_api.api.DspFrequencyInsights.list_frequency_distribution_insights`
+      - :meth:`ad_api.api.dsp.DspFrequencyInsights.list_frequency_distribution_insights`
     * - POST
       - ``/dsp/v1/frequencySavingsInsights/list``
       - ``filters`` (body), ``maxResults``, ``nextToken``
-      - :meth:`ad_api.api.DspFrequencyInsights.list_frequency_savings_insights`
+      - :meth:`ad_api.api.dsp.DspFrequencyInsights.list_frequency_savings_insights`
 
-.. autoclass:: ad_api.api.DspFrequencyInsights
+.. autoclass:: ad_api.api.dsp.DspFrequencyInsights
     :noindex:
 
     ### Endpoint map

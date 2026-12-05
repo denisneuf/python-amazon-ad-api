@@ -18,6 +18,17 @@ Advertisers who operate in more than one marketplace (for example, Amazon.com, A
 
 To retrieve your profile IDs, call the listProfiles operation, and include a valid authorization access token in the header. Use a profileId from the returned list as the value for the management scope (Amazon-Advertising-API-Scope) in the headers for subsequent API calls.
 
+The vendor contract declares three operations: ``listProfiles``,
+``getProfile`` and ``updateProfiles``. This class exposes four methods on
+top of them, because ``update_single_profile_assistant`` is a convenience
+over ``update_profile``: instead of building the request body yourself,
+you pass ``profile_id`` and ``daily_budget`` and the method wraps them in
+the array the service expects.
+
+The four ``register`` operations that used to live here were removed in
+2.1.16. They targeted the sandbox test environment, which Amazon has
+retired: both ``/v2/profiles/register`` and ``/v2/profiles/registerBrand``
+answer ``404 NOT_FOUND``. They are not part of the 3.0 contract.
 
 .. toctree::
     :maxdepth: 1
@@ -29,24 +40,17 @@ To retrieve your profile IDs, call the listProfiles operation, and include a val
     profiles/update_single_profile_assistant
     profiles/update_profile
 
-.. note::
+.. automethod:: ad_api.api.Profiles.list_profiles
+    :no-index:
 
-   The vendor contract declares three operations: ``listProfiles``,
-   ``getProfile`` and ``updateProfiles``. This class exposes four methods on
-   top of them, because ``update_single_profile_assistant`` is a convenience
-   over ``update_profile``: instead of building the request body yourself,
-   you pass ``profile_id`` and ``daily_budget`` and the method wraps them in
-   the array the service expects.
+.. automethod:: ad_api.api.Profiles.get_profile
+    :no-index:
 
-   The four ``register`` operations that used to live here were removed in
-   2.1.16. They targeted the sandbox test environment, which Amazon has
-   retired: both ``/v2/profiles/register`` and ``/v2/profiles/registerBrand``
-   answer ``404 NOT_FOUND``. They are not part of the 3.0 contract.
+.. automethod:: ad_api.api.Profiles.update_single_profile_assistant
+    :no-index:
 
-.. autoclass:: ad_api.api.Profiles
-    :members:
-    :member-order: bysource
-    :noindex:
+.. automethod:: ad_api.api.Profiles.update_profile
+    :no-index:
 
     ### Example getting a list of profiles
 

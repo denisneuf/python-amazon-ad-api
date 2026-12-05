@@ -23,7 +23,7 @@ Executing a quick action on demand, in bulk or one at a time.
     quick_actions/get_execution
     quick_actions/start_execution
 
-.. autoclass:: ad_api.api.DspQuickActions
+.. autoclass:: ad_api.api.dsp.DspQuickActions
     :noindex:
 
     ### Endpoint map

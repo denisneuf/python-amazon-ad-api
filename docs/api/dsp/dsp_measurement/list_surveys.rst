@@ -1,4 +1,4 @@
 list surveys
 ===================================
 
-.. automethod:: ad_api.api.DspMeasurement.list_surveys
+.. automethod:: ad_api.api.dsp.DspMeasurement.list_surveys

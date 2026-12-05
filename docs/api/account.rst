@@ -52,6 +52,21 @@ answers ``application/vnd.accountresource.v1+json``.
       - GetTermsToken
       - :meth:`ad_api.api.Account.get_terms_token`
 
+Account
+-------
+
+The ``Account`` tag groups the three account management operations:
+``RegisterAdsAccount``, ``ListAdsAccounts`` and ``GetAccount``.
+
+.. toctree::
+    :maxdepth: 1
+    :titlesonly:
+    :includehidden:
+
+    account/create_account
+    account/list_accounts
+    account/get_account
+
 Terms Token
 -----------
 
@@ -69,6 +84,25 @@ has to open to accept the ads agreement:
 body of the create takes ``accountId`` (optional) and ``termsType``, one of
 ``ADSP``, ``ADVERTISING``, ``MARKETING_CLOUD`` or ``PARTNER_NETWORK``.
 
-.. autoclass:: ad_api.api.Account
-    :members:
-    :noindex:
+.. toctree::
+    :maxdepth: 1
+    :titlesonly:
+    :includehidden:
+
+    account/create_terms_token
+    account/get_terms_token
+
+.. automethod:: ad_api.api.Account.create_account
+    :no-index:
+
+.. automethod:: ad_api.api.Account.list_accounts
+    :no-index:
+
+.. automethod:: ad_api.api.Account.get_account
+    :no-index:
+
+.. automethod:: ad_api.api.Account.create_terms_token
+    :no-index:
+
+.. automethod:: ad_api.api.Account.get_terms_token
+    :no-index:

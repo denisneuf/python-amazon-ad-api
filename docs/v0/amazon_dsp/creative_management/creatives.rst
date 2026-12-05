@@ -24,7 +24,7 @@ moderation status.
     creatives/preview_creative
     creatives/list_moderation_creatives
 
-.. autoclass:: ad_api.api.DspCreatives
+.. autoclass:: ad_api.api.dsp.DspCreatives
     :noindex:
 
     ### Endpoint map

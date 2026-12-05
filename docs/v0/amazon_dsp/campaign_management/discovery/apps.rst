@@ -18,7 +18,7 @@ The apps a campaign can target.
 
     apps/list_apps
 
-.. autoclass:: ad_api.api.DspDiscoveryApps
+.. autoclass:: ad_api.api.dsp.DspDiscoveryApps
     :noindex:
 
     ### Endpoint map

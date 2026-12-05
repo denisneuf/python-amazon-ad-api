@@ -21,7 +21,7 @@ The products and product categories a campaign can target.
     product_and_product_category/list_product_categories_v2
     product_and_product_category/list_products_v2
 
-.. autoclass:: ad_api.api.DspDiscoveryProducts
+.. autoclass:: ad_api.api.dsp.DspDiscoveryProducts
     :noindex:
 
     ### Endpoint map

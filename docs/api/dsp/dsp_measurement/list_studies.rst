@@ -1,4 +1,4 @@
 list studies
 ===================================
 
-.. automethod:: ad_api.api.DspMeasurement.list_studies
+.. automethod:: ad_api.api.dsp.DspMeasurement.list_studies

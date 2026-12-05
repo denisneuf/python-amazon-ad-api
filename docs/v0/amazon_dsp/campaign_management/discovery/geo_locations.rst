@@ -18,7 +18,7 @@ The geographic targeting of a campaign.
 
     geo_locations/list_geo_locations
 
-.. autoclass:: ad_api.api.DspDiscoveryGeoLocations
+.. autoclass:: ad_api.api.dsp.DspDiscoveryGeoLocations
     :noindex:
 
     ### Endpoint map

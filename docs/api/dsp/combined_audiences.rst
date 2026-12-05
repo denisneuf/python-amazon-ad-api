@@ -34,13 +34,13 @@ intersection or the union of several.
     * - POST
       - ``/dsp/audiences/combinedAudiences``
       - ``advertiserId`` (query), body
-      - :meth:`ad_api.api.DspCombinedAudiences.create_combined_audience`
+      - :meth:`ad_api.api.dsp.DspCombinedAudiences.create_combined_audience`
     * - GET
       - ``/dsp/audiences/combinedAudiences/{audienceId}``
       - ``audienceId`` (path), ``advertiserId`` (query)
-      - :meth:`ad_api.api.DspCombinedAudiences.get_combined_audience`
+      - :meth:`ad_api.api.dsp.DspCombinedAudiences.get_combined_audience`
 
-.. autoclass:: ad_api.api.DspCombinedAudiences
+.. autoclass:: ad_api.api.dsp.DspCombinedAudiences
     :noindex:
 
     ### Endpoint map

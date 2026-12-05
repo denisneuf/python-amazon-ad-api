@@ -23,7 +23,7 @@ The settings an entity inherits from its parent when it does not set its own.
     inherited_settings/delete_general_settings
     inherited_settings/list_general_settings
 
-.. autoclass:: ad_api.api.DspInheritedSettings
+.. autoclass:: ad_api.api.dsp.DspInheritedSettings
     :noindex:
 
     ### Endpoint map

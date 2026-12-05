@@ -18,7 +18,6 @@ header too, but the service answers 400 "profile ID required" with it.
 .. toctree::
     :maxdepth: 1
     :titlesonly:
-    :hidden:
 
     stream/create_subscription
     stream/update_subscription

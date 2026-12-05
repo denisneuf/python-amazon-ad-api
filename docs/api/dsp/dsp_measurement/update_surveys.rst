@@ -1,4 +1,4 @@
 update surveys
 ===================================
 
-.. automethod:: ad_api.api.DspMeasurement.update_surveys
+.. automethod:: ad_api.api.dsp.DspMeasurement.update_surveys
