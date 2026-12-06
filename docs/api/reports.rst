@@ -16,13 +16,9 @@ Version 3 reporting
     :titlesonly:
     :hidden:
 
-    reports/post_report
-    reports/get_report
-    reports/download_report
-    reports/delete_report
+    reports/asynchronous_reports
 
-Rate limits and polling
------------------------
+.. rubric:: Rate limits and polling
 
 Amazon publishes no requests-per-second figure. Throttling is dynamic and
 follows the overall system load; for the reporting API it follows the size of
@@ -57,8 +53,7 @@ Design rules, all of them from Amazon's page unless marked otherwise:
     That page is a JavaScript application that plain fetchers read as an empty
     shell; the text above was taken from it with a renderer.
 
-Report type catalogue
-----------------------
+.. rubric:: Report type catalogue-
 
 The contract ships 35 full request examples, one per supported report, and they
 are the reference for which values are valid together. Each example carries its
@@ -249,8 +244,7 @@ body is versioned, and the media type is
 ``application/vnd.createasyncreportrequest.v3+json``, not
 ``application/json``.
 
-Credential headers
-------------------
+.. rubric:: Credential headers
 
 The vendor page declares two identity headers for the three routes and marks
 one of them optional:
