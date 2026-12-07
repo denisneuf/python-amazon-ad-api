@@ -199,3 +199,7 @@ class Marketplaces(Enum):
         self.region_url = info.get('prod')
         self.endpoint = 'https://{}'.format(self.region_url)
         self.currency = info.get('currency')
+        # Login with Amazon host differs per region (NA api.amazon.com,
+        # EU api.amazon.co.uk, FE api.amazon.co.jp). Expose it so the auth
+        # client can reach the matching token endpoint instead of always NA.
+        self.token_url = info.get('token_url')
