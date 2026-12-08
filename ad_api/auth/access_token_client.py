@@ -23,11 +23,15 @@ class AccessTokenClient(BaseClient):
     grant_type = 'refresh_token'
     path = '/auth/o2/token'
 
-    def __init__(self, credentials=None, proxies=None, verify=True, timeout=None):
+    def __init__(self, credentials=None, proxies=None, verify=True, timeout=None, host=None):
         self.cred = Credentials(credentials)
         self.timeout = timeout
         self.proxies = proxies
         self.verify = verify
+        # Fall back to the class default (api.amazon.com) when no region
+        # host is supplied, so existing callers keep their behaviour.
+        if host:
+            self.host = host
 
     def _request(self, url, data, headers):
         response = requests.post(
@@ -86,4 +90,6 @@ class AccessTokenClient(BaseClient):
         return {'User-Agent': self.user_agent, 'content-type': self.content_type}
 
     def _get_cache_key(self, token_flavor=''):
-        return 'access_token_' + hashlib.md5((token_flavor + self.cred.refresh_token).encode('utf-8')).hexdigest()
+        # Include the host so the same refresh_token used against two regions
+        # in one process does not share a token across token endpoints.
+        return 'access_token_' + hashlib.md5((self.host + token_flavor + self.cred.refresh_token).encode('utf-8')).hexdigest()

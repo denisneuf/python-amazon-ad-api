@@ -62,6 +62,7 @@ class Client(BaseClient):
             proxies=proxies,
             verify=verify,
             timeout=timeout,
+            host=marketplace.token_url.split('/', 1)[0] if marketplace.token_url else None,
         )
         self._access_token = access_token
         self.endpoint = marketplace.endpoint
