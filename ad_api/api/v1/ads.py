@@ -83,7 +83,7 @@ class Ads(Client):
             | **marketplaceConfigurations** (list<dict>) : Per marketplace overrides
             | **tags** (list<dict>) : Each with **key** and **value** (both required)
 
-        Creative variants (use exactly one, matching ``adType``)
+        Creative variants for CREATE (use exactly one, matching ``adType``)
             | **audioCreative** (dict) : For ``AUDIO``
             | **displayCreative** (dict) : For ``DISPLAY``, carries ``standardDisplaySettings``
             | **videoCreative** (dict) : For ``VIDEO``, carries ``onlineVideoSettings`` / ``streamingTvSettings``
@@ -132,7 +132,15 @@ class Ads(Client):
 
         Ad fields [optional except adId]
             | **adId** (string) : [required] The identifier of the ad to update.
-            | **creative** (dict) : Same six-variant envelope as in create
+            | **creative** (dict) : UPDATE-specific envelope (separate schemas from CREATE).
+              Use exactly one variant matching the creative type being updated:
+              ``audioCreative`` (UpdateStandardAudioExperienceSettings),
+              ``displayCreative`` (UpdateStandardDisplaySettings | UpdateProductCreative),
+              ``videoCreative`` (UpdateStreamingTvSettings | UpdateSpotlightVideoSettings | UpdateVideoCreative),
+              ``thirdPartyCreative`` (UpdateThirdPartyCreative),
+              ``componentCreative`` (UpdateComponentCreative | UpdateProductCollectionSettings |
+              UpdateResponsiveEcommerceSettings | UpdateProductCreativeSettings),
+              ``productCreative`` (UpdateProductCreativeSettings).
             | **name** (string) : Name of the ad
             | **state** (string) : Enum [ DRAFT, ENABLED, PAUSED ]
             | **marketplaceScope** (string) : Enum [ GLOBAL, SINGLE_MARKETPLACE ]

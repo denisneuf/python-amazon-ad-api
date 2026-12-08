@@ -114,16 +114,20 @@ class AdExtensions(Client):
 
         Amazon Ads API v1 - Update AdExtensions (operationId: SPUpdateAdExtension)
 
-        The contract accepts only an identifier and a state here. There is no
-        field to change the extension's own content, so this route switches an
-        extension on, off or out of the way; it does not rewrite it.
+        The contract now accepts ``adExtensionSettings`` for content updates
+        (via ``UpdateAdExtensionSettings`` with ``UpdatePromptExtension`` or
+        ``UpdateVideoExtension``), plus ``state`` for enable/pause/archive.
 
         Request Body [Required]
             | **adExtensions** (list, 1..50) [required]
 
               Each element:
                 | **adExtensionId** (string) [required] extension to update
+                | **adExtensionSettings** (UpdateAdExtensionSettings) [optional]
+                    | **promptExtension** (UpdatePromptExtension) : for PROMPTS type
+                    | **videoExtension** (UpdateVideoExtension) : for VIDEO type
                 | **state** (string) [optional] Enum [ ENABLED, PAUSED, ARCHIVED ]
+                | **marketplaces** (list<string>) [optional] marketplaces the extension applies to
 
         Headers
             | **Amazon-Ads-AccountId** (string) [optional] Advertiser account identifier

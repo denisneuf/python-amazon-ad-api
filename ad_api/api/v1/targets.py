@@ -133,6 +133,21 @@ class Targets(Client):
             | **placementTypeTarget** : requires ``placementType``
             | **skippabilityTarget** : requires ``skippabilityType``
 
+            Third-party target details (for ``targetType: THIRD_PARTY``):
+            ``thirdPartyTargetType`` selects one of 18 providers:
+            | **DoubleVerify** (7): DOUBLE_VERIFY_AUTHENTIC_ATTENTION, DOUBLE_VERIFY_AUTHENTIC_BRAND_SAFETY,
+              DOUBLE_VERIFY_BRAND_SAFETY, DOUBLE_VERIFY_CUSTOM_CONTEXTUAL_SEGMENT_ID,
+              DOUBLE_VERIFY_FRAUD_INVALID_TRAFFIC, DOUBLE_VERIFY_STANDARD_DISPLAY_BRAND_SAFETY,
+              DOUBLE_VERIFY_VIEWABILITY
+            | **Integral Ad Science** (7): INTEGRAL_AD_SCIENCE_BRAND_SAFETY, INTEGRAL_AD_SCIENCE_CONTEXTUAL_AVOIDANCE,
+              INTEGRAL_AD_SCIENCE_CONTEXTUAL_TARGETING, INTEGRAL_AD_SCIENCE_FRAUD_INVALID_TRAFFIC,
+              INTEGRAL_AD_SCIENCE_QUALITY_SYNC, INTEGRAL_AD_SCIENCE_VIEWABILITY
+            | **NewsGuard** (2): NEWS_GUARD_BRAND_GUARD_MISINFORMATION_SAFETY, NEWS_GUARD_BRAND_GUARD_TRUSTED_NEWS_TARGETING
+            | **Pixalate** (1): PIXALATE_FRAUD_INVALID_TRAFFIC
+
+            Each type requires its corresponding detail object in ``thirdPartyTargetDetails``
+            (e.g., ``doubleVerifyBrandSafety``, ``integralAdScienceViewability``, etc.).
+
             Example of the envelope::
 
                 {"targetDetails": {"keywordTarget": {"keyword": "running shoes", "matchType": "EXACT"}}}
