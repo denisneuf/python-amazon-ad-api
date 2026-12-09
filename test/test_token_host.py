@@ -1,4 +1,5 @@
 import unittest
+from urllib.parse import urlparse
 
 from ad_api.auth.access_token_client import AccessTokenClient
 from ad_api.base.client import Client
@@ -21,10 +22,10 @@ class TokenHostTestCase(unittest.TestCase):
         self.assertEqual(auth.host, 'api.amazon.co.jp')
 
     def test_marketplace_token_urls(self):
-        self.assertTrue(Marketplaces.JP.token_url.startswith('api.amazon.co.jp'))
-        self.assertTrue(Marketplaces.AU.token_url.startswith('api.amazon.co.jp'))
-        self.assertTrue(Marketplaces.EU.token_url.startswith('api.amazon.co.uk'))
-        self.assertTrue(Marketplaces.NA.token_url.startswith('api.amazon.com'))
+        self.assertEqual(urlparse(Marketplaces.JP.token_url).hostname, 'api.amazon.co.jp')
+        self.assertEqual(urlparse(Marketplaces.AU.token_url).hostname, 'api.amazon.co.jp')
+        self.assertEqual(urlparse(Marketplaces.EU.token_url).hostname, 'api.amazon.co.uk')
+        self.assertEqual(urlparse(Marketplaces.NA.token_url).hostname, 'api.amazon.com')
 
     def test_client_wires_region_host(self):
         client = Client(credentials=DUMMY, marketplace=Marketplaces.JP)
