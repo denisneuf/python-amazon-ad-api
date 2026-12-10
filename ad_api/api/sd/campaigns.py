@@ -83,22 +83,26 @@ class Campaigns(Client):
         """
         return self._request(kwargs.pop('path'), data=Utils.convert_body(kwargs.pop('body'), False), params=kwargs)
 
-    @sp_endpoint('/sd/campaigns/{}', method='GET')
-    def get_campaign(self, campaignId, **kwargs) -> ApiResponse:
+    @sp_endpoint('/sd/campaigns/{}/budgetRecommendations', method='POST')
+    def budget_recommendations(self, campaignId, version: int = 3, **kwargs) -> ApiResponse:
         r"""
+        Retrieves budget recommendations for a specific campaign using the Sponsored Display 3.0 API.
 
-        get_campaign(self, campaignId, **kwargs) -> ApiResponse
-
-        Gets a campaign specified by identifier.
-
-            path **campaignId**:*number* | Required. The identifier of an existing campaign.
+        Param:
+            | path **campaignId**\* (number). The campaign identifier.
+            | body: | REQUIRED {'description': 'Request body for budget recommendations.'}
+                | '**tactic**': *string*, {'description': 'The type of recommendation', 'Enum': '[ PRODUCT ]'}
+                | '**products**': *GoalProduct*, {'description': 'A list of products for which to get targeting recommendations.'}
+                | '**typeFilter**': *RecommendationType*, {'description': 'A filter to indicate which types of recommendations to request.', 'Enum': '[ PRODUCT ]'}
 
         Returns:
 
             ApiResponse
 
         """
-        return self._request(fill_query_params(kwargs.pop('path'), campaignId), params=kwargs)
+        schema = f'application/vnd.sdbudgetrecommendationsrequest.v{version}+json'
+        headers = {'Content-Type': schema}
+        return self._request(fill_query_params(kwargs.pop('path'), campaignId), data=Utils.convert_body(kwargs.pop('body'), False), params=kwargs, headers=headers)
 
     @sp_endpoint('/sd/campaigns/{}', method='DELETE')
     def delete_campaign(self, campaignId, **kwargs) -> ApiResponse:
