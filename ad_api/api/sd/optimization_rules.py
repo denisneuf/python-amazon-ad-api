@@ -69,10 +69,10 @@ class OptimizationRules(Client):
         """
         return self._request(kwargs.pop('path'), data=Utils.convert_body(kwargs.pop('body'), False), params=kwargs)
 
-    @sp_endpoint('/sd/optimizationRules/{optimizationRuleId}', method='GET')
-    def get_optimization_rule(self, **kwargs) -> ApiResponse:
+    @sp_endpoint('/sd/optimizationRules/{}', method='GET')
+    def get_optimization_rule(self, optimizationRuleId, **kwargs) -> ApiResponse:
         r"""
-        get_optimization_rule(self, **kwargs) -> ApiResponse
+        get_optimization_rule(self, optimizationRuleId, **kwargs) -> ApiResponse
 
         Gets a requested optimization rule.
 
@@ -83,12 +83,12 @@ class OptimizationRules(Client):
             ApiResponse
 
         """
-        return self._request(kwargs.pop('path'), params=kwargs)
+        return self._request(fill_query_params(kwargs.pop('path'), optimizationRuleId), params=kwargs)
 
-    @sp_endpoint('/sd/adGroups/{adGroupId}/optimizationRules', method='POST')
-    def associate_optimization_rules_with_ad_group(self, **kwargs) -> ApiResponse:
+    @sp_endpoint('/sd/adGroups/{}/optimizationRules', method='POST')
+    def associate_optimization_rules_with_ad_group(self, adGroupId, **kwargs) -> ApiResponse:
         r"""
-        associate_optimization_rules_with_ad_group(self, **kwargs) -> ApiResponse
+        associate_optimization_rules_with_ad_group(self, adGroupId, **kwargs) -> ApiResponse
 
         Associate one or more optimization rules to an ad group specified by identifier.
 
@@ -103,12 +103,12 @@ class OptimizationRules(Client):
             ApiResponse
 
         """
-        return self._request(kwargs.pop('path'), data=Utils.convert_body(kwargs.pop('body'), False), params=kwargs)
+        return self._request(fill_query_params(kwargs.pop('path'), adGroupId), data=Utils.convert_body(kwargs.pop('body'), False), params=kwargs)
 
-    @sp_endpoint('/sd/adGroups/{adGroupId}/optimizationRules', method='GET')
-    def list_optimization_rules_for_ad_group(self, **kwargs) -> ApiResponse:
+    @sp_endpoint('/sd/adGroups/{}/optimizationRules', method='GET')
+    def list_optimization_rules_for_ad_group(self, adGroupId, **kwargs) -> ApiResponse:
         r"""
-        list_optimization_rules_for_ad_group(self, **kwargs) -> ApiResponse
+        list_optimization_rules_for_ad_group(self, adGroupId, **kwargs) -> ApiResponse
 
         Gets a list of optimization rules associated to an adgroup specified by identifier.
 
@@ -119,4 +119,4 @@ class OptimizationRules(Client):
             ApiResponse
 
         """
-        return self._request(kwargs.pop('path'), params=kwargs)
+        return self._request(fill_query_params(kwargs.pop('path'), adGroupId), params=kwargs)
