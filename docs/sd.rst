@@ -11,7 +11,7 @@ Campaign management
       - https://d3a0d0y2hgofx6.cloudfront.net/openapi/en-us/sponsored-display/3-0/openapi.yaml
 
 Sponsored Display: campaigns, ad groups, product ads, targeting, creatives,
-reports, budget rules, budget usage, forecasts, recommendations and locations. Fifteen
+reports, budget rules, budget usage, forecasts, recommendations, locations and optimization rules. Sixteen
 resources, listed in the order of the vendor sidebar.
 
 .. list-table::
@@ -50,6 +50,8 @@ resources, listed in the order of the vendor sidebar.
       - ``ad_api.api.sd.Recommendations``
     * - :doc:`Locations (beta) <sd/locations>`
       - ``ad_api.api.sd.Locations``
+    * - :doc:`Optimization Rules (beta) <sd/optimization_rules>`
+      - ``ad_api.api.sd.OptimizationRules``
 
 .. toctree::
     :maxdepth: 1
@@ -70,3 +72,4 @@ resources, listed in the order of the vendor sidebar.
     sd/forecast
     sd/recommendations
     sd/locations
+    sd/optimization_rules
