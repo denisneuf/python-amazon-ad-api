@@ -270,7 +270,7 @@ and at least one route behind it; *no* means nothing is implemented.
     * - Reports
       - yes
     * - Snapshots
-      - yes
+      - deprecated (shut off Oct 15, 2024)
     * - Targeting
       - yes
     * - Targeting Recommendations

@@ -18,6 +18,7 @@ class Snapshots(Client):
     """
 
     @sp_endpoint('/sd/{}/snapshot', method='POST')
+    @Utils.deprecated
     def post_snapshot(self, recordType, **kwargs) -> ApiResponse:
         """
         Requests a snapshot of one record type.
@@ -36,6 +37,7 @@ class Snapshots(Client):
         return self._request(fill_query_params(kwargs.pop('path'), recordType), data=Utils.convert_body(kwargs.pop('body'), False), params=kwargs)
 
     @sp_endpoint('/sd/snapshots/{}', method='GET')
+    @Utils.deprecated
     def get_snapshot(self, snapshotId, **kwargs) -> ApiResponse:
         r"""
         Gets the status of a requested snapshot.
