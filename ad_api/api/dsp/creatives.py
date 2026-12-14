@@ -131,7 +131,19 @@ class DspAdCreatives(Client):
         Creates a DSP native ad creative.
 
         Keyword Args
-            body: Creative resource payload (required)
+            body (dict): Creative resource payload (required). Fields:
+                - name (str, required): Creative name, 1-255 chars
+                - language (str, required): Creative language code
+                - hostedType (str, required): HOSTED or EXTERNAL
+                - adCreativeFormatProperties (dict, required): Format-specific properties
+                - country (str): Country code
+                - externalId (str): External tracking ID, 1-255 chars
+                - adCreativeCategories (list): Category codes, max 20
+                - adCreativeAttributes (list): Attribute codes, max 20
+                - accessibilityText (str): Screen reader text
+                - adChoicesPosition (str): TOP_LEFT, TOP_RIGHT, BOTTOM_LEFT, BOTTOM_RIGHT
+                - additionalHtml (str): Supplemental HTML, max 5000 chars
+                - autoLocalization (dict): Localization settings
 
         Returns
             ApiResponse, ``200``, with the created creative.
@@ -152,7 +164,10 @@ class DspAdCreatives(Client):
         Lists DSP native ad creatives.
 
         Keyword Args
-            body: List request payload with filters (required)
+            body (dict): List request payload with filters (required). Fields:
+                - adCreativeIdFilter (dict): ObjectIdFilter with ids (list) or exclude (bool)
+                - maxResults (int): Page size, 1-100 (default: API max)
+                - nextToken (str): Pagination token
 
         Returns
             ApiResponse, ``200``, with the creatives list.
@@ -173,8 +188,19 @@ class DspAdCreatives(Client):
         Updates a DSP native ad creative.
 
         Keyword Args
-            adCreativeId: The creative ID (path parameter, required)
-            body: Creative resource payload (required)
+            adCreativeId (str): The creative ID (path parameter, required)
+            body (dict): Creative resource payload (required). Fields (all optional):
+                - name (str): Creative name, 1-255 chars
+                - language (str): Creative language code
+                - adCreativeFormatProperties (dict): Format-specific properties (update shape)
+                - country (str): Country code
+                - externalId (str): External tracking ID, 0-255 chars
+                - adCreativeCategories (list): Category codes, max 20
+                - adCreativeAttributes (list): Attribute codes, max 20
+                - accessibilityText (str): Screen reader text
+                - adChoicesPosition (str): TOP_LEFT, TOP_RIGHT, BOTTOM_LEFT, BOTTOM_RIGHT
+                - additionalHtml (str): Supplemental HTML, max 5000 chars
+                - autoLocalization (dict): Localization settings
 
         Returns
             ApiResponse, ``204`` No Content on success.
@@ -198,7 +224,10 @@ class DspAdCreatives(Client):
 
         Keyword Args
             version (str): the version in the request media type, ``1``. [optional]
-            body: Request payload with adCreativeIdFilter, maxResults, nextToken (required)
+            body (dict): Request payload (required). Fields:
+                - adCreativeIdFilter (dict): ObjectIdFilter with ids (list) or exclude (bool)
+                - maxResults (int): Page size, 1-100 (default: API max)
+                - nextToken (str): Pagination token
 
         Returns
             ApiResponse, ``200``, with moderation statuses.
@@ -223,7 +252,10 @@ class DspAdCreatives(Client):
 
         Keyword Args
             version (str): the version in the request media type, ``1``. [optional]
-            body: Request payload with adCreativeId (required), maxResults, nextToken
+            body (dict): Request payload (required). Fields:
+                - adCreativeId (str, required): Creative ID
+                - maxResults (int): Page size, 1-100 (default: API max)
+                - nextToken (str): Pagination token
 
         Returns
             ApiResponse, ``200``, with component moderation details.
