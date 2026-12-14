@@ -112,3 +112,80 @@ class DspCreatives(Client):
         headers = {'Accept': 'application/json'}
         return self._request(kwargs.pop('path'),
                              params=kwargs, headers=headers)
+
+
+class DspAdCreatives(Client):
+    r"""DSP Native Ad Creative API v1 - /dsp/v1/adCreatives
+
+    Contract: DSP Ad Creative API v1 (DSPAdCreativeAPI-V1_prod_3p.json)
+    Three operations under tag "DSP Ad Creative".
+
+    Requires both ``Amazon-Advertising-API-Scope`` and ``Amazon-Ads-AccountId`` headers.
+    Uses vendor media type ``application/vnd.dspadcreativeresource+json`` (no version).
+    """
+
+    @sp_endpoint('/dsp/v1/adCreatives', method='POST',
+                 headers=['Amazon-Advertising-API-Scope', 'Amazon-Ads-AccountId'])
+    def create_ad_creative(self, **kwargs) -> ApiResponse:
+        r"""
+        Creates a DSP native ad creative.
+
+        Keyword Args
+            body: Creative resource payload (required)
+
+        Returns
+            ApiResponse, ``200``, with the created creative.
+        """
+        media_type = 'application/vnd.dspadcreativeresource+json'
+        headers = {
+            'Accept': media_type,
+            'Content-Type': media_type
+        }
+        body = Utils.convert_body(kwargs.pop('body'), False)
+        return self._request(kwargs.pop('path'),
+                             data=body, params=kwargs, headers=headers)
+
+    @sp_endpoint('/dsp/v1/adCreatives/list', method='POST',
+                 headers=['Amazon-Advertising-API-Scope', 'Amazon-Ads-AccountId'])
+    def list_ad_creatives(self, **kwargs) -> ApiResponse:
+        r"""
+        Lists DSP native ad creatives.
+
+        Keyword Args
+            body: List request payload with filters (required)
+
+        Returns
+            ApiResponse, ``200``, with the creatives list.
+        """
+        media_type = 'application/vnd.dspadcreativeresource+json'
+        headers = {
+            'Accept': media_type,
+            'Content-Type': media_type
+        }
+        body = Utils.convert_body(kwargs.pop('body'), False)
+        return self._request(kwargs.pop('path'),
+                             data=body, params=kwargs, headers=headers)
+
+    @sp_endpoint('/dsp/v1/adCreatives/{}', method='PATCH',
+                 headers=['Amazon-Advertising-API-Scope', 'Amazon-Ads-AccountId'])
+    def update_ad_creative(self, **kwargs) -> ApiResponse:
+        r"""
+        Updates a DSP native ad creative.
+
+        Keyword Args
+            adCreativeId: The creative ID (path parameter, required)
+            body: Creative resource payload (required)
+
+        Returns
+            ApiResponse, ``204`` No Content on success.
+            Errors return ``application/json`` with error details.
+        """
+        request_media_type = 'application/vnd.dspadcreativeresource+json'
+        path = fill_query_params(kwargs.pop('path'), kwargs.pop('adCreativeId'))
+        headers = {
+            'Accept': 'application/json',
+            'Content-Type': request_media_type
+        }
+        body = Utils.convert_body(kwargs.pop('body'), False)
+        return self._request(path,
+                             data=body, params=kwargs, headers=headers)
