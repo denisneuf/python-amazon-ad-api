@@ -118,10 +118,10 @@ class DspAdCreatives(Client):
     r"""DSP Native Ad Creative API v1 - /dsp/v1/adCreatives
 
     Contract: DSP Ad Creative API v1 (DSPAdCreativeAPI-V1_prod_3p.json)
-    Three operations under tag "DSP Ad Creative".
+    Five operations across tags "DSP Ad Creative" (3) and "DSP Ad Creative Moderation" (2).
 
     Requires both ``Amazon-Advertising-API-Scope`` and ``Amazon-Ads-AccountId`` headers.
-    Uses vendor media type ``application/vnd.dspadcreativeresource+json`` (no version).
+    Uses vendor media types per method (no class constant).
     """
 
     @sp_endpoint('/dsp/v1/adCreatives', method='POST',
@@ -188,4 +188,52 @@ class DspAdCreatives(Client):
         }
         body = Utils.convert_body(kwargs.pop('body'), False)
         return self._request(path,
+                             data=body, params=kwargs, headers=headers)
+
+    @sp_endpoint('/dsp/v1/adCreatives/moderations/list', method='POST',
+                 headers=['Amazon-Advertising-API-Scope', 'Amazon-Ads-AccountId'])
+    def list_ad_creative_moderation(self, **kwargs) -> ApiResponse:
+        r"""
+        Retrieves moderation results for multiple ad creatives.
+
+        Keyword Args
+            body: Request payload with adCreativeIdFilter, maxResults, nextToken (required)
+
+        Returns
+            ApiResponse, ``200``, with moderation statuses.
+            Request media type: ``application/vnd.dspmoderation.v1+json``
+            Response media type: ``application/vnd.dspadcreativemoderationresource+json``
+        """
+        request_media_type = 'application/vnd.dspmoderation.v1+json'
+        response_media_type = 'application/vnd.dspadcreativemoderationresource+json'
+        headers = {
+            'Accept': response_media_type,
+            'Content-Type': request_media_type
+        }
+        body = Utils.convert_body(kwargs.pop('body'), False)
+        return self._request(kwargs.pop('path'),
+                             data=body, params=kwargs, headers=headers)
+
+    @sp_endpoint('/dsp/v1/adCreatives/componentModerations/list', method='POST',
+                 headers=['Amazon-Advertising-API-Scope', 'Amazon-Ads-AccountId'])
+    def list_component_moderation(self, **kwargs) -> ApiResponse:
+        r"""
+        Retrieves moderation results of all components associated to a creative.
+
+        Keyword Args
+            body: Request payload with adCreativeId (required), maxResults, nextToken
+
+        Returns
+            ApiResponse, ``200``, with component moderation details.
+            Request media type: ``application/vnd.dspmoderation.v1+json``
+            Response media type: ``application/vnd.dspadcreativecomponentmoderation+json``
+        """
+        request_media_type = 'application/vnd.dspmoderation.v1+json'
+        response_media_type = 'application/vnd.dspadcreativecomponentmoderation+json'
+        headers = {
+            'Accept': response_media_type,
+            'Content-Type': request_media_type
+        }
+        body = Utils.convert_body(kwargs.pop('body'), False)
+        return self._request(kwargs.pop('path'),
                              data=body, params=kwargs, headers=headers)
