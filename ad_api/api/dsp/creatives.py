@@ -125,13 +125,13 @@ class DspAdCreatives(Client):
     - "DSP Ad Creative Validation" (1): validate
     - "DSP Ad Experience" (2): update experiences, list experiences
 
-    Requires ``Amazon-Advertising-API-Scope``, ``Amazon-Ads-AccountId``,
-    and ``Amazon-Advertising-API-ClientId`` headers.
+    Requires ``Amazon-Advertising-API-Scope`` and ``Amazon-Ads-AccountId`` headers.
+    ``Amazon-Advertising-API-ClientId`` is added automatically by the client.
     Uses vendor media types per method (no class constant).
     """
 
     @sp_endpoint('/dsp/v1/adCreatives', method='POST',
-                 headers=['Amazon-Advertising-API-Scope', 'Amazon-Ads-AccountId', 'Amazon-Advertising-API-ClientId'])
+                 headers=['Amazon-Advertising-API-Scope', 'Amazon-Ads-AccountId'])
     def create_ad_creative(self, **kwargs) -> ApiResponse:
         r"""
         Creates a DSP native ad creative.
@@ -164,7 +164,7 @@ class DspAdCreatives(Client):
                              data=body, params=kwargs, headers=headers)
 
     @sp_endpoint('/dsp/v1/adCreatives/list', method='POST',
-                 headers=['Amazon-Advertising-API-Scope', 'Amazon-Ads-AccountId', 'Amazon-Advertising-API-ClientId'])
+                 headers=['Amazon-Advertising-API-Scope', 'Amazon-Ads-AccountId'])
     def list_ad_creatives(self, **kwargs) -> ApiResponse:
         r"""
         Lists DSP native ad creatives.
@@ -188,7 +188,7 @@ class DspAdCreatives(Client):
                              data=body, params=kwargs, headers=headers)
 
     @sp_endpoint('/dsp/v1/adCreatives/{}', method='PATCH',
-                 headers=['Amazon-Advertising-API-Scope', 'Amazon-Ads-AccountId', 'Amazon-Advertising-API-ClientId'])
+                 headers=['Amazon-Advertising-API-Scope', 'Amazon-Ads-AccountId'])
     def update_ad_creative(self, **kwargs) -> ApiResponse:
         r"""
         Updates a DSP native ad creative.
@@ -223,7 +223,7 @@ class DspAdCreatives(Client):
                              data=body, params=kwargs, headers=headers)
 
     @sp_endpoint('/dsp/v1/adCreatives/moderations/list', method='POST',
-                 headers=['Amazon-Advertising-API-Scope', 'Amazon-Ads-AccountId', 'Amazon-Advertising-API-ClientId'])
+                 headers=['Amazon-Advertising-API-Scope', 'Amazon-Ads-AccountId'])
     def list_ad_creative_moderation(self, version: str = "1", **kwargs) -> ApiResponse:
         r"""
         Retrieves moderation results for multiple ad creatives.
@@ -251,7 +251,7 @@ class DspAdCreatives(Client):
                              data=body, params=kwargs, headers=headers)
 
     @sp_endpoint('/dsp/v1/adCreatives/componentModerations/list', method='POST',
-                 headers=['Amazon-Advertising-API-Scope', 'Amazon-Ads-AccountId', 'Amazon-Advertising-API-ClientId'])
+                 headers=['Amazon-Advertising-API-Scope', 'Amazon-Ads-AccountId'])
     def list_component_moderation(self, version: str = "1", **kwargs) -> ApiResponse:
         r"""
         Retrieves moderation results of all components associated to a creative.
@@ -279,12 +279,13 @@ class DspAdCreatives(Client):
                              data=body, params=kwargs, headers=headers)
 
     @sp_endpoint('/dsp/v1/adCreatives/preview', method='POST',
-                 headers=['Amazon-Advertising-API-Scope', 'Amazon-Ads-AccountId', 'Amazon-Advertising-API-ClientId'])
-    def preview_ad_creative(self, **kwargs) -> ApiResponse:
+                 headers=['Amazon-Advertising-API-Scope', 'Amazon-Ads-AccountId'])
+    def preview_ad_creative(self, version: str = "1", **kwargs) -> ApiResponse:
         r"""
         Renders a preview of a DSP native ad creative.
 
         Keyword Args
+            version (str): the version in the response media type, ``1``. [optional]
             body (dict): Preview request payload (required). One of:
                 - By creative ID: adCreativeId (str, required), adExperience (str, required)
                 - By creative model: creative (dict, required), adExperience (str, required)
@@ -295,10 +296,10 @@ class DspAdCreatives(Client):
         Returns
             ApiResponse, ``200``, with preview content.
             Request media type: ``application/vnd.dspadcreativepreviewresource+json``
-            Response media type: ``application/vnd.dspadCreative.v1+json``
+            Response media type: ``application/vnd.dspadCreative.v{version}+json``
         """
         request_media_type = 'application/vnd.dspadcreativepreviewresource+json'
-        response_media_type = 'application/vnd.dspadCreative.v1+json'
+        response_media_type = 'application/vnd.dspadCreative.v' + version + '+json'
         headers = {
             'Accept': response_media_type,
             'Content-Type': request_media_type
@@ -308,7 +309,7 @@ class DspAdCreatives(Client):
                              data=body, params=kwargs, headers=headers)
 
     @sp_endpoint('/dsp/v1/adCreatives/{}/validation', method='GET',
-                 headers=['Amazon-Advertising-API-Scope', 'Amazon-Ads-AccountId', 'Amazon-Advertising-API-ClientId'])
+                 headers=['Amazon-Advertising-API-Scope', 'Amazon-Ads-AccountId'])
     def validate_ad_creative(self, **kwargs) -> ApiResponse:
         r"""
         Validates a DSP native ad creative for all ad experiences.
@@ -332,7 +333,7 @@ class DspAdCreatives(Client):
                              params=kwargs, headers=headers)
 
     @sp_endpoint('/dsp/v1/adExperiences', method='PUT',
-                 headers=['Amazon-Advertising-API-Scope', 'Amazon-Ads-AccountId', 'Amazon-Advertising-API-ClientId'])
+                 headers=['Amazon-Advertising-API-Scope', 'Amazon-Ads-AccountId'])
     def update_ad_experiences(self, **kwargs) -> ApiResponse:
         r"""
         Updates ad experiences for a creative.
@@ -363,12 +364,13 @@ class DspAdCreatives(Client):
                              data=body, params=kwargs, headers=headers)
 
     @sp_endpoint('/dsp/v1/adExperiences/list', method='POST',
-                 headers=['Amazon-Advertising-API-Scope', 'Amazon-Ads-AccountId', 'Amazon-Advertising-API-ClientId'])
-    def list_ad_experiences(self, **kwargs) -> ApiResponse:
+                 headers=['Amazon-Advertising-API-Scope', 'Amazon-Ads-AccountId'])
+    def list_ad_experiences(self, version: str = "1", **kwargs) -> ApiResponse:
         r"""
         Lists ad experiences for creatives.
 
         Keyword Args
+            version (str): the version in the request media type, ``1``. [optional]
             body (dict): List request payload (required). Fields:
                 - adCreativeIdFilter (dict): ObjectIdFilter with include (list of IDs, max 100)
                 - maxResults (int): Page size, 1-100 (default: API max)
@@ -376,11 +378,11 @@ class DspAdCreatives(Client):
 
         Returns
             ApiResponse, ``200``, with ad experiences list.
-            Request media type: ``application/vnd.dspadExperience.v1+json``
+            Request media type: ``application/vnd.dspadExperience.v{version}+json``
             Response media type: ``application/vnd.dspadexperienceresource+json``
             Response fields: totalResults, nextToken, adCreatives[] with adCreativeId and adExperiences[]
         """
-        request_media_type = 'application/vnd.dspadExperience.v1+json'
+        request_media_type = 'application/vnd.dspadExperience.v' + version + '+json'
         response_media_type = 'application/vnd.dspadexperienceresource+json'
         headers = {
             'Accept': response_media_type,
