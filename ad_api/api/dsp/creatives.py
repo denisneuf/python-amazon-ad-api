@@ -192,19 +192,20 @@ class DspAdCreatives(Client):
 
     @sp_endpoint('/dsp/v1/adCreatives/moderations/list', method='POST',
                  headers=['Amazon-Advertising-API-Scope', 'Amazon-Ads-AccountId'])
-    def list_ad_creative_moderation(self, **kwargs) -> ApiResponse:
+    def list_ad_creative_moderation(self, version: str = "1", **kwargs) -> ApiResponse:
         r"""
         Retrieves moderation results for multiple ad creatives.
 
         Keyword Args
+            version (str): the version in the request media type, ``1``. [optional]
             body: Request payload with adCreativeIdFilter, maxResults, nextToken (required)
 
         Returns
             ApiResponse, ``200``, with moderation statuses.
-            Request media type: ``application/vnd.dspmoderation.v1+json``
+            Request media type: ``application/vnd.dspmoderation.v{version}+json``
             Response media type: ``application/vnd.dspadcreativemoderationresource+json``
         """
-        request_media_type = 'application/vnd.dspmoderation.v1+json'
+        request_media_type = 'application/vnd.dspmoderation.v' + version + '+json'
         response_media_type = 'application/vnd.dspadcreativemoderationresource+json'
         headers = {
             'Accept': response_media_type,
@@ -216,19 +217,20 @@ class DspAdCreatives(Client):
 
     @sp_endpoint('/dsp/v1/adCreatives/componentModerations/list', method='POST',
                  headers=['Amazon-Advertising-API-Scope', 'Amazon-Ads-AccountId'])
-    def list_component_moderation(self, **kwargs) -> ApiResponse:
+    def list_component_moderation(self, version: str = "1", **kwargs) -> ApiResponse:
         r"""
         Retrieves moderation results of all components associated to a creative.
 
         Keyword Args
+            version (str): the version in the request media type, ``1``. [optional]
             body: Request payload with adCreativeId (required), maxResults, nextToken
 
         Returns
             ApiResponse, ``200``, with component moderation details.
-            Request media type: ``application/vnd.dspmoderation.v1+json``
+            Request media type: ``application/vnd.dspmoderation.v{version}+json``
             Response media type: ``application/vnd.dspadcreativecomponentmoderation+json``
         """
-        request_media_type = 'application/vnd.dspmoderation.v1+json'
+        request_media_type = 'application/vnd.dspmoderation.v' + version + '+json'
         response_media_type = 'application/vnd.dspadcreativecomponentmoderation+json'
         headers = {
             'Accept': response_media_type,
