@@ -1,13 +1,4 @@
 {
-  "AMC Administration": {
-    "file": "AMCAdministration_prod_3p.json",
-    "modules": [
-      "amc/administration.py"
-    ],
-    "sha256": "c6e202f175dbfb953029b95f868d22e59430296e53500f10042630db6750ef0a",
-    "size": 99176,
-    "url": "https://d1y2lf8k3vrkfu.cloudfront.net/openapi/en-us/dest/AMCAdministration_prod_3p.json"
-  },
   "Account budget settings": {
     "file": "Advertisers_prod_3p.json",
     "modules": [
@@ -17,15 +8,6 @@
     "size": 6476,
     "url": "https://d1y2lf8k3vrkfu.cloudfront.net/openapi/en-us/dest/Advertisers_prod_3p.json"
   },
-  "Ad Group and Campaign": {
-    "file": "AdGroupandCampaign-V1_prod_3p.json",
-    "modules": [
-      "dsp_ad_group_and_campaign.py"
-    ],
-    "sha256": "ff9fb90437ccc5855e16cc3932920bf99a0ab30197fe8be4d9d21b60bb293548",
-    "size": 102947,
-    "url": "https://d1y2lf8k3vrkfu.cloudfront.net/openapi/en-us/dest/AdGroupandCampaign-V1_prod_3p.json"
-  },
   "Ad creative association": {
     "file": "DSPAdCreativeAssociationAPIV1_prod_3p.json",
     "modules": [
@@ -34,6 +16,15 @@
     "sha256": "40fffb908d1991be2ad0a68ee47b32a587cc33de72f80500a6ccf587a8caac09",
     "size": 41414,
     "url": "https://d1y2lf8k3vrkfu.cloudfront.net/openapi/en-us/dest/DSPAdCreativeAssociationAPIV1_prod_3p.json"
+  },
+  "Ad Group and Campaign": {
+    "file": "AdGroupandCampaign-V1_prod_3p.json",
+    "modules": [
+      "dsp_ad_group_and_campaign.py"
+    ],
+    "sha256": "ff9fb90437ccc5855e16cc3932920bf99a0ab30197fe8be4d9d21b60bb293548",
+    "size": 102947,
+    "url": "https://d1y2lf8k3vrkfu.cloudfront.net/openapi/en-us/dest/AdGroupandCampaign-V1_prod_3p.json"
   },
   "Ad library": {
     "file": "AdLibraryAPI_prod_3p.json",
@@ -305,6 +296,15 @@
     "size": 33496,
     "url": "https://dtrnk0o2zy01c.cloudfront.net/openapi/en-us/dest/AmazonMarketingStream_prod_3p.json"
   },
+  "AMC Administration": {
+    "file": "AMCAdministration_prod_3p.json",
+    "modules": [
+      "amc/administration.py"
+    ],
+    "sha256": "c6e202f175dbfb953029b95f868d22e59430296e53500f10042630db6750ef0a",
+    "size": 99176,
+    "url": "https://d1y2lf8k3vrkfu.cloudfront.net/openapi/en-us/dest/AMCAdministration_prod_3p.json"
+  },
   "Asset library": {
     "file": "creative-asset-library-openapi.yaml",
     "modules": [
@@ -359,15 +359,6 @@
     "size": 143393,
     "url": "https://d1y2lf8k3vrkfu.cloudfront.net/openapi/en-us/dest/AdvertisingBilling_prod_3p.json"
   },
-  "Brand Home": {
-    "file": "BrandHome_prod_3p.json",
-    "modules": [
-      "brand_home.py"
-    ],
-    "sha256": "8cbb22a590aa4fcf14da8a174c17537ad707b6efd52199645700ffc179789eaf",
-    "size": 9050,
-    "url": "https://d1y2lf8k3vrkfu.cloudfront.net/openapi/en-us/dest/BrandHome_prod_3p.json"
-  },
   "Brand benchmarks": {
     "file": "BrandBenchmarks_prod_3p.json",
     "modules": [
@@ -376,6 +367,15 @@
     "sha256": "6a78d7e47ed6cf7d4e10e380fa6b13688cd60a7c0c5e820157563dfe1f4f0736",
     "size": 9728,
     "url": "https://d1y2lf8k3vrkfu.cloudfront.net/openapi/en-us/dest/BrandBenchmarks_prod_3p.json"
+  },
+  "Brand Home": {
+    "file": "BrandHome_prod_3p.json",
+    "modules": [
+      "brand_home.py"
+    ],
+    "sha256": "8cbb22a590aa4fcf14da8a174c17537ad707b6efd52199645700ffc179789eaf",
+    "size": 9050,
+    "url": "https://d1y2lf8k3vrkfu.cloudfront.net/openapi/en-us/dest/BrandHome_prod_3p.json"
   },
   "Brand metrics": {
     "file": "BrandMetrics_prod_3p.json",
@@ -458,15 +458,6 @@
     "size": 24867,
     "url": "https://d1y2lf8k3vrkfu.cloudfront.net/openapi/en-us/dest/CreativeManagement_prod_3p.json"
   },
-  "DSP advertisers": {
-    "file": "dsp_advertiser_3-0.yaml",
-    "modules": [
-      "dsp_advertiser.py"
-    ],
-    "sha256": "af663a79025be5535114e049217bdc3a61286dc008746ba81de1179564f186b3",
-    "size": 16373,
-    "url": "https://d3a0d0y2hgofx6.cloudfront.net/openapi/en-us/dsp/3-0/advertiser.yaml"
-  },
   "Deal advertiser permissions": {
     "file": "DealAdvertiserPermissions_prod_3p.json",
     "modules": [
@@ -502,15 +493,6 @@
     "sha256": "1d24eb921e7d7d27afaea2160e01ebfbd1b1b1397bb08abc43cd7c035a6c93b2",
     "size": 11856,
     "url": "https://d1y2lf8k3vrkfu.cloudfront.net/openapi/en-us/dest/D16GDspApiDeals_prod_3p.json"
-  },
-  "Discovery IAB content categories": {
-    "file": "Discovery-IABContentCategories-V1_prod_3p.json",
-    "modules": [
-      "dsp_discovery_iab_content.py"
-    ],
-    "sha256": "c8ae346a5d6af966f2b3df4ad487851a7dfb5d4860f0da3f1d3c126d89095113",
-    "size": 7213,
-    "url": "https://d1y2lf8k3vrkfu.cloudfront.net/openapi/en-us/dest/Discovery-IABContentCategories-V1_prod_3p.json"
   },
   "Discovery advertised product categories": {
     "file": "Discovery-AdvertisedProductCategories-V1_prod_3p.json",
@@ -548,6 +530,15 @@
     "size": 6349,
     "url": "https://d1y2lf8k3vrkfu.cloudfront.net/openapi/en-us/dest/DSPDiscovery_prod_3p.json"
   },
+  "Discovery IAB content categories": {
+    "file": "Discovery-IABContentCategories-V1_prod_3p.json",
+    "modules": [
+      "dsp_discovery_iab_content.py"
+    ],
+    "sha256": "c8ae346a5d6af966f2b3df4ad487851a7dfb5d4860f0da3f1d3c126d89095113",
+    "size": 7213,
+    "url": "https://d1y2lf8k3vrkfu.cloudfront.net/openapi/en-us/dest/Discovery-IABContentCategories-V1_prod_3p.json"
+  },
   "Discovery inventory source exchanges": {
     "file": "Discovery-InventorySourceExchanges-V1_prod_3p.json",
     "modules": [
@@ -574,6 +565,24 @@
     "sha256": "cf37212a5fd5ee10365f09884b6731b9f712731cf9e125ce10fa2f43d51401f9",
     "size": 7942,
     "url": "https://d1y2lf8k3vrkfu.cloudfront.net/openapi/en-us/dest/Discovery-Third-partyTargetSegments-V1_prod_3p.json"
+  },
+  "DSP Ad Creative": {
+    "file": "DSPAdCreativeAPI-V1_prod_3p.json",
+    "modules": [
+      "dsp/creatives.py"
+    ],
+    "sha256": "6d1944bcd993f78c42a92085ea1ff986dcddce10bcd668789a849170fef3788a",
+    "size": 128524,
+    "url": "https://d1y2lf8k3vrkfu.cloudfront.net/openapi/en-us/dest/DSPAdCreativeAPI-V1_prod_3p.json"
+  },
+  "DSP advertisers": {
+    "file": "dsp_advertiser_3-0.yaml",
+    "modules": [
+      "dsp_advertiser.py"
+    ],
+    "sha256": "af663a79025be5535114e049217bdc3a61286dc008746ba81de1179564f186b3",
+    "size": 16373,
+    "url": "https://d3a0d0y2hgofx6.cloudfront.net/openapi/en-us/dsp/3-0/advertiser.yaml"
   },
   "Exports API": {
     "file": "AmazonAdsAPIExports_prod_3p.json",
