@@ -40,8 +40,8 @@
     "modules": [
       "ads_data_manager.py"
     ],
-    "sha256": "26dc56839e62e45c2ed0c9bd41f728f8c80f638fde95ab5688a40b2b26cc9470",
-    "size": 115490,
+    "sha256": "2d00257f35306d3902a7d1aa0021890f2f614ed59e1a5940f162f16dda18409c",
+    "size": 116042,
     "url": "https://d1y2lf8k3vrkfu.cloudfront.net/openapi/en-us/dest/AdsDataManager_prod_3p.json"
   },
   "Advertising accounts": {
@@ -94,8 +94,8 @@
       "v1/selling_accounts.py",
       "v1/targets.py"
     ],
-    "sha256": "2fc8f218696a82586128f06c4a6cbb7f8a0c07db7d81a28c2ba1183c4150d755",
-    "size": 1305218,
+    "sha256": "df065506ffb320059fefc003e52516ad528ea3c59e2b331c410f96438d815aaa",
+    "size": 1333151,
     "url": "https://d1y2lf8k3vrkfu.cloudfront.net/openapi/en-us/dest/AmazonAdsAPIALLMerged_prod_3p.json"
   },
   "Amazon Ads API v1 - Ad associations": {
@@ -112,8 +112,8 @@
     "modules": [
       "v1/ad_extensions.py"
     ],
-    "sha256": "ea97d35f1411b973449c590a257415746417dec3f2a13342f100832dc7d7a70b",
-    "size": 41042,
+    "sha256": "ba12a0da1d5ee96efa16787fc565d9ed4f33e137e999399f17d0ea2da5fb8859",
+    "size": 41154,
     "url": "https://d1y2lf8k3vrkfu.cloudfront.net/openapi/en-us/dest/AmazonAdsAPIALLAdExtensionsContract_prod_3p.json"
   },
   "Amazon Ads API v1 - Ad groups": {
@@ -121,8 +121,8 @@
     "modules": [
       "v1/ad_groups.py"
     ],
-    "sha256": "e2dfd22b958c5e6b9e286fe1d62cfaaadc547325ebd86689191607c56febdab2",
-    "size": 89836,
+    "sha256": "2ef4f1dc3e684776f02de73b4d262f7041fa0f1f7b747499ef8db1f38d42cdd8",
+    "size": 89923,
     "url": "https://d1y2lf8k3vrkfu.cloudfront.net/openapi/en-us/dest/AmazonAdsAPIALLAdGroupsContract_prod_3p.json"
   },
   "Amazon Ads API v1 - Ads": {
@@ -130,8 +130,8 @@
     "modules": [
       "v1/ads.py"
     ],
-    "sha256": "ed2eb8431ae5924ef0d63ee6630940f752df04d52631de7ed0595552460e3cea",
-    "size": 170566,
+    "sha256": "fec0b256cef7b82d89e86d7e472f09d1a10379ba49e5041ca4c05f647be6c832",
+    "size": 170688,
     "url": "https://d1y2lf8k3vrkfu.cloudfront.net/openapi/en-us/dest/AmazonAdsAPIALLAdsContract_prod_3p.json"
   },
   "Amazon Ads API v1 - Advertiser accounts": {
@@ -184,8 +184,8 @@
     "modules": [
       "v1/campaigns.py"
     ],
-    "sha256": "1e5d12a00dfdedfe92f4c265e25e48fdf0e017b2e7d3654cce14452dd836c6e2",
-    "size": 93178,
+    "sha256": "128115f4a194776fbacbb915ed86b35beb891ac0fbb5476e764fc201fab028f7",
+    "size": 93265,
     "url": "https://d1y2lf8k3vrkfu.cloudfront.net/openapi/en-us/dest/AmazonAdsAPIALLCampaignsContract_prod_3p.json"
   },
   "Amazon Ads API v1 - Geo locations": {
@@ -229,8 +229,8 @@
     "modules": [
       "v1/portfolios.py"
     ],
-    "sha256": "307122af6bcac82c6dbde0a5fd164004fc590bb4736dc3680c26c0d07dd48aaf",
-    "size": 46267,
+    "sha256": "aac5c4aaad34cae6a210c0880d298b1448999e936b4db57476313005aa3713c9",
+    "size": 46379,
     "url": "https://d1y2lf8k3vrkfu.cloudfront.net/openapi/en-us/dest/AmazonAdsAPIALLPortfoliosContract_prod_3p.json"
   },
   "Amazon Ads API v1 - Recommendation types": {
@@ -274,8 +274,8 @@
     "modules": [
       "v1/targets.py"
     ],
-    "sha256": "0ed6c0a834cc92593c9fb5239e1271e61061c159a5a5595954089e9bf8856802",
-    "size": 171896,
+    "sha256": "3201e9706f75a587d09c6812ef377b800edf6d21ca05c481df1fb5dc584ba801",
+    "size": 198626,
     "url": "https://d1y2lf8k3vrkfu.cloudfront.net/openapi/en-us/dest/AmazonAdsAPIALLTargetsContract_prod_3p.json"
   },
   "Amazon Attribution": {
@@ -283,8 +283,8 @@
     "modules": [
       "attribution.py"
     ],
-    "sha256": "52623b02526a3cd5414422f9d1236a858cad2821475cbfa3a5dee58dfff79afd",
-    "size": 24616,
+    "sha256": "b6d6fb894bc1a24d9c48eb0dcbcf284bf1f63f7ff3949732b73d750041993ae1",
+    "size": 25111,
     "url": "https://dtrnk0o2zy01c.cloudfront.net/openapi/en-us/dest/AmazonAttribution_prod_3p.json"
   },
   "Amazon Marketing Stream": {
@@ -301,8 +301,8 @@
     "modules": [
       "amc/administration.py"
     ],
-    "sha256": "c6e202f175dbfb953029b95f868d22e59430296e53500f10042630db6750ef0a",
-    "size": 99176,
+    "sha256": "7d1ce355a58af87637acb59825dbf3fbea2223c38d0e286d6c23130288fd44a3",
+    "size": 102380,
     "url": "https://d1y2lf8k3vrkfu.cloudfront.net/openapi/en-us/dest/AMCAdministration_prod_3p.json"
   },
   "Asset library": {
@@ -472,8 +472,8 @@
     "modules": [
       "dsp_deal_proposals.py"
     ],
-    "sha256": "40300617f0a74d8814b20b5b26ca8e9665d8ebda4ba6a9cfcb336822edff7305",
-    "size": 139715,
+    "sha256": "5e3f21c5a16441c255ced74053f7c690e5a60020df6e9fb0617313274462ddf4",
+    "size": 143121,
     "url": "https://d1y2lf8k3vrkfu.cloudfront.net/openapi/en-us/dest/DealProposals_prod_3p.json"
   },
   "Deals": {
@@ -607,8 +607,8 @@
     "modules": [
       "dsp_frequency_associations.py"
     ],
-    "sha256": "f89b11a7a2960d81d2dc2a256c0411fdf6a1f10745f4e80297dad34288107b78",
-    "size": 37270,
+    "sha256": "5db15a2df2d57028fda9710ebf0591bbd7009ca28d36b800658a2811f014473e",
+    "size": 37244,
     "url": "https://d1y2lf8k3vrkfu.cloudfront.net/openapi/en-us/dest/D16GFMApiFrequencyGroupAssociationV1_prod_3p.json"
   },
   "Frequency savings insight": {
@@ -751,8 +751,8 @@
     "modules": [
       "persona_builder.py"
     ],
-    "sha256": "e6b7aaa6fec50eba61d54ad1c194ca9efa3d6f1aba58347a8311bc088e000840",
-    "size": 44869,
+    "sha256": "b92b5ff148292434a62e22ceb7efb75d6b26a0f3d92b9d1506a06df246c216fb",
+    "size": 44899,
     "url": "https://d1y2lf8k3vrkfu.cloudfront.net/openapi/en-us/dest/PersonaBuilderAPI_prod_3p.json"
   },
   "Plan management": {
@@ -769,8 +769,8 @@
     "modules": [
       "v1/portfolios.py"
     ],
-    "sha256": "307122af6bcac82c6dbde0a5fd164004fc590bb4736dc3680c26c0d07dd48aaf",
-    "size": 46267,
+    "sha256": "aac5c4aaad34cae6a210c0880d298b1448999e936b4db57476313005aa3713c9",
+    "size": 46379,
     "url": "https://d1y2lf8k3vrkfu.cloudfront.net/openapi/en-us/dest/AmazonAdsAPIALLPortfoliosContract_prod_3p.json"
   },
   "Portfolios (version 3)": {
@@ -796,8 +796,8 @@
     "modules": [
       "eligibility.py"
     ],
-    "sha256": "743156aae8f9d0bd78b2b75b620c33f16b3ef4cb8b2aa8441499a65f5a647f66",
-    "size": 18571,
+    "sha256": "1bea6e7884a2421ff4ac03ecae203eae2330798626adb80f021d6c7eb20af816",
+    "size": 18650,
     "url": "https://d1y2lf8k3vrkfu.cloudfront.net/openapi/en-us/dest/Eligibility_prod_3p.json"
   },
   "Product metadata": {
@@ -991,8 +991,8 @@
       "sp/schedule_based_bid_optimization.py",
       "sp/target_promotion_groups.py"
     ],
-    "sha256": "9ce8a6b6bc8b33d34d04b7ee416fd78be787699e932075d101941176a215df2e",
-    "size": 652151,
+    "sha256": "6c578b82afb99e6af27aca25c757b75e3addff5922f3e935ce24a8f633c6827e",
+    "size": 653660,
     "url": "https://d1y2lf8k3vrkfu.cloudfront.net/openapi/en-us/dest/SponsoredProducts_prod_3p.json"
   },
   "Sponsored TV campaign management": {
@@ -1053,8 +1053,8 @@
     "modules": [
       "dsp_targeting.py"
     ],
-    "sha256": "eada8cc2d5a0808f5ad13442a80724006c4201c62466305071829f6855d8ee2a",
-    "size": 87330,
+    "sha256": "97323678a62c26cfdd9fb20b0aa2cef27818f5a9295b9238f2281ad53dc35b76",
+    "size": 88421,
     "url": "https://d1y2lf8k3vrkfu.cloudfront.net/openapi/en-us/dest/AmazonAdsDSPAPITargets-V1_prod_3p.json"
   },
   "Test accounts": {
