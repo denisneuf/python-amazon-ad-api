@@ -40,7 +40,7 @@ class Targets(Client):
             | **negativeFilter** (dict) [optional]
                 | **include** (list<boolean>) : Keep only negative or non-negative targets
             | **targetTypeFilter** (dict) [optional]
-                | **include** (list<TargetType>) : Enum [ AD_INITIATION, AD_PLAYER_SIZE, APP, AUDIENCE, BRAND_SAFETY_CATEGORY, BRAND_SAFETY_TIER, CONTENT_CATEGORY, CONTENT_GENRE, CONTENT_INSTREAM_POSITION, CONTENT_OUTSTREAM_POSITION, CONTENT_RATING, DAYPART, DEVICE, DOMAIN, FOLD_POSITION, INVENTORY_SOURCE, KEYWORD, LOCATION, NATIVE_CONTENT_POSITION, PLACEMENT_TYPE, PRODUCT, PRODUCT_AUDIENCE, PRODUCT_CATEGORY, SKIPPABILITY, THEME, THIRD_PARTY, VIDEO_AD_FORMAT, VIDEO_CONTENT_DURATION ]
+                | **include** (list<TargetType>) : Enum [ AD_EXPOSURE_REMARKETING, AD_INITIATION, AD_PLAYER_SIZE, APP, AUDIENCE, BRAND_SAFETY_CATEGORY, BRAND_SAFETY_TIER, CONTENT_CATEGORY, CONTENT_GENRE, CONTENT_INSTREAM_POSITION, CONTENT_OUTSTREAM_POSITION, CONTENT_RATING, DAYPART, DEVICE, DOMAIN, FOLD_POSITION, INVENTORY_SOURCE, KEYWORD, LOCATION, NATIVE_CONTENT_POSITION, PLACEMENT_TYPE, PRODUCT, PRODUCT_AUDIENCE, PRODUCT_CATEGORY, SKIPPABILITY, THEME, THIRD_PARTY, VIDEO_AD_FORMAT, VIDEO_CONTENT_DURATION ]
             | **nativeLanguageLocaleFilter** (dict) [optional]
                 | **include** (list<string>) : Locales of the unlocalized keyword text
             | **retailerIdFilter** (dict) [optional]
@@ -90,7 +90,7 @@ class Targets(Client):
             | **negative** (boolean) : [required] True for a negative target
             | **state** (string) : [required] Enum [ DRAFT, ENABLED, PAUSED ]
             | **targetDetails** (dict) : [required] Exactly one of the variants below
-            | **targetType** (string) : [required] Enum [ AD_INITIATION, AD_PLAYER_SIZE, APP, AUDIENCE, BRAND_SAFETY_CATEGORY, BRAND_SAFETY_TIER, CONTENT_CATEGORY, CONTENT_GENRE, CONTENT_INSTREAM_POSITION, CONTENT_OUTSTREAM_POSITION, CONTENT_RATING, DAYPART, DEVICE, DOMAIN, FOLD_POSITION, INVENTORY_SOURCE, KEYWORD, LOCATION, NATIVE_CONTENT_POSITION, PLACEMENT_TYPE, PRODUCT, PRODUCT_AUDIENCE, PRODUCT_CATEGORY, SKIPPABILITY, THEME, THIRD_PARTY, VIDEO_AD_FORMAT, VIDEO_CONTENT_DURATION ]
+            | **targetType** (string) : [required] Enum [ AD_EXPOSURE_REMARKETING, AD_INITIATION, AD_PLAYER_SIZE, APP, AUDIENCE, BRAND_SAFETY_CATEGORY, BRAND_SAFETY_TIER, CONTENT_CATEGORY, CONTENT_GENRE, CONTENT_INSTREAM_POSITION, CONTENT_OUTSTREAM_POSITION, CONTENT_RATING, DAYPART, DEVICE, DOMAIN, FOLD_POSITION, INVENTORY_SOURCE, KEYWORD, LOCATION, NATIVE_CONTENT_POSITION, PLACEMENT_TYPE, PRODUCT, PRODUCT_AUDIENCE, PRODUCT_CATEGORY, SKIPPABILITY, THEME, THIRD_PARTY, VIDEO_AD_FORMAT, VIDEO_CONTENT_DURATION ]
             | **adGroupId** (string) [optional] Identifier of the parent ad group
             | **campaignId** (string) [optional] Identifier of the parent campaign
             | **bid** (dict) [optional]
@@ -134,7 +134,8 @@ class Targets(Client):
             | **skippabilityTarget** : requires ``skippabilityType``
 
             Third-party target details (for ``targetType: THIRD_PARTY``):
-            ``thirdPartyTargetType`` selects one of 18 providers:
+            ``thirdPartyTargetType`` selects one of 33 providers/segments:
+            | **Comscore** (2): COMSCORE_CONTEXTUAL, COMSCORE_CONTEXTUAL_MODELED
             | **DoubleVerify** (7): DOUBLE_VERIFY_AUTHENTIC_ATTENTION, DOUBLE_VERIFY_AUTHENTIC_BRAND_SAFETY,
               DOUBLE_VERIFY_BRAND_SAFETY, DOUBLE_VERIFY_CUSTOM_CONTEXTUAL_SEGMENT_ID,
               DOUBLE_VERIFY_FRAUD_INVALID_TRAFFIC, DOUBLE_VERIFY_STANDARD_DISPLAY_BRAND_SAFETY,
@@ -144,9 +145,16 @@ class Targets(Client):
               INTEGRAL_AD_SCIENCE_QUALITY_SYNC, INTEGRAL_AD_SCIENCE_VIEWABILITY
             | **NewsGuard** (2): NEWS_GUARD_BRAND_GUARD_MISINFORMATION_SAFETY, NEWS_GUARD_BRAND_GUARD_TRUSTED_NEWS_TARGETING
             | **Pixalate** (1): PIXALATE_FRAUD_INVALID_TRAFFIC
+            | **Peer39** (9): PEER39_BRAND_SAFETY, PEER39_CUSTOM_CONTEXTUAL, PEER39_INTEREST_TARGETING,
+              PEER39_LANGUAGE_CATEGORIES, PEER39_MOBILE_APP_CATEGORIES, PEER39_PAGE_SIGNAL,
+              PEER39_SENTIMENT_CATEGORIES, PEER39_SOCIAL_PREDICTS, PEER39_STANDARD_CONTEXTUAL
+            | **Adelaide** (2): ADELAIDE_AU_MEDIA_QUALITY, ADELAIDE_AU_QUALITY_FLOOR
+            | **Barometer** (2): BAROMETER_GENRES, BAROMETER_RISK_CATEGORIES
 
             Each type requires its corresponding detail object in ``thirdPartyTargetDetails``
-            (e.g., ``doubleVerifyBrandSafety``, ``integralAdScienceViewability``, etc.).
+            (e.g., ``doubleVerifyBrandSafety``, ``integralAdScienceViewability``,
+            ``comscoreContextual``, ``peer39BrandSafety``, ``adelaideAuMediaQuality``,
+            ``barometerGenres``, etc.).
 
             Example of the envelope::
 
