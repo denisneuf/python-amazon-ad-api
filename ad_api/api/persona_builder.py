@@ -35,6 +35,8 @@ class PersonaBuilder(Client):
             | Up to 10 included groups, only 1 excluded, up to 500 ids per group.
             | **countryCodes** (list): ISO alpha-2, one country per request. It
             | is required when the advertiser has no associated country.
+            | Supported: AE, AU, BE, BR, CA, DE, EG, ES, FR, GB, IE, IN, IT,
+            | JP, MX, NL, PL, SA, SE, SG, TR, US, ZA
 
         Keyword Args
 
@@ -64,6 +66,8 @@ class PersonaBuilder(Client):
             | Up to 10 included groups, only 1 excluded, up to 500 ids per group.
             | **countryCodes** (list): ISO alpha-2, one country per request. It
             | is required when the advertiser has no associated country.
+            | Supported: AE, AU, BE, BR, CA, DE, EG, ES, FR, GB, IE, IN, IT,
+            | JP, MX, NL, PL, SA, SE, SG, TR, US, ZA
 
         Keyword Args
 
@@ -93,6 +97,8 @@ class PersonaBuilder(Client):
             | Up to 10 included groups, only 1 excluded, up to 500 ids per group.
             | **countryCodes** (list): ISO alpha-2, one country per request. It
             | is required when the advertiser has no associated country.
+            | Supported: AE, AU, BE, BR, CA, DE, EG, ES, FR, GB, IE, IN, IT,
+            | JP, MX, NL, PL, SA, SE, SG, TR, US, ZA
 
         Keyword Args
 
@@ -122,6 +128,8 @@ class PersonaBuilder(Client):
             | Up to 10 included groups, only 1 excluded, up to 500 ids per group.
             | **countryCodes** (list): ISO alpha-2, one country per request. It
             | is required when the advertiser has no associated country.
+            | Supported: AE, AU, BE, BR, CA, DE, EG, ES, FR, GB, IE, IN, IT,
+            | JP, MX, NL, PL, SA, SE, SG, TR, US, ZA
 
         Keyword Args
 
@@ -154,6 +162,8 @@ class PersonaBuilder(Client):
             | Up to 10 included groups, only 1 excluded, up to 500 ids per group.
             | **countryCodes** (list): ISO alpha-2, one country per request. It
             | is required when the advertiser has no associated country.
+            | Supported: AE, AU, BE, BR, CA, DE, EG, ES, FR, GB, IE, IN, IT,
+            | JP, MX, NL, PL, SA, SE, SG, TR, US, ZA
 
         Keyword Args
 

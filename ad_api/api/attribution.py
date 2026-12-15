@@ -82,7 +82,12 @@ class Attribution(Client):
 
             '**endDate**' (string): The end date for the report, form as "YYYYMMDD"
 
-            '**count**' (integer): maximum: 10000, minimum:1, The number of entries to include in the report.
+            '**count**' (integer): maximum: 5000, minimum: 1. The number of entries to include in the report.
+            A response is limited to 6 MB. If the requested entries do not fit within that
+            limit, the request fails with a 400 error and the message:
+            `Response payload exceeds 6 MB limit. Try again with reduced page count.`
+            In that case, resend with a lower `count` or shorter `metrics` list, and use
+            `cursorId` to retrieve the remaining entries.
 
             '**metrics**' (string):
 
