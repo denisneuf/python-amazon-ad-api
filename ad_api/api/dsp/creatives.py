@@ -39,9 +39,12 @@ class DspCreatives(Client):
             Amazon-Advertising-API-Scope (str, required): Profile identifier.
 
         Returns
-            ApiResponse: ``200`` with array of Creative objects.
-                Creative fields: creativeId, adGroupId, creativeType (IMAGE|VIDEO), properties.
-            Error responses: ``400``, ``401``, ``403``, ``429``, ``500`` as application/json Error object.
+
+        ApiResponse: ``200`` with array of Creative objects.
+
+        Creative fields: creativeId, adGroupId, creativeType (IMAGE|VIDEO), properties.
+
+        Error responses: ``400``, ``401``, ``403``, ``429``, ``500`` as application/json Error object.
         """
         headers = {'Accept': 'application/json'}
         return self._request(kwargs.pop('path'),
@@ -69,9 +72,12 @@ class DspCreatives(Client):
             Accept: application/json (set automatically)
 
         Returns
-            ApiResponse: ``207`` Multi-Status with array of CreativeResponse objects.
-                Each: creativeId (int), code (str), details (str).
-            Error responses: ``400``, ``401``, ``403``, ``429``, ``500`` as application/json Error object.
+
+        ApiResponse: ``207`` Multi-Status with array of CreativeResponse objects.
+
+        Each: creativeId (int), code (str), details (str).
+
+        Error responses: ``400``, ``401``, ``403``, ``429``, ``500`` as application/json Error object.
         """
         headers = {
             'Accept': 'application/json',
@@ -101,9 +107,12 @@ class DspCreatives(Client):
             Accept: application/json (set automatically)
 
         Returns
-            ApiResponse: ``207`` Multi-Status with array of CreativeResponse objects.
-                Each: creativeId (int), code (str), details (str).
-            Error responses: ``400``, ``401``, ``403``, ``429``, ``500`` as application/json Error object.
+
+        ApiResponse: ``207`` Multi-Status with array of CreativeResponse objects.
+
+        Each: creativeId (int), code (str), details (str).
+
+        Error responses: ``400``, ``401``, ``403``, ``429``, ``500`` as application/json Error object.
         """
         headers = {
             'Accept': 'application/json',
@@ -132,9 +141,12 @@ class DspCreatives(Client):
             Accept: application/json (set automatically)
 
         Returns
-            ApiResponse: ``200`` with CreativePreviewResponse.
-                Field: previewHtml (str) - rendered preview HTML.
-            Error responses: ``400``, ``401``, ``403``, ``429``, ``500`` as application/json Error object.
+
+        ApiResponse: ``200`` with CreativePreviewResponse.
+
+        Field: previewHtml (str) - rendered preview HTML.
+
+        Error responses: ``400``, ``401``, ``403``, ``429``, ``500`` as application/json Error object.
         """
         headers = {
             'Accept': 'application/json',
@@ -163,9 +175,12 @@ class DspCreatives(Client):
             Amazon-Advertising-API-Scope (str, required): Profile identifier.
 
         Returns
-            ApiResponse: ``200`` with array of CreativeModeration objects.
-                Fields: creativeId, adGroupId, moderationStatus, moderationDetails, locale.
-            Error responses: ``400``, ``401``, ``403``, ``429``, ``500`` as application/json Error object.
+
+        ApiResponse: ``200`` with array of CreativeModeration objects.
+
+        Fields: creativeId, adGroupId, moderationStatus, moderationDetails, locale.
+
+        Error responses: ``400``, ``401``, ``403``, ``429``, ``500`` as application/json Error object.
         """
         headers = {'Accept': 'application/json'}
         return self._request(kwargs.pop('path'),
@@ -199,19 +214,32 @@ class DspAdCreatives(Client):
 
         Request Body (application/vnd.dspadcreativeresource+json, required)
             DspCreateAdCreativeRequestContent object with:
-            - name (str, required): Creative name, 1-255 chars.
-            - language (str, required): Creative language code (e.g., "en_US").
-            - hostedType (str, required): "HOSTED" or "EXTERNAL".
-            - adCreativeFormatProperties (dict, required): Format-specific properties object.
-              Structure varies by adCreativeFormatType (AUDIO, DISPLAY, VIDEO, etc.).
-            - country (str): Country code (ISO 3166-1 alpha-2).
-            - externalId (str): External tracking ID, 1-255 chars.
-            - adCreativeCategories (list): Category codes, max 20 items.
-            - adCreativeAttributes (list): Attribute codes, max 20 items.
-            - accessibilityText (str): Screen reader accessible name.
-            - adChoicesPosition (str): "TOP_LEFT", "TOP_RIGHT", "BOTTOM_LEFT", "BOTTOM_RIGHT".
-            - additionalHtml (str): Supplemental HTML for surveys, max 5000 chars.
-            - autoLocalization (dict): Localization settings object.
+
+            name
+                (str, required): Creative name, 1-255 chars.
+            language
+                (str, required): Creative language code (e.g., "en_US").
+            hostedType
+                (str, required): "HOSTED" or "EXTERNAL".
+            adCreativeFormatProperties
+                (dict, required): Format-specific properties object.
+                Structure varies by adCreativeFormatType (AUDIO, DISPLAY, VIDEO, etc.).
+            country
+                (str): Country code (ISO 3166-1 alpha-2).
+            externalId
+                (str): External tracking ID, 1-255 chars.
+            adCreativeCategories
+                (list): Category codes, max 20 items.
+            adCreativeAttributes
+                (list): Attribute codes, max 20 items.
+            accessibilityText
+                (str): Screen reader accessible name.
+            adChoicesPosition
+                (str): "TOP_LEFT", "TOP_RIGHT", "BOTTOM_LEFT", "BOTTOM_RIGHT".
+            additionalHtml
+                (str): Supplemental HTML for surveys, max 5000 chars.
+            autoLocalization
+                (dict): Localization settings object.
 
         Headers
             Amazon-Advertising-API-Scope (str, required): Profile identifier.
@@ -293,17 +321,29 @@ class DspAdCreatives(Client):
 
         Request Body (application/vnd.dspadcreativeresource+json, required)
             DspUpdateAdCreativeRequestContent object (all fields optional):
-            - name (str): Creative name, 1-255 chars.
-            - language (str): Creative language code.
-            - adCreativeFormatProperties (dict): Format-specific properties (update shape).
-            - country (str): Country code.
-            - externalId (str): External tracking ID, 0-255 chars.
-            - adCreativeCategories (list): Category codes, max 20.
-            - adCreativeAttributes (list): Attribute codes, max 20.
-            - accessibilityText (str): Screen reader text.
-            - adChoicesPosition (str): "TOP_LEFT", "TOP_RIGHT", "BOTTOM_LEFT", "BOTTOM_RIGHT".
-            - additionalHtml (str): Supplemental HTML, max 5000 chars.
-            - autoLocalization (dict): Localization settings.
+
+            name
+                (str): Creative name, 1-255 chars.
+            language
+                (str): Creative language code.
+            adCreativeFormatProperties
+                (dict): Format-specific properties (update shape).
+            country
+                (str): Country code.
+            externalId
+                (str): External tracking ID, 0-255 chars.
+            adCreativeCategories
+                (list): Category codes, max 20.
+            adCreativeAttributes
+                (list): Attribute codes, max 20.
+            accessibilityText
+                (str): Screen reader text.
+            adChoicesPosition
+                (str): "TOP_LEFT", "TOP_RIGHT", "BOTTOM_LEFT", "BOTTOM_RIGHT".
+            additionalHtml
+                (str): Supplemental HTML, max 5000 chars.
+            autoLocalization
+                (dict): Localization settings.
 
         Headers
             Amazon-Advertising-API-Scope (str, required): Profile identifier.

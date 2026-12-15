@@ -27,9 +27,10 @@ class DspDeals(Client):
 
         Keyword Args
 
-        - ``version`` (str): the version in the media type, ``1``. [optional]
-
-        - ``selector`` (str): ``profile_id`` or ``account_id``. [optional]
+        version
+            (str): the version in the media type, ``1``. [optional]
+        selector
+            (str): ``profile_id`` or ``account_id``. [optional]
 
         Returns
             ApiResponse, ``200``, with the deals.
@@ -49,9 +50,10 @@ class DspDeals(Client):
 
         Keyword Args
 
-        - ``version`` (str): the version in the media type, ``1``. [optional]
-
-        - ``selector`` (str): ``profile_id`` or ``account_id``. [optional]
+        version
+            (str): the version in the media type, ``1``. [optional]
+        selector
+            (str): ``profile_id`` or ``account_id``. [optional]
 
         Returns
             ApiResponse, ``200``, with the performance.
@@ -71,9 +73,10 @@ class DspDeals(Client):
 
         Keyword Args
 
-        - ``version`` (str): the version in the media type, ``1``. [optional]
-
-        - ``selector`` (str): ``profile_id`` or ``account_id``. [optional]
+        version
+            (str): the version in the media type, ``1``. [optional]
+        selector
+            (str): ``profile_id`` or ``account_id``. [optional]
 
         Returns
             ApiResponse, ``200``, with the exchanges.
@@ -93,9 +96,10 @@ class DspDeals(Client):
 
         Keyword Args
 
-        - ``version`` (str): the version in the media type, ``1``. [optional]
-
-        - ``selector`` (str): ``profile_id`` or ``account_id``. [optional]
+        version
+            (str): the version in the media type, ``1``. [optional]
+        selector
+            (str): ``profile_id`` or ``account_id``. [optional]
 
         Returns
             ApiResponse, ``200``, with the attributes.
@@ -115,18 +119,20 @@ class DspDeals(Client):
 
         Path Parameters
 
-        - ``dealId`` (str): the deal. [required]
+        dealId
+            (str): the deal. [required]
 
         Query Params
 
-        - ``includeMediaTypes``, ``includeDevices``, ``includeLocations``,
-          ``includeEnvironments``. [optional]
+        includeMediaTypes, includeDevices, includeLocations, includeEnvironments
+            [optional]
 
         Keyword Args
 
-        - ``version`` (str): the version in the media type, ``1``. [optional]
-
-        - ``selector`` (str): ``profile_id`` or ``account_id``. [optional]
+        version
+            (str): the version in the media type, ``1``. [optional]
+        selector
+            (str): ``profile_id`` or ``account_id``. [optional]
 
         Returns
             ApiResponse, ``200``, with the attributes.
@@ -143,20 +149,38 @@ class DspDeals(Client):
         Lists the inferred supply sellers for a deal. Read only.
 
         Path Parameters
-            dealId (str): The deal ID (path parameter, required)
+
+        dealId
+            (str): The deal ID (path parameter, required)
 
         Keyword Args
-            version (str): the version in the media type, ``1``. [optional]
-            body (dict): Request payload (required). Fields:
-                - filter (dict): DealListInferredSupplySellersFilterRequest
-                  - supplySellerIds (list[str]): Supply seller IDs to filter by, max 1000
-                - sort (dict): DealListInferredSupplySellersSort
-                  - sortBy (str): Sort field (SUPPLY_SELLER_ID, SUPPLY_SELLER_NAME)
-                  - sortOrder (str): ASC or DESC
-                - paging (dict): PagingRequestV2
-                  - maxResults (int): Page size, 1-1000
-                  - nextToken (str): Pagination token
-            selector (str): ``profile_id`` or ``account_id``. [optional]
+
+        version
+            (str): the version in the media type, ``1``. [optional]
+        body
+            (dict, required): Request payload. Fields:
+
+            filter
+                (dict): DealListInferredSupplySellersFilterRequest
+
+                supplySellerIds
+                    (list[str]): Supply seller IDs to filter by, max 1000
+            sort
+                (dict): DealListInferredSupplySellersSort
+
+                sortBy
+                    (str): Sort field (SUPPLY_SELLER_ID, SUPPLY_SELLER_NAME)
+                sortOrder
+                    (str): ASC or DESC
+            paging
+                (dict): PagingRequestV2
+
+                maxResults
+                    (int): Page size, 1-1000
+                nextToken
+                    (str): Pagination token
+        selector
+            (str): ``profile_id`` or ``account_id``. [optional]
 
         Returns
             ApiResponse, ``200``, with the sellers.
@@ -180,9 +204,10 @@ class DspDeals(Client):
 
         Keyword Args
 
-        - ``version`` (str): the version in the media type, ``1``. [optional]
-
-        - ``selector`` (str): ``profile_id`` or ``account_id``. [optional]
+        version
+            (str): the version in the media type, ``1``. [optional]
+        selector
+            (str): ``profile_id`` or ``account_id``. [optional]
 
         Returns
             ApiResponse, ``200``, with the line items.
@@ -203,9 +228,10 @@ class DspDeals(Client):
 
         Keyword Args
 
-        - ``version`` (str): the version in the media type, ``1``. [optional]
-
-        - ``selector`` (str): ``profile_id`` or ``account_id``. [optional]
+        version
+            (str): the version in the media type, ``1``. [optional]
+        selector
+            (str): ``profile_id`` or ``account_id``. [optional]
 
         Returns
             ApiResponse, ``200``, with the deals.

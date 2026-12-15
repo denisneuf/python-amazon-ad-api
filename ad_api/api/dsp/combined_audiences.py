@@ -42,17 +42,32 @@ class DspCombinedAudiences(Client):
             advertiserId (str, required): The DSP advertiser ID (Rodeo Entity ID).
 
         Request Body (application/vnd.createcombinedaudiencerequestbody.v1+json, required)
-            CreateCombinedAudienceRequestBody:
-            - name (str, required): Combined audience name, 1-128 chars.
-            - description (str, required): Combined audience description, 1-1000 chars.
-            - idempotencyKey (str, required): Unique UUID (format: xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx).
-            - inputExpression (Expression, required): The audience targeting expression.
-              - audienceTargetingExpression (AudienceTargetingExpression, required):
-                - audiences (list[AudienceV1], required, min 1, max 100):
-                  - audienceId (str, required): Audience ID from audiences/list.
-                  - groupId (str, required): Customer-provided group identifier (not stored).
-                  - negative (bool, required): true = exclude, false = include. Only one state per groupId.
-                - Up to 10 include groups, 1 exclude group. Up to 100 audienceIds per group.
+
+        CreateCombinedAudienceRequestBody:
+
+        name
+            (str, required): Combined audience name, 1-128 chars.
+        description
+            (str, required): Combined audience description, 1-1000 chars.
+        idempotencyKey
+            (str, required): Unique UUID (format: xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx).
+        inputExpression
+            (Expression, required): The audience targeting expression.
+
+            audienceTargetingExpression
+                (AudienceTargetingExpression, required):
+
+                audiences
+                    (list[AudienceV1], required, min 1, max 100):
+
+                    audienceId
+                        (str, required): Audience ID from audiences/list.
+                    groupId
+                        (str, required): Customer-provided group identifier (not stored).
+                    negative
+                        (bool, required): true = exclude, false = include. Only one state per groupId.
+
+                Up to 10 include groups, 1 exclude group. Up to 100 audienceIds per group.
 
         Headers
             Amazon-Advertising-API-ClientId (str, required): Client identifier.
