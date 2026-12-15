@@ -262,15 +262,17 @@ class DspFrequencyGroups(Client):
         associations for the specified campaigns.
 
         Request Body [Required]
-            Schema: ``UpdateFrequencyGroupAssociationsRequestContentV1``.
-            | **frequencyGroupCampaignAssociations** (list): Array of association objects. [required, min 1, max 2000]
-            |   Each object:
-            |     - **campaignId** (str): The campaign identifier. [required]
-            |     - **frequencyGroupId** (str): Frequency group ID (for DSP advertiser-owned groups). [optional*]
-            |     - **frequencyGroups** (list): Frequency groups (for DSP entity/Manager Account groups). [optional*]
-            |       Max 3 items, each with **id** (str).
-            |     *Either ``frequencyGroupId`` OR ``frequencyGroups`` must be provided, not both.
-            |       Empty ``frequencyGroupId`` or empty ``frequencyGroups`` list removes all associations for that campaign.
+
+        Schema: ``UpdateFrequencyGroupAssociationsRequestContentV1``.
+
+        | **frequencyGroupCampaignAssociations** (list): Array of association objects. [required, min 1, max 2000]
+        |   Each object:
+        |     - **campaignId** (str): The campaign identifier. [required]
+        |     - **frequencyGroupId** (str): Frequency group ID (for DSP advertiser-owned groups). [optional]
+        |     - **frequencyGroups** (list): Frequency groups (for DSP entity/Manager Account groups). [optional]
+        |       Max 3 items, each with **id** (str).
+        |     Either ``frequencyGroupId`` OR ``frequencyGroups`` must be provided, not both.
+        |       Empty ``frequencyGroupId`` or empty ``frequencyGroups`` list removes all associations for that campaign.
 
         Returns
             ApiResponse, **204**, with **no body**.

@@ -43,21 +43,23 @@ class DspAudienceCreate(Client):
             advertiserId (str, required): The DSP advertiser ID (Rodeo Entity ID).
 
         Request Body (application/vnd.dspaudiences.v1+json, required)
-            Array of DspAudienceCreateRequestItem objects (max 1 per batch):
-            - audienceType (str, required): Enum - ADD_TO_CART, PRODUCT_PURCHASES,
-              PRODUCT_SEARCH, PRODUCT_SIMS, PRODUCT_VIEWS, SUBSCRIBE_AND_SAVE,
-              WHOLE_FOODS_MARKET_PURCHASES.
-            - name (str, required): Audience name, 1-128 chars.
-            - description (str, required): Audience description, 1-1000 chars.
-            - idempotencyKey (str, required): Unique UUID for this request.
-            - lookback (int, required): Lookback window in days. Constraints by audienceType:
-              PRODUCT_PURCHASES: 1-365, PRODUCT_VIEWS: 1-90, PRODUCT_SEARCH: 1-90,
-              PRODUCT_SIMS: 1-90, WHOLE_FOODS_MARKET_PURCHASES: 1-365, ADD_TO_CART: 1-90,
-              SUBSCRIBE_AND_SAVE: 1 (fixed).
-            - country (str, optional): ISO Alpha-2 country code (required for Global Advertising accounts).
-              Enum: AE, AU, BE, BR, CA, DE, EG, ES, FR, GB, IE, IN, IT, JP, MX, NL, PL, SA, SE, SG, TR, US, ZA.
-            - rules (list[DspAudienceRule], required): Array of rule objects (min 1, max 1).
-              Each rule: attributeType (ASIN), attributeValues (list[str], max varies by type).
+
+        Array of DspAudienceCreateRequestItem objects (max 1 per batch):
+
+        - audienceType (str, required): Enum - ADD_TO_CART, PRODUCT_PURCHASES,
+          PRODUCT_SEARCH, PRODUCT_SIMS, PRODUCT_VIEWS, SUBSCRIBE_AND_SAVE,
+          WHOLE_FOODS_MARKET_PURCHASES.
+        - name (str, required): Audience name, 1-128 chars.
+        - description (str, required): Audience description, 1-1000 chars.
+        - idempotencyKey (str, required): Unique UUID for this request.
+        - lookback (int, required): Lookback window in days. Constraints by audienceType:
+          PRODUCT_PURCHASES: 1-365, PRODUCT_VIEWS: 1-90, PRODUCT_SEARCH: 1-90,
+          PRODUCT_SIMS: 1-90, WHOLE_FOODS_MARKET_PURCHASES: 1-365, ADD_TO_CART: 1-90,
+          SUBSCRIBE_AND_SAVE: 1 (fixed).
+        - country (str, optional): ISO Alpha-2 country code (required for Global Advertising accounts).
+          Enum: AE, AU, BE, BR, CA, DE, EG, ES, FR, GB, IE, IN, IT, JP, MX, NL, PL, SA, SE, SG, TR, US, ZA.
+        - rules (list[DspAudienceRule], required): Array of rule objects (min 1, max 1).
+          Each rule: attributeType (ASIN), attributeValues (list[str], max varies by type).
 
         Headers
             Amazon-Advertising-API-ClientId (str, required): Client identifier.

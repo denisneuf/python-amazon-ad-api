@@ -133,32 +133,34 @@ class Targets(Client):
             | **placementTypeTarget** : requires ``placementType``
             | **skippabilityTarget** : requires ``skippabilityType``
 
-            Third-party target details (for ``targetType: THIRD_PARTY``):
-            ``thirdPartyTargetType`` selects one of 33 providers/segments:
-            | **Comscore** (2): COMSCORE_CONTEXTUAL, COMSCORE_CONTEXTUAL_MODELED
-            | **DoubleVerify** (7): DOUBLE_VERIFY_AUTHENTIC_ATTENTION, DOUBLE_VERIFY_AUTHENTIC_BRAND_SAFETY,
-              DOUBLE_VERIFY_BRAND_SAFETY, DOUBLE_VERIFY_CUSTOM_CONTEXTUAL_SEGMENT_ID,
-              DOUBLE_VERIFY_FRAUD_INVALID_TRAFFIC, DOUBLE_VERIFY_STANDARD_DISPLAY_BRAND_SAFETY,
-              DOUBLE_VERIFY_VIEWABILITY
-            | **Integral Ad Science** (7): INTEGRAL_AD_SCIENCE_BRAND_SAFETY, INTEGRAL_AD_SCIENCE_CONTEXTUAL_AVOIDANCE,
-              INTEGRAL_AD_SCIENCE_CONTEXTUAL_TARGETING, INTEGRAL_AD_SCIENCE_FRAUD_INVALID_TRAFFIC,
-              INTEGRAL_AD_SCIENCE_QUALITY_SYNC, INTEGRAL_AD_SCIENCE_VIEWABILITY
-            | **NewsGuard** (2): NEWS_GUARD_BRAND_GUARD_MISINFORMATION_SAFETY, NEWS_GUARD_BRAND_GUARD_TRUSTED_NEWS_TARGETING
-            | **Pixalate** (1): PIXALATE_FRAUD_INVALID_TRAFFIC
-            | **Peer39** (9): PEER39_BRAND_SAFETY, PEER39_CUSTOM_CONTEXTUAL, PEER39_INTEREST_TARGETING,
-              PEER39_LANGUAGE_CATEGORIES, PEER39_MOBILE_APP_CATEGORIES, PEER39_PAGE_SIGNAL,
-              PEER39_SENTIMENT_CATEGORIES, PEER39_SOCIAL_PREDICTS, PEER39_STANDARD_CONTEXTUAL
-            | **Adelaide** (2): ADELAIDE_AU_MEDIA_QUALITY, ADELAIDE_AU_QUALITY_FLOOR
-            | **Barometer** (2): BAROMETER_GENRES, BAROMETER_RISK_CATEGORIES
+        Third-party target details (for ``targetType: THIRD_PARTY``):
 
-            Each type requires its corresponding detail object in ``thirdPartyTargetDetails``
-            (e.g., ``doubleVerifyBrandSafety``, ``integralAdScienceViewability``,
-            ``comscoreContextual``, ``peer39BrandSafety``, ``adelaideAuMediaQuality``,
-            ``barometerGenres``, etc.).
+        ``thirdPartyTargetType`` selects one of 33 providers/segments:
 
-            Example of the envelope::
+        | **Comscore** (2): COMSCORE_CONTEXTUAL, COMSCORE_CONTEXTUAL_MODELED
+        | **DoubleVerify** (7): DOUBLE_VERIFY_AUTHENTIC_ATTENTION, DOUBLE_VERIFY_AUTHENTIC_BRAND_SAFETY,
+          DOUBLE_VERIFY_BRAND_SAFETY, DOUBLE_VERIFY_CUSTOM_CONTEXTUAL_SEGMENT_ID,
+          DOUBLE_VERIFY_FRAUD_INVALID_TRAFFIC, DOUBLE_VERIFY_STANDARD_DISPLAY_BRAND_SAFETY,
+          DOUBLE_VERIFY_VIEWABILITY
+        | **Integral Ad Science** (7): INTEGRAL_AD_SCIENCE_BRAND_SAFETY, INTEGRAL_AD_SCIENCE_CONTEXTUAL_AVOIDANCE,
+          INTEGRAL_AD_SCIENCE_CONTEXTUAL_TARGETING, INTEGRAL_AD_SCIENCE_FRAUD_INVALID_TRAFFIC,
+          INTEGRAL_AD_SCIENCE_QUALITY_SYNC, INTEGRAL_AD_SCIENCE_VIEWABILITY
+        | **NewsGuard** (2): NEWS_GUARD_BRAND_GUARD_MISINFORMATION_SAFETY, NEWS_GUARD_BRAND_GUARD_TRUSTED_NEWS_TARGETING
+        | **Pixalate** (1): PIXALATE_FRAUD_INVALID_TRAFFIC
+        | **Peer39** (9): PEER39_BRAND_SAFETY, PEER39_CUSTOM_CONTEXTUAL, PEER39_INTEREST_TARGETING,
+          PEER39_LANGUAGE_CATEGORIES, PEER39_MOBILE_APP_CATEGORIES, PEER39_PAGE_SIGNAL,
+          PEER39_SENTIMENT_CATEGORIES, PEER39_SOCIAL_PREDICTS, PEER39_STANDARD_CONTEXTUAL
+        | **Adelaide** (2): ADELAIDE_AU_MEDIA_QUALITY, ADELAIDE_AU_QUALITY_FLOOR
+        | **Barometer** (2): BAROMETER_GENRES, BAROMETER_RISK_CATEGORIES
 
-                {"targetDetails": {"keywordTarget": {"keyword": "running shoes", "matchType": "EXACT"}}}
+        Each type requires its corresponding detail object in ``thirdPartyTargetDetails``
+        (e.g., ``doubleVerifyBrandSafety``, ``integralAdScienceViewability``,
+        ``comscoreContextual``, ``peer39BrandSafety``, ``adelaideAuMediaQuality``,
+        ``barometerGenres``, etc.).
+
+        Example of the envelope::
+
+            {"targetDetails": {"keywordTarget": {"keyword": "running shoes", "matchType": "EXACT"}}}
 
         Headers
             | **Amazon-Ads-AccountId** (string) [optional] Advertiser account identifier

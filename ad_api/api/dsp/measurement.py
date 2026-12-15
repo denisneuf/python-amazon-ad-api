@@ -3503,8 +3503,9 @@ class DspMeasurement(Client):
             ApiResponse
             
             Success code **not declared** in the contract.
-            
-            **Error Responses** (application/vnd.measurementresult.v{version}+json):
+
+        **Error Responses** (application/vnd.measurementresult.v{version}+json):
+
             .. list-table::
                :header-rows: 1
 

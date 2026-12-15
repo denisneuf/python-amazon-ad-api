@@ -143,20 +143,22 @@ class Audiences(Client):
         Operation ID: ``DspAudienceEdit``
 
         Request Body (application/vnd.dspaudiences.v1+json, required)
-            Array of DspAudienceEditRequestItem objects (max 1 per batch):
-            - audienceId (str, required): The audience identifier to update.
-            - audienceType (str, required): Enum - PRODUCT_PURCHASES, PRODUCT_VIEWS,
-              PRODUCT_SEARCH, PRODUCT_SIMS, WHOLE_FOODS_MARKET_PURCHASES,
-              ADD_TO_CART, SUBSCRIBE_AND_SAVE, COMBINED_AUDIENCE.
-            - idempotencyKey (str, required): Unique request token, pattern [A-Za-z1-9\-]{1,36}.
-            - name (str, optional): Audience name, 1-128 chars.
-            - description (str, optional): Audience description, 1-1000 chars.
-            - lookback (int, optional): Lookback window in days. Constraints by audienceType:
-              PRODUCT_PURCHASES: 1-365, PRODUCT_VIEWS: 1-90, PRODUCT_SEARCH: 1-90,
-              PRODUCT_SIMS: 1-90, WHOLE_FOODS_MARKET_PURCHASES: 1-365, ADD_TO_CART: 1-90,
-              SUBSCRIBE_AND_SAVE: 1 (fixed).
-            - rules (list[DSPAudienceRule], optional): Array of rule objects (min 1, max 1).
-              Each rule: attributeType (ASIN), attributeValues (list[str], max varies by type).
+
+        Array of DspAudienceEditRequestItem objects (max 1 per batch):
+
+        - audienceId (str, required): The audience identifier to update.
+        - audienceType (str, required): Enum - PRODUCT_PURCHASES, PRODUCT_VIEWS,
+          PRODUCT_SEARCH, PRODUCT_SIMS, WHOLE_FOODS_MARKET_PURCHASES,
+          ADD_TO_CART, SUBSCRIBE_AND_SAVE, COMBINED_AUDIENCE.
+        - idempotencyKey (str, required): Unique request token, pattern [A-Za-z1-9\-]{1,36}.
+        - name (str, optional): Audience name, 1-128 chars.
+        - description (str, optional): Audience description, 1-1000 chars.
+        - lookback (int, optional): Lookback window in days. Constraints by audienceType:
+          PRODUCT_PURCHASES: 1-365, PRODUCT_VIEWS: 1-90, PRODUCT_SEARCH: 1-90,
+          PRODUCT_SIMS: 1-90, WHOLE_FOODS_MARKET_PURCHASES: 1-365, ADD_TO_CART: 1-90,
+          SUBSCRIBE_AND_SAVE: 1 (fixed).
+        - rules (list[DSPAudienceRule], optional): Array of rule objects (min 1, max 1).
+          Each rule: attributeType (ASIN), attributeValues (list[str], max varies by type).
 
         Headers
             AdvertiserId (str, required): DSP Advertiser / Rodeo Entity ID.
