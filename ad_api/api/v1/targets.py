@@ -233,16 +233,39 @@ class Targets(Client):
         Amazon Ads API v1 - Delete Targets (operationId: DeleteTarget)
 
         Request Body [Required]
-            | **targetIds** (list<string>) : [required] Target identifiers to delete
+            Schema: ``DeleteTargetRequest``.
+            | **targetIds** (list<string>) : [required] Target identifiers to delete.
+            |   Min 1, max 1000 items per request.
+
+        Permissions
+            Requires one of: ``advertiser_campaign_edit``, ``campaign_edit``, ``dsp_campaign_edit``.
 
         Headers
             | **Amazon-Ads-AccountId** (string) [optional] Advertiser account identifier
+            | **Amazon-Advertising-API-ClientId** (string) [required] Client ID
+            | **Amazon-Advertising-API-Scope** (string) [optional] Profile scope
 
         Returns
             ApiResponse
-                | **207** MultiStatus response with partial errors. Inspect the payload
-                  to know which target ids succeeded and which failed.
+                | **207** MultiStatus. Response schema: ``TargetMultiStatusResponseWithPartialErrors``.
+                |   **success** (list): Array of successfully deleted targets.
+                |     Each: ``targetId`` (str), ``index`` (int).
+                |   **partialSuccess** (list): Partially successful deletions (if any).
+                |   **error** (list): Failed deletions with error details.
+                |     Each: ``index`` (int), ``errorCode`` (str), ``errorMessage`` (str), ``targetId`` (str).
 
+        Errors
+            400: Invalid request (e.g., targetIds empty or > 1000).
+            401: Unauthorized.
+            403: Forbidden (missing permissions).
+            404: Not found.
+            413: Payload too large (batch size limit exceeded for ad product).
+            429: Rate limited.
+            5xx: Server errors.
+
+        Note
+            Batch size limits are specific to each ad product (SP, SB, SD, DSP, STV).
+            Refer to ad-product-specific documentation for applicable limits.
         """
         schema_version = 'application/json'
         headers = {"Accept": schema_version, "Content-Type": schema_version}
