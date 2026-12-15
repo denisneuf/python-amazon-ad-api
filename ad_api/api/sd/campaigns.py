@@ -147,6 +147,23 @@ class Campaigns(Client):
         """
         return self._request(kwargs.pop('path'), params=kwargs)
 
+    @sp_endpoint('/sd/campaigns/{}', method='GET')
+    def get_campaign(self, campaignId, **kwargs) -> ApiResponse:
+        r"""
+
+        get_campaign(self, campaignId, **kwargs) -> ApiResponse
+
+        Gets a single campaign by identifier.
+
+            path **campaignId**:*number* | Required. The identifier of an existing campaign.
+
+        Returns:
+
+            ApiResponse
+
+        """
+        return self._request(fill_query_params(kwargs.pop('path'), campaignId), params=kwargs)
+
     @sp_endpoint('/sd/campaigns/extended/{}', method='GET')
     def get_campaign_extended(self, campaignId, **kwargs) -> ApiResponse:
         r"""

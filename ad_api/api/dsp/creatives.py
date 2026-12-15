@@ -63,8 +63,8 @@ class DspCreatives(Client):
             - adGroupId (int, required): Ad group identifier.
             - creativeType (str, required): "IMAGE" or "VIDEO".
             - properties (CreativeProperties, required): Creative properties object.
-              Mutable fields: brandLogo, headline, squareImages, horizontalImages,
-              verticalImages, squareCustomImage, rectCustomImage, video, callToActions, hasTermsAndConditions.
+            Mutable fields: brandLogo, headline, squareImages, horizontalImages,
+            verticalImages, squareCustomImage, rectCustomImage, video, callToActions, hasTermsAndConditions.
 
         Headers
             Amazon-Advertising-API-Scope (str, required): Profile identifier.
@@ -72,8 +72,7 @@ class DspCreatives(Client):
             Accept: application/json (set automatically)
 
         Returns
-
-        ApiResponse: ``207`` Multi-Status with array of CreativeResponse objects.
+            ApiResponse: ``207`` Multi-Status with array of CreativeResponse objects.
 
         Each: creativeId (int), code (str), details (str).
 
@@ -99,7 +98,7 @@ class DspCreatives(Client):
             Array of CreativeUpdate objects. Each requires:
             - creativeId (int, required, readOnly): Creative identifier.
             - properties (CreativeProperties, required): Only mutable fields accepted:
-              brandLogo, headline. Other property fields are ignored.
+            brandLogo, headline. Other property fields are ignored.
 
         Headers
             Amazon-Advertising-API-Scope (str, required): Profile identifier.
@@ -107,8 +106,7 @@ class DspCreatives(Client):
             Accept: application/json (set automatically)
 
         Returns
-
-        ApiResponse: ``207`` Multi-Status with array of CreativeResponse objects.
+            ApiResponse: ``207`` Multi-Status with array of CreativeResponse objects.
 
         Each: creativeId (int), code (str), details (str).
 
@@ -141,8 +139,7 @@ class DspCreatives(Client):
             Accept: application/json (set automatically)
 
         Returns
-
-        ApiResponse: ``200`` with CreativePreviewResponse.
+            ApiResponse: ``200`` with CreativePreviewResponse.
 
         Field: previewHtml (str) - rendered preview HTML.
 
@@ -175,8 +172,7 @@ class DspCreatives(Client):
             Amazon-Advertising-API-Scope (str, required): Profile identifier.
 
         Returns
-
-        ApiResponse: ``200`` with array of CreativeModeration objects.
+            ApiResponse: ``200`` with array of CreativeModeration objects.
 
         Fields: creativeId, adGroupId, moderationStatus, moderationDetails, locale.
 
