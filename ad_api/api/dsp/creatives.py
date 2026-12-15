@@ -271,11 +271,11 @@ class DspAdCreatives(Client):
 
         Request Body (application/vnd.dspadcreativeresource+json, required)
             DspListAdCreativeRequestContent object with:
-            - adCreativeIdFilter (dict): ObjectIdFilter with:
-                - ids (list[str]): Creative IDs to include.
-                - exclude (bool): Whether to exclude the listed IDs.
-            - maxResults (int): Page size, 1-100. Default: API max.
-            - nextToken (str): Pagination token from previous response.
+            adCreativeIdFilter (dict): ObjectIdFilter with:
+                ids (list[str]): Creative IDs to include.
+                exclude (bool): Whether to exclude the listed IDs.
+            maxResults (int): Page size, 1-100. Default: API max.
+            nextToken (str): Pagination token from previous response.
 
         Headers
             Amazon-Advertising-API-Scope (str, required): Profile identifier.
@@ -285,13 +285,13 @@ class DspAdCreatives(Client):
 
         Returns
             ApiResponse: ``200`` with listAdCreativesV1ResponseContent.
-                Fields:
-                - adCreatives (list[DspAdCreativeListObject]): Creative summaries.
-                  Each: adCreativeId, name, adCreativeFormatType, adCreativeFormatProperties,
-                  hostedType, language, country, externalId, adCreativeCategories,
-                  adCreativeAttributes, creationTime, lastUpdateTime.
-                - nextToken (str): Token for next page.
-                - totalResults (int): Total matching creatives.
+            Fields:
+                adCreatives (list[DspAdCreativeListObject]): Creative summaries.
+                Each: adCreativeId, name, adCreativeFormatType, adCreativeFormatProperties,
+                hostedType, language, country, externalId, adCreativeCategories,
+                adCreativeAttributes, creationTime, lastUpdateTime.
+                nextToken (str): Token for next page.
+                totalResults (int): Total matching creatives.
             Error responses (application/json):
                 ``400``, ``401``, ``403``, ``404``, ``409``, ``415``, ``429``, ``500``.
         """
@@ -317,29 +317,17 @@ class DspAdCreatives(Client):
 
         Request Body (application/vnd.dspadcreativeresource+json, required)
             DspUpdateAdCreativeRequestContent object (all fields optional):
-
-            name
-                (str): Creative name, 1-255 chars.
-            language
-                (str): Creative language code.
-            adCreativeFormatProperties
-                (dict): Format-specific properties (update shape).
-            country
-                (str): Country code.
-            externalId
-                (str): External tracking ID, 0-255 chars.
-            adCreativeCategories
-                (list): Category codes, max 20.
-            adCreativeAttributes
-                (list): Attribute codes, max 20.
-            accessibilityText
-                (str): Screen reader text.
-            adChoicesPosition
-                (str): "TOP_LEFT", "TOP_RIGHT", "BOTTOM_LEFT", "BOTTOM_RIGHT".
-            additionalHtml
-                (str): Supplemental HTML, max 5000 chars.
-            autoLocalization
-                (dict): Localization settings.
+            name (str): Creative name, 1-255 chars.
+            language (str): Creative language code.
+            adCreativeFormatProperties (dict): Format-specific properties (update shape).
+            country (str): Country code.
+            externalId (str): External tracking ID, 0-255 chars.
+            adCreativeCategories (list): Category codes, max 20.
+            adCreativeAttributes (list): Attribute codes, max 20.
+            accessibilityText (str): Screen reader text.
+            adChoicesPosition (str): "TOP_LEFT", "TOP_RIGHT", "BOTTOM_LEFT", "BOTTOM_RIGHT".
+            additionalHtml (str): Supplemental HTML, max 5000 chars.
+            autoLocalization (dict): Localization settings.
 
         Headers
             Amazon-Advertising-API-Scope (str, required): Profile identifier.
@@ -375,11 +363,11 @@ class DspAdCreatives(Client):
 
         Request Body (application/vnd.dspmoderation.v{version}+json, required)
             DspListAdCreativeModerationRequestContent object with:
-            - adCreativeIdFilter (dict): ObjectIdFilter with:
-                - ids (list[str]): Creative IDs to include.
-                - exclude (bool): Whether to exclude the listed IDs.
-            - maxResults (int): Page size, 1-100. Default: API max.
-            - nextToken (str): Pagination token.
+            adCreativeIdFilter (dict): ObjectIdFilter with:
+                ids (list[str]): Creative IDs to include.
+                exclude (bool): Whether to exclude the listed IDs.
+            maxResults (int): Page size, 1-100. Default: API max.
+            nextToken (str): Pagination token.
 
         Headers
             Amazon-Advertising-API-Scope (str, required): Profile identifier.
@@ -389,12 +377,12 @@ class DspAdCreatives(Client):
 
         Returns
             ApiResponse: ``200`` with listAdCreativeModerationV1ResponseContent.
-                Fields:
-                - adCreativeStatuses (list[DspAdCreativeModerationStatusListItem]): Status per creative.
-                  Each: adCreativeId, adExperienceStatuses[] with adExperience,
-                  moderationStatus (APPROVED|REJECTED|PENDING|...), moderationDetails[].
-                - nextToken (str): Pagination token.
-                - totalResults (int): Total matching creatives.
+            Fields:
+                adCreativeStatuses (list[DspAdCreativeModerationStatusListItem]): Status per creative.
+                Each: adCreativeId, adExperienceStatuses[] with adExperience,
+                moderationStatus (APPROVED|REJECTED|PENDING|...), moderationDetails[].
+                nextToken (str): Pagination token.
+                totalResults (int): Total matching creatives.
             Error responses (application/json):
                 ``400``, ``401``, ``403``, ``404``, ``409``, ``415``, ``429``, ``500``.
         """
@@ -421,9 +409,9 @@ class DspAdCreatives(Client):
 
         Request Body (application/vnd.dspmoderation.v{version}+json, required)
             DspAdCreativeComponentModerationRequestPayload object with:
-            - adCreativeId (str, required): Creative ID.
-            - maxResults (int): Page size, 1-100. Default: API max.
-            - nextToken (str): Pagination token.
+            adCreativeId (str, required): Creative ID.
+            maxResults (int): Page size, 1-100. Default: API max.
+            nextToken (str): Pagination token.
 
         Headers
             Amazon-Advertising-API-Scope (str, required): Profile identifier.
@@ -433,12 +421,12 @@ class DspAdCreatives(Client):
 
         Returns
             ApiResponse: ``200`` with DspPostAdCreativeComponentModerationV1ResponseContent.
-                Fields:
-                - adCreativeId (str): The creative ID.
-                - componentModerations (list): Per-component moderation details.
-                  Each: componentType, moderationStatus, moderationDetails[].
-                - nextToken (str): Pagination token.
-                - totalResults (int): Total components.
+            Fields:
+                adCreativeId (str): The creative ID.
+                componentModerations (list): Per-component moderation details.
+                Each: componentType, moderationStatus, moderationDetails[].
+                nextToken (str): Pagination token.
+                totalResults (int): Total components.
             Error responses (application/json):
                 ``400``, ``401``, ``403``, ``404``, ``409``, ``415``, ``429``, ``500``.
 
@@ -470,13 +458,13 @@ class DspAdCreatives(Client):
         Request Body (application/vnd.dspadcreativepreviewresource+json, required)
             DspPreviewAdCreativeRequestContent (oneOf two shapes):
             1. By creative ID:
-               - adCreativeId (str, required): Existing creative ID.
-               - adExperience (str, required): Ad experience enum value.
-               - previewOverrides (dict, optional): DspAdCreativePreviewFilters.
+            adCreativeId (str, required): Existing creative ID.
+            adExperience (str, required): Ad experience enum value.
+            previewOverrides (dict, optional): DspAdCreativePreviewFilters.
             2. By creative model:
-               - creative (dict, required): Full DspCreateAdCreativeRequestContent object.
-               - adExperience (str, required): Ad experience enum value.
-               - previewOverrides (dict, optional): DspAdCreativePreviewFilters.
+            creative (dict, required): Full DspCreateAdCreativeRequestContent object.
+            adExperience (str, required): Ad experience enum value.
+            previewOverrides (dict, optional): DspAdCreativePreviewFilters.
 
             Ad experience values: ASSET_BASED_CREATIVE, BRAND_STORE, IMAGE,
             IMAGE_MOBILE_AAP, IMAGE_MOBILE_OO, LEGACY_THIRD_PARTY_DESKTOP,
@@ -494,7 +482,7 @@ class DspAdCreatives(Client):
 
         Returns
             ApiResponse: ``200`` with previewAdCreativeV1ResponseContent.
-                Field: previewContent (str) - rendered preview HTML/content.
+            Field: previewContent (str) - rendered preview HTML/content.
             Error responses (application/json):
                 ``400``, ``401``, ``403``, ``404``, ``409``, ``415``, ``429``, ``500``.
         """
@@ -529,12 +517,12 @@ class DspAdCreatives(Client):
 
         Returns
             ApiResponse: ``200`` with validateAdCreativeV1ResponseContent.
-                Fields:
-                - validations (list[DspAdExperienceValidationListItem]): Per ad experience.
-                  Each: adExperience (str), validationStatus (VALID|INVALID),
-                  errors[] with errorCode, errorMessage, errorDetails.
-                - nextToken (str): Pagination token.
-                - totalResults (int): Total ad experiences validated.
+            Fields:
+                validations (list[DspAdExperienceValidationListItem]): Per ad experience.
+                Each: adExperience (str), validationStatus (VALID|INVALID),
+                errors[] with errorCode, errorMessage, errorDetails.
+                nextToken (str): Pagination token.
+                totalResults (int): Total ad experiences validated.
             Error responses (application/json):
                 ``400``, ``401``, ``403``, ``404``, ``409``, ``415``, ``429``, ``500``.
         """
@@ -556,8 +544,8 @@ class DspAdCreatives(Client):
 
         Request Body (application/vnd.dspadexperienceresource+json, required)
             Object with:
-            - adCreativeId (str, required): Creative ID.
-            - adExperiences (list[str], required): Array of ad experience enum values.
+            adCreativeId (str, required): Creative ID.
+            adExperiences (list[str], required): Array of ad experience enum values.
               Min 1, max 10 items. Valid values:
               ASSET_BASED_CREATIVE, BRAND_STORE, IMAGE, IMAGE_MOBILE_AAP,
               IMAGE_MOBILE_OO, LEGACY_THIRD_PARTY_DESKTOP, LEGACY_THIRD_PARTY_MOBILE_AAP,
@@ -598,10 +586,10 @@ class DspAdCreatives(Client):
 
         Request Body (application/vnd.dspadExperience.v{version}+json, required)
             Object with:
-            - adCreativeIdFilter (dict): ObjectIdFilter with:
-                - include (list[str]): Creative IDs to include (max 100).
-            - maxResults (int): Page size, 1-100. Default: API max.
-            - nextToken (str): Pagination token.
+            adCreativeIdFilter (dict): ObjectIdFilter with:
+                include (list[str]): Creative IDs to include (max 100).
+            maxResults (int): Page size, 1-100. Default: API max.
+            nextToken (str): Pagination token.
 
         Headers
             Amazon-Advertising-API-Scope (str, required): Profile identifier.
@@ -611,11 +599,11 @@ class DspAdCreatives(Client):
 
         Returns
             ApiResponse: ``200`` with listAdExperiencesV1ResponseContent.
-                Fields:
-                - adCreatives (list[DspAdCreativeExperienceListItem]): Per creative.
-                  Each: adCreativeId (str), adExperiences (list[str]).
-                - nextToken (str): Pagination token.
-                - totalResults (int): Total creatives.
+            Fields:
+                adCreatives (list[DspAdCreativeExperienceListItem]): Per creative.
+                Each: adCreativeId (str), adExperiences (list[str]).
+                nextToken (str): Pagination token.
+                totalResults (int): Total creatives.
             Error responses (application/json):
                 ``400``, ``401``, ``403``, ``404``, ``409``, ``415``, ``429``, ``500``.
         """
