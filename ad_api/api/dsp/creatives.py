@@ -59,12 +59,15 @@ class DspCreatives(Client):
         Operation ID: ``createCreatives``
 
         Request Body (application/json, required)
-            Array of CreateCreative objects (min 1, max 100). Each requires:
-            - adGroupId (int, required): Ad group identifier.
-            - creativeType (str, required): "IMAGE" or "VIDEO".
-            - properties (CreativeProperties, required): Creative properties object.
-            Mutable fields: brandLogo, headline, squareImages, horizontalImages,
-            verticalImages, squareCustomImage, rectCustomImage, video, callToActions, hasTermsAndConditions.
+
+        Array of CreateCreative objects (min 1, max 100). Each requires:
+
+        - adGroupId (int, required): Ad group identifier.
+        - creativeType (str, required): "IMAGE" or "VIDEO".
+        - properties (CreativeProperties, required): Creative properties object.
+
+          Mutable fields: brandLogo, headline, squareImages, horizontalImages,
+          verticalImages, squareCustomImage, rectCustomImage, video, callToActions, hasTermsAndConditions.
 
         Headers
             Amazon-Advertising-API-Scope (str, required): Profile identifier.
@@ -95,10 +98,12 @@ class DspCreatives(Client):
         Operation ID: ``updateCreatives``
 
         Request Body (application/json, required)
-            Array of CreativeUpdate objects. Each requires:
-            - creativeId (int, required, readOnly): Creative identifier.
-            - properties (CreativeProperties, required): Only mutable fields accepted:
-            brandLogo, headline. Other property fields are ignored.
+
+        Array of CreativeUpdate objects. Each requires:
+
+        - creativeId (int, required, readOnly): Creative identifier.
+        - properties (CreativeProperties, required): Only mutable fields accepted:
+          brandLogo, headline. Other property fields are ignored.
 
         Headers
             Amazon-Advertising-API-Scope (str, required): Profile identifier.

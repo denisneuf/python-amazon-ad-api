@@ -160,25 +160,19 @@ class DspDeals(Client):
         body
             (dict, required): Request payload. Fields:
 
-            filter
-                (dict): DealListInferredSupplySellersFilterRequest
+            - filter (dict): DealListInferredSupplySellersFilterRequest
 
-                supplySellerIds
-                    (list[str]): Supply seller IDs to filter by, max 1000
-            sort
-                (dict): DealListInferredSupplySellersSort
+              - supplySellerIds (list[str]): Supply seller IDs to filter by, max 1000
 
-                sortBy
-                    (str): Sort field (SUPPLY_SELLER_ID, SUPPLY_SELLER_NAME)
-                sortOrder
-                    (str): ASC or DESC
-            paging
-                (dict): PagingRequestV2
+            - sort (dict): DealListInferredSupplySellersSort
 
-                maxResults
-                    (int): Page size, 1-1000
-                nextToken
-                    (str): Pagination token
+              - sortBy (str): Sort field (SUPPLY_SELLER_ID, SUPPLY_SELLER_NAME)
+              - sortOrder (str): ASC or DESC
+
+            - paging (dict): PagingRequestV2
+
+              - maxResults (int): Page size, 1-1000
+              - nextToken (str): Pagination token
         selector
             (str): ``profile_id`` or ``account_id``. [optional]
 
