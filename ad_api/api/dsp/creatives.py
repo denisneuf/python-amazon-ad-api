@@ -275,30 +275,38 @@ class DspAdCreatives(Client):
         Operation ID: ``listAdCreativesV1``
 
         Request Body (application/vnd.dspadcreativeresource+json, required)
-            DspListAdCreativeRequestContent object with:
-            adCreativeIdFilter (dict): ObjectIdFilter with:
-                ids (list[str]): Creative IDs to include.
-                exclude (bool): Whether to exclude the listed IDs.
-            maxResults (int): Page size, 1-100. Default: API max.
-            nextToken (str): Pagination token from previous response.
+
+        DspListAdCreativeRequestContent object with:
+
+        - **adCreativeIdFilter** (dict): ObjectIdFilter with:
+          - **ids** (list[str]): Creative IDs to include.
+          - **exclude** (bool): Whether to exclude the listed IDs.
+        - **maxResults** (int): Page size, 1-100. Default: API max.
+        - **nextToken** (str): Pagination token from previous response.
 
         Headers
-            Amazon-Advertising-API-Scope (str, required): Profile identifier.
-            Amazon-Ads-AccountId (str, required): DSP Advertiser ID.
-            Content-Type: application/vnd.dspadcreativeresource+json (set automatically)
-            Accept: application/vnd.dspadcreativeresource+json (set automatically)
+
+        - **Amazon-Advertising-API-Scope** (str, required): Profile identifier.
+        - **Amazon-Ads-AccountId** (str, required): DSP Advertiser ID.
+        - **Content-Type**: application/vnd.dspadcreativeresource+json (set automatically)
+        - **Accept**: application/vnd.dspadcreativeresource+json (set automatically)
 
         Returns
-            ApiResponse: ``200`` with listAdCreativesV1ResponseContent.
-            Fields:
-                adCreatives (list[DspAdCreativeListObject]): Creative summaries.
-                Each: adCreativeId, name, adCreativeFormatType, adCreativeFormatProperties,
-                hostedType, language, country, externalId, adCreativeCategories,
-                adCreativeAttributes, creationTime, lastUpdateTime.
-                nextToken (str): Token for next page.
-                totalResults (int): Total matching creatives.
-            Error responses (application/json):
-                ``400``, ``401``, ``403``, ``404``, ``409``, ``415``, ``429``, ``500``.
+
+        ApiResponse: ``200`` with listAdCreativesV1ResponseContent.
+
+        Fields:
+
+        - **adCreatives** (list[DspAdCreativeListObject]): Creative summaries.
+          Each contains: adCreativeId, name, adCreativeFormatType,
+          adCreativeFormatProperties, hostedType, language, country,
+          externalId, adCreativeCategories, adCreativeAttributes,
+          creationTime, lastUpdateTime.
+        - **nextToken** (str): Token for next page.
+        - **totalResults** (int): Total matching creatives.
+
+        Error responses (application/json):
+        ``400``, ``401``, ``403``, ``404``, ``409``, ``415``, ``429``, ``500``.
         """
         media_type = 'application/vnd.dspadcreativeresource+json'
         headers = {
@@ -318,32 +326,38 @@ class DspAdCreatives(Client):
         Operation ID: ``updateAdCreativeV1``
 
         Path Parameters
-            adCreativeId (str, required): The creative ID.
+
+        - **adCreativeId** (str, required): The creative ID.
 
         Request Body (application/vnd.dspadcreativeresource+json, required)
-            DspUpdateAdCreativeRequestContent object (all fields optional):
-            name (str): Creative name, 1-255 chars.
-            language (str): Creative language code.
-            adCreativeFormatProperties (dict): Format-specific properties (update shape).
-            country (str): Country code.
-            externalId (str): External tracking ID, 0-255 chars.
-            adCreativeCategories (list): Category codes, max 20.
-            adCreativeAttributes (list): Attribute codes, max 20.
-            accessibilityText (str): Screen reader text.
-            adChoicesPosition (str): "TOP_LEFT", "TOP_RIGHT", "BOTTOM_LEFT", "BOTTOM_RIGHT".
-            additionalHtml (str): Supplemental HTML, max 5000 chars.
-            autoLocalization (dict): Localization settings.
+
+        DspUpdateAdCreativeRequestContent object (all fields optional):
+
+        - **name** (str): Creative name, 1-255 chars.
+        - **language** (str): Creative language code.
+        - **adCreativeFormatProperties** (dict): Format-specific properties (update shape).
+        - **country** (str): Country code.
+        - **externalId** (str): External tracking ID, 0-255 chars.
+        - **adCreativeCategories** (list): Category codes, max 20.
+        - **adCreativeAttributes** (list): Attribute codes, max 20.
+        - **accessibilityText** (str): Screen reader text.
+        - **adChoicesPosition** (str): "TOP_LEFT", "TOP_RIGHT", "BOTTOM_LEFT", "BOTTOM_RIGHT".
+        - **additionalHtml** (str): Supplemental HTML, max 5000 chars.
+        - **autoLocalization** (dict): Localization settings.
 
         Headers
-            Amazon-Advertising-API-Scope (str, required): Profile identifier.
-            Amazon-Ads-AccountId (str, required): DSP Advertiser ID.
-            Content-Type: application/vnd.dspadcreativeresource+json (set automatically)
-            Accept: application/json (set automatically - response is 204 No Content or JSON error)
+
+        - **Amazon-Advertising-API-Scope** (str, required): Profile identifier.
+        - **Amazon-Ads-AccountId** (str, required): DSP Advertiser ID.
+        - **Content-Type**: application/vnd.dspadcreativeresource+json (set automatically)
+        - **Accept**: application/json (set automatically - response is 204 No Content or JSON error)
 
         Returns
-            ApiResponse: ``204`` No Content on success.
-            Error responses (application/json):
-                ``400``, ``401``, ``403``, ``404``, ``409``, ``415``, ``429``, ``500``.
+
+        ApiResponse: ``204`` No Content on success.
+
+        Error responses (application/json):
+        ``400``, ``401``, ``403``, ``404``, ``409``, ``415``, ``429``, ``500``.
         """
         request_media_type = 'application/vnd.dspadcreativeresource+json'
         path = fill_query_params(kwargs.pop('path'), kwargs.pop('adCreativeId'))
@@ -364,32 +378,40 @@ class DspAdCreatives(Client):
         Operation ID: ``listAdCreativeModerationV1``
 
         Query Parameters
-            version (str): Request media type version. Default: "1".
+
+        - **version** (str): Request media type version. Default: "1".
 
         Request Body (application/vnd.dspmoderation.v{version}+json, required)
-            DspListAdCreativeModerationRequestContent object with:
-            adCreativeIdFilter (dict): ObjectIdFilter with:
-                ids (list[str]): Creative IDs to include.
-                exclude (bool): Whether to exclude the listed IDs.
-            maxResults (int): Page size, 1-100. Default: API max.
-            nextToken (str): Pagination token.
+
+        DspListAdCreativeModerationRequestContent object with:
+
+        - **adCreativeIdFilter** (dict): ObjectIdFilter with:
+          - **ids** (list[str]): Creative IDs to include.
+          - **exclude** (bool): Whether to exclude the listed IDs.
+        - **maxResults** (int): Page size, 1-100. Default: API max.
+        - **nextToken** (str): Pagination token.
 
         Headers
-            Amazon-Advertising-API-Scope (str, required): Profile identifier.
-            Amazon-Ads-AccountId (str, required): DSP Advertiser ID.
-            Content-Type: application/vnd.dspmoderation.v{version}+json (set automatically)
-            Accept: application/vnd.dspadcreativemoderationresource+json (set automatically)
+
+        - **Amazon-Advertising-API-Scope** (str, required): Profile identifier.
+        - **Amazon-Ads-AccountId** (str, required): DSP Advertiser ID.
+        - **Content-Type**: application/vnd.dspmoderation.v{version}+json (set automatically)
+        - **Accept**: application/vnd.dspadcreativemoderationresource+json (set automatically)
 
         Returns
-            ApiResponse: ``200`` with listAdCreativeModerationV1ResponseContent.
-            Fields:
-                adCreativeStatuses (list[DspAdCreativeModerationStatusListItem]): Status per creative.
-                Each: adCreativeId, adExperienceStatuses[] with adExperience,
-                moderationStatus (APPROVED|REJECTED|PENDING|...), moderationDetails[].
-                nextToken (str): Pagination token.
-                totalResults (int): Total matching creatives.
-            Error responses (application/json):
-                ``400``, ``401``, ``403``, ``404``, ``409``, ``415``, ``429``, ``500``.
+
+        ApiResponse: ``200`` with listAdCreativeModerationV1ResponseContent.
+
+        Fields:
+
+        - **adCreativeStatuses** (list[DspAdCreativeModerationStatusListItem]): Status per creative.
+          Each: adCreativeId, adExperienceStatuses[] with adExperience,
+          moderationStatus (APPROVED|REJECTED|PENDING|...), moderationDetails[].
+        - **nextToken** (str): Pagination token.
+        - **totalResults** (int): Total matching creatives.
+
+        Error responses (application/json):
+        ``400``, ``401``, ``403``, ``404``, ``409``, ``415``, ``429``, ``500``.
         """
         request_media_type = 'application/vnd.dspmoderation.v' + version + '+json'
         response_media_type = 'application/vnd.dspadcreativemoderationresource+json'
@@ -410,30 +432,38 @@ class DspAdCreatives(Client):
         Operation ID: ``DspPostAdCreativeComponentModerationV1``
 
         Query Parameters
-            version (str): Request media type version. Default: "1".
+
+        - **version** (str): Request media type version. Default: "1".
 
         Request Body (application/vnd.dspmoderation.v{version}+json, required)
-            DspAdCreativeComponentModerationRequestPayload object with:
-            adCreativeId (str, required): Creative ID.
-            maxResults (int): Page size, 1-100. Default: API max.
-            nextToken (str): Pagination token.
+
+        DspAdCreativeComponentModerationRequestPayload object with:
+
+        - **adCreativeId** (str, required): Creative ID.
+        - **maxResults** (int): Page size, 1-100. Default: API max.
+        - **nextToken** (str): Pagination token.
 
         Headers
-            Amazon-Advertising-API-Scope (str, required): Profile identifier.
-            Amazon-Ads-AccountId (str, required): DSP Advertiser ID.
-            Content-Type: application/vnd.dspmoderation.v{version}+json (set automatically)
-            Accept: application/vnd.dspadcreativecomponentmoderation+json (set automatically)
+
+        - **Amazon-Advertising-API-Scope** (str, required): Profile identifier.
+        - **Amazon-Ads-AccountId** (str, required): DSP Advertiser ID.
+        - **Content-Type**: application/vnd.dspmoderation.v{version}+json (set automatically)
+        - **Accept**: application/vnd.dspadcreativecomponentmoderation+json (set automatically)
 
         Returns
-            ApiResponse: ``200`` with DspPostAdCreativeComponentModerationV1ResponseContent.
-            Fields:
-                adCreativeId (str): The creative ID.
-                componentModerations (list): Per-component moderation details.
-                Each: componentType, moderationStatus, moderationDetails[].
-                nextToken (str): Pagination token.
-                totalResults (int): Total components.
-            Error responses (application/json):
-                ``400``, ``401``, ``403``, ``404``, ``409``, ``415``, ``429``, ``500``.
+
+        ApiResponse: ``200`` with DspPostAdCreativeComponentModerationV1ResponseContent.
+
+        Fields:
+
+        - **adCreativeId** (str): The creative ID.
+        - **componentModerations** (list): Per-component moderation details.
+          Each: componentType, moderationStatus, moderationDetails[].
+        - **nextToken** (str): Pagination token.
+        - **totalResults** (int): Total components.
+
+        Error responses (application/json):
+        ``400``, ``401``, ``403``, ``404``, ``409``, ``415``, ``429``, ``500``.
 
         Note
             Component moderation is only done for ad experiences:
@@ -458,38 +488,48 @@ class DspAdCreatives(Client):
         Operation ID: ``previewAdCreativeV1``
 
         Query Parameters
-            version (str): Response media type version. Default: "1".
+
+        - **version** (str): Response media type version. Default: "1".
 
         Request Body (application/vnd.dspadcreativepreviewresource+json, required)
-            DspPreviewAdCreativeRequestContent (oneOf two shapes):
-            1. By creative ID:
-            adCreativeId (str, required): Existing creative ID.
-            adExperience (str, required): Ad experience enum value.
-            previewOverrides (dict, optional): DspAdCreativePreviewFilters.
-            2. By creative model:
-            creative (dict, required): Full DspCreateAdCreativeRequestContent object.
-            adExperience (str, required): Ad experience enum value.
-            previewOverrides (dict, optional): DspAdCreativePreviewFilters.
 
-            Ad experience values: ASSET_BASED_CREATIVE, BRAND_STORE, IMAGE,
-            IMAGE_MOBILE_AAP, IMAGE_MOBILE_OO, LEGACY_THIRD_PARTY_DESKTOP,
-            LEGACY_THIRD_PARTY_MOBILE_AAP, LEGACY_THIRD_PARTY_MOBILE_OO,
-            LEGACY_THIRD_PARTY_VIDEO, LEGACY_VIDEO, ONLINE_VIDEO,
-            RESPONSIVE_ECOMMERCE, STANDARD_AUDIO, STANDARD_DISPLAY,
-            STREAMING_TV_VIDEO, THIRD_PARTY_AUDIO, THIRD_PARTY_DISPLAY,
-            THIRD_PARTY_VIDEO.
+        DspPreviewAdCreativeRequestContent (oneOf two shapes):
+
+        **1. By creative ID:**
+
+        - **adCreativeId** (str, required): Existing creative ID.
+        - **adExperience** (str, required): Ad experience enum value.
+        - **previewOverrides** (dict, optional): DspAdCreativePreviewFilters.
+
+        **2. By creative model:**
+
+        - **creative** (dict, required): Full DspCreateAdCreativeRequestContent object.
+        - **adExperience** (str, required): Ad experience enum value.
+        - **previewOverrides** (dict, optional): DspAdCreativePreviewFilters.
+
+        Ad experience values: ASSET_BASED_CREATIVE, BRAND_STORE, IMAGE,
+        IMAGE_MOBILE_AAP, IMAGE_MOBILE_OO, LEGACY_THIRD_PARTY_DESKTOP,
+        LEGACY_THIRD_PARTY_MOBILE_AAP, LEGACY_THIRD_PARTY_MOBILE_OO,
+        LEGACY_THIRD_PARTY_VIDEO, LEGACY_VIDEO, ONLINE_VIDEO,
+        RESPONSIVE_ECOMMERCE, STANDARD_AUDIO, STANDARD_DISPLAY,
+        STREAMING_TV_VIDEO, THIRD_PARTY_AUDIO, THIRD_PARTY_DISPLAY,
+        THIRD_PARTY_VIDEO.
 
         Headers
-            Amazon-Advertising-API-Scope (str, required): Profile identifier.
-            Amazon-Ads-AccountId (str, required): DSP Advertiser ID.
-            Content-Type: application/vnd.dspadcreativepreviewresource+json (set automatically)
-            Accept: application/vnd.dspadCreative.v{version}+json (set automatically)
+
+        - **Amazon-Advertising-API-Scope** (str, required): Profile identifier.
+        - **Amazon-Ads-AccountId** (str, required): DSP Advertiser ID.
+        - **Content-Type**: application/vnd.dspadcreativepreviewresource+json (set automatically)
+        - **Accept**: application/vnd.dspadCreative.v{version}+json (set automatically)
 
         Returns
-            ApiResponse: ``200`` with previewAdCreativeV1ResponseContent.
-            Field: previewContent (str) - rendered preview HTML/content.
-            Error responses (application/json):
-                ``400``, ``401``, ``403``, ``404``, ``409``, ``415``, ``429``, ``500``.
+
+        ApiResponse: ``200`` with previewAdCreativeV1ResponseContent.
+
+        Field: **previewContent** (str) - rendered preview HTML/content.
+
+        Error responses (application/json):
+        ``400``, ``401``, ``403``, ``404``, ``409``, ``415``, ``429``, ``500``.
         """
         request_media_type = 'application/vnd.dspadcreativepreviewresource+json'
         response_media_type = 'application/vnd.dspadCreative.v' + version + '+json'
@@ -510,26 +550,33 @@ class DspAdCreatives(Client):
         Operation ID: ``validateAdCreativeV1``
 
         Path Parameters
-            adCreativeId (str, required): The creative ID.
+
+        - **adCreativeId** (str, required): The creative ID.
 
         Query Parameters
-            nextToken (str): Pagination token for validation results.
+
+        - **nextToken** (str): Pagination token for validation results.
 
         Headers
-            Amazon-Advertising-API-Scope (str, required): Profile identifier.
-            Amazon-Ads-AccountId (str, required): DSP Advertiser ID.
-            Accept: application/vnd.dspadexperiencevalidationresource+json (set automatically)
+
+        - **Amazon-Advertising-API-Scope** (str, required): Profile identifier.
+        - **Amazon-Ads-AccountId** (str, required): DSP Advertiser ID.
+        - **Accept**: application/vnd.dspadexperiencevalidationresource+json (set automatically)
 
         Returns
-            ApiResponse: ``200`` with validateAdCreativeV1ResponseContent.
-            Fields:
-                validations (list[DspAdExperienceValidationListItem]): Per ad experience.
-                Each: adExperience (str), validationStatus (VALID|INVALID),
-                errors[] with errorCode, errorMessage, errorDetails.
-                nextToken (str): Pagination token.
-                totalResults (int): Total ad experiences validated.
-            Error responses (application/json):
-                ``400``, ``401``, ``403``, ``404``, ``409``, ``415``, ``429``, ``500``.
+
+        ApiResponse: ``200`` with validateAdCreativeV1ResponseContent.
+
+        Fields:
+
+        - **validations** (list[DspAdExperienceValidationListItem]): Per ad experience.
+          Each: adExperience (str), validationStatus (VALID|INVALID),
+          errors[] with errorCode, errorMessage, errorDetails.
+        - **nextToken** (str): Pagination token.
+        - **totalResults** (int): Total ad experiences validated.
+
+        Error responses (application/json):
+        ``400``, ``401``, ``403``, ``404``, ``409``, ``415``, ``429``, ``500``.
         """
         path = fill_query_params(kwargs.pop('path'), kwargs.pop('adCreativeId'))
         response_media_type = 'application/vnd.dspadexperiencevalidationresource+json'
@@ -548,26 +595,31 @@ class DspAdCreatives(Client):
         Operation ID: ``updateAdExperiencesV1``
 
         Request Body (application/vnd.dspadexperienceresource+json, required)
-            Object with:
-            adCreativeId (str, required): Creative ID.
-            adExperiences (list[str], required): Array of ad experience enum values.
-              Min 1, max 10 items. Valid values:
-              ASSET_BASED_CREATIVE, BRAND_STORE, IMAGE, IMAGE_MOBILE_AAP,
-              IMAGE_MOBILE_OO, LEGACY_THIRD_PARTY_DESKTOP, LEGACY_THIRD_PARTY_MOBILE_AAP,
-              LEGACY_THIRD_PARTY_MOBILE_OO, LEGACY_THIRD_PARTY_VIDEO, LEGACY_VIDEO,
-              ONLINE_VIDEO, RESPONSIVE_ECOMMERCE, STANDARD_AUDIO, STANDARD_DISPLAY,
-              STREAMING_TV_VIDEO, THIRD_PARTY_AUDIO, THIRD_PARTY_DISPLAY, THIRD_PARTY_VIDEO.
+
+        Object with:
+
+        - **adCreativeId** (str, required): Creative ID.
+        - **adExperiences** (list[str], required): Array of ad experience enum values.
+          Min 1, max 10 items. Valid values:
+          ASSET_BASED_CREATIVE, BRAND_STORE, IMAGE, IMAGE_MOBILE_AAP,
+          IMAGE_MOBILE_OO, LEGACY_THIRD_PARTY_DESKTOP, LEGACY_THIRD_PARTY_MOBILE_AAP,
+          LEGACY_THIRD_PARTY_MOBILE_OO, LEGACY_THIRD_PARTY_VIDEO, LEGACY_VIDEO,
+          ONLINE_VIDEO, RESPONSIVE_ECOMMERCE, STANDARD_AUDIO, STANDARD_DISPLAY,
+          STREAMING_TV_VIDEO, THIRD_PARTY_AUDIO, THIRD_PARTY_DISPLAY, THIRD_PARTY_VIDEO.
 
         Headers
-            Amazon-Advertising-API-Scope (str, required): Profile identifier.
-            Amazon-Ads-AccountId (str, required): DSP Advertiser ID.
-            Content-Type: application/vnd.dspadexperienceresource+json (set automatically)
-            Accept: application/json (set automatically - response is 204 No Content or JSON error)
+
+        - **Amazon-Advertising-API-Scope** (str, required): Profile identifier.
+        - **Amazon-Ads-AccountId** (str, required): DSP Advertiser ID.
+        - **Content-Type**: application/vnd.dspadexperienceresource+json (set automatically)
+        - **Accept**: application/json (set automatically - response is 204 No Content or JSON error)
 
         Returns
-            ApiResponse: ``204`` No Content on success.
-            Error responses (application/json):
-                ``400``, ``401``, ``403``, ``404``, ``409``, ``415``, ``429``, ``500``.
+
+        ApiResponse: ``204`` No Content on success.
+
+        Error responses (application/json):
+        ``400``, ``401``, ``403``, ``404``, ``409``, ``415``, ``429``, ``500``.
         """
         request_media_type = 'application/vnd.dspadexperienceresource+json'
         headers = {
@@ -587,30 +639,38 @@ class DspAdCreatives(Client):
         Operation ID: ``listAdExperiencesV1``
 
         Query Parameters
-            version (str): Request media type version. Default: "1".
+
+        - **version** (str): Request media type version. Default: "1".
 
         Request Body (application/vnd.dspadExperience.v{version}+json, required)
-            Object with:
-            adCreativeIdFilter (dict): ObjectIdFilter with:
-                include (list[str]): Creative IDs to include (max 100).
-            maxResults (int): Page size, 1-100. Default: API max.
-            nextToken (str): Pagination token.
+
+        Object with:
+
+        - **adCreativeIdFilter** (dict): ObjectIdFilter with:
+          - **include** (list[str]): Creative IDs to include (max 100).
+        - **maxResults** (int): Page size, 1-100. Default: API max.
+        - **nextToken** (str): Pagination token.
 
         Headers
-            Amazon-Advertising-API-Scope (str, required): Profile identifier.
-            Amazon-Ads-AccountId (str, required): DSP Advertiser ID.
-            Content-Type: application/vnd.dspadExperience.v{version}+json (set automatically)
-            Accept: application/vnd.dspadexperienceresource+json (set automatically)
+
+        - **Amazon-Advertising-API-Scope** (str, required): Profile identifier.
+        - **Amazon-Ads-AccountId** (str, required): DSP Advertiser ID.
+        - **Content-Type**: application/vnd.dspadExperience.v{version}+json (set automatically)
+        - **Accept**: application/vnd.dspadexperienceresource+json (set automatically)
 
         Returns
-            ApiResponse: ``200`` with listAdExperiencesV1ResponseContent.
-            Fields:
-                adCreatives (list[DspAdCreativeExperienceListItem]): Per creative.
-                Each: adCreativeId (str), adExperiences (list[str]).
-                nextToken (str): Pagination token.
-                totalResults (int): Total creatives.
-            Error responses (application/json):
-                ``400``, ``401``, ``403``, ``404``, ``409``, ``415``, ``429``, ``500``.
+
+        ApiResponse: ``200`` with listAdExperiencesV1ResponseContent.
+
+        Fields:
+
+        - **adCreatives** (list[DspAdCreativeExperienceListItem]): Per creative.
+          Each: adCreativeId (str), adExperiences (list[str]).
+        - **nextToken** (str): Pagination token.
+        - **totalResults** (int): Total creatives.
+
+        Error responses (application/json):
+        ``400``, ``401``, ``403``, ``404``, ``409``, ``415``, ``429``, ``500``.
         """
         request_media_type = 'application/vnd.dspadExperience.v' + version + '+json'
         response_media_type = 'application/vnd.dspadexperienceresource+json'
