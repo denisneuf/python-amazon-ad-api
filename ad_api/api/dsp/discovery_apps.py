@@ -22,12 +22,23 @@ class DspDiscoveryApps(Client):
         r"""
         Lists the apps a campaign can target. Read only.
 
+        Request Body [Optional]
+            Plain ``application/json`` filter object.
+            | **maxResults** (int): Page size. [optional]
+            | **nextToken** (str): Pagination token from previous response. [optional]
+            | **searchTerm** (str): Search term for app name. [optional]
+
         Keyword Args
 
         - ``selector`` (str): ``profile_id`` or ``account_id``. [optional]
 
         Returns
             ApiResponse, ``200``, with the apps.
+            Response schema: ``AppsListResponse``.
+            | **apps** (list): Array of app objects.
+            |   Each: **appId** (str), **name** (str), **platform** (str), **storeUrl** (str).
+            | **nextToken** (str): Pagination token.
+            | **totalResults** (int): Total matching results.
         """
         headers = {'Accept': 'application/json'}
         headers['Content-Type'] = 'application/json'

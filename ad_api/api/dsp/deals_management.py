@@ -19,6 +19,11 @@ class DspDealsManagement(Client):
     r"""Deals management - /dsp/inventory/deals
 
     Documentation: https://advertising.amazon.com/API/docs/en-us/deals-management
+
+    Creates and updates deals. Separate from Deals performance/exchanges (read-only).
+    Uses ``application/vnd.dspDealResource.v{version}+json`` media type.
+    Requires ``Amazon-Advertising-API-ClientId``; ``Scope`` and ``AccountId`` optional.
+    Create returns **201**; Update returns **200** with no body.
     """
 
     @sp_endpoint('/dsp/inventory/deals', method='POST',
@@ -27,6 +32,21 @@ class DspDealsManagement(Client):
         r"""
         Creates a deal.
 
+        Request Body [Required]
+            Media type: ``application/vnd.dspDealResource.v{version}+json``
+            | **name** (str): Deal name. [required]
+            | **sellerId** (str): Seller identifier. [required]
+            | **flightStartDate** (str): ISO 8601 start date. [required]
+            | **flightEndDate** (str): ISO 8601 end date. [required]
+            | **budget** (object): Budget configuration. [required]
+            |   **amount** (float), **currency** (str), **type** (str): ``LIFETIME``, ``DAILY``.
+            | **targeting** (object): Targeting criteria. [required]
+            | **creativeIds** (list[str]): Array of creative IDs. [required]
+            | **dealType** (str): Deal type. Enum: ``PROGRAMMATIC_GUARANTEED``, ``PREFERRED_DEAL``. [required]
+            | **rate** (object): Rate details (amount, currency, type). [required]
+            | **priority** (int): Priority level. [optional]
+            | **frequencyCap** (object): Frequency capping settings. [optional]
+
         Keyword Args
 
         - ``version`` (str): the version in the media type, ``1``. [optional]
@@ -34,6 +54,10 @@ class DspDealsManagement(Client):
 
         Returns
             ApiResponse, **201 created**.
+            Response schema: ``DealCreateResponse``.
+            | **dealId** (str): Created deal identifier.
+            | **status** (str): Deal status (e.g., ``DRAFT``).
+            | **createdAt** (str): ISO 8601 creation timestamp.
         """
         media_type = 'application/vnd.dspDealResource.v' + version + '+json'
         headers = {'Accept': media_type, 'Content-Type': media_type}
@@ -48,8 +72,20 @@ class DspDealsManagement(Client):
         Updates a deal.
 
         Path Parameters
+            | **dealId** (str): The deal identifier. [required]
 
-        - ``dealId`` (str): the deal. [required]
+        Request Body [Required]
+            Media type: ``application/vnd.dspDealResource.v{version}+json``
+            | **name** (str): Deal name. [optional]
+            | **flightStartDate** (str): ISO 8601 start date. [optional]
+            | **flightEndDate** (str): ISO 8601 end date. [optional]
+            | **budget** (object): Budget configuration. [optional]
+            |   **amount** (float), **currency** (str), **type** (str): ``LIFETIME``, ``DAILY``.
+            | **targeting** (object): Targeting criteria. [optional]
+            | **creativeIds** (list[str]): Array of creative IDs. [optional]
+            | **rate** (object): Rate details (amount, currency, type). [optional]
+            | **priority** (int): Priority level. [optional]
+            | **frequencyCap** (object): Frequency capping settings. [optional]
 
         Keyword Args
 

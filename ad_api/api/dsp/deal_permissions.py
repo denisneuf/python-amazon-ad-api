@@ -17,6 +17,11 @@ class DspDealAdvertiserPermissions(Client):
     r"""Deal advertiser permissions - /dsp/inventory/deals/{dealId}/advertiserPermissions
 
     Documentation: https://advertising.amazon.com/API/docs/en-us/deal-advertiser-permissions
+
+    Manages advertiser permissions on a specific deal. No ``Amazon-Ads-AccountId`` header.
+    Requires ``Amazon-Advertising-API-Scope`` and ``Amazon-Advertising-API-ClientId``.
+    Media types use capital letters: ``dspDealAdvertiserPermissionsResource``,
+    ``dspAdvertiserListResource``, ``dspDealRecommendedAdvertiser``.
     """
 
     @sp_endpoint('/dsp/inventory/deals/{}/advertiserPermissions', method='GET',
@@ -25,12 +30,20 @@ class DspDealAdvertiserPermissions(Client):
         r"""
         Reads the advertiser permissions of a deal. Read only.
 
+        Path Parameters
+            | **dealId** (str): The deal identifier. [required]
+
         Keyword Args
 
         - ``version`` (str): the version in the media type, ``1``. [optional]
 
         Returns
-            ApiResponse, ``200``, with the permissions.
+            ApiResponse, ``200``.
+            Response schema: ``DealAdvertiserPermissionsResponse``.
+            | **permissions** (object): Permission settings.
+            |   **advertiserIds** (list[str]): Array of permitted advertiser IDs.
+            |   **permissionType** (str): Permission type (e.g., ``ALLOW``, ``DENY``).
+            | **dealId** (str): Deal identifier.
         """
         media_type = 'application/vnd.dspDealAdvertiserPermissionsResource.v' + version + '+json'
         headers = {'Accept': media_type}
@@ -42,6 +55,14 @@ class DspDealAdvertiserPermissions(Client):
     def create_permissions(self, dealId, version: str = "1", **kwargs) -> ApiResponse:
         r"""
         Grants advertiser permissions on a deal. Answers 201 with no body.
+
+        Path Parameters
+            | **dealId** (str): The deal identifier. [required]
+
+        Request Body [Required]
+            Media type: ``application/vnd.dspDealAdvertiserPermissionsResource.v{version}+json``
+            | **advertiserIds** (list[str]): Array of advertiser IDs to grant permissions. [required]
+            | **permissionType** (str): Permission type. Enum: ``ALLOW``, ``DENY``. [required]
 
         Keyword Args
 
@@ -63,7 +84,8 @@ class DspDealAdvertiserPermissions(Client):
         r"""
         Removes the advertiser permissions of a deal.
 
-        Keyword Args
+        Path Parameters
+            | **dealId** (str): The deal identifier. [required]
 
         Returns
             ApiResponse, ``200``, with **no body**.
@@ -78,16 +100,24 @@ class DspDealAdvertiserPermissions(Client):
         r"""
         Lists the advertisers permitted on a deal. Read only.
 
-        Query Params
+        Path Parameters
+            | **dealId** (str): The deal identifier. [required]
 
-        - ``pageSize``, ``nextToken``. [optional]
+        Query Parameters
+            | **pageSize** (int): Page size [1,1000], default 100. [optional]
+            | **nextToken** (str): Pagination token from previous response. [optional]
 
         Keyword Args
 
         - ``version`` (str): the version in the media type, ``1``. [optional]
 
         Returns
-            ApiResponse, ``200``, with the advertisers.
+            ApiResponse, ``200``.
+            Response schema: ``DealAdvertisersListResponse``.
+            | **advertisers** (list): Array of advertiser objects.
+            |   Each: **advertiserId** (str), **name** (str), **permissionType** (str).
+            | **nextToken** (str): Pagination token.
+            | **totalResults** (int): Total matching results.
         """
         media_type = 'application/vnd.dspAdvertiserListResource.v' + version + '+json'
         headers = {'Accept': media_type}
@@ -100,12 +130,23 @@ class DspDealAdvertiserPermissions(Client):
         r"""
         Replaces the advertiser list of a deal.
 
+        Path Parameters
+            | **dealId** (str): The deal identifier. [required]
+
+        Request Body [Required]
+            Media type: ``application/vnd.dspAdvertiserListResource.v{version}+json``
+            | **advertisers** (list[object]): Array of advertiser objects to set. [required]
+            |   Each: **advertiserId** (str), **permissionType** (str): ``ALLOW``, ``DENY``. [required]
+
         Keyword Args
 
         - ``version`` (str): the version in the media type, ``1``. [optional]
 
         Returns
             ApiResponse, **207** multi-status.
+            Response schema: ``DealAdvertisersUpdateResponse``.
+            | **advertisers** (list): Array of update results.
+            |   Each: **advertiserId** (str), **status** (str), **errors** (list).
         """
         media_type = 'application/vnd.dspAdvertiserListResource.v' + version + '+json'
         headers = {'Accept': media_type}
@@ -120,12 +161,25 @@ class DspDealAdvertiserPermissions(Client):
         r"""
         Lists the advertisers Amazon recommends for a deal. Read only.
 
+        Path Parameters
+            | **dealId** (str): The deal identifier. [required]
+
+        Request Body [Optional]
+            Media type: ``application/vnd.dspDealRecommendedAdvertiser.v{version}+json``
+            | **maxResults** (int): Page size [1,1000], default 100. [optional]
+            | **nextToken** (str): Pagination token from previous response. [optional]
+
         Keyword Args
 
         - ``version`` (str): the version in the media type, ``1``. [optional]
 
         Returns
-            ApiResponse, ``200``, with the recommendations.
+            ApiResponse, ``200``.
+            Response schema: ``RecommendedAdvertisersListResponse``.
+            | **recommendedAdvertisers** (list): Array of recommended advertiser objects.
+            |   Each: **advertiserId** (str), **name** (str), **recommendationReason** (str).
+            | **nextToken** (str): Pagination token.
+            | **totalResults** (int): Total matching results.
         """
         media_type = 'application/vnd.dspDealRecommendedAdvertiser.v' + version + '+json'
         headers = {'Accept': media_type}
@@ -140,12 +194,22 @@ class DspDealAdvertiserPermissions(Client):
         r"""
         Applies recommended advertisers to a deal.
 
+        Path Parameters
+            | **dealId** (str): The deal identifier. [required]
+
+        Request Body [Required]
+            Media type: ``application/vnd.dspDealRecommendedAdvertiser.v{version}+json``
+            | **advertiserIds** (list[str]): Array of recommended advertiser IDs to apply. [required]
+
         Keyword Args
 
         - ``version`` (str): the version in the media type, ``1``. [optional]
 
         Returns
             ApiResponse, **207** multi-status.
+            Response schema: ``RecommendedAdvertisersUpdateResponse``.
+            | **advertisers** (list): Array of update results.
+            |   Each: **advertiserId** (str), **status** (str), **errors** (list).
         """
         media_type = 'application/vnd.dspDealRecommendedAdvertiser.v' + version + '+json'
         headers = {'Accept': media_type}
@@ -160,7 +224,8 @@ class DspDealAdvertiserPermissions(Client):
         r"""
         Clears the recommended advertisers of a deal.
 
-        Keyword Args
+        Path Parameters
+            | **dealId** (str): The deal identifier. [required]
 
         Returns
             ApiResponse, ``200``, with **no body**.

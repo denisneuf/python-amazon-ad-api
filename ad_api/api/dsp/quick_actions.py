@@ -49,6 +49,14 @@ class DspQuickActions(Client):
     r"""Quick actions - /dsp/v1/quickactions
 
     Documentation: https://advertising.amazon.com/API/docs/en-us/dsp-quick-actions
+
+    Executes predefined quick actions (bulk operations) for DSP campaigns.
+    **Unique headers**: ``Amazon-Advertising-API-AdvertiserId`` and
+    ``Amazon-Advertising-API-MarketplaceId`` required on every call (passed as
+    ``advertiserId``, ``marketplaceId`` params). ``AccountId`` optional.
+    Version ``1.0``: requests carry ``v1.0``, responses ``v1`` (dropped ``.0``).
+    Batch routes: **207** multi-status. Execute: **201**. Read/Start: **200**.
+    ``selector`` chooses ``profile_id`` | ``account_id``.
     """
 
     @sp_endpoint('/dsp/v1/quickactions/batchCreateExecutions', method='POST',
@@ -57,14 +65,26 @@ class DspQuickActions(Client):
         r"""
         Creates executions in bulk.
 
+        Request Body [Required]
+            Media type: ``application/vnd.dspbatchcreateexecutionsrequest.v{version}+json``
+            | **executions** (list): Array of execution objects to create. [required]
+            |   Each: **actionId** (str), **parameters** (object), **preview** (bool).
+
         Keyword Args
 
         - ``advertiserId`` (str): goes in ``Amazon-Advertising-API-AdvertiserId``. [required]
         - ``marketplaceId`` (str): goes in ``Amazon-Advertising-API-MarketplaceId``. [required]
         - ``version`` (str): version in the media type, ``1.0``. [optional]
+        - ``selector`` (str): ``profile_id`` or ``account_id``. [optional]
 
         Returns
             ApiResponse, **207** multi-status, one per execution.
+            Response schema: ``BatchCreateExecutionsResponse`` (media type:
+            ``application/vnd.dspbatchcreateexecutionsresponse.v{major}+json``).
+            | **executions** (list): Array of execution results.
+            |   Each: **executionId** (str), **actionId** (str), **status** (str),
+            |     **errors** (list), **createdAt** (str).
+            | **requestId** (str): Request identifier.
         """
         media_type = 'application/vnd.dspbatchcreateexecutionsrequest.v' + version + '+json'
         accept = 'application/vnd.dspbatchcreateexecutionsresponse.v' + version.split('.')[0] + '+json'
@@ -80,14 +100,26 @@ class DspQuickActions(Client):
         r"""
         Reads executions in bulk.
 
+        Request Body [Required]
+            Media type: ``application/vnd.dspbatchgetexecutionsrequest.v{version}+json``
+            | **executionIds** (list[str]): Array of execution IDs to retrieve. [required]
+
         Keyword Args
 
         - ``advertiserId`` (str): goes in ``Amazon-Advertising-API-AdvertiserId``. [required]
         - ``marketplaceId`` (str): goes in ``Amazon-Advertising-API-MarketplaceId``. [required]
         - ``version`` (str): version in the media type, ``1.0``. [optional]
+        - ``selector`` (str): ``profile_id`` or ``account_id``. [optional]
 
         Returns
             ApiResponse, **207** multi-status.
+            Response schema: ``BatchGetExecutionsResponse`` (media type:
+            ``application/vnd.dspbatchgetexecutionsresponse.v{major}+json``).
+            | **executions** (list): Array of execution objects.
+            |   Each: **executionId** (str), **actionId** (str), **status** (str),
+            |     **parameters** (object), **result** (object), **createdAt** (str),
+            |     **startedAt** (str), **completedAt** (str).
+            | **requestId** (str): Request identifier.
         """
         media_type = 'application/vnd.dspbatchgetexecutionsrequest.v' + version + '+json'
         accept = 'application/vnd.dspbatchgetexecutionsresponse.v' + version.split('.')[0] + '+json'
@@ -104,8 +136,12 @@ class DspQuickActions(Client):
         Executes one quick action.
 
         Path Parameters
+            | **actionId** (str): The action identifier. [required]
 
-        - ``actionId`` (str): the action. [required]
+        Request Body [Optional]
+            Media type: ``application/vnd.dspexecution.v{major}+json``
+            | **parameters** (object): Action-specific parameters. [optional]
+            | **preview** (bool): Run in preview mode (no changes applied). [optional]
 
         Keyword Args
 
@@ -113,9 +149,14 @@ class DspQuickActions(Client):
         - ``marketplaceId`` (str): the marketplace header. [required]
         - ``preview`` (str): ``preview`` query, run it without applying. [optional]
         - ``version`` (str): version in the media type, ``1.0``. [optional]
+        - ``selector`` (str): ``profile_id`` or ``account_id``. [optional]
 
         Returns
             ApiResponse, **201 created**, with the execution.
+            Response schema: ``ExecutionCreateResponse`` (media type:
+            ``application/vnd.dspexecution.v{major}+json``).
+            | **executionId** (str), **actionId** (str), **status** (str),
+            |   **parameters** (object), **preview** (bool), **createdAt** (str).
         """
         media_type = 'application/vnd.dspexecution.v' + version.split('.')[0] + '+json'
         headers = {"Accept": media_type, "Content-Type": media_type}
@@ -130,18 +171,24 @@ class DspQuickActions(Client):
         Reads one execution.
 
         Path Parameters
-
-        - ``actionId`` (str): the action. [required]
-        - ``executionId`` (str): the execution. [required]
+            | **actionId** (str): The action identifier. [required]
+            | **executionId** (str): The execution identifier. [required]
 
         Keyword Args
 
         - ``advertiserId`` (str): the advertiser header. [required]
         - ``marketplaceId`` (str): the marketplace header. [required]
         - ``version`` (str): version in the media type, ``1.0``. [optional]
+        - ``selector`` (str): ``profile_id`` or ``account_id``. [optional]
 
         Returns
             ApiResponse, ``200``, with the execution.
+            Response schema: ``ExecutionGetResponse`` (media type:
+            ``application/vnd.dspexecution.v{major}+json``).
+            | **executionId** (str), **actionId** (str), **status** (str),
+            |   **parameters** (object), **result** (object), **preview** (bool),
+            |   **createdAt** (str), **startedAt** (str), **completedAt** (str),
+            |   **error** (object).
         """
         media_type = 'application/vnd.dspexecution.v' + version.split('.')[0] + '+json'
         headers = {"Accept": media_type}
@@ -156,9 +203,12 @@ class DspQuickActions(Client):
         Starts an execution that was created in preview mode.
 
         Path Parameters
+            | **actionId** (str): The action identifier. [required]
+            | **executionId** (str): The execution identifier. [required]
 
-        - ``actionId`` (str): the action. [required]
-        - ``executionId`` (str): the execution. [required]
+        Request Body [Optional]
+            Media type: ``application/vnd.dspexecution.v{major}+json``
+            | **omitStepIds** (list[str]): Step IDs to skip during execution. [optional]
 
         Keyword Args
 
@@ -166,9 +216,15 @@ class DspQuickActions(Client):
         - ``marketplaceId`` (str): the marketplace header. [required]
         - ``omitStepIds``: steps to skip. [optional]
         - ``version`` (str): version in the media type, ``1.0``. [optional]
+        - ``selector`` (str): ``profile_id`` or ``account_id``. [optional]
 
         Returns
             ApiResponse, ``200``, with the execution.
+            Response schema: ``ExecutionStartResponse`` (media type:
+            ``application/vnd.dspexecution.v{major}+json``).
+            | **executionId** (str), **actionId** (str), **status** (str),
+            |   **parameters** (object), **result** (object), **createdAt** (str),
+            |   **startedAt** (str), **completedAt** (str).
         """
         media_type = 'application/vnd.dspexecution.v' + version.split('.')[0] + '+json'
         headers = {"Accept": media_type}

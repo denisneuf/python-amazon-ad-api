@@ -25,10 +25,11 @@ class DspDiscoveryGeoLocations(Client):
         r"""
         Lists the geographic locations a campaign can target. Read only.
 
-        Query Params
-
-        - ``geoLocationIdFilter``, ``textQuery``, ``maxResults``, ``nextToken``.
-          [optional]
+        Query Parameters
+            | **geoLocationIdFilter** (str): Filter by specific location IDs (comma-separated). [optional]
+            | **textQuery** (str): Search term for location name. [optional]
+            | **maxResults** (int): Page size [1,1000], default 100. [optional]
+            | **nextToken** (str): Pagination token from previous response. [optional]
 
         Keyword Args
 
@@ -36,6 +37,11 @@ class DspDiscoveryGeoLocations(Client):
 
         Returns
             ApiResponse, ``200``, with the locations.
+            Response schema: ``GeoLocationsListResponse``.
+            | **locations** (list): Array of location objects.
+            |   Each: **geoLocationId** (str), **displayName** (str), **countryCode** (str), **locationType** (str).
+            | **nextToken** (str): Pagination token.
+            | **totalResults** (int): Total matching results.
         """
         headers = {'Accept': 'application/json'}
         return self._request(kwargs.pop('path'),

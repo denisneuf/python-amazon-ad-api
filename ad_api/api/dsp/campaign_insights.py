@@ -23,6 +23,12 @@ class DspCampaignInsights(Client):
     r"""Performance+ insights - /dsp/v1/campaign/insights
 
     Documentation: https://advertising.amazon.com/API/docs/en-us/dsp-campaign-insights
+
+    Retrieves Performance+ campaign and ad group insights (beta). Uses
+    ``application/vnd.dspDspCampaignInsights.v{version}+json`` media type.
+    Requires ``Amazon-Advertising-API-ClientId``, ``Amazon-Advertising-API-Scope``
+    and ``Amazon-Ads-AccountId``. ``selector`` chooses ``profile_id`` | ``account_id``.
+    Returns **207** multi-status (each request succeeds/fails independently).
     """
 
     @sp_endpoint('/dsp/v1/campaign/insights', method='POST',
@@ -34,12 +40,17 @@ class DspCampaignInsights(Client):
         Read only, despite the ``POST``.
 
         Request Body [Required]
-            | **requests** (list): one to twenty-five entries. Each one takes
-            |   ``campaignId`` (required), ``insightType`` (required) and,
-            |   optionally, ``adGroupId``.
-
-        ``insightType`` is ``PERFORMANCE_PLUS_SHOPPER_TRAIT``, ``PERSONA`` or
-        ``TARGETING_PERFORMANCE``.
+            Media type: ``application/vnd.dspDspCampaignInsights.v{version}+json``
+            | **requests** (list[object]): One to 25 insight requests. [required]
+            |   Each object:
+            |   | **campaignId** (str): Campaign identifier. [required]
+            |   | **insightType** (str): Insight type. Enum: [required]
+            |     | ``PERFORMANCE_PLUS_SHOPPER_TRAIT``: Shopper trait insights.
+            |     | ``PERSONA``: Persona insights.
+            |     | ``TARGETING_PERFORMANCE``: Targeting performance insights.
+            |   | **adGroupId** (str): Ad group identifier. [optional]
+            |   | **dateRange** (object): Date range for insights. [optional]
+            |     | **startDate** (str), **endDate** (str).
 
         Keyword Args
 
@@ -49,7 +60,13 @@ class DspCampaignInsights(Client):
 
         Returns
             ApiResponse, **207** multi-status: each request can answer or fail on
-            its own. Requires ``campaign_view``.
+            its own. Requires ``campaign_view`` permission.
+            Response schema: ``CampaignInsightsResponse``.
+            | **responses** (list): Array of insight results.
+            |   Each: **campaignId** (str), **adGroupId** (str), **insightType** (str),
+            |     **insights** (object): Insight data (structure varies by type),
+            |     **status** (str): ``SUCCESS`` or ``ERROR``, **errors** (list).
+            | **requestId** (str): Request identifier.
         """
         media_type = ('application/vnd.dspDspCampaignInsights.v'
                       + version + '+json')

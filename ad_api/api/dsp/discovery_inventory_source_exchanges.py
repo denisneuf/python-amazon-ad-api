@@ -22,12 +22,22 @@ class DspDiscoveryInventorySourceExchanges(Client):
         r"""
         Lists the inventory source exchanges. Read only.
 
+        Request Body [Optional]
+            Plain ``application/json`` filter object.
+            | **maxResults** (int): Page size. [optional]
+            | **nextToken** (str): Pagination token from previous response. [optional]
+
         Keyword Args
 
         - ``selector`` (str): ``profile_id`` or ``account_id``. [optional]
 
         Returns
             ApiResponse, ``200``, with the exchanges.
+            Response schema: ``InventorySourceExchangesListResponse``.
+            | **exchanges** (list): Array of exchange objects.
+            |   Each: **exchangeId** (str), **name** (str), **country** (str).
+            | **nextToken** (str): Pagination token.
+            | **totalResults** (int): Total matching results.
         """
         headers = {'Accept': 'application/json'}
         headers['Content-Type'] = 'application/json'

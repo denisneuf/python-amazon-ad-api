@@ -26,14 +26,23 @@ class DspSeats(Client):
         This is the only route so far that accepts ``Amazon-Ads-Manager-AccountId``
         without an ``Amazon-Ads-AccountId``: the manager replaces the account.
 
+        Request Body [Optional]
+            Media type: ``application/vnd.dspseats.v{version}+json``
+            | **maxResults** (int): Page size [1,100], default 20. [optional]
+            | **nextToken** (str): Pagination token from previous response. [optional]
+
         Keyword Args
 
-        - ``version`` (str): the version in the media type, ``1``. [optional]
-
+        - ``version`` (str): the version in the media type, ``1`` or ``2``. [optional]
         - ``selector`` (str): ``profile_id`` or ``account_id``. [optional]
 
         Returns
             ApiResponse, ``200``, with the seats.
+            Response schema: ``SeatsListResponse``.
+            | **seats** (list): Array of seat objects.
+            |   Each: **seatId** (str), **advertiserId** (str), **status** (str), **seatType** (str).
+            | **nextToken** (str): Pagination token.
+            | **totalResults** (int): Total matching results.
         """
         media_type = 'application/vnd.dspseats.v' + version + '+json'
         headers = {'Accept': media_type}

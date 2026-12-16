@@ -20,6 +20,12 @@ class DspDiscoveryProducts(Client):
     r"""Discovery - Product and Product Category - /dsp/v1 and /dsp/v2
 
     Documentation: https://advertising.amazon.com/API/docs/en-us/dsp-category-discovery
+
+    Discovers targetable product categories and products for DSP campaigns.
+    Two API generations: v1 (vendor media types with version) and v2 (plain
+    ``application/json``). Path carries generation: ``/dsp/v1/`` vs ``/dsp/v2/``.
+    Requires ``ClientId`` and ``AccountId``; ``Scope`` optional. ``selector``
+    chooses ``profile_id`` | ``account_id``. Reads: **200**.
     """
 
     @sp_endpoint('/dsp/v1/productCategories/list', method='POST',
@@ -28,12 +34,31 @@ class DspDiscoveryProducts(Client):
         r"""
         Lists the product categories a campaign can target. Version 1 of the route.
 
+        Request Body [Optional]
+            Media type: ``application/vnd.dspproductcategories.v{version}+json``
+            | **filters** (object): Filter criteria. [optional]
+            |   **categoryIdFilter** (object): Filter by category IDs.
+            |     **categoryIds** (list[str]): Array of category IDs.
+            |   **nameFilter** (object): Filter by name pattern.
+            |     **name** (str): Name substring to match.
+            | **pagination** (object): Pagination settings.
+            |   **pageSize** (int): Page size [1,1000], default 100.
+            |   **nextToken** (str): Pagination token from previous response.
+
         Keyword Args
 
+        - ``version`` (str): media type version, ``1``. [optional]
         - ``selector`` (str): ``profile_id`` or ``account_id``. [optional]
 
         Returns
             ApiResponse, ``200``, with the categories.
+            Response schema: ``ProductCategoriesListResponse`` (media type:
+            ``application/vnd.dspproductcategories.v{version}+json``).
+            | **categories** (list): Array of category objects.
+            |   Each: **categoryId** (str), **name** (str), **parentCategoryId** (str),
+            |     **level** (int), **status** (str).
+            | **nextToken** (str): Pagination token for next page.
+            | **totalResults** (int): Total matching results.
         """
         media_type = 'application/vnd.dspproductcategories.v' + version + '+json'
         headers = {'Accept': media_type}
@@ -48,12 +73,33 @@ class DspDiscoveryProducts(Client):
         r"""
         Lists the products a campaign can target. Version 1 of the route.
 
+        Request Body [Optional]
+            Media type: ``application/vnd.dspproducts.v{version}+json``
+            | **filters** (object): Filter criteria. [optional]
+            |   **productIdFilter** (object): Filter by product IDs.
+            |     **productIds** (list[str]): Array of product IDs.
+            |   **categoryIdFilter** (object): Filter by category IDs.
+            |     **categoryIds** (list[str]): Array of category IDs.
+            |   **nameFilter** (object): Filter by name pattern.
+            |     **name** (str): Name substring to match.
+            | **pagination** (object): Pagination settings.
+            |   **pageSize** (int): Page size [1,1000], default 100.
+            |   **nextToken** (str): Pagination token from previous response.
+
         Keyword Args
 
+        - ``version`` (str): media type version, ``1``. [optional]
         - ``selector`` (str): ``profile_id`` or ``account_id``. [optional]
 
         Returns
             ApiResponse, ``200``, with the products.
+            Response schema: ``ProductsListResponse`` (media type:
+            ``application/vnd.dspproducts.v{version}+json``).
+            | **products** (list): Array of product objects.
+            |   Each: **productId** (str), **name** (str), **categoryId** (str),
+            |     **description** (str), **imageUrl** (str), **status** (str).
+            | **nextToken** (str): Pagination token for next page.
+            | **totalResults** (int): Total matching results.
         """
         media_type = 'application/vnd.dspproducts.v' + version + '+json'
         headers = {'Accept': media_type}
@@ -69,12 +115,29 @@ class DspDiscoveryProducts(Client):
         Lists the product categories. Version 2 speaks plain ``application/json``:
         no ``vnd`` and no version, unlike the v1 route above.
 
+        Request Body [Optional]
+            Media type: ``application/json``
+            | **filters** (object): Filter criteria. [optional]
+            |   **categoryIdFilter** (object): Filter by category IDs.
+            |     **categoryIds** (list[str]): Array of category IDs.
+            |   **nameFilter** (object): Filter by name pattern.
+            |     **name** (str): Name substring to match.
+            | **pagination** (object): Pagination settings.
+            |   **pageSize** (int): Page size [1,1000], default 100.
+            |   **nextToken** (str): Pagination token from previous response.
+
         Keyword Args
 
         - ``selector`` (str): ``profile_id`` or ``account_id``. [optional]
 
         Returns
             ApiResponse, ``200``, with the categories.
+            Response schema: ``ProductCategoriesV2ListResponse``.
+            | **categories** (list): Array of category objects.
+            |   Each: **categoryId** (str), **name** (str), **parentCategoryId** (str),
+            |     **level** (int), **status** (str).
+            | **nextToken** (str): Pagination token for next page.
+            | **totalResults** (int): Total matching results.
         """
         headers = {'Accept': 'application/json'}
         headers['Content-Type'] = 'application/json'
@@ -88,12 +151,31 @@ class DspDiscoveryProducts(Client):
         r"""
         Lists the products. Version 2 speaks plain ``application/json``.
 
+        Request Body [Optional]
+            Media type: ``application/json``
+            | **filters** (object): Filter criteria. [optional]
+            |   **productIdFilter** (object): Filter by product IDs.
+            |     **productIds** (list[str]): Array of product IDs.
+            |   **categoryIdFilter** (object): Filter by category IDs.
+            |     **categoryIds** (list[str]): Array of category IDs.
+            |   **nameFilter** (object): Filter by name pattern.
+            |     **name** (str): Name substring to match.
+            | **pagination** (object): Pagination settings.
+            |   **pageSize** (int): Page size [1,1000], default 100.
+            |   **nextToken** (str): Pagination token from previous response.
+
         Keyword Args
 
         - ``selector`` (str): ``profile_id`` or ``account_id``. [optional]
 
         Returns
             ApiResponse, ``200``, with the products.
+            Response schema: ``ProductsV2ListResponse``.
+            | **products** (list): Array of product objects.
+            |   Each: **productId** (str), **name** (str), **categoryId** (str),
+            |     **description** (str), **imageUrl** (str), **status** (str).
+            | **nextToken** (str): Pagination token for next page.
+            | **totalResults** (int): Total matching results.
         """
         headers = {'Accept': 'application/json'}
         headers['Content-Type'] = 'application/json'

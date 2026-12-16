@@ -21,6 +21,12 @@ class DspFrequencyAssociations(Client):
     r"""Frequency group associations - /frequencyGroups/v1
 
     Documentation: https://advertising.amazon.com/API/docs/en-us/dsp-frequency-group-association
+
+    Manages frequency group associations with advertisers and campaigns.
+    Plain ``application/json``. Requires all three headers: ``ClientId``,
+    ``Scope``, ``AccountId``. ``selector`` chooses ``profile_id`` | ``account_id``.
+    Advertiser associate: **201** no body. Campaign associate: **204** no body.
+    Association lists: **207** multi-status. Candidate lists: **200**.
     """
 
     @sp_endpoint('/frequencyGroups/v1/advertiserAssociations', method='PUT',
@@ -29,12 +35,18 @@ class DspFrequencyAssociations(Client):
         r"""
         Associates frequency groups with advertisers.
 
+        Request Body [Required]
+            Media type: ``application/json``
+            | **frequencyGroupId** (str): Frequency group identifier. [required]
+            | **advertiserIds** (list[str]): Array of advertiser IDs to associate. [required]
+
         Keyword Args
 
         - ``selector`` (str): ``profile_id`` or ``account_id``. [optional]
 
         Returns
-                        ApiResponse, **201**, with **no body**. Do not read the payload.
+            ApiResponse, **201**, with **no body**. Do not read the payload.
+            Success indicates the association was created.
         """
         headers = {'Accept': 'application/json',
                    'Content-Type': 'application/json'}
@@ -48,12 +60,29 @@ class DspFrequencyAssociations(Client):
         r"""
         Lists the advertiser associations. Read only.
 
+        Request Body [Optional]
+            Media type: ``application/json``
+            | **filters** (object): Filter criteria. [optional]
+            |   **frequencyGroupIdFilter** (object): Filter by frequency group ID.
+            |     **frequencyGroupIds** (list[str]): Array of frequency group IDs.
+            |   **advertiserIdFilter** (object): Filter by advertiser IDs.
+            |     **advertiserIds** (list[str]): Array of advertiser IDs.
+            | **pagination** (object): Pagination settings.
+            |   **pageSize** (int): Page size [1,1000], default 100.
+            |   **nextToken** (str): Pagination token from previous response.
+
         Keyword Args
 
         - ``selector`` (str): ``profile_id`` or ``account_id``. [optional]
 
         Returns
-            undefined
+            ApiResponse, **207** multi-status, with the associations.
+            Response schema: ``AdvertiserAssociationsListResponse``.
+            | **associations** (list): Array of association objects.
+            |   Each: **frequencyGroupId** (str), **advertiserId** (str),
+            |     **status** (str), **errors** (list).
+            | **nextToken** (str): Pagination token for next page.
+            | **totalResults** (int): Total matching results.
         """
         headers = {'Accept': 'application/json',
                    'Content-Type': 'application/json'}
@@ -67,12 +96,26 @@ class DspFrequencyAssociations(Client):
         r"""
         Lists the advertisers a frequency group can be associated with. Read only.
 
+        Request Body [Optional]
+            Media type: ``application/json``
+            | **filters** (object): Filter criteria. [optional]
+            |   **frequencyGroupIdFilter** (object): Filter by frequency group ID. [required]
+            |     **frequencyGroupIds** (list[str]): Array of frequency group IDs.
+            | **pagination** (object): Pagination settings.
+            |   **pageSize** (int): Page size [1,1000], default 100.
+            |   **nextToken** (str): Pagination token from previous response.
+
         Keyword Args
 
         - ``selector`` (str): ``profile_id`` or ``account_id``. [optional]
 
         Returns
-            undefined
+            ApiResponse, ``200``, with the eligible advertisers.
+            Response schema: ``EligibleAdvertisersListResponse``.
+            | **advertisers** (list): Array of advertiser objects.
+            |   Each: **advertiserId** (str), **name** (str), **status** (str).
+            | **nextToken** (str): Pagination token for next page.
+            | **totalResults** (int): Total matching results.
         """
         headers = {'Accept': 'application/json',
                    'Content-Type': 'application/json'}
@@ -86,12 +129,18 @@ class DspFrequencyAssociations(Client):
         r"""
         Associates frequency groups with campaigns.
 
+        Request Body [Required]
+            Media type: ``application/json``
+            | **frequencyGroupId** (str): Frequency group identifier. [required]
+            | **campaignIds** (list[str]): Array of campaign IDs to associate. [required]
+
         Keyword Args
 
         - ``selector`` (str): ``profile_id`` or ``account_id``. [optional]
 
         Returns
-                        ApiResponse, **204**, with **no body**.
+            ApiResponse, **204**, with **no body**.
+            Success indicates the association was created.
         """
         headers = {'Accept': 'application/json',
                    'Content-Type': 'application/json'}
@@ -105,12 +154,29 @@ class DspFrequencyAssociations(Client):
         r"""
         Lists the campaign associations. Read only.
 
+        Request Body [Optional]
+            Media type: ``application/json``
+            | **filters** (object): Filter criteria. [optional]
+            |   **frequencyGroupIdFilter** (object): Filter by frequency group ID.
+            |     **frequencyGroupIds** (list[str]): Array of frequency group IDs.
+            |   **campaignIdFilter** (object): Filter by campaign IDs.
+            |     **campaignIds** (list[str]): Array of campaign IDs.
+            | **pagination** (object): Pagination settings.
+            |   **pageSize** (int): Page size [1,1000], default 100.
+            |   **nextToken** (str): Pagination token from previous response.
+
         Keyword Args
 
         - ``selector`` (str): ``profile_id`` or ``account_id``. [optional]
 
         Returns
-            undefined
+            ApiResponse, **207** multi-status, with the associations.
+            Response schema: ``CampaignAssociationsListResponse``.
+            | **associations** (list): Array of association objects.
+            |   Each: **frequencyGroupId** (str), **campaignId** (str),
+            |     **status** (str), **errors** (list).
+            | **nextToken** (str): Pagination token for next page.
+            | **totalResults** (int): Total matching results.
         """
         headers = {'Accept': 'application/json',
                    'Content-Type': 'application/json'}
@@ -124,12 +190,26 @@ class DspFrequencyAssociations(Client):
         r"""
         Lists the campaigns a frequency group can be associated with. Read only.
 
+        Request Body [Optional]
+            Media type: ``application/json``
+            | **filters** (object): Filter criteria. [optional]
+            |   **frequencyGroupIdFilter** (object): Filter by frequency group ID. [required]
+            |     **frequencyGroupIds** (list[str]): Array of frequency group IDs.
+            | **pagination** (object): Pagination settings.
+            |   **pageSize** (int): Page size [1,1000], default 100.
+            |   **nextToken** (str): Pagination token from previous response.
+
         Keyword Args
 
         - ``selector`` (str): ``profile_id`` or ``account_id``. [optional]
 
         Returns
-            undefined
+            ApiResponse, ``200``, with the eligible campaigns.
+            Response schema: ``EligibleCampaignsListResponse``.
+            | **campaigns** (list): Array of campaign objects.
+            |   Each: **campaignId** (str), **name** (str), **status** (str).
+            | **nextToken** (str): Pagination token for next page.
+            | **totalResults** (int): Total matching results.
         """
         headers = {'Accept': 'application/json',
                    'Content-Type': 'application/json'}

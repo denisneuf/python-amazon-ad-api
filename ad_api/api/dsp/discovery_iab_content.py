@@ -22,12 +22,23 @@ class DspDiscoveryIabContentCategories(Client):
         r"""
         Lists the IAB content categories a campaign can target. Read only.
 
+        Request Body [Optional]
+            Media type: ``application/vnd.dspiabcontentcategories.v{version}+json``
+            | **maxResults** (int): Page size. [optional]
+            | **nextToken** (str): Pagination token from previous response. [optional]
+
         Keyword Args
 
         - ``version`` (str): the version in the media type, ``1``. [optional]
+        - ``selector`` (str): ``profile_id`` or ``account_id``. [optional]
 
         Returns
             ApiResponse, ``200``, with the categories.
+            Response schema: ``IabContentCategoriesListResponse``.
+            | **categories** (list): Array of category objects.
+            |   Each: **categoryId** (str), **displayName** (str), **parentCategoryId** (str).
+            | **nextToken** (str): Pagination token.
+            | **totalResults** (int): Total matching results.
         """
         media_type = 'application/vnd.dspiabcontentcategories.v' + version + '+json'
         headers = {'Accept': media_type}

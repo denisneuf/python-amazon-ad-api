@@ -22,12 +22,22 @@ class DspDiscoveryDomainLists(Client):
         r"""
         Lists the domain lists a campaign can target. Read only.
 
+        Request Body [Optional]
+            Plain ``application/json`` filter object.
+            | **maxResults** (int): Page size. [optional]
+            | **nextToken** (str): Pagination token from previous response. [optional]
+
         Keyword Args
 
         - ``selector`` (str): ``profile_id`` or ``account_id``. [optional]
 
         Returns
             ApiResponse, ``200``, with the lists.
+            Response schema: ``DomainListsListResponse``.
+            | **domainLists** (list): Array of domain list objects.
+            |   Each: **domainListId** (str), **name** (str), **domainCount** (int).
+            | **nextToken** (str): Pagination token.
+            | **totalResults** (int): Total matching results.
         """
         headers = {'Accept': 'application/json'}
         headers['Content-Type'] = 'application/json'

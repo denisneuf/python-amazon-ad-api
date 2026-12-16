@@ -20,13 +20,28 @@ class DspInventoryGroups(Client):
     r"""Inventory groups - /dsp/inventory
 
     Documentation: https://advertising.amazon.com/API/docs/en-us/inventory-groups
+
+    Manages inventory groups and supply packages (two API generations).
+    Generation 1 (legacy): ``/dsp/inventory/packages`` with
+    ``application/vnd.supplypackages.v{version}+json``. Requires ``Scope`` only.
+    Generation 2 (current): ``/dsp/v1/inventory/inventoryGroups`` with plain
+    ``application/json``. Requires ``Scope`` and ``AccountId``. ``selector``
+    chooses ``profile_id`` | ``account_id``.
+    Package create: **201**; Package update: **204** no body.
+    Group create: **201**; Group update: **204** no body. Reads: **200**.
     """
 
     @sp_endpoint('/dsp/inventory/packages', method='POST',
                  headers=['Amazon-Advertising-API-Scope'])
     def create_package(self, version: str = "1", **kwargs) -> ApiResponse:
         r"""
-        Creates a supply package.
+        Creates a supply package (legacy generation).
+
+        Request Body [Required]
+            Media type: ``application/vnd.supplypackages.v{version}+json``
+            | **name** (str): Package name. [required]
+            | **inventorySourceIds** (list[str]): Array of inventory source IDs. [required]
+            | **description** (str): Package description. [optional]
 
         Keyword Args
 
@@ -34,6 +49,10 @@ class DspInventoryGroups(Client):
 
         Returns
             ApiResponse, **201 created**.
+            Response schema: ``SupplyPackageCreateResponse``.
+            | **supplyPackageId** (str): Created package identifier.
+            | **name** (str), **inventorySourceIds** (list[str]), **description** (str).
+            | **createdAt** (str), **updatedAt** (str).
         """
         media_type = 'application/vnd.supplypackages.v' + version + '+json'
         headers = {'Accept': media_type}
@@ -46,7 +65,16 @@ class DspInventoryGroups(Client):
                  headers=['Amazon-Advertising-API-Scope'])
     def list_packages(self, version: str = "1", **kwargs) -> ApiResponse:
         r"""
-        Lists supply packages. Read only.
+        Lists supply packages (legacy generation). Read only.
+
+        Request Body [Optional]
+            Media type: ``application/vnd.supplypackages.v{version}+json``
+            | **filters** (object): Filter criteria. [optional]
+            |   **supplyPackageIdFilter** (object): Filter by package IDs.
+            |     **supplyPackageIds** (list[str]): Array of package IDs.
+            | **pagination** (object): Pagination settings.
+            |   **pageSize** (int): Page size [1,1000], default 100.
+            |   **nextToken** (str): Pagination token from previous response.
 
         Keyword Args
 
@@ -54,6 +82,13 @@ class DspInventoryGroups(Client):
 
         Returns
             ApiResponse, ``200``, with the packages.
+            Response schema: ``SupplyPackagesListResponse``.
+            | **packages** (list): Array of package objects.
+            |   Each: **supplyPackageId** (str), **name** (str),
+            |     **inventorySourceIds** (list[str]), **description** (str),
+            |     **createdAt** (str), **updatedAt** (str).
+            | **nextToken** (str): Pagination token for next page.
+            | **totalResults** (int): Total matching results.
         """
         media_type = 'application/vnd.supplypackages.v' + version + '+json'
         headers = {'Accept': media_type}
@@ -66,7 +101,16 @@ class DspInventoryGroups(Client):
                  headers=['Amazon-Advertising-API-Scope'])
     def update_package(self, supplyPackageId, version: str = "1", **kwargs) -> ApiResponse:
         r"""
-        Updates a supply package.
+        Updates a supply package (legacy generation).
+
+        Path Parameters
+            | **supplyPackageId** (str): The package identifier. [required]
+
+        Request Body [Required]
+            Media type: ``application/vnd.supplypackages.v{version}+json``
+            | **name** (str): Package name. [optional]
+            | **inventorySourceIds** (list[str]): Array of inventory source IDs. [optional]
+            | **description** (str): Package description. [optional]
 
         Keyword Args
 
@@ -91,14 +135,28 @@ class DspInventoryGroups(Client):
         The request speaks ``vnd.inventorydiscoveryinventorygroups`` and **the answer
         speaks ``vnd.supplypackages``**: two names.
 
+        Request Body [Optional]
+            Media type: ``application/vnd.inventorydiscoveryinventorygroups.v{version}+json``
+            | **filters** (object): Filter criteria. [optional]
+            |   **inventorySourceIdFilter** (object): Filter by inventory source IDs.
+            |     **inventorySourceIds** (list[str]): Array of inventory source IDs.
+            | **pagination** (object): Pagination settings.
+            |   **pageSize** (int): Page size [1,1000], default 100.
+            |   **nextToken** (str): Pagination token from previous response.
+
         Keyword Args
 
         - ``version`` (str): the version in the media type, ``1``. [optional]
-
         - ``selector`` (str): ``profile_id`` or ``account_id``. [optional]
 
         Returns
             ApiResponse, ``200``, with the groups. The answer is ``supplypackages``.
+            Response schema: ``InventorySourceGroupsListResponse`` (media type:
+            ``application/vnd.supplypackages.v{version}+json``).
+            | **groups** (list): Array of group objects.
+            |   Each: **inventorySourceId** (str), **groupId** (str), **name** (str).
+            | **nextToken** (str): Pagination token for next page.
+            | **totalResults** (int): Total matching results.
         """
         media_type = 'application/vnd.inventorydiscoveryinventorygroups.v' + version + '+json'
         headers = {'Accept': media_type}
@@ -115,12 +173,27 @@ class DspInventoryGroups(Client):
 
         Plain ``application/json``; no ``vnd`` here.
 
+        Request Body [Optional]
+            Media type: ``application/json``
+            | **filters** (object): Filter criteria. [optional]
+            |   **inventoryGroupIdFilter** (object): Filter by inventory group IDs.
+            |     **inventoryGroupIds** (list[str]): Array of inventory group IDs.
+            | **pagination** (object): Pagination settings.
+            |   **pageSize** (int): Page size [1,1000], default 100.
+            |   **nextToken** (str): Pagination token from previous response.
+
         Keyword Args
 
         - ``selector`` (str): ``profile_id`` or ``account_id``. [optional]
 
         Returns
             ApiResponse, ``200``, with the eligibility.
+            Response schema: ``EligibleInventoryGroupsListResponse``.
+            | **inventoryGroups** (list): Array of eligible inventory group objects.
+            |   Each: **inventoryGroupId** (str), **name** (str), **description** (str),
+            |     **inventorySourceIds** (list[str]), **status** (str).
+            | **nextToken** (str): Pagination token for next page.
+            | **totalResults** (int): Total matching results.
         """
         headers = {'Accept': 'application/json'}
         headers['Content-Type'] = 'application/json'
@@ -132,7 +205,13 @@ class DspInventoryGroups(Client):
                  headers=['Amazon-Advertising-API-Scope', 'Amazon-Ads-AccountId'])
     def create_inventory_group(self, **kwargs) -> ApiResponse:
         r"""
-        Creates an inventory group.
+        Creates an inventory group (current generation).
+
+        Request Body [Required]
+            Media type: ``application/json``
+            | **name** (str): Inventory group name. [required]
+            | **description** (str): Group description. [optional]
+            | **inventorySourceIds** (list[str]): Array of inventory source IDs. [required]
 
         Keyword Args
 
@@ -140,6 +219,10 @@ class DspInventoryGroups(Client):
 
         Returns
             ApiResponse, **201 created**.
+            Response schema: ``InventoryGroupCreateResponse``.
+            | **inventoryGroupId** (str): Created group identifier.
+            | **name** (str), **description** (str), **inventorySourceIds** (list[str]),
+            | **status** (str): ``ACTIVE``, **createdAt** (str), **updatedAt** (str).
         """
         headers = {'Accept': 'application/json'}
         headers['Content-Type'] = 'application/json'
@@ -152,6 +235,13 @@ class DspInventoryGroups(Client):
     def update_inventory_group(self, **kwargs) -> ApiResponse:
         r"""
         Updates an inventory group. The id goes in the body, not in the path.
+
+        Request Body [Required]
+            Media type: ``application/json``
+            | **inventoryGroupId** (str): Group identifier. [required]
+            | **name** (str): Inventory group name. [optional]
+            | **description** (str): Group description. [optional]
+            | **inventorySourceIds** (list[str]): Array of inventory source IDs. [optional]
 
         Keyword Args
 
@@ -170,7 +260,21 @@ class DspInventoryGroups(Client):
                  headers=['Amazon-Advertising-API-Scope', 'Amazon-Ads-AccountId'])
     def list_inventory_groups(self, **kwargs) -> ApiResponse:
         r"""
-        Lists inventory groups. Read only.
+        Lists inventory groups (current generation). Read only.
+
+        Request Body [Optional]
+            Media type: ``application/json``
+            | **filters** (object): Filter criteria. [optional]
+            |   **inventoryGroupIdFilter** (object): Filter by inventory group IDs.
+            |     **inventoryGroupIds** (list[str]): Array of inventory group IDs.
+            |   **nameFilter** (object): Filter by name pattern.
+            |     **name** (str): Name substring to match.
+            | **sort** (object): Sort configuration.
+            |   **field** (str): Sort field (``name``, ``createdAt``, ``updatedAt``).
+            |   **order** (str): Sort order (``ASC``, ``DESC``).
+            | **pagination** (object): Pagination settings.
+            |   **pageSize** (int): Page size [1,1000], default 100.
+            |   **nextToken** (str): Pagination token from previous response.
 
         Keyword Args
 
@@ -178,6 +282,13 @@ class DspInventoryGroups(Client):
 
         Returns
             ApiResponse, ``200``, with the groups.
+            Response schema: ``InventoryGroupsListResponse``.
+            | **inventoryGroups** (list): Array of inventory group objects.
+            |   Each: **inventoryGroupId** (str), **name** (str), **description** (str),
+            |     **inventorySourceIds** (list[str]), **status** (str),
+            |     **createdAt** (str), **updatedAt** (str).
+            | **nextToken** (str): Pagination token for next page.
+            | **totalResults** (int): Total matching results.
         """
         headers = {'Accept': 'application/json'}
         headers['Content-Type'] = 'application/json'
@@ -192,8 +303,16 @@ class DspInventoryGroups(Client):
         Lists the ad groups of an inventory group. Read only.
 
         Path Parameters
+            | **inventoryGroupId** (str): The group identifier. [required]
 
-        - ``inventoryGroupId`` (str): the group. [required]
+        Request Body [Optional]
+            Media type: ``application/json``
+            | **filters** (object): Filter criteria. [optional]
+            |   **adGroupIdFilter** (object): Filter by ad group IDs.
+            |     **adGroupIds** (list[str]): Array of ad group IDs.
+            | **pagination** (object): Pagination settings.
+            |   **pageSize** (int): Page size [1,1000], default 100.
+            |   **nextToken** (str): Pagination token from previous response.
 
         Keyword Args
 
@@ -201,6 +320,12 @@ class DspInventoryGroups(Client):
 
         Returns
             ApiResponse, ``200``, with the ad groups.
+            Response schema: ``InventoryGroupAdGroupsListResponse``.
+            | **adGroups** (list): Array of ad group objects.
+            |   Each: **adGroupId** (str), **name** (str), **campaignId** (str),
+            |     **state** (str), **createdAt** (str), **updatedAt** (str).
+            | **nextToken** (str): Pagination token for next page.
+            | **totalResults** (int): Total matching results.
         """
         headers = {'Accept': 'application/json'}
         headers['Content-Type'] = 'application/json'

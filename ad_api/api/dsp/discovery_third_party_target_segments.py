@@ -22,12 +22,24 @@ class DspDiscoveryThirdPartyTargetSegments(Client):
         r"""
         Lists the third-party target segments a campaign can target. Read only.
 
+        Request Body [Optional]
+            Plain ``application/json`` filter object.
+            | **maxResults** (int): Page size. [optional]
+            | **nextToken** (str): Pagination token from previous response. [optional]
+            | **searchTerm** (str): Search term for segment name. [optional]
+            | **dataProviderIdFilter** (str): Filter by data provider ID. [optional]
+
         Keyword Args
 
         - ``selector`` (str): ``profile_id`` or ``account_id``. [optional]
 
         Returns
             ApiResponse, ``200``, with the segments.
+            Response schema: ``ThirdPartyTargetSegmentsListResponse``.
+            | **segments** (list): Array of segment objects.
+            |   Each: **segmentId** (str), **name** (str), **dataProviderId** (str), **dataProviderName** (str).
+            | **nextToken** (str): Pagination token.
+            | **totalResults** (int): Total matching results.
         """
         headers = {'Accept': 'application/json'}
         headers['Content-Type'] = 'application/json'
