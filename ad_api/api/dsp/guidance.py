@@ -32,10 +32,14 @@ class DspGuidance(Client):
     @sp_endpoint("/dsp/v1/guidance/adGroups/list", method="POST",
                  headers=["Amazon-Advertising-API-Scope",
                           "Amazon-Ads-AccountId"])
+    @Utils.deprecated
     def list_ad_group_guidance(self, version: str = "1.0", **kwargs) -> ApiResponse:
         r"""
         Lists the guidance for ad groups. Read only, POST because the filter goes
         in the body.
+
+        .. deprecated:: 3.0
+           This endpoint is deprecated by Amazon. Use ``POST /adsApi/v1/query/recommendations`` instead.
 
         Request Body [Optional]
             Media type: ``application/vnd.dspRecommendationsListAdGroupGuidanceV{major}Request.v{version}+json``
@@ -82,9 +86,13 @@ class DspGuidance(Client):
     @sp_endpoint("/dsp/v1/guidance/advertisers/list", method="POST",
                  headers=["Amazon-Advertising-API-Scope",
                           "Amazon-Ads-AccountId"])
+    @Utils.deprecated
     def list_advertiser_guidance(self, version: str = "1.0", **kwargs) -> ApiResponse:
         r"""
         Lists the guidance for advertisers. Read only.
+
+        .. deprecated:: 3.0
+           This endpoint is deprecated by Amazon. Use ``POST /adsApi/v1/query/recommendations`` instead.
 
         Request Body [Optional]
             Media type: ``application/vnd.dspRecommendationsListAdvertiserGuidanceV{major}Request.v{version}+json``
@@ -127,9 +135,13 @@ class DspGuidance(Client):
     @sp_endpoint("/dsp/v1/guidance/campaigns/list", method="POST",
                  headers=["Amazon-Advertising-API-Scope",
                           "Amazon-Ads-AccountId"])
+    @Utils.deprecated
     def list_campaign_guidance(self, version: str = "1.0", **kwargs) -> ApiResponse:
         r"""
         Lists the guidance for campaigns. Read only.
+
+        .. deprecated:: 3.0
+           This endpoint is deprecated by Amazon. Use ``POST /adsApi/v1/query/recommendations`` instead.
 
         Request Body [Optional]
             Media type: ``application/vnd.dspRecommendationsListCampaignGuidanceV{major}Request.v{version}+json``
