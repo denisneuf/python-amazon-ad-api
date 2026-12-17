@@ -8,12 +8,8 @@ ids given. Amazon uses ``POST`` because the request body carries a list.
 Media type ``application/vnd.dspDspCampaignInsights.v1+json`` for the body and
 for the answer, and the success status is **207**, not 200.
 
-Headers: the contract marks ``Amazon-Advertising-API-ClientId``,
-``Amazon-Advertising-API-Scope`` and ``Amazon-Advertising-AccountId`` as
-required, and its operation page names ``Amazon-Advertising-AccountId`` as the
-identity parameter. The client knows that header as ``Amazon-Ads-AccountId``, so
-that is the one declared; a caller picks between it and the scope with
-``selector``.
+Required headers: ``Amazon-Advertising-API-Scope``, ``Amazon-Ads-AccountId``
+Optional: ``Amazon-Advertising-API-ClientId`` (added by client)
 """
 
 from ad_api.base import Client, sp_endpoint, fill_query_params, ApiResponse, Utils
@@ -26,8 +22,9 @@ class DspCampaignInsights(Client):
 
     Retrieves Performance+ campaign and ad group insights (beta). Uses
     ``application/vnd.dspDspCampaignInsights.v{version}+json`` media type.
-    Requires ``Amazon-Advertising-API-ClientId``, ``Amazon-Advertising-API-Scope``
-    and ``Amazon-Ads-AccountId``. ``selector`` chooses ``profile_id`` | ``account_id``.
+    Requires ``Amazon-Advertising-API-Scope`` and ``Amazon-Ads-AccountId`` headers.
+    ``Amazon-Advertising-API-ClientId`` is sent by client automatically.
+    ``selector`` chooses ``profile_id`` | ``account_id``.
     Returns **207** multi-status (each request succeeds/fails independently).
     """
 
@@ -39,59 +36,67 @@ class DspCampaignInsights(Client):
         Reads the campaign and ad group performance insights for the ids given.
         Read only, despite the ``POST``.
 
-        Operation ID: ``GetCampaignInsights``
+        Keyword Args
+            - **version** (str): Media type version (default: "1") [optional]
+            - **body** (list[dict]): Array of insight requests, 1-25 items (required)
 
-        Request Body (application/vnd.dspDspCampaignInsights.v{version}+json, required)
-            Array of insight requests (1-25 items).
+              Each request object (DspCampaignInsightRequest):
 
-            - **requests** (list[object], required): Insight request objects.
-
-              Each request object:
-
-              - **campaignId** (str, required): Campaign identifier.
-              - **insightType** (str, required): Insight type. Enum:
-
-                - ``PERFORMANCE_PLUS_SHOPPER_TRAIT``: Shopper trait insights.
-                - ``PERSONA``: Persona insights.
-                - ``TARGETING_PERFORMANCE``: Targeting performance insights.
-
-              - **adGroupId** (str, optional): Ad group identifier.
-              - **dateRange** (object, optional): Date range for insights.
-
+              - **campaignId** (str): Campaign identifier. [required]
+              - **insightType** (str): Insight type. Enum: [required]
+                ``PERFORMANCE_PLUS_SHOPPER_TRAIT``: Shopper trait insights.
+                ``PERSONA``: Persona insights.
+                ``TARGETING_PERFORMANCE``: Targeting performance insights.
+              - **adGroupId** (str): Ad group identifier. [optional]
+              - **dateRange** (dict): Date range for insights. [optional]
                 - **startDate** (str): Start date (ISO 8601).
                 - **endDate** (str): End date (ISO 8601).
-
-        Query Parameters
-            None.
-
-        Headers
-            Amazon-Advertising-API-Scope (str, required): Profile identifier.
-            Amazon-Ads-AccountId (str, required): Account identifier.
-            Content-Type: application/vnd.dspDspCampaignInsights.v{version}+json (set automatically)
-            Accept: application/vnd.dspDspCampaignInsights.v{version}+json (set automatically)
-
-        Keyword Args
-
-            - **version** (str): Media type version (default: "1"). [optional]
-            - **selector** (str): ``profile_id`` or ``account_id``; decides which identity header travels. [optional]
 
         Returns
             ApiResponse: **207** multi-status; each request succeeds/fails independently.
             Requires ``campaign_view`` permission.
-            Response schema: ``CampaignInsightsResponse``.
+            Response schema: ``CampaignInsightsResponse`` (application/vnd.dspDspCampaignInsights.v{version}+json).
 
-            - **responses** (list): Array of insight results.
+            .. list-table::
+               :header-rows: 1
+               :widths: 20 20 60
 
-              Each result:
+               * - Field
+                 - Type
+                 - Description
+               * - **responses**
+                 - list[object]
+                 - Array of insight results.
+               * - **requestId**
+                 - str
+                 - Request identifier.
 
-              - **campaignId** (str): Campaign identifier.
-              - **adGroupId** (str): Ad group identifier.
-              - **insightType** (str): Insight type.
-              - **insights** (object): Insight data (structure varies by type).
-              - **status** (str): ``SUCCESS`` or ``ERROR``.
-              - **errors** (list): Error details if status is ERROR.
+            Each response object:
+            .. list-table::
+               :header-rows: 1
+               :widths: 20 20 60
 
-            - **requestId** (str): Request identifier.
+               * - Field
+                 - Type
+                 - Description
+               * - **campaignId**
+                 - str
+                 - Campaign identifier.
+               * - **adGroupId**
+                 - str
+                 - Ad group identifier.
+               * - **insightType**
+                 - str
+                 - Insight type.
+               * - **insights**
+                 - object
+                 - Insight data (structure varies by type).
+               * - **status**
+                 - str
+                 - ``SUCCESS`` or ``ERROR``.
+               * - **errors**
+                 - list
+                 - Error details if status is ERROR.
 
         Error responses: ``400``, ``401``, ``403``, ``429``, ``500`` as application/json Error object.
         """
