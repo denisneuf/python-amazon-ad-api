@@ -6,8 +6,8 @@ families: proposals (``dspproposalResource``) and proposed deals
 ``dspsignalCollectionsResource``.
 
 **207 on the writes**, 200 on the reads and on the status updates.
-``Amazon-Advertising-API-ClientId`` and ``Amazon-Ads-AccountId`` are required,
-``Scope`` is optional.
+Required: ``Amazon-Ads-AccountId``, ``Amazon-Advertising-API-ClientId`` (added by client)
+Optional: ``Amazon-Advertising-API-Scope``
 """
 
 from ad_api.base import Client, sp_endpoint, fill_query_params, ApiResponse, Utils
@@ -24,7 +24,8 @@ class DspDealProposals(Client):
     - ``dspsignalCollectionsResource`` — Amazon Media signal collections
 
     All endpoints use vendor media types with version (default v1).
-    Requires ``Amazon-Ads-AccountId``, ``Amazon-Advertising-API-ClientId``; ``Scope`` optional.
+    Requires ``Amazon-Ads-AccountId`` header. ``Amazon-Advertising-API-ClientId``
+    sent by client automatically. ``Amazon-Advertising-API-Scope`` optional.
     Write endpoints return **207 Multi-Status**; reads return **200**.
     """
 
@@ -34,28 +35,63 @@ class DspDealProposals(Client):
         r"""
         Lists proposals. Read only.
 
-        Request Body [Optional]
-            Media type: ``application/vnd.dspproposalResource.v{version}+json``
-            | **maxResults** (int): Page size [1,1000], default 100. [optional]
-            | **nextToken** (str): Pagination token from previous response. [optional]
-            | **filters** (object): Filter criteria for proposals. [optional]
-
         Keyword Args
+            - **version** (str): Media type version (default: "1") [optional]
+            - **selector** (str): ``profile_id`` or ``account_id`` [optional]
+            - **body** (dict): Filter object [optional]
 
-        - ``version`` (str): the version in the media type, ``1``. [optional]
-        - ``selector`` (str): ``profile_id`` or ``account_id``. [optional]
+              - **maxResults** (int): Page size [1,1000], default 100.
+              - **nextToken** (str): Pagination token from previous response.
+              - **filters** (dict): Filter criteria for proposals.
 
         Returns
-            ApiResponse, ``200``.
-            Response schema: ``ProposalsListResponse``.
-            | **proposals** (list): Array of proposal objects.
-            |   Each: **proposalId** (str), **name** (str), **status** (str), **sellerId** (str).
-            | **nextToken** (str): Pagination token.
-            | **totalResults** (int): Total matching results.
+            ApiResponse: ``200``. Response media type: ``application/vnd.dspproposalResource.v{version}+json``.
+
+            .. list-table::
+               :header-rows: 1
+               :widths: 20 20 60
+
+               * - Field
+                 - Type
+                 - Description
+               * - **proposals**
+                 - list
+                 - Array of proposal objects.
+               * - **nextToken**
+                 - str
+                 - Pagination token.
+               * - **totalResults**
+                 - int
+                 - Total matching results.
+
+            **Proposal** object:
+            .. list-table::
+               :header-rows: 1
+               :widths: 20 20 60
+
+               * - Field
+                 - Type
+                 - Description
+               * - **proposalId**
+                 - str
+                 - Proposal identifier.
+               * - **name**
+                 - str
+                 - Proposal name.
+               * - **status**
+                 - str
+                 - Proposal status.
+               * - **sellerId**
+                 - str
+                 - Seller identifier.
+
+        Error responses: ``400``, ``401``, ``403``, ``429``, ``500`` as application/json Error object.
         """
         media_type = 'application/vnd.dspproposalResource.v' + version + '+json'
-        headers = {'Accept': media_type}
-        headers['Content-Type'] = media_type
+        headers = {
+            'Accept': media_type,
+            'Content-Type': media_type
+        }
         body = Utils.convert_body(kwargs.pop('body'), False)
         return self._request(kwargs.pop('path'),
                              data=body, params=kwargs, headers=headers)
@@ -66,26 +102,66 @@ class DspDealProposals(Client):
         r"""
         Creates proposals.
 
-        Request Body [Required]
-            Media type: ``application/vnd.dspproposalResource.v{version}+json``
-            | **proposals** (list[object]): Array of proposal objects to create. [required]
-            |   Each: **name** (str), **sellerId** (str), **flightStartDate** (str), **flightEndDate** (str).
-            |   Each: **budget** (object), **targeting** (object), **creativeIds** (list[str]). [required]
-
         Keyword Args
+            - **version** (str): Media type version (default: "1") [optional]
+            - **selector** (str): ``profile_id`` or ``account_id`` [optional]
+            - **body** (dict): Creation payload (required)
 
-        - ``version`` (str): the version in the media type, ``1``. [optional]
-        - ``selector`` (str): ``profile_id`` or ``account_id``. [optional]
+              - **proposals** (list): Array of proposal objects to create. [required]
+                Each:
+                - **name** (str): Proposal name.
+                - **sellerId** (str): Seller identifier.
+                - **flightStartDate** (str): Flight start date (ISO 8601).
+                - **flightEndDate** (str): Flight end date (ISO 8601).
+                - **budget** (dict): Budget object.
+                - **targeting** (dict): Targeting object.
+                - **creativeIds** (list[str]): Creative IDs.
 
         Returns
-            ApiResponse, **207** multi-status.
-            Response schema: ``ProposalsCreateResponse``.
-            | **proposals** (list): Array of created proposal objects with status.
-            |   Each: **proposalId** (str), **status** (str), **errors** (list).
+            ApiResponse: ``207`` Multi-Status. Response media type: ``application/vnd.dspproposalResource.v{version}+json``.
+
+            .. list-table::
+               :header-rows: 1
+               :widths: 20 20 60
+
+               * - Field
+                 - Type
+                 - Description
+               * - **proposals**
+                 - list
+                 - Array of created proposal objects with status.
+               * - **nextToken**
+                 - str
+                 - Pagination token (if applicable).
+               * - **totalResults**
+                 - int
+                 - Total matching results.
+
+            **Created Proposal** object:
+            .. list-table::
+               :header-rows: 1
+               :widths: 20 20 60
+
+               * - Field
+                 - Type
+                 - Description
+               * - **proposalId**
+                 - str
+                 - Created proposal identifier.
+               * - **status**
+                 - str
+                 - Creation status.
+               * - **errors**
+                 - list
+                 - Errors if any.
+
+        Error responses: ``400``, ``401``, ``403``, ``429``, ``500`` as application/json Error object.
         """
         media_type = 'application/vnd.dspproposalResource.v' + version + '+json'
-        headers = {'Accept': media_type}
-        headers['Content-Type'] = media_type
+        headers = {
+            'Accept': media_type,
+            'Content-Type': media_type
+        }
         body = Utils.convert_body(kwargs.pop('body'), False)
         return self._request(kwargs.pop('path'),
                              data=body, params=kwargs, headers=headers)
@@ -96,26 +172,66 @@ class DspDealProposals(Client):
         r"""
         Updates proposals in bulk.
 
-        Request Body [Required]
-            Media type: ``application/vnd.dspproposalResource.v{version}+json``
-            | **proposals** (list[object]): Array of proposal objects to update. [required]
-            |   Each: **proposalId** (str), **name** (str), **flightStartDate** (str), **flightEndDate** (str). [required]
-            |   Each: **budget** (object), **targeting** (object), **creativeIds** (list[str]). [optional]
-
         Keyword Args
+            - **version** (str): Media type version (default: "1") [optional]
+            - **selector** (str): ``profile_id`` or ``account_id`` [optional]
+            - **body** (dict): Update payload (required)
 
-        - ``version`` (str): the version in the media type, ``1``. [optional]
-        - ``selector`` (str): ``profile_id`` or ``account_id``. [optional]
+              - **proposals** (list): Array of proposal objects to update. [required]
+                Each:
+                - **proposalId** (str): Proposal identifier. [required]
+                - **name** (str): Proposal name. [required]
+                - **flightStartDate** (str): Flight start date. [required]
+                - **flightEndDate** (str): Flight end date. [required]
+                - **budget** (dict): Budget object. [optional]
+                - **targeting** (dict): Targeting object. [optional]
+                - **creativeIds** (list[str]): Creative IDs. [optional]
 
         Returns
-            ApiResponse, **207** multi-status.
-            Response schema: ``ProposalsUpdateResponse``.
-            | **proposals** (list): Array of updated proposal objects with status.
-            |   Each: **proposalId** (str), **status** (str), **errors** (list).
+            ApiResponse: ``207`` Multi-Status. Response media type: ``application/vnd.dspproposalResource.v{version}+json``.
+
+            .. list-table::
+               :header-rows: 1
+               :widths: 20 20 60
+
+               * - Field
+                 - Type
+                 - Description
+               * - **proposals**
+                 - list
+                 - Array of updated proposal objects with status.
+               * - **nextToken**
+                 - str
+                 - Pagination token (if applicable).
+               * - **totalResults**
+                 - int
+                 - Total matching results.
+
+            **Updated Proposal** object:
+            .. list-table::
+               :header-rows: 1
+               :widths: 20 20 60
+
+               * - Field
+                 - Type
+                 - Description
+               * - **proposalId**
+                 - str
+                 - Proposal identifier.
+               * - **status**
+                 - str
+                 - Update status.
+               * - **errors**
+                 - list
+                 - Errors if any.
+
+        Error responses: ``400``, ``401``, ``403``, ``429``, ``500`` as application/json Error object.
         """
         media_type = 'application/vnd.dspproposalResource.v' + version + '+json'
-        headers = {'Accept': media_type}
-        headers['Content-Type'] = media_type
+        headers = {
+            'Accept': media_type,
+            'Content-Type': media_type
+        }
         body = Utils.convert_body(kwargs.pop('body'), False)
         return self._request(kwargs.pop('path'),
                              data=body, params=kwargs, headers=headers)
@@ -126,26 +242,62 @@ class DspDealProposals(Client):
         r"""
         Applies a batch transaction to proposals: accept, reject or counter in bulk.
 
-        Request Body [Required]
-            Media type: ``application/vnd.dspproposalResource.v{version}+json``
-            | **transactions** (list[object]): Array of transaction objects. [required]
-            |   Each: **proposalId** (str), **action** (str): ``ACCEPT``, ``REJECT``, ``COUNTER``. [required]
-            |   Each: **counterTerms** (object): Terms for counter action. [optional]
-
         Keyword Args
+            - **version** (str): Media type version (default: "1") [optional]
+            - **selector** (str): ``profile_id`` or ``account_id`` [optional]
+            - **body** (dict): Transaction payload (required)
 
-        - ``version`` (str): the version in the media type, ``1``. [optional]
-        - ``selector`` (str): ``profile_id`` or ``account_id``. [optional]
+              - **transactions** (list): Array of transaction objects. [required]
+                Each:
+                - **proposalId** (str): Proposal identifier. [required]
+                - **action** (str): Action to take. Enum: ``ACCEPT``, ``REJECT``, ``COUNTER``. [required]
+                - **counterTerms** (dict): Terms for counter action. [optional]
 
         Returns
-            ApiResponse, **207** multi-status.
-            Response schema: ``ProposalsBatchTransactionResponse``.
-            | **transactions** (list): Array of transaction results.
-            |   Each: **proposalId** (str), **status** (str), **errors** (list).
+            ApiResponse: ``207`` Multi-Status. Response media type: ``application/vnd.dspproposalResource.v{version}+json``.
+
+            .. list-table::
+               :header-rows: 1
+               :widths: 20 20 60
+
+               * - Field
+                 - Type
+                 - Description
+               * - **transactions**
+                 - list
+                 - Array of transaction results.
+               * - **nextToken**
+                 - str
+                 - Pagination token (if applicable).
+               * - **totalResults**
+                 - int
+                 - Total matching results.
+
+            **Transaction Result** object:
+            .. list-table::
+               :header-rows: 1
+               :widths: 20 20 60
+
+               * - Field
+                 - Type
+                 - Description
+               * - **proposalId**
+                 - str
+                 - Proposal identifier.
+               * - **status**
+                 - str
+                 - Transaction status.
+               * - **errors**
+                 - list
+                 - Errors if any.
+
+        Error responses: ``400``, ``401``, ``403``, ``429``, ``500`` as application/json Error object.
         """
         media_type = 'application/vnd.dspproposalResource.v' + version + '+json'
-        headers = {'Accept': media_type}
-        headers['Content-Type'] = media_type
+        headers = {
+            'Accept': media_type,
+            'Content-Type': media_type
+        }
         body = Utils.convert_body(kwargs.pop('body'), False)
         return self._request(kwargs.pop('path'),
                              data=body, params=kwargs, headers=headers)
@@ -156,31 +308,44 @@ class DspDealProposals(Client):
         r"""
         Moves a proposal to a new status.
 
-        Path Parameters
-            | **proposalId** (str): The proposal identifier. [required]
-
-        Request Body [Required]
-            Media type: ``application/vnd.dspproposalResource.v{version}+json``
-            | **status** (str): New status. Enum: ``DRAFT``, ``NEGOTIATING``, ``ACCEPTED``, ``REJECTED``, ``EXPIRED``. [required]
-
         Keyword Args
+            - **proposalId** (str): The proposal identifier (path parameter, required)
+            - **version** (str): Media type version (default: "1") [optional]
+            - **selector** (str): ``profile_id`` or ``account_id`` [optional]
+            - **body** (dict): Status update payload (required)
 
-        - ``version`` (str): the version in the media type, ``1``. [optional]
-        - ``selector`` (str): ``profile_id`` or ``account_id``. [optional]
+              - **status** (str): New status. Enum: ``DRAFT``, ``NEGOTIATING``, ``ACCEPTED``, ``REJECTED``, ``EXPIRED``. [required]
 
         Returns
-            ApiResponse, ``200``.
-            Response schema: ``ProposalStatusResponse``.
-            | **proposalId** (str): Proposal identifier.
-            | **status** (str): Updated status.
-            | **updatedAt** (str): ISO 8601 timestamp.
+            ApiResponse: ``200``. Response media type: ``application/vnd.dspproposalResource.v{version}+json``.
+
+            .. list-table::
+               :header-rows: 1
+               :widths: 20 20 60
+
+               * - Field
+                 - Type
+                 - Description
+               * - **proposalId**
+                 - str
+                 - Proposal identifier.
+               * - **status**
+                 - str
+                 - Updated status.
+               * - **updatedAt**
+                 - str
+                 - ISO 8601 timestamp.
+
+        Error responses: ``400``, ``401``, ``403``, ``429``, ``500`` as application/json Error object.
         """
         media_type = 'application/vnd.dspproposalResource.v' + version + '+json'
-        headers = {'Accept': media_type}
-        headers['Content-Type'] = media_type
+        headers = {
+            'Accept': media_type,
+            'Content-Type': media_type
+        }
+        path = fill_query_params(kwargs.pop('path'), proposalId)
         body = Utils.convert_body(kwargs.pop('body'), False)
-        return self._request(fill_query_params(kwargs.pop('path'), proposalId),
-                             data=body, params=kwargs, headers=headers)
+        return self._request(path, data=body, params=kwargs, headers=headers)
 
     @sp_endpoint('/dsp/inventory/proposalSources/list', method='POST',
                  headers=['Amazon-Advertising-API-Scope', 'Amazon-Ads-AccountId'])
@@ -188,27 +353,59 @@ class DspDealProposals(Client):
         r"""
         Lists the sources a proposal can come from. Read only.
 
-        Request Body [Optional]
-            Media type: ``application/vnd.dspproposalSourceResource.v{version}+json``
-            | **maxResults** (int): Page size [1,1000], default 100. [optional]
-            | **nextToken** (str): Pagination token from previous response. [optional]
-
         Keyword Args
+            - **version** (str): Media type version (default: "1") [optional]
+            - **selector** (str): ``profile_id`` or ``account_id`` [optional]
+            - **body** (dict): Filter object [optional]
 
-        - ``version`` (str): the version in the media type, ``1``. [optional]
-        - ``selector`` (str): ``profile_id`` or ``account_id``. [optional]
+              - **maxResults** (int): Page size [1,1000], default 100.
+              - **nextToken** (str): Pagination token from previous response.
 
         Returns
-            ApiResponse, ``200``.
-            Response schema: ``ProposalSourcesListResponse``.
-            | **sources** (list): Array of source objects.
-            |   Each: **sourceId** (str), **name** (str), **type** (str).
-            | **nextToken** (str): Pagination token.
-            | **totalResults** (int): Total matching results.
+            ApiResponse: ``200``. Response media type: ``application/vnd.dspproposalSourceResource.v{version}+json``.
+
+            .. list-table::
+               :header-rows: 1
+               :widths: 20 20 60
+
+               * - Field
+                 - Type
+                 - Description
+               * - **sources**
+                 - list
+                 - Array of source objects.
+               * - **nextToken**
+                 - str
+                 - Pagination token.
+               * - **totalResults**
+                 - int
+                 - Total matching results.
+
+            **Source** object:
+            .. list-table::
+               :header-rows: 1
+               :widths: 20 20 60
+
+               * - Field
+                 - Type
+                 - Description
+               * - **sourceId**
+                 - str
+                 - Source identifier.
+               * - **name**
+                 - str
+                 - Source name.
+               * - **type**
+                 - str
+                 - Source type.
+
+        Error responses: ``400``, ``401``, ``403``, ``429``, ``500`` as application/json Error object.
         """
         media_type = 'application/vnd.dspproposalSourceResource.v' + version + '+json'
-        headers = {'Accept': media_type}
-        headers['Content-Type'] = media_type
+        headers = {
+            'Accept': media_type,
+            'Content-Type': media_type
+        }
         body = Utils.convert_body(kwargs.pop('body'), False)
         return self._request(kwargs.pop('path'),
                              data=body, params=kwargs, headers=headers)
@@ -219,33 +416,63 @@ class DspDealProposals(Client):
         r"""
         Lists the publishers of a source. Read only.
 
-        Path Parameters
-            | **sourceId** (str): The proposal source identifier. [required]
-
-        Request Body [Optional]
-            Media type: ``application/vnd.dspproposalSourceResource.v{version}+json``
-            | **maxResults** (int): Page size [1,1000], default 100. [optional]
-            | **nextToken** (str): Pagination token from previous response. [optional]
-
         Keyword Args
+            - **sourceId** (str): The proposal source identifier (path parameter, required)
+            - **version** (str): Media type version (default: "1") [optional]
+            - **selector** (str): ``profile_id`` or ``account_id`` [optional]
+            - **body** (dict): Filter object [optional]
 
-        - ``version`` (str): the version in the media type, ``1``. [optional]
-        - ``selector`` (str): ``profile_id`` or ``account_id``. [optional]
+              - **maxResults** (int): Page size [1,1000], default 100.
+              - **nextToken** (str): Pagination token from previous response.
 
         Returns
-            ApiResponse, ``200``.
-            Response schema: ``ProposalSourcePublishersListResponse``.
-            | **publishers** (list): Array of publisher objects.
-            |   Each: **publisherId** (str), **name** (str), **type** (str).
-            | **nextToken** (str): Pagination token.
-            | **totalResults** (int): Total matching results.
+            ApiResponse: ``200``. Response media type: ``application/vnd.dspproposalSourceResource.v{version}+json``.
+
+            .. list-table::
+               :header-rows: 1
+               :widths: 20 20 60
+
+               * - Field
+                 - Type
+                 - Description
+               * - **publishers**
+                 - list
+                 - Array of publisher objects.
+               * - **nextToken**
+                 - str
+                 - Pagination token.
+               * - **totalResults**
+                 - int
+                 - Total matching results.
+
+            **Publisher** object:
+            .. list-table::
+               :header-rows: 1
+               :widths: 20 20 60
+
+               * - Field
+                 - Type
+                 - Description
+               * - **publisherId**
+                 - str
+                 - Publisher identifier.
+               * - **name**
+                 - str
+                 - Publisher name.
+               * - **type**
+                 - str
+                 - Publisher type.
+
+        Error responses: ``400``, ``401``, ``403``, ``429``, ``500`` as application/json Error object.
         """
         media_type = 'application/vnd.dspproposalSourceResource.v' + version + '+json'
-        headers = {'Accept': media_type}
-        headers['Content-Type'] = media_type
+        headers = {
+            'Accept': media_type,
+            'Content-Type': media_type
+        }
+        path = fill_query_params(kwargs.pop('path'), sourceId)
         body = Utils.convert_body(kwargs.pop('body'), False)
-        return self._request(fill_query_params(kwargs.pop('path'), sourceId),
-                             data=body, params=kwargs, headers=headers)
+        return self._request(path, data=body, params=kwargs, headers=headers)
 
     @sp_endpoint('/dsp/inventory/proposalSource/{}/publisherProducts/list', method='POST',
                  headers=['Amazon-Advertising-API-Scope', 'Amazon-Ads-AccountId'])
@@ -253,33 +480,66 @@ class DspDealProposals(Client):
         r"""
         Lists the publisher products of a source. Read only.
 
-        Path Parameters
-            | **sourceId** (str): The proposal source identifier. [required]
-
-        Request Body [Optional]
-            Media type: ``application/vnd.dspproposalSourceResource.v{version}+json``
-            | **maxResults** (int): Page size [1,1000], default 100. [optional]
-            | **nextToken** (str): Pagination token from previous response. [optional]
-
         Keyword Args
+            - **sourceId** (str): The proposal source identifier (path parameter, required)
+            - **version** (str): Media type version (default: "1") [optional]
+            - **selector** (str): ``profile_id`` or ``account_id`` [optional]
+            - **body** (dict): Filter object [optional]
 
-        - ``version`` (str): the version in the media type, ``1``. [optional]
-        - ``selector`` (str): ``profile_id`` or ``account_id``. [optional]
+              - **maxResults** (int): Page size [1,1000], default 100.
+              - **nextToken** (str): Pagination token from previous response.
 
         Returns
-            ApiResponse, ``200``.
-            Response schema: ``ProposalSourceProductsListResponse``.
-            | **products** (list): Array of product objects.
-            |   Each: **productId** (str), **name** (str), **description** (str), **rateType** (str).
-            | **nextToken** (str): Pagination token.
-            | **totalResults** (int): Total matching results.
+            ApiResponse: ``200``. Response media type: ``application/vnd.dspproposalSourceResource.v{version}+json``.
+
+            .. list-table::
+               :header-rows: 1
+               :widths: 20 20 60
+
+               * - Field
+                 - Type
+                 - Description
+               * - **products**
+                 - list
+                 - Array of product objects.
+               * - **nextToken**
+                 - str
+                 - Pagination token.
+               * - **totalResults**
+                 - int
+                 - Total matching results.
+
+            **Product** object:
+            .. list-table::
+               :header-rows: 1
+               :widths: 20 20 60
+
+               * - Field
+                 - Type
+                 - Description
+               * - **productId**
+                 - str
+                 - Product identifier.
+               * - **name**
+                 - str
+                 - Product name.
+               * - **description**
+                 - str
+                 - Product description.
+               * - **rateType**
+                 - str
+                 - Rate type.
+
+        Error responses: ``400``, ``401``, ``403``, ``429``, ``500`` as application/json Error object.
         """
         media_type = 'application/vnd.dspproposalSourceResource.v' + version + '+json'
-        headers = {'Accept': media_type}
-        headers['Content-Type'] = media_type
+        headers = {
+            'Accept': media_type,
+            'Content-Type': media_type
+        }
+        path = fill_query_params(kwargs.pop('path'), sourceId)
         body = Utils.convert_body(kwargs.pop('body'), False)
-        return self._request(fill_query_params(kwargs.pop('path'), sourceId),
-                             data=body, params=kwargs, headers=headers)
+        return self._request(path, data=body, params=kwargs, headers=headers)
 
     @sp_endpoint('/dsp/inventory/proposalSource/{}/publisherOfferings/list', method='POST',
                  headers=['Amazon-Advertising-API-Scope', 'Amazon-Ads-AccountId'])
@@ -287,33 +547,66 @@ class DspDealProposals(Client):
         r"""
         Lists the publisher offerings of a source. Read only.
 
-        Path Parameters
-            | **sourceId** (str): The proposal source identifier. [required]
-
-        Request Body [Optional]
-            Media type: ``application/vnd.dspproposalSourceResource.v{version}+json``
-            | **maxResults** (int): Page size [1,1000], default 100. [optional]
-            | **nextToken** (str): Pagination token from previous response. [optional]
-
         Keyword Args
+            - **sourceId** (str): The proposal source identifier (path parameter, required)
+            - **version** (str): Media type version (default: "1") [optional]
+            - **selector** (str): ``profile_id`` or ``account_id`` [optional]
+            - **body** (dict): Filter object [optional]
 
-        - ``version`` (str): the version in the media type, ``1``. [optional]
-        - ``selector`` (str): ``profile_id`` or ``account_id``. [optional]
+              - **maxResults** (int): Page size [1,1000], default 100.
+              - **nextToken** (str): Pagination token from previous response.
 
         Returns
-            ApiResponse, ``200``.
-            Response schema: ``ProposalSourceOfferingsListResponse``.
-            | **offerings** (list): Array of offering objects.
-            |   Each: **offeringId** (str), **productId** (str), **rate** (object), **targeting** (object).
-            | **nextToken** (str): Pagination token.
-            | **totalResults** (int): Total matching results.
+            ApiResponse: ``200``. Response media type: ``application/vnd.dspproposalSourceResource.v{version}+json``.
+
+            .. list-table::
+               :header-rows: 1
+               :widths: 20 20 60
+
+               * - Field
+                 - Type
+                 - Description
+               * - **offerings**
+                 - list
+                 - Array of offering objects.
+               * - **nextToken**
+                 - str
+                 - Pagination token.
+               * - **totalResults**
+                 - int
+                 - Total matching results.
+
+            **Offering** object:
+            .. list-table::
+               :header-rows: 1
+               :widths: 20 20 60
+
+               * - Field
+                 - Type
+                 - Description
+               * - **offeringId**
+                 - str
+                 - Offering identifier.
+               * - **productId**
+                 - str
+                 - Product identifier.
+               * - **rate**
+                 - object
+                 - Rate details.
+               * - **targeting**
+                 - object
+                 - Targeting criteria.
+
+        Error responses: ``400``, ``401``, ``403``, ``429``, ``500`` as application/json Error object.
         """
         media_type = 'application/vnd.dspproposalSourceResource.v' + version + '+json'
-        headers = {'Accept': media_type}
-        headers['Content-Type'] = media_type
+        headers = {
+            'Accept': media_type,
+            'Content-Type': media_type
+        }
+        path = fill_query_params(kwargs.pop('path'), sourceId)
         body = Utils.convert_body(kwargs.pop('body'), False)
-        return self._request(fill_query_params(kwargs.pop('path'), sourceId),
-                             data=body, params=kwargs, headers=headers)
+        return self._request(path, data=body, params=kwargs, headers=headers)
 
     @sp_endpoint('/dsp/inventory/proposalSource/{}/publisherProduct/{}/rate', method='POST',
                  headers=['Amazon-Advertising-API-Scope', 'Amazon-Ads-AccountId'])
@@ -321,31 +614,45 @@ class DspDealProposals(Client):
         r"""
         Reads the rate of a publisher product. Read only despite the POST.
 
-        Path Parameters
-            | **sourceId** (str): The proposal source identifier. [required]
-            | **publisherProductId** (str): The publisher product identifier. [required]
-
-        Request Body [Optional]
-            Media type: ``application/vnd.dspproposalSourceResource.v{version}+json``
-            | **targeting** (object): Targeting criteria for rate calculation. [optional]
-
         Keyword Args
+            - **sourceId** (str): The proposal source identifier (path parameter, required)
+            - **publisherProductId** (str): The publisher product identifier (path parameter, required)
+            - **version** (str): Media type version (default: "1") [optional]
+            - **selector** (str): ``profile_id`` or ``account_id`` [optional]
+            - **body** (dict): Rate calculation request [optional]
 
-        - ``version`` (str): the version in the media type, ``1``. [optional]
+              - **targeting** (dict): Targeting criteria for rate calculation. [optional]
 
         Returns
-            ApiResponse, ``200``.
-            Response schema: ``PublisherProductRateResponse``.
-            | **productId** (str): Product identifier.
-            | **rate** (object): Rate details (amount, currency, type).
-            | **validity** (object): Rate validity period.
+            ApiResponse: ``200``. Response media type: ``application/vnd.dspproposalSourceResource.v{version}+json``.
+
+            .. list-table::
+               :header-rows: 1
+               :widths: 20 20 60
+
+               * - Field
+                 - Type
+                 - Description
+               * - **productId**
+                 - str
+                 - Product identifier.
+               * - **rate**
+                 - object
+                 - Rate details (amount, currency, type).
+               * - **validity**
+                 - object
+                 - Rate validity period.
+
+        Error responses: ``400``, ``401``, ``403``, ``429``, ``500`` as application/json Error object.
         """
         media_type = 'application/vnd.dspproposalSourceResource.v' + version + '+json'
-        headers = {'Accept': media_type}
-        headers['Content-Type'] = media_type
+        headers = {
+            'Accept': media_type,
+            'Content-Type': media_type
+        }
+        path = fill_query_params(kwargs.pop('path'), sourceId, publisherProductId)
         body = Utils.convert_body(kwargs.pop('body'), False)
-        return self._request(fill_query_params(kwargs.pop('path'), sourceId, publisherProductId),
-                             data=body, params=kwargs, headers=headers)
+        return self._request(path, data=body, params=kwargs, headers=headers)
 
     @sp_endpoint('/dsp/inventory/proposalSources/amazonMedia/{}/signals/collections/list', method='POST',
                  headers=['Amazon-Advertising-API-Scope', 'Amazon-Ads-AccountId'])
@@ -353,34 +660,65 @@ class DspDealProposals(Client):
         r"""
         Lists the signal collections of an Amazon Media publisher. Read only.
 
-        Its media type is ``dspsignalCollectionsResource``, not the proposal one.
-
-        Path Parameters
-            | **amazonMediaPublisherId** (str): The Amazon Media publisher identifier. [required]
-
-        Request Body [Optional]
-            Media type: ``application/vnd.dspsignalCollectionsResource.v{version}+json``
-            | **maxResults** (int): Page size [1,1000], default 100. [optional]
-            | **nextToken** (str): Pagination token from previous response. [optional]
+        Uses ``dspsignalCollectionsResource`` media type (different from proposals).
 
         Keyword Args
+            - **amazonMediaPublisherId** (str): The Amazon Media publisher identifier (path parameter, required)
+            - **version** (str): Media type version (default: "1") [optional]
+            - **selector** (str): ``profile_id`` or ``account_id`` [optional]
+            - **body** (dict): Filter object [optional]
 
-        - ``version`` (str): the version in the media type, ``1``. [optional]
+              - **maxResults** (int): Page size [1,1000], default 100.
+              - **nextToken** (str): Pagination token from previous response.
 
         Returns
-            ApiResponse, ``200``.
-            Response schema: ``SignalCollectionsListResponse``.
-            | **collections** (list): Array of signal collection objects.
-            |   Each: **collectionId** (str), **name** (str), **description** (str).
-            | **nextToken** (str): Pagination token.
-            | **totalResults** (int): Total matching results.
+            ApiResponse: ``200``. Response media type: ``application/vnd.dspsignalCollectionsResource.v{version}+json``.
+
+            .. list-table::
+               :header-rows: 1
+               :widths: 20 20 60
+
+               * - Field
+                 - Type
+                 - Description
+               * - **collections**
+                 - list
+                 - Array of signal collection objects.
+               * - **nextToken**
+                 - str
+                 - Pagination token.
+               * - **totalResults**
+                 - int
+                 - Total matching results.
+
+            **Signal Collection** object:
+            .. list-table::
+               :header-rows: 1
+               :widths: 20 20 60
+
+               * - Field
+                 - Type
+                 - Description
+               * - **collectionId**
+                 - str
+                 - Collection identifier.
+               * - **name**
+                 - str
+                 - Collection name.
+               * - **description**
+                 - str
+                 - Collection description.
+
+        Error responses: ``400``, ``401``, ``403``, ``429``, ``500`` as application/json Error object.
         """
         media_type = 'application/vnd.dspsignalCollectionsResource.v' + version + '+json'
-        headers = {'Accept': media_type}
-        headers['Content-Type'] = media_type
+        headers = {
+            'Accept': media_type,
+            'Content-Type': media_type
+        }
+        path = fill_query_params(kwargs.pop('path'), amazonMediaPublisherId)
         body = Utils.convert_body(kwargs.pop('body'), False)
-        return self._request(fill_query_params(kwargs.pop('path'), amazonMediaPublisherId),
-                             data=body, params=kwargs, headers=headers)
+        return self._request(path, data=body, params=kwargs, headers=headers)
 
     @sp_endpoint('/dsp/inventory/proposedDeals/list', method='POST',
                  headers=['Amazon-Advertising-API-Scope', 'Amazon-Ads-AccountId'])
@@ -388,28 +726,63 @@ class DspDealProposals(Client):
         r"""
         Lists proposed deals. Read only.
 
-        Request Body [Optional]
-            Media type: ``application/vnd.dspproposedDealResource.v{version}+json``
-            | **maxResults** (int): Page size [1,1000], default 100. [optional]
-            | **nextToken** (str): Pagination token from previous response. [optional]
-            | **filters** (object): Filter criteria for proposed deals. [optional]
-
         Keyword Args
+            - **version** (str): Media type version (default: "1") [optional]
+            - **selector** (str): ``profile_id`` or ``account_id`` [optional]
+            - **body** (dict): Filter object [optional]
 
-        - ``version`` (str): the version in the media type, ``1``. [optional]
-        - ``selector`` (str): ``profile_id`` or ``account_id``. [optional]
+              - **maxResults** (int): Page size [1,1000], default 100.
+              - **nextToken** (str): Pagination token from previous response.
+              - **filters** (dict): Filter criteria for proposed deals.
 
         Returns
-            ApiResponse, ``200``.
-            Response schema: ``ProposedDealsListResponse``.
-            | **proposedDeals** (list): Array of proposed deal objects.
-            |   Each: **proposedDealId** (str), **proposalId** (str), **name** (str), **status** (str).
-            | **nextToken** (str): Pagination token.
-            | **totalResults** (int): Total matching results.
+            ApiResponse: ``200``. Response media type: ``application/vnd.dspproposedDealResource.v{version}+json``.
+
+            .. list-table::
+               :header-rows: 1
+               :widths: 20 20 60
+
+               * - Field
+                 - Type
+                 - Description
+               * - **proposedDeals**
+                 - list
+                 - Array of proposed deal objects.
+               * - **nextToken**
+                 - str
+                 - Pagination token.
+               * - **totalResults**
+                 - int
+                 - Total matching results.
+
+            **Proposed Deal** object:
+            .. list-table::
+               :header-rows: 1
+               :widths: 20 20 60
+
+               * - Field
+                 - Type
+                 - Description
+               * - **proposedDealId**
+                 - str
+                 - Proposed deal identifier.
+               * - **proposalId**
+                 - str
+                 - Proposal identifier.
+               * - **name**
+                 - str
+                 - Deal name.
+               * - **status**
+                 - str
+                 - Deal status.
+
+        Error responses: ``400``, ``401``, ``403``, ``429``, ``500`` as application/json Error object.
         """
         media_type = 'application/vnd.dspproposedDealResource.v' + version + '+json'
-        headers = {'Accept': media_type}
-        headers['Content-Type'] = media_type
+        headers = {
+            'Accept': media_type,
+            'Content-Type': media_type
+        }
         body = Utils.convert_body(kwargs.pop('body'), False)
         return self._request(kwargs.pop('path'),
                              data=body, params=kwargs, headers=headers)
@@ -420,26 +793,66 @@ class DspDealProposals(Client):
         r"""
         Creates proposed deals.
 
-        Request Body [Required]
-            Media type: ``application/vnd.dspproposedDealResource.v{version}+json``
-            | **proposedDeals** (list[object]): Array of proposed deal objects to create. [required]
-            |   Each: **proposalId** (str), **name** (str), **flightStartDate** (str), **flightEndDate** (str). [required]
-            |   Each: **budget** (object), **targeting** (object), **creativeIds** (list[str]). [required]
-
         Keyword Args
+            - **version** (str): Media type version (default: "1") [optional]
+            - **selector** (str): ``profile_id`` or ``account_id`` [optional]
+            - **body** (dict): Creation payload (required)
 
-        - ``version`` (str): the version in the media type, ``1``. [optional]
-        - ``selector`` (str): ``profile_id`` or ``account_id``. [optional]
+              - **proposedDeals** (list): Array of proposed deal objects to create. [required]
+                Each:
+                - **proposalId** (str): Proposal identifier. [required]
+                - **name** (str): Deal name. [required]
+                - **flightStartDate** (str): Flight start date (ISO 8601). [required]
+                - **flightEndDate** (str): Flight end date (ISO 8601). [required]
+                - **budget** (dict): Budget object. [required]
+                - **targeting** (dict): Targeting object. [required]
+                - **creativeIds** (list[str]): Creative IDs. [required]
 
         Returns
-            ApiResponse, **207** multi-status.
-            Response schema: ``ProposedDealsCreateResponse``.
-            | **proposedDeals** (list): Array of created proposed deal objects with status.
-            |   Each: **proposedDealId** (str), **status** (str), **errors** (list).
+            ApiResponse: ``207`` Multi-Status. Response media type: ``application/vnd.dspproposedDealResource.v{version}+json``.
+
+            .. list-table::
+               :header-rows: 1
+               :widths: 20 20 60
+
+               * - Field
+                 - Type
+                 - Description
+               * - **proposedDeals**
+                 - list
+                 - Array of created proposed deal objects with status.
+               * - **nextToken**
+                 - str
+                 - Pagination token (if applicable).
+               * - **totalResults**
+                 - int
+                 - Total matching results.
+
+            **Created Proposed Deal** object:
+            .. list-table::
+               :header-rows: 1
+               :widths: 20 20 60
+
+               * - Field
+                 - Type
+                 - Description
+               * - **proposedDealId**
+                 - str
+                 - Created proposed deal identifier.
+               * - **status**
+                 - str
+                 - Creation status.
+               * - **errors**
+                 - list
+                 - Errors if any.
+
+        Error responses: ``400``, ``401``, ``403``, ``429``, ``500`` as application/json Error object.
         """
         media_type = 'application/vnd.dspproposedDealResource.v' + version + '+json'
-        headers = {'Accept': media_type}
-        headers['Content-Type'] = media_type
+        headers = {
+            'Accept': media_type,
+            'Content-Type': media_type
+        }
         body = Utils.convert_body(kwargs.pop('body'), False)
         return self._request(kwargs.pop('path'),
                              data=body, params=kwargs, headers=headers)
@@ -450,26 +863,66 @@ class DspDealProposals(Client):
         r"""
         Updates proposed deals in bulk.
 
-        Request Body [Required]
-            Media type: ``application/vnd.dspproposedDealResource.v{version}+json``
-            | **proposedDeals** (list[object]): Array of proposed deal objects to update. [required]
-            |   Each: **proposedDealId** (str), **name** (str), **flightStartDate** (str), **flightEndDate** (str). [required]
-            |   Each: **budget** (object), **targeting** (object), **creativeIds** (list[str]). [optional]
-
         Keyword Args
+            - **version** (str): Media type version (default: "1") [optional]
+            - **selector** (str): ``profile_id`` or ``account_id`` [optional]
+            - **body** (dict): Update payload (required)
 
-        - ``version`` (str): the version in the media type, ``1``. [optional]
-        - ``selector`` (str): ``profile_id`` or ``account_id``. [optional]
+              - **proposedDeals** (list): Array of proposed deal objects to update. [required]
+                Each:
+                - **proposedDealId** (str): Proposed deal identifier. [required]
+                - **name** (str): Deal name. [required]
+                - **flightStartDate** (str): Flight start date. [required]
+                - **flightEndDate** (str): Flight end date. [required]
+                - **budget** (dict): Budget object. [optional]
+                - **targeting** (dict): Targeting object. [optional]
+                - **creativeIds** (list[str]): Creative IDs. [optional]
 
         Returns
-            ApiResponse, **207** multi-status.
-            Response schema: ``ProposedDealsUpdateResponse``.
-            | **proposedDeals** (list): Array of updated proposed deal objects with status.
-            |   Each: **proposedDealId** (str), **status** (str), **errors** (list).
+            ApiResponse: ``207`` Multi-Status. Response media type: ``application/vnd.dspproposedDealResource.v{version}+json``.
+
+            .. list-table::
+               :header-rows: 1
+               :widths: 20 20 60
+
+               * - Field
+                 - Type
+                 - Description
+               * - **proposedDeals**
+                 - list
+                 - Array of updated proposed deal objects with status.
+               * - **nextToken**
+                 - str
+                 - Pagination token (if applicable).
+               * - **totalResults**
+                 - int
+                 - Total matching results.
+
+            **Updated Proposed Deal** object:
+            .. list-table::
+               :header-rows: 1
+               :widths: 20 20 60
+
+               * - Field
+                 - Type
+                 - Description
+               * - **proposedDealId**
+                 - str
+                 - Proposed deal identifier.
+               * - **status**
+                 - str
+                 - Update status.
+               * - **errors**
+                 - list
+                 - Errors if any.
+
+        Error responses: ``400``, ``401``, ``403``, ``429``, ``500`` as application/json Error object.
         """
         media_type = 'application/vnd.dspproposedDealResource.v' + version + '+json'
-        headers = {'Accept': media_type}
-        headers['Content-Type'] = media_type
+        headers = {
+            'Accept': media_type,
+            'Content-Type': media_type
+        }
         body = Utils.convert_body(kwargs.pop('body'), False)
         return self._request(kwargs.pop('path'),
                              data=body, params=kwargs, headers=headers)
@@ -480,26 +933,44 @@ class DspDealProposals(Client):
         r"""
         Estimates the impressions of a proposed deal. Read only.
 
-        Request Body [Required]
-            Media type: ``application/vnd.dspproposedDealResource.v{version}+json``
-            | **proposedDeal** (object): Proposed deal object for impression estimation. [required]
-            |   **proposalId** (str), **name** (str), **flightStartDate** (str), **flightEndDate** (str).
-            |   **budget** (object), **targeting** (object), **creativeIds** (list[str]).
-
         Keyword Args
+            - **version** (str): Media type version (default: "1") [optional]
+            - **selector** (str): ``profile_id`` or ``account_id`` [optional]
+            - **body** (dict): Impression estimation request (required)
 
-        - ``version`` (str): the version in the media type, ``1``. [optional]
-        - ``selector`` (str): ``profile_id`` or ``account_id``. [optional]
+              - **proposedDeal** (dict): Proposed deal object for impression estimation. [required]
+                - **proposalId** (str): Proposal identifier.
+                - **name** (str): Deal name.
+                - **flightStartDate** (str): Flight start date.
+                - **flightEndDate** (str): Flight end date.
+                - **budget** (dict): Budget object.
+                - **targeting** (dict): Targeting object.
+                - **creativeIds** (list[str]): Creative IDs.
 
         Returns
-            ApiResponse, ``200``.
-            Response schema: ``DealImpressionsResponse``.
-            | **estimatedImpressions** (int): Estimated impression count.
-            | **estimatedSpend** (object): Estimated spend (amount, currency).
+            ApiResponse: ``200``. Response media type: ``application/vnd.dspproposedDealResource.v{version}+json``.
+
+            .. list-table::
+               :header-rows: 1
+               :widths: 20 20 60
+
+               * - Field
+                 - Type
+                 - Description
+               * - **estimatedImpressions**
+                 - int
+                 - Estimated impression count.
+               * - **estimatedSpend**
+                 - object
+                 - Estimated spend (amount, currency).
+
+        Error responses: ``400``, ``401``, ``403``, ``429``, ``500`` as application/json Error object.
         """
         media_type = 'application/vnd.dspproposedDealResource.v' + version + '+json'
-        headers = {'Accept': media_type}
-        headers['Content-Type'] = media_type
+        headers = {
+            'Accept': media_type,
+            'Content-Type': media_type
+        }
         body = Utils.convert_body(kwargs.pop('body'), False)
         return self._request(kwargs.pop('path'),
                              data=body, params=kwargs, headers=headers)
@@ -510,25 +981,61 @@ class DspDealProposals(Client):
         r"""
         Moves proposed deals to a new status.
 
-        Request Body [Required]
-            Media type: ``application/vnd.dspproposedDealResource.v{version}+json``
-            | **statusUpdates** (list[object]): Array of status update objects. [required]
-            |   Each: **proposedDealId** (str), **status** (str): ``DRAFT``, ``NEGOTIATING``, ``ACCEPTED``, ``REJECTED``. [required]
-
         Keyword Args
+            - **version** (str): Media type version (default: "1") [optional]
+            - **selector** (str): ``profile_id`` or ``account_id`` [optional]
+            - **body** (dict): Status update payload (required)
 
-        - ``version`` (str): the version in the media type, ``1``. [optional]
-        - ``selector`` (str): ``profile_id`` or ``account_id``. [optional]
+              - **statusUpdates** (list): Array of status update objects. [required]
+                Each:
+                - **proposedDealId** (str): Proposed deal identifier. [required]
+                - **status** (str): New status. Enum: ``DRAFT``, ``NEGOTIATING``, ``ACCEPTED``, ``REJECTED``. [required]
 
         Returns
-            ApiResponse, **207** multi-status.
-            Response schema: ``ProposedDealsStatusResponse``.
-            | **statusUpdates** (list): Array of status update results.
-            |   Each: **proposedDealId** (str), **status** (str), **errors** (list).
+            ApiResponse: ``207`` Multi-Status. Response media type: ``application/vnd.dspproposedDealResource.v{version}+json``.
+
+            .. list-table::
+               :header-rows: 1
+               :widths: 20 20 60
+
+               * - Field
+                 - Type
+                 - Description
+               * - **statusUpdates**
+                 - list
+                 - Array of status update results.
+               * - **nextToken**
+                 - str
+                 - Pagination token (if applicable).
+               * - **totalResults**
+                 - int
+                 - Total matching results.
+
+            **Status Update Result** object:
+            .. list-table::
+               :header-rows: 1
+               :widths: 20 20 60
+
+               * - Field
+                 - Type
+                 - Description
+               * - **proposedDealId**
+                 - str
+                 - Proposed deal identifier.
+               * - **status**
+                 - str
+                 - Updated status.
+               * - **errors**
+                 - list
+                 - Errors if any.
+
+        Error responses: ``400``, ``401``, ``403``, ``429``, ``500`` as application/json Error object.
         """
         media_type = 'application/vnd.dspproposedDealResource.v' + version + '+json'
-        headers = {'Accept': media_type}
-        headers['Content-Type'] = media_type
+        headers = {
+            'Accept': media_type,
+            'Content-Type': media_type
+        }
         body = Utils.convert_body(kwargs.pop('body'), False)
         return self._request(kwargs.pop('path'),
                              data=body, params=kwargs, headers=headers)
@@ -539,26 +1046,69 @@ class DspDealProposals(Client):
         r"""
         Creates revisions of proposed deals.
 
-        Request Body [Required]
-            Media type: ``application/vnd.dspproposedDealResource.v{version}+json``
-            | **revisions** (list[object]): Array of revision objects to create. [required]
-            |   Each: **proposedDealId** (str), **name** (str), **flightStartDate** (str), **flightEndDate** (str). [required]
-            |   Each: **budget** (object), **targeting** (object), **creativeIds** (list[str]). [required]
-
         Keyword Args
+            - **version** (str): Media type version (default: "1") [optional]
+            - **selector** (str): ``profile_id`` or ``account_id`` [optional]
+            - **body** (dict): Creation payload (required)
 
-        - ``version`` (str): the version in the media type, ``1``. [optional]
-        - ``selector`` (str): ``profile_id`` or ``account_id``. [optional]
+              - **revisions** (list): Array of revision objects to create. [required]
+                Each:
+                - **proposedDealId** (str): Proposed deal identifier. [required]
+                - **name** (str): Revision name. [required]
+                - **flightStartDate** (str): Flight start date. [required]
+                - **flightEndDate** (str): Flight end date. [required]
+                - **budget** (dict): Budget object. [required]
+                - **targeting** (dict): Targeting object. [required]
+                - **creativeIds** (list[str]): Creative IDs. [required]
 
         Returns
-            ApiResponse, **207** multi-status.
-            Response schema: ``DealRevisionsCreateResponse``.
-            | **revisions** (list): Array of created revision objects with status.
-            |   Each: **revisionId** (str), **proposedDealId** (str), **status** (str), **errors** (list).
+            ApiResponse: ``207`` Multi-Status. Response media type: ``application/vnd.dspproposedDealResource.v{version}+json``.
+
+            .. list-table::
+               :header-rows: 1
+               :widths: 20 20 60
+
+               * - Field
+                 - Type
+                 - Description
+               * - **revisions**
+                 - list
+                 - Array of created revision objects with status.
+               * - **nextToken**
+                 - str
+                 - Pagination token (if applicable).
+               * - **totalResults**
+                 - int
+                 - Total matching results.
+
+            **Created Revision** object:
+            .. list-table::
+               :header-rows: 1
+               :widths: 20 20 60
+
+               * - Field
+                 - Type
+                 - Description
+               * - **revisionId**
+                 - str
+                 - Created revision identifier.
+               * - **proposedDealId**
+                 - str
+                 - Proposed deal identifier.
+               * - **status**
+                 - str
+                 - Creation status.
+               * - **errors**
+                 - list
+                 - Errors if any.
+
+        Error responses: ``400``, ``401``, ``403``, ``429``, ``500`` as application/json Error object.
         """
         media_type = 'application/vnd.dspproposedDealResource.v' + version + '+json'
-        headers = {'Accept': media_type}
-        headers['Content-Type'] = media_type
+        headers = {
+            'Accept': media_type,
+            'Content-Type': media_type
+        }
         body = Utils.convert_body(kwargs.pop('body'), False)
         return self._request(kwargs.pop('path'),
                              data=body, params=kwargs, headers=headers)
@@ -569,26 +1119,66 @@ class DspDealProposals(Client):
         r"""
         Updates deal revisions.
 
-        Request Body [Required]
-            Media type: ``application/vnd.dspproposedDealResource.v{version}+json``
-            | **revisions** (list[object]): Array of revision objects to update. [required]
-            |   Each: **revisionId** (str), **name** (str), **flightStartDate** (str), **flightEndDate** (str). [required]
-            |   Each: **budget** (object), **targeting** (object), **creativeIds** (list[str]). [optional]
-
         Keyword Args
+            - **version** (str): Media type version (default: "1") [optional]
+            - **selector** (str): ``profile_id`` or ``account_id`` [optional]
+            - **body** (dict): Update payload (required)
 
-        - ``version`` (str): the version in the media type, ``1``. [optional]
-        - ``selector`` (str): ``profile_id`` or ``account_id``. [optional]
+              - **revisions** (list): Array of revision objects to update. [required]
+                Each:
+                - **revisionId** (str): Revision identifier. [required]
+                - **name** (str): Revision name. [required]
+                - **flightStartDate** (str): Flight start date. [required]
+                - **flightEndDate** (str): Flight end date. [required]
+                - **budget** (dict): Budget object. [optional]
+                - **targeting** (dict): Targeting object. [optional]
+                - **creativeIds** (list[str]): Creative IDs. [optional]
 
         Returns
-            ApiResponse, **207** multi-status.
-            Response schema: ``DealRevisionsUpdateResponse``.
-            | **revisions** (list): Array of updated revision objects with status.
-            |   Each: **revisionId** (str), **status** (str), **errors** (list).
+            ApiResponse: ``207`` Multi-Status. Response media type: ``application/vnd.dspproposedDealResource.v{version}+json``.
+
+            .. list-table::
+               :header-rows: 1
+               :widths: 20 20 60
+
+               * - Field
+                 - Type
+                 - Description
+               * - **revisions**
+                 - list
+                 - Array of updated revision objects with status.
+               * - **nextToken**
+                 - str
+                 - Pagination token (if applicable).
+               * - **totalResults**
+                 - int
+                 - Total matching results.
+
+            **Updated Revision** object:
+            .. list-table::
+               :header-rows: 1
+               :widths: 20 20 60
+
+               * - Field
+                 - Type
+                 - Description
+               * - **revisionId**
+                 - str
+                 - Revision identifier.
+               * - **status**
+                 - str
+                 - Update status.
+               * - **errors**
+                 - list
+                 - Errors if any.
+
+        Error responses: ``400``, ``401``, ``403``, ``429``, ``500`` as application/json Error object.
         """
         media_type = 'application/vnd.dspproposedDealResource.v' + version + '+json'
-        headers = {'Accept': media_type}
-        headers['Content-Type'] = media_type
+        headers = {
+            'Accept': media_type,
+            'Content-Type': media_type
+        }
         body = Utils.convert_body(kwargs.pop('body'), False)
         return self._request(kwargs.pop('path'),
                              data=body, params=kwargs, headers=headers)
@@ -599,24 +1189,58 @@ class DspDealProposals(Client):
         r"""
         Deletes deal revisions. A POST with ``/delete``.
 
-        Request Body [Required]
-            Media type: ``application/vnd.dspproposedDealResource.v{version}+json``
-            | **revisionIds** (list[str]): Array of revision IDs to delete. [required]
-
         Keyword Args
+            - **version** (str): Media type version (default: "1") [optional]
+            - **selector** (str): ``profile_id`` or ``account_id`` [optional]
+            - **body** (dict): Deletion payload (required)
 
-        - ``version`` (str): the version in the media type, ``1``. [optional]
-        - ``selector`` (str): ``profile_id`` or ``account_id``. [optional]
+              - **revisionIds** (list[str]): Array of revision IDs to delete. [required]
 
         Returns
-            ApiResponse, **207** multi-status.
-            Response schema: ``DealRevisionsDeleteResponse``.
-            | **revisions** (list): Array of deletion results.
-            |   Each: **revisionId** (str), **status** (str), **errors** (list).
+            ApiResponse: ``207`` Multi-Status. Response media type: ``application/vnd.dspproposedDealResource.v{version}+json``.
+
+            .. list-table::
+               :header-rows: 1
+               :widths: 20 20 60
+
+               * - Field
+                 - Type
+                 - Description
+               * - **revisions**
+                 - list
+                 - Array of deletion results.
+               * - **nextToken**
+                 - str
+                 - Pagination token (if applicable).
+               * - **totalResults**
+                 - int
+                 - Total matching results.
+
+            **Deletion Result** object:
+            .. list-table::
+               :header-rows: 1
+               :widths: 20 20 60
+
+               * - Field
+                 - Type
+                 - Description
+               * - **revisionId**
+                 - str
+                 - Revision identifier.
+               * - **status**
+                 - str
+                 - Deletion status.
+               * - **errors**
+                 - list
+                 - Errors if any.
+
+        Error responses: ``400``, ``401``, ``403``, ``429``, ``500`` as application/json Error object.
         """
         media_type = 'application/vnd.dspproposedDealResource.v' + version + '+json'
-        headers = {'Accept': media_type}
-        headers['Content-Type'] = media_type
+        headers = {
+            'Accept': media_type,
+            'Content-Type': media_type
+        }
         body = Utils.convert_body(kwargs.pop('body'), False)
         return self._request(kwargs.pop('path'),
                              data=body, params=kwargs, headers=headers)
