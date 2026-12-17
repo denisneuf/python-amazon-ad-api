@@ -32,28 +32,81 @@ class DspBidAdjustments(Client):
         r"""
         Creates a bid adjustment rule.
 
+        **version** (str): Media type version (default: "1") [optional]
+
+        **selector** (str): ``profile_id`` or ``account_id`` [optional]
+
         Request Body [Required]
             Media type: ``application/vnd.dspbidadjuster.v{version}+json``
-            | **name** (str): Rule name. [required]
-            | **adjustmentType** (str): Adjustment type. Enum: [required]
-            |   | ``TARGET``: Target-based adjustment.
-            |   | ``PLACEMENT``: Placement-based adjustment.
-            | **expression** (object): Targeting expression for the adjustment. [required]
-            | **adjustmentValue** (float): Bid adjustment percentage (e.g., 0.25 for +25%). [required]
-            | **state** (str): Rule state. Enum: ``ENABLED``, ``PAUSED``. [required]
 
-        Keyword Args
+            .. list-table::
+               :header-rows: 1
+               :widths: 20 20 10 50
 
-        - ``version`` (str): media type version. Defaults to ``1``. [optional]
-        - ``selector`` (str): ``profile_id`` or ``account_id``. [optional]
+               * - Field
+                 - Type
+                 - Required
+                 - Description
+               * - **name**
+                 - str
+                 - **Yes**
+                 - Rule name.
+               * - **adjustmentType**
+                 - str
+                 - **Yes**
+                 - Adjustment type. Enum: ``TARGET`` (target-based), ``PLACEMENT`` (placement-based).
+               * - **expression**
+                 - object
+                 - **Yes**
+                 - Targeting expression for the adjustment.
+               * - **adjustmentValue**
+                 - float
+                 - **Yes**
+                 - Bid adjustment percentage (e.g., 0.25 for +25%).
+               * - **state**
+                 - str
+                 - **Yes**
+                 - Rule state. Enum: ``ENABLED``, ``PAUSED``.
 
         Returns
-            ApiResponse, ``200``, with the created rule.
-            Response schema: ``BidAdjustmentRuleResponse``.
-            | **adjustmentRuleId** (str): Created rule identifier.
-            | **name** (str), **adjustmentType** (str), **expression** (object),
-            | **adjustmentValue** (float), **state** (str), **versionId** (str).
-            | **createdAt** (str), **updatedAt** (str).
+            ApiResponse: ``200``. Response media type: ``application/vnd.dspbidadjuster.v{version}+json``.
+
+            .. list-table::
+               :header-rows: 1
+               :widths: 20 20 60
+
+               * - Field
+                 - Type
+                 - Description
+               * - **adjustmentRuleId**
+                 - str
+                 - Created rule identifier.
+               * - **name**
+                 - str
+                 - Rule name.
+               * - **adjustmentType**
+                 - str
+                 - Adjustment type.
+               * - **expression**
+                 - object
+                 - Targeting expression.
+               * - **adjustmentValue**
+                 - float
+                 - Bid adjustment percentage.
+               * - **state**
+                 - str
+                 - Rule state.
+               * - **versionId**
+                 - str
+                 - Version identifier.
+               * - **createdAt**
+                 - str
+                 - ISO 8601 creation timestamp.
+               * - **updatedAt**
+                 - str
+                 - ISO 8601 last update timestamp.
+
+        Error responses: ``400``, ``401``, ``403``, ``429``, ``500`` as application/json Error object.
         """
         media_type = 'application/vnd.dspbidadjuster.v' + version + '+json'
         headers = {'Accept': media_type}
@@ -68,30 +121,95 @@ class DspBidAdjustments(Client):
         r"""
         Lists bid adjustment rules. Read only.
 
+        **version** (str): Media type version (default: "1") [optional]
+
+        **selector** (str): ``profile_id`` or ``account_id`` [optional]
+
         Request Body [Optional]
             Media type: ``application/vnd.dspbidadjuster.v{version}+json``
-            | **filters** (object): Filter criteria. [optional]
-            |   **active** (bool): Filter by active status.
-            |   **adjustmentType** (str): Filter by type (``TARGET``, ``PLACEMENT``).
-            |   **includeRuleExpression** (bool): Include expression in response.
-            | **pagination** (object): Pagination settings.
-            |   **pageSize** (int): Page size [1,1000], default 100.
-            |   **nextToken** (str): Pagination token from previous response.
 
-        Keyword Args
+            .. list-table::
+               :header-rows: 1
+               :widths: 20 20 10 50
 
-        - ``version`` (str): media type version. Defaults to ``1``. [optional]
-        - ``selector`` (str): ``profile_id`` or ``account_id``. [optional]
+               * - Field
+                 - Type
+                 - Required
+                 - Description
+               * - **filters**
+                 - object
+                 - No
+                 - Filter criteria.
+               * - **filters.active**
+                 - bool
+                 - No
+                 - Filter by active status.
+               * - **filters.adjustmentType**
+                 - str
+                 - No
+                 - Filter by type (``TARGET``, ``PLACEMENT``).
+               * - **filters.includeRuleExpression**
+                 - bool
+                 - No
+                 - Include expression in response.
+               * - **pagination**
+                 - object
+                 - No
+                 - Pagination settings.
+               * - **pagination.pageSize**
+                 - int
+                 - No
+                 - Page size [1,1000], default 100.
+               * - **pagination.nextToken**
+                 - str
+                 - No
+                 - Pagination token from previous response.
 
         Returns
-            ApiResponse, ``200``, with the rules.
-            Response schema: ``BidAdjustmentsListResponse``.
-            | **rules** (list): Array of rule objects.
-            |   Each: **adjustmentRuleId** (str), **name** (str), **adjustmentType** (str),
-            |     **adjustmentValue** (float), **state** (str), **versionId** (str),
-            |     **createdAt** (str), **updatedAt** (str).
-            | **nextToken** (str): Pagination token for next page.
-            | **totalResults** (int): Total matching results.
+            ApiResponse: ``200``. Response media type: ``application/vnd.dspbidadjuster.v{version}+json``.
+
+            .. list-table::
+               :header-rows: 1
+               :widths: 20 20 60
+
+               * - Field
+                 - Type
+                 - Description
+               * - **rules**
+                 - list
+                 - Array of rule objects.
+               * - **rules[].adjustmentRuleId**
+                 - str
+                 - Rule identifier.
+               * - **rules[].name**
+                 - str
+                 - Rule name.
+               * - **rules[].adjustmentType**
+                 - str
+                 - Adjustment type.
+               * - **rules[].adjustmentValue**
+                 - float
+                 - Bid adjustment percentage.
+               * - **rules[].state**
+                 - str
+                 - Rule state.
+               * - **rules[].versionId**
+                 - str
+                 - Version identifier.
+               * - **rules[].createdAt**
+                 - str
+                 - ISO 8601 creation timestamp.
+               * - **rules[].updatedAt**
+                 - str
+                 - ISO 8601 last update timestamp.
+               * - **nextToken**
+                 - str
+                 - Pagination token for next page.
+               * - **totalResults**
+                 - int
+                 - Total matching results.
+
+        Error responses: ``400``, ``401``, ``403``, ``429``, ``500`` as application/json Error object.
         """
         media_type = 'application/vnd.dspbidadjuster.v' + version + '+json'
         headers = {'Accept': media_type}
@@ -106,23 +224,54 @@ class DspBidAdjustments(Client):
         r"""
         Reads one rule.
 
-        Path Parameters
-            | **adjustmentRuleId** (str): The rule identifier. [required]
+        **adjustmentRuleId** (str): The rule identifier (path parameter, required)
+
+        **version** (str): Media type version (default: "1") [optional]
+
+        **selector** (str): ``profile_id`` or ``account_id`` [optional]
 
         Query Parameters
-            | **versionId** (str): Read a specific version of the rule. [optional]
-
-        Keyword Args
-
-        - ``version`` (str): media type version. Defaults to ``1``. [optional]
-        - ``selector`` (str): ``profile_id`` or ``account_id``. [optional]
+            - **versionId** (str): Read a specific version of the rule. [optional]
 
         Returns
-            ApiResponse, ``200``, with the rule.
-            Response schema: ``BidAdjustmentRuleResponse``.
-            | **adjustmentRuleId** (str), **name** (str), **adjustmentType** (str),
-            | **expression** (object), **adjustmentValue** (float), **state** (str),
-            | **versionId** (str), **createdAt** (str), **updatedAt** (str).
+            ApiResponse: ``200``. Response media type: ``application/vnd.dspbidadjuster.v{version}+json``.
+
+            .. list-table::
+               :header-rows: 1
+               :widths: 20 20 60
+
+               * - Field
+                 - Type
+                 - Description
+               * - **adjustmentRuleId**
+                 - str
+                 - Rule identifier.
+               * - **name**
+                 - str
+                 - Rule name.
+               * - **adjustmentType**
+                 - str
+                 - Adjustment type.
+               * - **expression**
+                 - object
+                 - Targeting expression.
+               * - **adjustmentValue**
+                 - float
+                 - Bid adjustment percentage.
+               * - **state**
+                 - str
+                 - Rule state.
+               * - **versionId**
+                 - str
+                 - Version identifier.
+               * - **createdAt**
+                 - str
+                 - ISO 8601 creation timestamp.
+               * - **updatedAt**
+                 - str
+                 - ISO 8601 last update timestamp.
+
+        Error responses: ``400``, ``401``, ``403``, ``404``, ``429``, ``500`` as application/json Error object.
         """
         media_type = 'application/vnd.dspbidadjuster.v' + version + '+json'
         headers = {'Accept': media_type}
@@ -136,25 +285,58 @@ class DspBidAdjustments(Client):
         Updates a rule. A PATCH answers 202: the change is accepted and applied
         asynchronously. The answer is ``application/json``, not the adjuster type.
 
-        Path Parameters
-            | **adjustmentRuleId** (str): The rule identifier. [required]
+        **adjustmentRuleId** (str): The rule identifier (path parameter, required)
+
+        **version** (str): Media type version (default: "1") [optional]
+
+        **selector** (str): ``profile_id`` or ``account_id`` [optional]
 
         Request Body [Required]
             Media type: ``application/vnd.dspbidadjuster.v{version}+json``
-            | **name** (str): Rule name. [optional]
-            | **expression** (object): Targeting expression. [optional]
-            | **adjustmentValue** (float): Bid adjustment percentage. [optional]
-            | **state** (str): Rule state. Enum: ``ENABLED``, ``PAUSED``. [optional]
 
-        Keyword Args
+            .. list-table::
+               :header-rows: 1
+               :widths: 20 20 10 50
 
-        - ``version`` (str): media type version. Defaults to ``1``. [optional]
-        - ``selector`` (str): ``profile_id`` or ``account_id``. [optional]
+               * - Field
+                 - Type
+                 - Required
+                 - Description
+               * - **name**
+                 - str
+                 - No
+                 - Rule name.
+               * - **expression**
+                 - object
+                 - No
+                 - Targeting expression.
+               * - **adjustmentValue**
+                 - float
+                 - No
+                 - Bid adjustment percentage.
+               * - **state**
+                 - str
+                 - No
+                 - Rule state. Enum: ``ENABLED``, ``PAUSED``.
 
         Returns
-            ApiResponse, **202 accepted**, in ``application/json``, not the adjuster type.
-            Response schema: ``BidAdjustmentUpdateResponse``.
-            | **adjustmentRuleId** (str), **status** (str): ``ACCEPTED``.
+            ApiResponse: **202 accepted**, in ``application/json``.
+
+            .. list-table::
+               :header-rows: 1
+               :widths: 20 20 60
+
+               * - Field
+                 - Type
+                 - Description
+               * - **adjustmentRuleId**
+                 - str
+                 - Rule identifier.
+               * - **status**
+                 - str
+                 - Update status (``ACCEPTED``).
+
+        Error responses: ``400``, ``401``, ``403``, ``404``, ``429``, ``500`` as application/json Error object.
         """
         media_type = 'application/vnd.dspbidadjuster.v' + version + '+json'
         headers = {'Accept': media_type}
@@ -165,19 +347,18 @@ class DspBidAdjustments(Client):
 
     @sp_endpoint('/dsp/rules/adjustments/{}', method='DELETE',
                  headers=['Amazon-Advertising-API-Scope', 'Amazon-Ads-AccountId'])
-    def delete_adjustment(self, adjustmentRuleId, version: str = "1", **kwargs) -> ApiResponse:
+    def delete_adjustment(self, adjustmentRuleId, **kwargs) -> ApiResponse:
         r"""
         Deletes a rule. Answers 200 with no body at all.
 
-        Path Parameters
-            | **adjustmentRuleId** (str): The rule identifier. [required]
+        **adjustmentRuleId** (str): The rule identifier (path parameter, required)
 
-        Keyword Args
-
-        - ``selector`` (str): ``profile_id`` or ``account_id``. [optional]
+        **selector** (str): ``profile_id`` or ``account_id`` [optional]
 
         Returns
-            ApiResponse, ``200``, with **no body**.
+            ApiResponse: ``200``, with **no body**.
+
+        Error responses: ``400``, ``401``, ``403``, ``404``, ``429``, ``500`` as application/json Error object.
         """
         headers = {'Accept': 'application/json'}
         return self._request(fill_query_params(kwargs.pop('path'), adjustmentRuleId),
@@ -185,22 +366,21 @@ class DspBidAdjustments(Client):
 
     @sp_endpoint('/dsp/rules/adjustments/{}/associations', method='PUT',
                  headers=['Amazon-Advertising-API-Scope', 'Amazon-Ads-AccountId'])
-    def associate_ad_group(self, adjustmentRuleId, version: str = "1", **kwargs) -> ApiResponse:
+    def associate_ad_group(self, adjustmentRuleId, **kwargs) -> ApiResponse:
         r"""
         Associates the rule with an ad group.
 
-        Path Parameters
-            | **adjustmentRuleId** (str): The rule identifier. [required]
+        **adjustmentRuleId** (str): The rule identifier (path parameter, required)
+
+        **selector** (str): ``profile_id`` or ``account_id`` [optional]
 
         Query Parameters
-            | **adGroupId** (str): Ad group to associate. [required]
-
-        Keyword Args
-
-        - ``selector`` (str): ``profile_id`` or ``account_id``. [optional]
+            - **adGroupId** (str): Ad group to associate. [required]
 
         Returns
-            ApiResponse, **202 accepted**, with **no body**.
+            ApiResponse: **202 accepted**, with **no body**.
+
+        Error responses: ``400``, ``401``, ``403``, ``404``, ``429``, ``500`` as application/json Error object.
         """
         headers = {'Accept': 'application/json'}
         return self._request(fill_query_params(kwargs.pop('path'), adjustmentRuleId),
@@ -208,22 +388,21 @@ class DspBidAdjustments(Client):
 
     @sp_endpoint('/dsp/rules/adjustments/{}/associations', method='DELETE',
                  headers=['Amazon-Advertising-API-Scope', 'Amazon-Ads-AccountId'])
-    def disassociate_ad_group(self, adjustmentRuleId, version: str = "1", **kwargs) -> ApiResponse:
+    def disassociate_ad_group(self, adjustmentRuleId, **kwargs) -> ApiResponse:
         r"""
         Removes the rule from an ad group.
 
-        Path Parameters
-            | **adjustmentRuleId** (str): The rule identifier. [required]
+        **adjustmentRuleId** (str): The rule identifier (path parameter, required)
+
+        **selector** (str): ``profile_id`` or ``account_id`` [optional]
 
         Query Parameters
-            | **adGroupId** (str): Ad group to disassociate. [required]
-
-        Keyword Args
-
-        - ``selector`` (str): ``profile_id`` or ``account_id``. [optional]
+            - **adGroupId** (str): Ad group to disassociate. [required]
 
         Returns
-            ApiResponse, **202 accepted**, with **no body**.
+            ApiResponse: **202 accepted**, with **no body**.
+
+        Error responses: ``400``, ``401``, ``403``, ``404``, ``429``, ``500`` as application/json Error object.
         """
         headers = {'Accept': 'application/json'}
         return self._request(fill_query_params(kwargs.pop('path'), adjustmentRuleId),
@@ -235,31 +414,81 @@ class DspBidAdjustments(Client):
         r"""
         Lists the ad groups a rule is associated with. Read only.
 
-        Path Parameters
-            | **adjustmentRuleId** (str): The rule identifier. [required]
+        **adjustmentRuleId** (str): The rule identifier (path parameter, required)
+
+        **version** (str): Media type version (default: "1") [optional]
+
+        **selector** (str): ``profile_id`` or ``account_id`` [optional]
 
         Request Body [Optional]
             Media type: ``application/vnd.dspbidadjuster.v{version}+json``
-            | **filters** (object): Filter criteria. [optional]
-            |   **adGroupIdFilter** (object): Filter by ad group IDs.
-            |     **adGroupIds** (list[str]): Array of ad group IDs.
-            | **pagination** (object): Pagination settings.
-            |   **pageSize** (int): Page size [1,1000], default 100.
-            |   **nextToken** (str): Pagination token from previous response.
 
-        Keyword Args
+            .. list-table::
+               :header-rows: 1
+               :widths: 20 20 10 50
 
-        - ``version`` (str): media type version. Defaults to ``1``. [optional]
-        - ``selector`` (str): ``profile_id`` or ``account_id``. [optional]
+               * - Field
+                 - Type
+                 - Required
+                 - Description
+               * - **filters**
+                 - object
+                 - No
+                 - Filter criteria.
+               * - **filters.adGroupIdFilter**
+                 - object
+                 - No
+                 - Filter by ad group IDs.
+               * - **filters.adGroupIdFilter.adGroupIds**
+                 - list[str]
+                 - No
+                 - Array of ad group IDs.
+               * - **pagination**
+                 - object
+                 - No
+                 - Pagination settings.
+               * - **pagination.pageSize**
+                 - int
+                 - No
+                 - Page size [1,1000], default 100.
+               * - **pagination.nextToken**
+                 - str
+                 - No
+                 - Pagination token from previous response.
 
         Returns
-            ApiResponse, ``200``, with the associations.
-            Response schema: ``BidAdjustmentAssociationsListResponse``.
-            | **associations** (list): Array of association objects.
-            |   Each: **adjustmentRuleId** (str), **adGroupId** (str),
-            |     **associatedAt** (str), **status** (str).
-            | **nextToken** (str): Pagination token for next page.
-            | **totalResults** (int): Total matching results.
+            ApiResponse: ``200``. Response media type: ``application/vnd.dspbidadjuster.v{version}+json``.
+
+            .. list-table::
+               :header-rows: 1
+               :widths: 20 20 60
+
+               * - Field
+                 - Type
+                 - Description
+               * - **associations**
+                 - list
+                 - Array of association objects.
+               * - **associations[].adjustmentRuleId**
+                 - str
+                 - Rule identifier.
+               * - **associations[].adGroupId**
+                 - str
+                 - Ad group identifier.
+               * - **associations[].associatedAt**
+                 - str
+                 - ISO 8601 association timestamp.
+               * - **associations[].status**
+                 - str
+                 - Association status.
+               * - **nextToken**
+                 - str
+                 - Pagination token for next page.
+               * - **totalResults**
+                 - int
+                 - Total matching results.
+
+        Error responses: ``400``, ``401``, ``403``, ``429``, ``500`` as application/json Error object.
         """
         media_type = 'application/vnd.dspbidadjuster.v' + version + '+json'
         headers = {'Accept': media_type}
