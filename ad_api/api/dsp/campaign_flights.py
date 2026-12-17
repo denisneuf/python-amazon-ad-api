@@ -33,30 +33,79 @@ class DspCampaignFlights(Client):
         r"""
         Creates flights on a campaign.
 
-        Path Parameters
-            | **campaignId** (str): The campaign identifier. [required]
+        **campaignId** (str): The campaign identifier (path parameter, required)
+
+        **selector** (str): ``profile_id`` or ``account_id`` [optional]
 
         Request Body [Required]
             Media type: ``application/json``
-            | **flights** (list[object]): Array of flight objects to create. [required]
-            |   Each object:
-            |   | **startDate** (str): ISO 8601 start date. [required]
-            |   | **endDate** (str): ISO 8601 end date. [required]
-            |   | **budget** (object): Flight budget. [required]
-            |   |   **amount** (float): Budget amount. [required]
-            |   |   **currency** (str): Currency code (e.g., ``USD``). [required]
 
-        Keyword Args
+            .. list-table::
+               :header-rows: 1
+               :widths: 20 20 10 50
 
-        - ``selector`` (str): ``profile_id`` or ``account_id``. [optional]
+               * - Field
+                 - Type
+                 - Required
+                 - Description
+               * - **flights**
+                 - list[object]
+                 - **Yes**
+                 - Array of flight objects to create.
+               * - **flights[].startDate**
+                 - str
+                 - **Yes**
+                 - ISO 8601 start date.
+               * - **flights[].endDate**
+                 - str
+                 - **Yes**
+                 - ISO 8601 end date.
+               * - **flights[].budget**
+                 - object
+                 - **Yes**
+                 - Flight budget.
+               * - **flights[].budget.amount**
+                 - float
+                 - **Yes**
+                 - Budget amount.
+               * - **flights[].budget.currency**
+                 - str
+                 - **Yes**
+                 - Currency code (e.g., ``USD``).
 
         Returns
-            ApiResponse, **204** with no body, or ``200``.
-            Response schema (200): ``FlightsCreateResponse``.
-            | **flights** (list): Array of created flight objects.
-            |   Each: **flightId** (str), **startDate** (str), **endDate** (str),
-            |     **budget** (object), **status** (str).
-            | **requestId** (str): Request identifier.
+            ApiResponse: **204** with no body, or ``200``.
+
+            .. list-table::
+               :header-rows: 1
+               :widths: 20 20 60
+
+               * - Field
+                 - Type
+                 - Description
+               * - **flights**
+                 - list
+                 - Array of created flight objects (200 response only).
+               * - **flights[].flightId**
+                 - str
+                 - Flight identifier.
+               * - **flights[].startDate**
+                 - str
+                 - ISO 8601 start date.
+               * - **flights[].endDate**
+                 - str
+                 - ISO 8601 end date.
+               * - **flights[].budget**
+                 - object
+                 - Flight budget.
+               * - **flights[].status**
+                 - str
+                 - Flight status.
+               * - **requestId**
+                 - str
+                 - Request identifier.
+
+        Error responses: ``400``, ``401``, ``403``, ``429``, ``500`` as application/json Error object.
         """
         headers = {'Accept': 'application/json'}
         headers['Content-Type'] = 'application/json'
@@ -70,25 +119,54 @@ class DspCampaignFlights(Client):
         r"""
         Updates the flights of a campaign. Same path as the create.
 
-        Path Parameters
-            | **campaignId** (str): The campaign identifier. [required]
+        **campaignId** (str): The campaign identifier (path parameter, required)
+
+        **selector** (str): ``profile_id`` or ``account_id`` [optional]
 
         Request Body [Required]
             Media type: ``application/json``
-            | **flights** (list[object]): Array of flight objects to update. [required]
-            |   Each object:
-            |   | **flightId** (str): Flight identifier. [required]
-            |   | **startDate** (str): ISO 8601 start date. [optional]
-            |   | **endDate** (str): ISO 8601 end date. [optional]
-            |   | **budget** (object): Flight budget. [optional]
-            |   |   **amount** (float), **currency** (str).
 
-        Keyword Args
+            .. list-table::
+               :header-rows: 1
+               :widths: 20 20 10 50
 
-        - ``selector`` (str): ``profile_id`` or ``account_id``. [optional]
+               * - Field
+                 - Type
+                 - Required
+                 - Description
+               * - **flights**
+                 - list[object]
+                 - **Yes**
+                 - Array of flight objects to update.
+               * - **flights[].flightId**
+                 - str
+                 - **Yes**
+                 - Flight identifier.
+               * - **flights[].startDate**
+                 - str
+                 - No
+                 - ISO 8601 start date.
+               * - **flights[].endDate**
+                 - str
+                 - No
+                 - ISO 8601 end date.
+               * - **flights[].budget**
+                 - object
+                 - No
+                 - Flight budget.
+               * - **flights[].budget.amount**
+                 - float
+                 - No
+                 - Budget amount.
+               * - **flights[].budget.currency**
+                 - str
+                 - No
+                 - Currency code.
 
         Returns
-            ApiResponse, **204**, with **no body**. Do not read the payload.
+            ApiResponse: **204**, with **no body**.
+
+        Error responses: ``400``, ``401``, ``403``, ``429``, ``500`` as application/json Error object.
         """
         headers = {'Accept': 'application/json'}
         headers['Content-Type'] = 'application/json'
@@ -102,19 +180,30 @@ class DspCampaignFlights(Client):
         r"""
         Deletes flights from a campaign.
 
-        Path Parameters
-            | **campaignId** (str): The campaign identifier. [required]
+        **campaignId** (str): The campaign identifier (path parameter, required)
+
+        **selector** (str): ``profile_id`` or ``account_id`` [optional]
 
         Request Body [Required]
             Media type: ``application/json``
-            | **flightIds** (list[str]): Array of flight identifiers to delete. [required]
 
-        Keyword Args
+            .. list-table::
+               :header-rows: 1
+               :widths: 20 20 10 50
 
-        - ``selector`` (str): ``profile_id`` or ``account_id``. [optional]
+               * - Field
+                 - Type
+                 - Required
+                 - Description
+               * - **flightIds**
+                 - list[str]
+                 - **Yes**
+                 - Array of flight identifiers to delete.
 
         Returns
-            ApiResponse, **204**, with **no body**.
+            ApiResponse: **204**, with **no body**.
+
+        Error responses: ``400``, ``401``, ``403``, ``429``, ``500`` as application/json Error object.
         """
         headers = {'Accept': 'application/json'}
         headers['Content-Type'] = 'application/json'
@@ -128,33 +217,103 @@ class DspCampaignFlights(Client):
         r"""
         Lists the flights of a campaign. Read only.
 
-        Path Parameters
-            | **campaignId** (str): The campaign identifier. [required]
+        **campaignId** (str): The campaign identifier (path parameter, required)
+
+        **selector** (str): ``profile_id`` or ``account_id`` [optional]
 
         Request Body [Optional]
             Media type: ``application/json``
-            | **filters** (object): Filter criteria. [optional]
-            |   **flightIdFilter** (object): Filter by flight IDs.
-            |     **flightIds** (list[str]): Array of flight IDs.
-            |   **dateRangeFilter** (object): Filter by date range.
-            |     **startDate** (str), **endDate** (str).
-            | **pagination** (object): Pagination settings.
-            |   **pageSize** (int): Page size [1,1000], default 100.
-            |   **nextToken** (str): Pagination token from previous response.
 
-        Keyword Args
+            .. list-table::
+               :header-rows: 1
+               :widths: 20 20 10 50
 
-        - ``selector`` (str): ``profile_id`` or ``account_id``. [optional]
+               * - Field
+                 - Type
+                 - Required
+                 - Description
+               * - **filters**
+                 - object
+                 - No
+                 - Filter criteria.
+               * - **filters.flightIdFilter**
+                 - object
+                 - No
+                 - Filter by flight IDs.
+               * - **filters.flightIdFilter.flightIds**
+                 - list[str]
+                 - No
+                 - Array of flight IDs.
+               * - **filters.dateRangeFilter**
+                 - object
+                 - No
+                 - Filter by date range.
+               * - **filters.dateRangeFilter.startDate**
+                 - str
+                 - No
+                 - ISO 8601 start date.
+               * - **filters.dateRangeFilter.endDate**
+                 - str
+                 - No
+                 - ISO 8601 end date.
+               * - **pagination**
+                 - object
+                 - No
+                 - Pagination settings.
+               * - **pagination.pageSize**
+                 - int
+                 - No
+                 - Page size [1,1000], default 100.
+               * - **pagination.nextToken**
+                 - str
+                 - No
+                 - Pagination token from previous response.
 
         Returns
-            ApiResponse, ``200``, with the flights.
-            Response schema: ``FlightsListResponse``.
-            | **flights** (list): Array of flight objects.
-            |   Each: **flightId** (str), **campaignId** (str), **startDate** (str),
-            |     **endDate** (str), **budget** (object), **status** (str),
-            |     **createdAt** (str), **updatedAt** (str).
-            | **nextToken** (str): Pagination token for next page.
-            | **totalResults** (int): Total matching results.
+            ApiResponse: ``200``.
+
+            .. list-table::
+               :header-rows: 1
+               :widths: 20 20 60
+
+               * - Field
+                 - Type
+                 - Description
+               * - **flights**
+                 - list
+                 - Array of flight objects.
+               * - **flights[].flightId**
+                 - str
+                 - Flight identifier.
+               * - **flights[].campaignId**
+                 - str
+                 - Campaign identifier.
+               * - **flights[].startDate**
+                 - str
+                 - ISO 8601 start date.
+               * - **flights[].endDate**
+                 - str
+                 - ISO 8601 end date.
+               * - **flights[].budget**
+                 - object
+                 - Flight budget.
+               * - **flights[].status**
+                 - str
+                 - Flight status.
+               * - **flights[].createdAt**
+                 - str
+                 - ISO 8601 creation timestamp.
+               * - **flights[].updatedAt**
+                 - str
+                 - ISO 8601 last update timestamp.
+               * - **nextToken**
+                 - str
+                 - Pagination token for next page.
+               * - **totalResults**
+                 - int
+                 - Total matching results.
+
+        Error responses: ``400``, ``401``, ``403``, ``429``, ``500`` as application/json Error object.
         """
         headers = {'Accept': 'application/json'}
         headers['Content-Type'] = 'application/json'
