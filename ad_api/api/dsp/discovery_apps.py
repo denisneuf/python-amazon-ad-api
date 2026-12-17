@@ -22,26 +22,45 @@ class DspDiscoveryApps(Client):
         r"""
         Lists the apps a campaign can target. Read only.
 
-        Request Body [Optional]
-            Plain ``application/json`` filter object.
-            | **maxResults** (int): Page size. [optional]
-            | **nextToken** (str): Pagination token from previous response. [optional]
-            | **searchTerm** (str): Search term for app name. [optional]
+        Operation ID: ``listAppsV1``
 
-        Keyword Args
+        Request Body (application/json, optional)
+            Filter object for pagination and search.
 
-        - ``selector`` (str): ``profile_id`` or ``account_id``. [optional]
+            - **maxResults** (int): Page size. [optional]
+            - **nextToken** (str): Pagination token from previous response. [optional]
+            - **searchTerm** (str): Search term for app name. [optional]
+
+        Query Parameters
+            None.
+
+        Headers
+            Amazon-Advertising-API-Scope (str, required): Profile identifier.
+            Amazon-Ads-AccountId (str, required): Advertiser account identifier.
+            Content-Type: application/json (set automatically)
+            Accept: application/json (set automatically)
 
         Returns
-            ApiResponse, ``200``, with the apps.
-            Response schema: ``AppsListResponse``.
-            | **apps** (list): Array of app objects.
-            |   Each: **appId** (str), **name** (str), **platform** (str), **storeUrl** (str).
-            | **nextToken** (str): Pagination token.
-            | **totalResults** (int): Total matching results.
+            ApiResponse: ``200`` with AppsListResponse.
+
+            - **apps** (list): Array of app objects.
+
+              Each app object:
+
+              - **appId** (str): App identifier.
+              - **name** (str): App name.
+              - **platform** (str): Platform (e.g., iOS, Android).
+              - **storeUrl** (str): App store URL.
+
+            - **nextToken** (str): Pagination token for next page.
+            - **totalResults** (int): Total matching results.
+
+        Error responses: ``400``, ``401``, ``403``, ``429``, ``500`` as application/json Error object.
         """
-        headers = {'Accept': 'application/json'}
-        headers['Content-Type'] = 'application/json'
+        headers = {
+            'Accept': 'application/json',
+            'Content-Type': 'application/json'
+        }
         body = Utils.convert_body(kwargs.pop('body'), False)
         return self._request(kwargs.pop('path'),
                              data=body, params=kwargs, headers=headers)

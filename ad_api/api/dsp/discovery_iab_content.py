@@ -22,27 +22,49 @@ class DspDiscoveryIabContentCategories(Client):
         r"""
         Lists the IAB content categories a campaign can target. Read only.
 
-        Request Body [Optional]
-            Media type: ``application/vnd.dspiabcontentcategories.v{version}+json``
-            | **maxResults** (int): Page size. [optional]
-            | **nextToken** (str): Pagination token from previous response. [optional]
+        Operation ID: ``listIabContentCategoriesV1``
+
+        Request Body (application/vnd.dspiabcontentcategories.v{version}+json, optional)
+            Filter object for pagination.
+
+            - **maxResults** (int): Page size. [optional]
+            - **nextToken** (str): Pagination token from previous response. [optional]
+
+        Query Parameters
+            None.
+
+        Headers
+            Amazon-Advertising-API-Scope (str, required): Profile identifier.
+            Amazon-Ads-AccountId (str, required): Advertiser account identifier.
+            Content-Type: application/vnd.dspiabcontentcategories.v{version}+json (set automatically)
+            Accept: application/vnd.dspiabcontentcategories.v{version}+json (set automatically)
 
         Keyword Args
 
-        - ``version`` (str): the version in the media type, ``1``. [optional]
-        - ``selector`` (str): ``profile_id`` or ``account_id``. [optional]
+            - **version** (str): Media type version (default: "1"). [optional]
+            - **selector** (str): ``profile_id`` or ``account_id``. [optional]
 
         Returns
-            ApiResponse, ``200``, with the categories.
-            Response schema: ``IabContentCategoriesListResponse``.
-            | **categories** (list): Array of category objects.
-            |   Each: **categoryId** (str), **displayName** (str), **parentCategoryId** (str).
-            | **nextToken** (str): Pagination token.
-            | **totalResults** (int): Total matching results.
+            ApiResponse: ``200`` with IabContentCategoriesListResponse.
+
+            - **categories** (list): Array of category objects.
+
+              Each category object:
+
+              - **categoryId** (str): Category identifier.
+              - **displayName** (str): Category display name.
+              - **parentCategoryId** (str): Parent category identifier.
+
+            - **nextToken** (str): Pagination token for next page.
+            - **totalResults** (int): Total matching results.
+
+        Error responses: ``400``, ``401``, ``403``, ``429``, ``500`` as application/json Error object.
         """
         media_type = 'application/vnd.dspiabcontentcategories.v' + version + '+json'
-        headers = {'Accept': media_type}
-        headers['Content-Type'] = media_type
+        headers = {
+            'Accept': media_type,
+            'Content-Type': media_type
+        }
         body = Utils.convert_body(kwargs.pop('body'), False)
         return self._request(kwargs.pop('path'),
                              data=body, params=kwargs, headers=headers)

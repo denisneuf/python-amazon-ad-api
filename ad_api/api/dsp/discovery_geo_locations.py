@@ -25,23 +25,36 @@ class DspDiscoveryGeoLocations(Client):
         r"""
         Lists the geographic locations a campaign can target. Read only.
 
+        Operation ID: ``listGeoLocations``
+
         Query Parameters
-            | **geoLocationIdFilter** (str): Filter by specific location IDs (comma-separated). [optional]
-            | **textQuery** (str): Search term for location name. [optional]
-            | **maxResults** (int): Page size [1,1000], default 100. [optional]
-            | **nextToken** (str): Pagination token from previous response. [optional]
 
-        Keyword Args
+            - **geoLocationIdFilter** (str): Filter by specific location IDs (comma-separated). [optional]
+            - **textQuery** (str): Search term for location name. [optional]
+            - **maxResults** (int): Page size [1,1000], default 100. [optional]
+            - **nextToken** (str): Pagination token from previous response. [optional]
 
-        - ``selector`` (str): ``profile_id`` or ``account_id``. [optional]
+        Headers
+            Amazon-Advertising-API-Scope (str, required): Profile identifier.
+            Amazon-Ads-AccountId (str, required): Advertiser account identifier.
+            Accept: application/json (set automatically)
 
         Returns
-            ApiResponse, ``200``, with the locations.
-            Response schema: ``GeoLocationsListResponse``.
-            | **locations** (list): Array of location objects.
-            |   Each: **geoLocationId** (str), **displayName** (str), **countryCode** (str), **locationType** (str).
-            | **nextToken** (str): Pagination token.
-            | **totalResults** (int): Total matching results.
+            ApiResponse: ``200`` with GeoLocationsListResponse.
+
+            - **locations** (list): Array of location objects.
+
+              Each location object:
+
+              - **geoLocationId** (str): Geographic location identifier.
+              - **displayName** (str): Location display name.
+              - **countryCode** (str): ISO country code.
+              - **locationType** (str): Location type (e.g., COUNTRY, REGION, CITY, POSTAL_CODE).
+
+            - **nextToken** (str): Pagination token for next page.
+            - **totalResults** (int): Total matching results.
+
+        Error responses: ``400``, ``401``, ``403``, ``429``, ``500`` as application/json Error object.
         """
         headers = {'Accept': 'application/json'}
         return self._request(kwargs.pop('path'),
