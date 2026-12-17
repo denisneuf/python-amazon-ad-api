@@ -22,27 +22,46 @@ class DspDiscoveryThirdPartyTargetSegments(Client):
         r"""
         Lists the third-party target segments a campaign can target. Read only.
 
-        Request Body [Optional]
-            Plain ``application/json`` filter object.
-            | **maxResults** (int): Page size. [optional]
-            | **nextToken** (str): Pagination token from previous response. [optional]
-            | **searchTerm** (str): Search term for segment name. [optional]
-            | **dataProviderIdFilter** (str): Filter by data provider ID. [optional]
+        Operation ID: ``listThirdPartyTargetSegmentsV1``
 
-        Keyword Args
+        Request Body (application/json, optional)
+            Filter object for pagination and search.
 
-        - ``selector`` (str): ``profile_id`` or ``account_id``. [optional]
+            - **maxResults** (int): Page size. [optional]
+            - **nextToken** (str): Pagination token from previous response. [optional]
+            - **searchTerm** (str): Search term for segment name. [optional]
+            - **dataProviderIdFilter** (str): Filter by data provider ID. [optional]
+
+        Query Parameters
+            None.
+
+        Headers
+            Amazon-Advertising-API-Scope (str, required): Profile identifier.
+            Amazon-Ads-AccountId (str, required): Advertiser account identifier.
+            Content-Type: application/json (set automatically)
+            Accept: application/json (set automatically)
 
         Returns
-            ApiResponse, ``200``, with the segments.
-            Response schema: ``ThirdPartyTargetSegmentsListResponse``.
-            | **segments** (list): Array of segment objects.
-            |   Each: **segmentId** (str), **name** (str), **dataProviderId** (str), **dataProviderName** (str).
-            | **nextToken** (str): Pagination token.
-            | **totalResults** (int): Total matching results.
+            ApiResponse: ``200`` with ThirdPartyTargetSegmentsListResponse.
+
+            - **segments** (list): Array of segment objects.
+
+              Each segment object:
+
+              - **segmentId** (str): Segment identifier.
+              - **name** (str): Segment name.
+              - **dataProviderId** (str): Data provider identifier.
+              - **dataProviderName** (str): Data provider name.
+
+            - **nextToken** (str): Pagination token for next page.
+            - **totalResults** (int): Total matching results.
+
+        Error responses: ``400``, ``401``, ``403``, ``429``, ``500`` as application/json Error object.
         """
-        headers = {'Accept': 'application/json'}
-        headers['Content-Type'] = 'application/json'
+        headers = {
+            'Accept': 'application/json',
+            'Content-Type': 'application/json'
+        }
         body = Utils.convert_body(kwargs.pop('body'), False)
         return self._request(kwargs.pop('path'),
                              data=body, params=kwargs, headers=headers)

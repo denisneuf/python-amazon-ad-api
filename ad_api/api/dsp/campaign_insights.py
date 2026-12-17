@@ -39,34 +39,61 @@ class DspCampaignInsights(Client):
         Reads the campaign and ad group performance insights for the ids given.
         Read only, despite the ``POST``.
 
-        Request Body [Required]
-            Media type: ``application/vnd.dspDspCampaignInsights.v{version}+json``
-            | **requests** (list[object]): One to 25 insight requests. [required]
-            |   Each object:
-            |   | **campaignId** (str): Campaign identifier. [required]
-            |   | **insightType** (str): Insight type. Enum: [required]
-            |     | ``PERFORMANCE_PLUS_SHOPPER_TRAIT``: Shopper trait insights.
-            |     | ``PERSONA``: Persona insights.
-            |     | ``TARGETING_PERFORMANCE``: Targeting performance insights.
-            |   | **adGroupId** (str): Ad group identifier. [optional]
-            |   | **dateRange** (object): Date range for insights. [optional]
-            |     | **startDate** (str), **endDate** (str).
+        Operation ID: ``GetCampaignInsights``
+
+        Request Body (application/vnd.dspDspCampaignInsights.v{version}+json, required)
+            Array of insight requests (1-25 items).
+
+            - **requests** (list[object], required): Insight request objects.
+
+              Each request object:
+
+              - **campaignId** (str, required): Campaign identifier.
+              - **insightType** (str, required): Insight type. Enum:
+
+                - ``PERFORMANCE_PLUS_SHOPPER_TRAIT``: Shopper trait insights.
+                - ``PERSONA``: Persona insights.
+                - ``TARGETING_PERFORMANCE``: Targeting performance insights.
+
+              - **adGroupId** (str, optional): Ad group identifier.
+              - **dateRange** (object, optional): Date range for insights.
+
+                - **startDate** (str): Start date (ISO 8601).
+                - **endDate** (str): End date (ISO 8601).
+
+        Query Parameters
+            None.
+
+        Headers
+            Amazon-Advertising-API-Scope (str, required): Profile identifier.
+            Amazon-Ads-AccountId (str, required): Account identifier.
+            Content-Type: application/vnd.dspDspCampaignInsights.v{version}+json (set automatically)
+            Accept: application/vnd.dspDspCampaignInsights.v{version}+json (set automatically)
 
         Keyword Args
 
-        - ``version`` (str): media type version. Defaults to ``1``. [optional]
-        - ``selector`` (str): ``'profile_id'`` or ``'account_id'``; decides
-          which identity header travels. [optional]
+            - **version** (str): Media type version (default: "1"). [optional]
+            - **selector** (str): ``profile_id`` or ``account_id``; decides which identity header travels. [optional]
 
         Returns
-            ApiResponse, **207** multi-status: each request can answer or fail on
-            its own. Requires ``campaign_view`` permission.
+            ApiResponse: **207** multi-status; each request succeeds/fails independently.
+            Requires ``campaign_view`` permission.
             Response schema: ``CampaignInsightsResponse``.
-            | **responses** (list): Array of insight results.
-            |   Each: **campaignId** (str), **adGroupId** (str), **insightType** (str),
-            |     **insights** (object): Insight data (structure varies by type),
-            |     **status** (str): ``SUCCESS`` or ``ERROR``, **errors** (list).
-            | **requestId** (str): Request identifier.
+
+            - **responses** (list): Array of insight results.
+
+              Each result:
+
+              - **campaignId** (str): Campaign identifier.
+              - **adGroupId** (str): Ad group identifier.
+              - **insightType** (str): Insight type.
+              - **insights** (object): Insight data (structure varies by type).
+              - **status** (str): ``SUCCESS`` or ``ERROR``.
+              - **errors** (list): Error details if status is ERROR.
+
+            - **requestId** (str): Request identifier.
+
+        Error responses: ``400``, ``401``, ``403``, ``429``, ``500`` as application/json Error object.
         """
         media_type = ('application/vnd.dspDspCampaignInsights.v'
                       + version + '+json')

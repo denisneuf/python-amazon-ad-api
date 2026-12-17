@@ -32,32 +32,50 @@ class DspDealsManagement(Client):
         r"""
         Creates a deal.
 
-        Request Body [Required]
-            Media type: ``application/vnd.dspDealResource.v{version}+json``
-            | **name** (str): Deal name. [required]
-            | **sellerId** (str): Seller identifier. [required]
-            | **flightStartDate** (str): ISO 8601 start date. [required]
-            | **flightEndDate** (str): ISO 8601 end date. [required]
-            | **budget** (object): Budget configuration. [required]
-            |   **amount** (float), **currency** (str), **type** (str): ``LIFETIME``, ``DAILY``.
-            | **targeting** (object): Targeting criteria. [required]
-            | **creativeIds** (list[str]): Array of creative IDs. [required]
-            | **dealType** (str): Deal type. Enum: ``PROGRAMMATIC_GUARANTEED``, ``PREFERRED_DEAL``. [required]
-            | **rate** (object): Rate details (amount, currency, type). [required]
-            | **priority** (int): Priority level. [optional]
-            | **frequencyCap** (object): Frequency capping settings. [optional]
+        Operation ID: ``createDeal``
+
+        Request Body (application/vnd.dspDealResource.v{version}+json, required)
+            Deal resource payload.
+
+            - **name** (str, required): Deal name.
+            - **sellerId** (str, required): Seller identifier.
+            - **flightStartDate** (str, required): ISO 8601 start date.
+            - **flightEndDate** (str, required): ISO 8601 end date.
+            - **budget** (object, required): Budget configuration.
+
+              - **amount** (float): Budget amount.
+              - **currency** (str): Currency code.
+              - **type** (str): Budget type - ``LIFETIME`` or ``DAILY``.
+
+            - **targeting** (object, required): Targeting criteria.
+            - **creativeIds** (list[str], required): Array of creative IDs.
+            - **dealType** (str, required): Deal type. Enum: ``PROGRAMMATIC_GUARANTEED``, ``PREFERRED_DEAL``.
+            - **rate** (object, required): Rate details (amount, currency, type).
+            - **priority** (int, optional): Priority level.
+            - **frequencyCap** (object, optional): Frequency capping settings.
+
+        Query Parameters
+            None.
+
+        Headers
+            Amazon-Advertising-API-Scope (str, required): Profile identifier.
+            Amazon-Ads-AccountId (str, required): Account identifier.
+            Content-Type: application/vnd.dspDealResource.v{version}+json (set automatically)
+            Accept: application/vnd.dspDealResource.v{version}+json (set automatically)
 
         Keyword Args
 
-        - ``version`` (str): the version in the media type, ``1``. [optional]
-        - ``selector`` (str): ``profile_id`` or ``account_id``. [optional]
+        - **version** (str): Media type version (default: "1"). [optional]
+        - **selector** (str): ``profile_id`` or ``account_id``. [optional]
 
         Returns
-            ApiResponse, **201 created**.
-            Response schema: ``DealCreateResponse``.
-            | **dealId** (str): Created deal identifier.
-            | **status** (str): Deal status (e.g., ``DRAFT``).
-            | **createdAt** (str): ISO 8601 creation timestamp.
+            ApiResponse: **201 Created** with DealCreateResponse.
+
+            - **dealId** (str): Created deal identifier.
+            - **status** (str): Deal status (e.g., ``DRAFT``).
+            - **createdAt** (str): ISO 8601 creation timestamp.
+
+        Error responses: ``400``, ``401``, ``403``, ``429``, ``500`` as application/json Error object.
         """
         media_type = 'application/vnd.dspDealResource.v' + version + '+json'
         headers = {'Accept': media_type, 'Content-Type': media_type}
@@ -71,29 +89,48 @@ class DspDealsManagement(Client):
         r"""
         Updates a deal.
 
-        Path Parameters
-            | **dealId** (str): The deal identifier. [required]
+        Operation ID: ``updateDeal``
 
-        Request Body [Required]
-            Media type: ``application/vnd.dspDealResource.v{version}+json``
-            | **name** (str): Deal name. [optional]
-            | **flightStartDate** (str): ISO 8601 start date. [optional]
-            | **flightEndDate** (str): ISO 8601 end date. [optional]
-            | **budget** (object): Budget configuration. [optional]
-            |   **amount** (float), **currency** (str), **type** (str): ``LIFETIME``, ``DAILY``.
-            | **targeting** (object): Targeting criteria. [optional]
-            | **creativeIds** (list[str]): Array of creative IDs. [optional]
-            | **rate** (object): Rate details (amount, currency, type). [optional]
-            | **priority** (int): Priority level. [optional]
-            | **frequencyCap** (object): Frequency capping settings. [optional]
+        Path Parameters
+
+        - **dealId** (str, required): The deal identifier.
+
+        Request Body (application/vnd.dspDealResource.v{version}+json, required)
+            Deal resource payload (partial update supported).
+
+            - **name** (str, optional): Deal name.
+            - **flightStartDate** (str, optional): ISO 8601 start date.
+            - **flightEndDate** (str, optional): ISO 8601 end date.
+            - **budget** (object, optional): Budget configuration.
+
+              - **amount** (float): Budget amount.
+              - **currency** (str): Currency code.
+              - **type** (str): Budget type - ``LIFETIME`` or ``DAILY``.
+
+            - **targeting** (object, optional): Targeting criteria.
+            - **creativeIds** (list[str], optional): Array of creative IDs.
+            - **rate** (object, optional): Rate details (amount, currency, type).
+            - **priority** (int, optional): Priority level.
+            - **frequencyCap** (object, optional): Frequency capping settings.
+
+        Query Parameters
+            None.
+
+        Headers
+            Amazon-Advertising-API-Scope (str, required): Profile identifier.
+            Amazon-Ads-AccountId (str, required): Account identifier.
+            Content-Type: application/vnd.dspDealResource.v{version}+json (set automatically)
+            Accept: application/vnd.dspDealResource.v{version}+json (set automatically)
 
         Keyword Args
 
-        - ``version`` (str): the version in the media type, ``1``. [optional]
-        - ``selector`` (str): ``profile_id`` or ``account_id``. [optional]
+        - **version** (str): Media type version (default: "1"). [optional]
+        - **selector** (str): ``profile_id`` or ``account_id``. [optional]
 
         Returns
-            ApiResponse, ``200``, with **no body**.
+            ApiResponse: ``200`` with **no body**.
+
+        Error responses: ``400``, ``401``, ``403``, ``404``, ``429``, ``500`` as application/json Error object.
         """
         media_type = 'application/vnd.dspDealResource.v' + version + '+json'
         headers = {'Accept': media_type, 'Content-Type': media_type}
