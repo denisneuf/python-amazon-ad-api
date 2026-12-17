@@ -37,26 +37,70 @@ class DspInventoryGroups(Client):
         r"""
         Creates a supply package (legacy generation).
 
+        **version** (str): Media type version (default: "1") [optional]
+
+        **selector** (str): ``profile_id`` or ``account_id`` [optional]
+
         Request Body [Required]
             Media type: ``application/vnd.supplypackages.v{version}+json``
-            | **name** (str): Package name. [required]
-            | **inventorySourceIds** (list[str]): Array of inventory source IDs. [required]
-            | **description** (str): Package description. [optional]
 
-        Keyword Args
+            .. list-table::
+               :header-rows: 1
+               :widths: 20 20 10 50
 
-        - ``version`` (str): the version in the media type, ``1``. [optional]
+               * - Field
+                 - Type
+                 - Required
+                 - Description
+               * - **name**
+                 - str
+                 - **Yes**
+                 - Package name.
+               * - **inventorySourceIds**
+                 - list[str]
+                 - **Yes**
+                 - Array of inventory source IDs.
+               * - **description**
+                 - str
+                 - No
+                 - Package description.
 
         Returns
-            ApiResponse, **201 created**.
-            Response schema: ``SupplyPackageCreateResponse``.
-            | **supplyPackageId** (str): Created package identifier.
-            | **name** (str), **inventorySourceIds** (list[str]), **description** (str).
-            | **createdAt** (str), **updatedAt** (str).
+            ApiResponse: ``201`` Created. Response media type: ``application/vnd.supplypackages.v{version}+json``.
+
+            .. list-table::
+               :header-rows: 1
+               :widths: 20 20 60
+
+               * - Field
+                 - Type
+                 - Description
+               * - **supplyPackageId**
+                 - str
+                 - Created package identifier.
+               * - **name**
+                 - str
+                 - Package name.
+               * - **inventorySourceIds**
+                 - list[str]
+                 - Array of inventory source IDs.
+               * - **description**
+                 - str
+                 - Package description.
+               * - **createdAt**
+                 - str
+                 - ISO 8601 timestamp.
+               * - **updatedAt**
+                 - str
+                 - ISO 8601 timestamp.
+
+        Error responses: ``400``, ``401``, ``403``, ``429``, ``500`` as application/json Error object.
         """
         media_type = 'application/vnd.supplypackages.v' + version + '+json'
-        headers = {'Accept': media_type}
-        headers['Content-Type'] = media_type
+        headers = {
+            'Accept': media_type,
+            'Content-Type': media_type
+        }
         body = Utils.convert_body(kwargs.pop('body'), False)
         return self._request(kwargs.pop('path'),
                              data=body, params=kwargs, headers=headers)
@@ -67,32 +111,88 @@ class DspInventoryGroups(Client):
         r"""
         Lists supply packages (legacy generation). Read only.
 
+        **version** (str): Media type version (default: "1") [optional]
+
+        **selector** (str): ``profile_id`` or ``account_id`` [optional]
+
         Request Body [Optional]
             Media type: ``application/vnd.supplypackages.v{version}+json``
-            | **filters** (object): Filter criteria. [optional]
-            |   **supplyPackageIdFilter** (object): Filter by package IDs.
-            |     **supplyPackageIds** (list[str]): Array of package IDs.
-            | **pagination** (object): Pagination settings.
-            |   **pageSize** (int): Page size [1,1000], default 100.
-            |   **nextToken** (str): Pagination token from previous response.
 
-        Keyword Args
+            .. list-table::
+               :header-rows: 1
+               :widths: 20 20 10 50
 
-        - ``version`` (str): the version in the media type, ``1``. [optional]
+               * - Field
+                 - Type
+                 - Required
+                 - Description
+               * - **filters** (dict)
+                 - object
+                 - No
+                 - Filter criteria.
+                   - **supplyPackageIdFilter** (dict): Filter by package IDs.
+                     - **supplyPackageIds** (list[str]): Array of package IDs.
+               * - **pagination** (dict)
+                 - object
+                 - No
+                 - Pagination settings.
+                   - **pageSize** (int): Page size [1,1000], default 100.
+                   - **nextToken** (str): Pagination token from previous response.
 
         Returns
-            ApiResponse, ``200``, with the packages.
-            Response schema: ``SupplyPackagesListResponse``.
-            | **packages** (list): Array of package objects.
-            |   Each: **supplyPackageId** (str), **name** (str),
-            |     **inventorySourceIds** (list[str]), **description** (str),
-            |     **createdAt** (str), **updatedAt** (str).
-            | **nextToken** (str): Pagination token for next page.
-            | **totalResults** (int): Total matching results.
+            ApiResponse: ``200``. Response media type: ``application/vnd.supplypackages.v{version}+json``.
+
+            .. list-table::
+               :header-rows: 1
+               :widths: 20 20 60
+
+               * - Field
+                 - Type
+                 - Description
+               * - **packages**
+                 - list
+                 - Array of package objects.
+               * - **nextToken**
+                 - str
+                 - Pagination token for next page.
+               * - **totalResults**
+                 - int
+                 - Total matching results.
+
+            **Package** object:
+            .. list-table::
+               :header-rows: 1
+               :widths: 20 20 60
+
+               * - Field
+                 - Type
+                 - Description
+               * - **supplyPackageId**
+                 - str
+                 - Package identifier.
+               * - **name**
+                 - str
+                 - Package name.
+               * - **inventorySourceIds**
+                 - list[str]
+                 - Array of inventory source IDs.
+               * - **description**
+                 - str
+                 - Package description.
+               * - **createdAt**
+                 - str
+                 - ISO 8601 timestamp.
+               * - **updatedAt**
+                 - str
+                 - ISO 8601 timestamp.
+
+        Error responses: ``400``, ``401``, ``403``, ``429``, ``500`` as application/json Error object.
         """
         media_type = 'application/vnd.supplypackages.v' + version + '+json'
-        headers = {'Accept': media_type}
-        headers['Content-Type'] = media_type
+        headers = {
+            'Accept': media_type,
+            'Content-Type': media_type
+        }
         body = Utils.convert_body(kwargs.pop('body'), False)
         return self._request(kwargs.pop('path'),
                              data=body, params=kwargs, headers=headers)
@@ -103,28 +203,49 @@ class DspInventoryGroups(Client):
         r"""
         Updates a supply package (legacy generation).
 
-        Path Parameters
-            | **supplyPackageId** (str): The package identifier. [required]
+        **supplyPackageId** (str): The package identifier (path parameter, required)
+
+        **version** (str): Media type version (default: "1") [optional]
+
+        **selector** (str): ``profile_id`` or ``account_id`` [optional]
 
         Request Body [Required]
             Media type: ``application/vnd.supplypackages.v{version}+json``
-            | **name** (str): Package name. [optional]
-            | **inventorySourceIds** (list[str]): Array of inventory source IDs. [optional]
-            | **description** (str): Package description. [optional]
 
-        Keyword Args
+            .. list-table::
+               :header-rows: 1
+               :widths: 20 20 10 50
 
-        - ``version`` (str): the version in the media type, ``1``. [optional]
+               * - Field
+                 - Type
+                 - Required
+                 - Description
+               * - **name**
+                 - str
+                 - No
+                 - Package name.
+               * - **inventorySourceIds**
+                 - list[str]
+                 - No
+                 - Array of inventory source IDs.
+               * - **description**
+                 - str
+                 - No
+                 - Package description.
 
         Returns
-            ApiResponse, **204**, with **no body**.
+            ApiResponse: ``204`` No Content. No response body.
+
+        Error responses: ``400``, ``401``, ``403``, ``429``, ``500`` as application/json Error object.
         """
         media_type = 'application/vnd.supplypackages.v' + version + '+json'
-        headers = {'Accept': media_type}
-        headers['Content-Type'] = media_type
+        headers = {
+            'Accept': media_type,
+            'Content-Type': media_type
+        }
+        path = fill_query_params(kwargs.pop('path'), supplyPackageId)
         body = Utils.convert_body(kwargs.pop('body'), False)
-        return self._request(fill_query_params(kwargs.pop('path'), supplyPackageId),
-                             data=body, params=kwargs, headers=headers)
+        return self._request(path, data=body, params=kwargs, headers=headers)
 
     @sp_endpoint('/dsp/inventorySourceInventoryGroups/list', method='POST',
                  headers=['Amazon-Advertising-API-Scope', 'Amazon-Ads-AccountId'])
@@ -135,32 +256,79 @@ class DspInventoryGroups(Client):
         The request speaks ``vnd.inventorydiscoveryinventorygroups`` and **the answer
         speaks ``vnd.supplypackages``**: two names.
 
+        **version** (str): Media type version (default: "1") [optional]
+
+        **selector** (str): ``profile_id`` or ``account_id`` [optional]
+
         Request Body [Optional]
             Media type: ``application/vnd.inventorydiscoveryinventorygroups.v{version}+json``
-            | **filters** (object): Filter criteria. [optional]
-            |   **inventorySourceIdFilter** (object): Filter by inventory source IDs.
-            |     **inventorySourceIds** (list[str]): Array of inventory source IDs.
-            | **pagination** (object): Pagination settings.
-            |   **pageSize** (int): Page size [1,1000], default 100.
-            |   **nextToken** (str): Pagination token from previous response.
 
-        Keyword Args
+            .. list-table::
+               :header-rows: 1
+               :widths: 20 20 10 50
 
-        - ``version`` (str): the version in the media type, ``1``. [optional]
-        - ``selector`` (str): ``profile_id`` or ``account_id``. [optional]
+               * - Field
+                 - Type
+                 - Required
+                 - Description
+               * - **filters** (dict)
+                 - object
+                 - No
+                 - Filter criteria.
+                   - **inventorySourceIdFilter** (dict): Filter by inventory source IDs.
+                     - **inventorySourceIds** (list[str]): Array of inventory source IDs.
+               * - **pagination** (dict)
+                 - object
+                 - No
+                 - Pagination settings.
+                   - **pageSize** (int): Page size [1,1000], default 100.
+                   - **nextToken** (str): Pagination token from previous response.
 
         Returns
-            ApiResponse, ``200``, with the groups. The answer is ``supplypackages``.
-            Response schema: ``InventorySourceGroupsListResponse`` (media type:
-            ``application/vnd.supplypackages.v{version}+json``).
-            | **groups** (list): Array of group objects.
-            |   Each: **inventorySourceId** (str), **groupId** (str), **name** (str).
-            | **nextToken** (str): Pagination token for next page.
-            | **totalResults** (int): Total matching results.
+            ApiResponse: ``200``. Response media type: ``application/vnd.supplypackages.v{version}+json``.
+
+            .. list-table::
+               :header-rows: 1
+               :widths: 20 20 60
+
+               * - Field
+                 - Type
+                 - Description
+               * - **groups**
+                 - list
+                 - Array of group objects.
+               * - **nextToken**
+                 - str
+                 - Pagination token for next page.
+               * - **totalResults**
+                 - int
+                 - Total matching results.
+
+            **Group** object:
+            .. list-table::
+               :header-rows: 1
+               :widths: 20 20 60
+
+               * - Field
+                 - Type
+                 - Description
+               * - **inventorySourceId**
+                 - str
+                 - Inventory source identifier.
+               * - **groupId**
+                 - str
+                 - Group identifier.
+               * - **name**
+                 - str
+                 - Group name.
+
+        Error responses: ``400``, ``401``, ``403``, ``429``, ``500`` as application/json Error object.
         """
         media_type = 'application/vnd.inventorydiscoveryinventorygroups.v' + version + '+json'
-        headers = {'Accept': media_type}
-        headers['Content-Type'] = media_type
+        headers = {
+            'Accept': media_type,
+            'Content-Type': media_type
+        }
         body = Utils.convert_body(kwargs.pop('body'), False)
         return self._request(kwargs.pop('path'),
                              data=body, params=kwargs, headers=headers)
@@ -173,30 +341,82 @@ class DspInventoryGroups(Client):
 
         Plain ``application/json``; no ``vnd`` here.
 
+        **selector** (str): ``profile_id`` or ``account_id`` [optional]
+
         Request Body [Optional]
             Media type: ``application/json``
-            | **filters** (object): Filter criteria. [optional]
-            |   **inventoryGroupIdFilter** (object): Filter by inventory group IDs.
-            |     **inventoryGroupIds** (list[str]): Array of inventory group IDs.
-            | **pagination** (object): Pagination settings.
-            |   **pageSize** (int): Page size [1,1000], default 100.
-            |   **nextToken** (str): Pagination token from previous response.
 
-        Keyword Args
+            .. list-table::
+               :header-rows: 1
+               :widths: 20 20 10 50
 
-        - ``selector`` (str): ``profile_id`` or ``account_id``. [optional]
+               * - Field
+                 - Type
+                 - Required
+                 - Description
+               * - **filters** (dict)
+                 - object
+                 - No
+                 - Filter criteria.
+                   - **inventoryGroupIdFilter** (dict): Filter by inventory group IDs.
+                     - **inventoryGroupIds** (list[str]): Array of inventory group IDs.
+               * - **pagination** (dict)
+                 - object
+                 - No
+                 - Pagination settings.
+                   - **pageSize** (int): Page size [1,1000], default 100.
+                   - **nextToken** (str): Pagination token from previous response.
 
         Returns
-            ApiResponse, ``200``, with the eligibility.
-            Response schema: ``EligibleInventoryGroupsListResponse``.
-            | **inventoryGroups** (list): Array of eligible inventory group objects.
-            |   Each: **inventoryGroupId** (str), **name** (str), **description** (str),
-            |     **inventorySourceIds** (list[str]), **status** (str).
-            | **nextToken** (str): Pagination token for next page.
-            | **totalResults** (int): Total matching results.
+            ApiResponse: ``200``. Response media type: ``application/json``.
+
+            .. list-table::
+               :header-rows: 1
+               :widths: 20 20 60
+
+               * - Field
+                 - Type
+                 - Description
+               * - **inventoryGroups**
+                 - list
+                 - Array of eligible inventory group objects.
+               * - **nextToken**
+                 - str
+                 - Pagination token for next page.
+               * - **totalResults**
+                 - int
+                 - Total matching results.
+
+            **Eligible Inventory Group** object:
+            .. list-table::
+               :header-rows: 1
+               :widths: 20 20 60
+
+               * - Field
+                 - Type
+                 - Description
+               * - **inventoryGroupId**
+                 - str
+                 - Inventory group identifier.
+               * - **name**
+                 - str
+                 - Group name.
+               * - **description**
+                 - str
+                 - Group description.
+               * - **inventorySourceIds**
+                 - list[str]
+                 - Array of inventory source IDs.
+               * - **status**
+                 - str
+                 - Group status.
+
+        Error responses: ``400``, ``401``, ``403``, ``429``, ``500`` as application/json Error object.
         """
-        headers = {'Accept': 'application/json'}
-        headers['Content-Type'] = 'application/json'
+        headers = {
+            'Accept': 'application/json',
+            'Content-Type': 'application/json'
+        }
         body = Utils.convert_body(kwargs.pop('body'), False)
         return self._request(kwargs.pop('path'),
                              data=body, params=kwargs, headers=headers)
@@ -207,25 +427,70 @@ class DspInventoryGroups(Client):
         r"""
         Creates an inventory group (current generation).
 
+        **selector** (str): ``profile_id`` or ``account_id`` [optional]
+
         Request Body [Required]
             Media type: ``application/json``
-            | **name** (str): Inventory group name. [required]
-            | **description** (str): Group description. [optional]
-            | **inventorySourceIds** (list[str]): Array of inventory source IDs. [required]
 
-        Keyword Args
+            .. list-table::
+               :header-rows: 1
+               :widths: 20 20 10 50
 
-        - ``selector`` (str): ``profile_id`` or ``account_id``. [optional]
+               * - Field
+                 - Type
+                 - Required
+                 - Description
+               * - **name**
+                 - str
+                 - **Yes**
+                 - Inventory group name.
+               * - **description**
+                 - str
+                 - No
+                 - Group description.
+               * - **inventorySourceIds**
+                 - list[str]
+                 - **Yes**
+                 - Array of inventory source IDs.
 
         Returns
-            ApiResponse, **201 created**.
-            Response schema: ``InventoryGroupCreateResponse``.
-            | **inventoryGroupId** (str): Created group identifier.
-            | **name** (str), **description** (str), **inventorySourceIds** (list[str]),
-            | **status** (str): ``ACTIVE``, **createdAt** (str), **updatedAt** (str).
+            ApiResponse: ``201`` Created. Response media type: ``application/json``.
+
+            .. list-table::
+               :header-rows: 1
+               :widths: 20 20 60
+
+               * - Field
+                 - Type
+                 - Description
+               * - **inventoryGroupId**
+                 - str
+                 - Created group identifier.
+               * - **name**
+                 - str
+                 - Group name.
+               * - **description**
+                 - str
+                 - Group description.
+               * - **inventorySourceIds**
+                 - list[str]
+                 - Array of inventory source IDs.
+               * - **status**
+                 - str
+                 - Group status (e.g., "ACTIVE").
+               * - **createdAt**
+                 - str
+                 - ISO 8601 timestamp.
+               * - **updatedAt**
+                 - str
+                 - ISO 8601 timestamp.
+
+        Error responses: ``400``, ``401``, ``403``, ``429``, ``500`` as application/json Error object.
         """
-        headers = {'Accept': 'application/json'}
-        headers['Content-Type'] = 'application/json'
+        headers = {
+            'Accept': 'application/json',
+            'Content-Type': 'application/json'
+        }
         body = Utils.convert_body(kwargs.pop('body'), False)
         return self._request(kwargs.pop('path'),
                              data=body, params=kwargs, headers=headers)
@@ -236,22 +501,45 @@ class DspInventoryGroups(Client):
         r"""
         Updates an inventory group. The id goes in the body, not in the path.
 
+        **selector** (str): ``profile_id`` or ``account_id`` [optional]
+
         Request Body [Required]
             Media type: ``application/json``
-            | **inventoryGroupId** (str): Group identifier. [required]
-            | **name** (str): Inventory group name. [optional]
-            | **description** (str): Group description. [optional]
-            | **inventorySourceIds** (list[str]): Array of inventory source IDs. [optional]
 
-        Keyword Args
+            .. list-table::
+               :header-rows: 1
+               :widths: 20 20 10 50
 
-        - ``selector`` (str): ``profile_id`` or ``account_id``. [optional]
+               * - Field
+                 - Type
+                 - Required
+                 - Description
+               * - **inventoryGroupId**
+                 - str
+                 - **Yes**
+                 - Group identifier.
+               * - **name**
+                 - str
+                 - No
+                 - Inventory group name.
+               * - **description**
+                 - str
+                 - No
+                 - Group description.
+               * - **inventorySourceIds**
+                 - list[str]
+                 - No
+                 - Array of inventory source IDs.
 
         Returns
-            ApiResponse, **204**, with **no body**.
+            ApiResponse: ``204`` No Content. No response body.
+
+        Error responses: ``400``, ``401``, ``403``, ``429``, ``500`` as application/json Error object.
         """
-        headers = {'Accept': 'application/json'}
-        headers['Content-Type'] = 'application/json'
+        headers = {
+            'Accept': 'application/json',
+            'Content-Type': 'application/json'
+        }
         body = Utils.convert_body(kwargs.pop('body'), False)
         return self._request(kwargs.pop('path'),
                              data=body, params=kwargs, headers=headers)
@@ -262,36 +550,94 @@ class DspInventoryGroups(Client):
         r"""
         Lists inventory groups (current generation). Read only.
 
+        **selector** (str): ``profile_id`` or ``account_id`` [optional]
+
         Request Body [Optional]
             Media type: ``application/json``
-            | **filters** (object): Filter criteria. [optional]
-            |   **inventoryGroupIdFilter** (object): Filter by inventory group IDs.
-            |     **inventoryGroupIds** (list[str]): Array of inventory group IDs.
-            |   **nameFilter** (object): Filter by name pattern.
-            |     **name** (str): Name substring to match.
-            | **sort** (object): Sort configuration.
-            |   **field** (str): Sort field (``name``, ``createdAt``, ``updatedAt``).
-            |   **order** (str): Sort order (``ASC``, ``DESC``).
-            | **pagination** (object): Pagination settings.
-            |   **pageSize** (int): Page size [1,1000], default 100.
-            |   **nextToken** (str): Pagination token from previous response.
 
-        Keyword Args
+            .. list-table::
+               :header-rows: 1
+               :widths: 20 20 10 50
 
-        - ``selector`` (str): ``profile_id`` or ``account_id``. [optional]
+               * - Field
+                 - Type
+                 - Required
+                 - Description
+               * - **filters** (dict)
+                 - object
+                 - No
+                 - Filter criteria. Contains optional sub-fields:
+                   inventoryGroupIdFilter (with inventoryGroupIds list[str]),
+                   nameFilter (with name str).
+               * - **sort** (dict)
+                 - object
+                 - No
+                 - Sort configuration. Contains optional sub-fields:
+                   field (str: name, createdAt, updatedAt),
+                   order (str: ASC, DESC).
+               * - **pagination** (dict)
+                 - object
+                 - No
+                 - Pagination settings. Contains optional sub-fields:
+                   pageSize (int: 1-1000, default 100),
+                   nextToken (str).
 
         Returns
-            ApiResponse, ``200``, with the groups.
-            Response schema: ``InventoryGroupsListResponse``.
-            | **inventoryGroups** (list): Array of inventory group objects.
-            |   Each: **inventoryGroupId** (str), **name** (str), **description** (str),
-            |     **inventorySourceIds** (list[str]), **status** (str),
-            |     **createdAt** (str), **updatedAt** (str).
-            | **nextToken** (str): Pagination token for next page.
-            | **totalResults** (int): Total matching results.
+            ApiResponse: ``200``. Response media type: ``application/json``.
+
+            .. list-table::
+               :header-rows: 1
+               :widths: 20 20 60
+
+               * - Field
+                 - Type
+                 - Description
+               * - **inventoryGroups**
+                 - list
+                 - Array of inventory group objects.
+               * - **nextToken**
+                 - str
+                 - Pagination token for next page.
+               * - **totalResults**
+                 - int
+                 - Total matching results.
+
+            **Inventory Group** object:
+            .. list-table::
+               :header-rows: 1
+               :widths: 20 20 60
+
+               * - Field
+                 - Type
+                 - Description
+               * - **inventoryGroupId**
+                 - str
+                 - Inventory group identifier.
+               * - **name**
+                 - str
+                 - Group name.
+               * - **description**
+                 - str
+                 - Group description.
+               * - **inventorySourceIds**
+                 - list[str]
+                 - Array of inventory source IDs.
+               * - **status**
+                 - str
+                 - Group status.
+               * - **createdAt**
+                 - str
+                 - ISO 8601 timestamp.
+               * - **updatedAt**
+                 - str
+                 - ISO 8601 timestamp.
+
+        Error responses: ``400``, ``401``, ``403``, ``429``, ``500`` as application/json Error object.
         """
-        headers = {'Accept': 'application/json'}
-        headers['Content-Type'] = 'application/json'
+        headers = {
+            'Accept': 'application/json',
+            'Content-Type': 'application/json'
+        }
         body = Utils.convert_body(kwargs.pop('body'), False)
         return self._request(kwargs.pop('path'),
                              data=body, params=kwargs, headers=headers)
@@ -302,33 +648,87 @@ class DspInventoryGroups(Client):
         r"""
         Lists the ad groups of an inventory group. Read only.
 
-        Path Parameters
-            | **inventoryGroupId** (str): The group identifier. [required]
+        **inventoryGroupId** (str): The group identifier (path parameter, required)
+
+        **selector** (str): ``profile_id`` or ``account_id`` [optional]
 
         Request Body [Optional]
             Media type: ``application/json``
-            | **filters** (object): Filter criteria. [optional]
-            |   **adGroupIdFilter** (object): Filter by ad group IDs.
-            |     **adGroupIds** (list[str]): Array of ad group IDs.
-            | **pagination** (object): Pagination settings.
-            |   **pageSize** (int): Page size [1,1000], default 100.
-            |   **nextToken** (str): Pagination token from previous response.
 
-        Keyword Args
+            .. list-table::
+               :header-rows: 1
+               :widths: 20 20 10 50
 
-        - ``selector`` (str): ``profile_id`` or ``account_id``. [optional]
+               * - Field
+                 - Type
+                 - Required
+                 - Description
+               * - **filters** (dict)
+                 - object
+                 - No
+                 - Filter criteria.
+                   - **adGroupIdFilter** (dict): Filter by ad group IDs.
+                     - **adGroupIds** (list[str]): Array of ad group IDs.
+               * - **pagination** (dict)
+                 - object
+                 - No
+                 - Pagination settings.
+                   - **pageSize** (int): Page size [1,1000], default 100.
+                   - **nextToken** (str): Pagination token from previous response.
 
         Returns
-            ApiResponse, ``200``, with the ad groups.
-            Response schema: ``InventoryGroupAdGroupsListResponse``.
-            | **adGroups** (list): Array of ad group objects.
-            |   Each: **adGroupId** (str), **name** (str), **campaignId** (str),
-            |     **state** (str), **createdAt** (str), **updatedAt** (str).
-            | **nextToken** (str): Pagination token for next page.
-            | **totalResults** (int): Total matching results.
+            ApiResponse: ``200``. Response media type: ``application/json``.
+
+            .. list-table::
+               :header-rows: 1
+               :widths: 20 20 60
+
+               * - Field
+                 - Type
+                 - Description
+               * - **adGroups**
+                 - list
+                 - Array of ad group objects.
+               * - **nextToken**
+                 - str
+                 - Pagination token for next page.
+               * - **totalResults**
+                 - int
+                 - Total matching results.
+
+            **Ad Group** object:
+            .. list-table::
+               :header-rows: 1
+               :widths: 20 20 60
+
+               * - Field
+                 - Type
+                 - Description
+               * - **adGroupId**
+                 - str
+                 - Ad group identifier.
+               * - **name**
+                 - str
+                 - Ad group name.
+               * - **campaignId**
+                 - str
+                 - Campaign identifier.
+               * - **state**
+                 - str
+                 - Ad group state.
+               * - **createdAt**
+                 - str
+                 - ISO 8601 timestamp.
+               * - **updatedAt**
+                 - str
+                 - ISO 8601 timestamp.
+
+        Error responses: ``400``, ``401``, ``403``, ``429``, ``500`` as application/json Error object.
         """
-        headers = {'Accept': 'application/json'}
-        headers['Content-Type'] = 'application/json'
+        headers = {
+            'Accept': 'application/json',
+            'Content-Type': 'application/json'
+        }
+        path = fill_query_params(kwargs.pop('path'), inventoryGroupId)
         body = Utils.convert_body(kwargs.pop('body'), False)
-        return self._request(fill_query_params(kwargs.pop('path'), inventoryGroupId),
-                             data=body, params=kwargs, headers=headers)
+        return self._request(path, data=body, params=kwargs, headers=headers)
