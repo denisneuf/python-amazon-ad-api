@@ -42,21 +42,58 @@ class DspAdCreativeAssociation(Client):
         r"""
         Associates creatives with an ad group.
 
+        **selector** (str): ``profile_id`` or ``account_id`` [optional]
+
         Request Body [Required]
             Media type: ``application/vnd.dspadcreativeassocationadgroupresource+json``
-            | **adGroupId** (str): Ad group identifier. [required]
-            | **creativeIds** (list[str]): Array of creative IDs to associate. [required]
 
-        Keyword Args
+            .. list-table::
+               :header-rows: 1
+               :widths: 20 20 10 50
 
-        - ``selector`` (str): ``profile_id`` or ``account_id``. [optional]
+               * - Field
+                 - Type
+                 - Required
+                 - Description
+               * - **adGroupId**
+                 - str
+                 - **Yes**
+                 - Ad group identifier.
+               * - **creativeIds**
+                 - list[str]
+                 - **Yes**
+                 - Array of creative IDs to associate.
 
         Returns
-            ApiResponse, **207** multi-status, one per association.
-            Response schema: ``CreativeAssociationsCreateResponse``.
-            | **associations** (list): Array of association results.
-            |   Each: **creativeId** (str), **adGroupId** (str), **status** (str), **errors** (list).
-            | **requestId** (str): Request identifier.
+            ApiResponse: **207** multi-status, one per association.
+
+            .. list-table::
+               :header-rows: 1
+               :widths: 20 20 60
+
+               * - Field
+                 - Type
+                 - Description
+               * - **associations**
+                 - list
+                 - Array of association results.
+               * - **associations[].creativeId**
+                 - str
+                 - Creative identifier.
+               * - **associations[].adGroupId**
+                 - str
+                 - Ad group identifier.
+               * - **associations[].status**
+                 - str
+                 - Association status.
+               * - **associations[].errors**
+                 - list
+                 - Error details if any.
+               * - **requestId**
+                 - str
+                 - Request identifier.
+
+        Error responses: ``400``, ``401``, ``403``, ``429``, ``500`` as application/json Error object.
         """
         media_type = 'application/vnd.dspadcreativeassocationadgroupresource+json'
         headers = {"Accept": media_type, "Content-Type": media_type}
@@ -70,21 +107,58 @@ class DspAdCreativeAssociation(Client):
         r"""
         Updates the associations of an ad group. Same path as the create.
 
+        **selector** (str): ``profile_id`` or ``account_id`` [optional]
+
         Request Body [Required]
             Media type: ``application/vnd.dspadcreativeassocationadgroupresource+json``
-            | **adGroupId** (str): Ad group identifier. [required]
-            | **creativeIds** (list[str]): Array of creative IDs to set as associated. [required]
 
-        Keyword Args
+            .. list-table::
+               :header-rows: 1
+               :widths: 20 20 10 50
 
-        - ``selector`` (str): ``profile_id`` or ``account_id``. [optional]
+               * - Field
+                 - Type
+                 - Required
+                 - Description
+               * - **adGroupId**
+                 - str
+                 - **Yes**
+                 - Ad group identifier.
+               * - **creativeIds**
+                 - list[str]
+                 - **Yes**
+                 - Array of creative IDs to set as associated.
 
         Returns
-            ApiResponse, **207** multi-status.
-            Response schema: ``CreativeAssociationsUpdateResponse``.
-            | **associations** (list): Array of association results.
-            |   Each: **creativeId** (str), **adGroupId** (str), **status** (str), **errors** (list).
-            | **requestId** (str): Request identifier.
+            ApiResponse: **207** multi-status.
+
+            .. list-table::
+               :header-rows: 1
+               :widths: 20 20 60
+
+               * - Field
+                 - Type
+                 - Description
+               * - **associations**
+                 - list
+                 - Array of association results.
+               * - **associations[].creativeId**
+                 - str
+                 - Creative identifier.
+               * - **associations[].adGroupId**
+                 - str
+                 - Ad group identifier.
+               * - **associations[].status**
+                 - str
+                 - Association status.
+               * - **associations[].errors**
+                 - list
+                 - Error details if any.
+               * - **requestId**
+                 - str
+                 - Request identifier.
+
+        Error responses: ``400``, ``401``, ``403``, ``429``, ``500`` as application/json Error object.
         """
         media_type = 'application/vnd.dspadcreativeassocationadgroupresource+json'
         headers = {"Accept": media_type, "Content-Type": media_type}
@@ -98,21 +172,58 @@ class DspAdCreativeAssociation(Client):
         r"""
         Removes associations. A POST with ``/delete``: the list goes in the body.
 
+        **selector** (str): ``profile_id`` or ``account_id`` [optional]
+
         Request Body [Required]
             Media type: ``application/vnd.dspadcreativeassocationadgroupresource+json``
-            | **adGroupId** (str): Ad group identifier. [required]
-            | **creativeIds** (list[str]): Array of creative IDs to disassociate. [required]
 
-        Keyword Args
+            .. list-table::
+               :header-rows: 1
+               :widths: 20 20 10 50
 
-        - ``selector`` (str): ``profile_id`` or ``account_id``. [optional]
+               * - Field
+                 - Type
+                 - Required
+                 - Description
+               * - **adGroupId**
+                 - str
+                 - **Yes**
+                 - Ad group identifier.
+               * - **creativeIds**
+                 - list[str]
+                 - **Yes**
+                 - Array of creative IDs to disassociate.
 
         Returns
-            ApiResponse, **207** multi-status.
-            Response schema: ``CreativeAssociationsDeleteResponse``.
-            | **associations** (list): Array of deletion results.
-            |   Each: **creativeId** (str), **adGroupId** (str), **status** (str), **errors** (list).
-            | **requestId** (str): Request identifier.
+            ApiResponse: **207** multi-status.
+
+            .. list-table::
+               :header-rows: 1
+               :widths: 20 20 60
+
+               * - Field
+                 - Type
+                 - Description
+               * - **associations**
+                 - list
+                 - Array of deletion results.
+               * - **associations[].creativeId**
+                 - str
+                 - Creative identifier.
+               * - **associations[].adGroupId**
+                 - str
+                 - Ad group identifier.
+               * - **associations[].status**
+                 - str
+                 - Deletion status.
+               * - **associations[].errors**
+                 - list
+                 - Error details if any.
+               * - **requestId**
+                 - str
+                 - Request identifier.
+
+        Error responses: ``400``, ``401``, ``403``, ``429``, ``500`` as application/json Error object.
         """
         media_type = 'application/vnd.dspadcreativeassocationadgroupresource+json'
         headers = {"Accept": media_type, "Content-Type": media_type}
@@ -126,29 +237,91 @@ class DspAdCreativeAssociation(Client):
         r"""
         Lists the creatives associated with an ad group. Read only.
 
+        **selector** (str): ``profile_id`` or ``account_id`` [optional]
+
         Request Body [Optional]
             Media type: ``application/vnd.dspadcreativeassocationadgroupresource+json``
-            | **filters** (object): Filter criteria. [optional]
-            |   **adGroupIdFilter** (object): Filter by ad group ID.
-            |     **adGroupIds** (list[str]): Array of ad group IDs.
-            |   **creativeIdFilter** (object): Filter by creative IDs.
-            |     **creativeIds** (list[str]): Array of creative IDs.
-            | **pagination** (object): Pagination settings.
-            |   **pageSize** (int): Page size [1,1000], default 100.
-            |   **nextToken** (str): Pagination token from previous response.
 
-        Keyword Args
+            .. list-table::
+               :header-rows: 1
+               :widths: 20 20 10 50
 
-        - ``selector`` (str): ``profile_id`` or ``account_id``. [optional]
+               * - Field
+                 - Type
+                 - Required
+                 - Description
+               * - **filters**
+                 - object
+                 - No
+                 - Filter criteria.
+               * - **filters.adGroupIdFilter**
+                 - object
+                 - No
+                 - Filter by ad group ID.
+               * - **filters.adGroupIdFilter.adGroupIds**
+                 - list[str]
+                 - No
+                 - Array of ad group IDs.
+               * - **filters.creativeIdFilter**
+                 - object
+                 - No
+                 - Filter by creative IDs.
+               * - **filters.creativeIdFilter.creativeIds**
+                 - list[str]
+                 - No
+                 - Array of creative IDs.
+               * - **pagination**
+                 - object
+                 - No
+                 - Pagination settings.
+               * - **pagination.pageSize**
+                 - int
+                 - No
+                 - Page size [1,1000], default 100.
+               * - **pagination.nextToken**
+                 - str
+                 - No
+                 - Pagination token from previous response.
 
         Returns
-            ApiResponse, ``200``, with the associations.
-            Response schema: ``CreativeAssociationsListResponse``.
-            | **associations** (list): Array of association objects.
-            |   Each: **creativeId** (str), **adGroupId** (str), **creativeName** (str),
-            |     **creativeType** (str), **status** (str), **associatedAt** (str).
-            | **nextToken** (str): Pagination token for next page.
-            | **totalResults** (int): Total matching results.
+            ApiResponse: ``200``.
+
+            .. list-table::
+               :header-rows: 1
+               :widths: 20 20 60
+
+               * - Field
+                 - Type
+                 - Description
+               * - **associations**
+                 - list
+                 - Array of association objects.
+               * - **associations[].creativeId**
+                 - str
+                 - Creative identifier.
+               * - **associations[].adGroupId**
+                 - str
+                 - Ad group identifier.
+               * - **associations[].creativeName**
+                 - str
+                 - Creative name.
+               * - **associations[].creativeType**
+                 - str
+                 - Creative type.
+               * - **associations[].status**
+                 - str
+                 - Association status.
+               * - **associations[].associatedAt**
+                 - str
+                 - ISO 8601 association timestamp.
+               * - **nextToken**
+                 - str
+                 - Pagination token for next page.
+               * - **totalResults**
+                 - int
+                 - Total matching results.
+
+        Error responses: ``400``, ``401``, ``403``, ``429``, ``500`` as application/json Error object.
         """
         media_type = 'application/vnd.dspadcreativeassocationadgroupresource+json'
         headers = {"Accept": media_type, "Content-Type": media_type}
@@ -163,29 +336,91 @@ class DspAdCreativeAssociation(Client):
         Lists the creatives that can still be associated with an ad group. Read
         only. Its media type is the only one of the family with a different name.
 
+        **selector** (str): ``profile_id`` or ``account_id`` [optional]
+
         Request Body [Optional]
             Media type: ``application/vnd.dspadcreativeassocationadgrouplisteligiblecreativesresource+json``
-            | **filters** (object): Filter criteria. [optional]
-            |   **adGroupIdFilter** (object): Filter by ad group ID. [required]
-            |     **adGroupIds** (list[str]): Array of ad group IDs (typically one).
-            |   **creativeTypeFilter** (object): Filter by creative type.
-            |     **types** (list[str]): Array of creative types.
-            | **pagination** (object): Pagination settings.
-            |   **pageSize** (int): Page size [1,1000], default 100.
-            |   **nextToken** (str): Pagination token from previous response.
 
-        Keyword Args
+            .. list-table::
+               :header-rows: 1
+               :widths: 20 20 10 50
 
-        - ``selector`` (str): ``profile_id`` or ``account_id``. [optional]
+               * - Field
+                 - Type
+                 - Required
+                 - Description
+               * - **filters**
+                 - object
+                 - No
+                 - Filter criteria.
+               * - **filters.adGroupIdFilter**
+                 - object
+                 - **Yes**
+                 - Filter by ad group ID (required).
+               * - **filters.adGroupIdFilter.adGroupIds**
+                 - list[str]
+                 - **Yes**
+                 - Array of ad group IDs (typically one).
+               * - **filters.creativeTypeFilter**
+                 - object
+                 - No
+                 - Filter by creative type.
+               * - **filters.creativeTypeFilter.types**
+                 - list[str]
+                 - No
+                 - Array of creative types.
+               * - **pagination**
+                 - object
+                 - No
+                 - Pagination settings.
+               * - **pagination.pageSize**
+                 - int
+                 - No
+                 - Page size [1,1000], default 100.
+               * - **pagination.nextToken**
+                 - str
+                 - No
+                 - Pagination token from previous response.
 
         Returns
-            ApiResponse, ``200``, with the eligible creatives.
-            Response schema: ``EligibleCreativesListResponse``.
-            | **creatives** (list): Array of eligible creative objects.
-            |   Each: **creativeId** (str), **name** (str), **creativeType** (str),
-            |     **format** (str), **status** (str), **createdAt** (str).
-            | **nextToken** (str): Pagination token for next page.
-            | **totalResults** (int): Total matching results.
+            ApiResponse: ``200``.
+
+            .. list-table::
+               :header-rows: 1
+               :widths: 20 20 60
+
+               * - Field
+                 - Type
+                 - Description
+               * - **creatives**
+                 - list
+                 - Array of eligible creative objects.
+               * - **creatives[].creativeId**
+                 - str
+                 - Creative identifier.
+               * - **creatives[].name**
+                 - str
+                 - Creative name.
+               * - **creatives[].creativeType**
+                 - str
+                 - Creative type.
+               * - **creatives[].format**
+                 - str
+                 - Creative format.
+               * - **creatives[].status**
+                 - str
+                 - Creative status.
+               * - **creatives[].createdAt**
+                 - str
+                 - ISO 8601 creation timestamp.
+               * - **nextToken**
+                 - str
+                 - Pagination token for next page.
+               * - **totalResults**
+                 - int
+                 - Total matching results.
+
+        Error responses: ``400``, ``401``, ``403``, ``429``, ``500`` as application/json Error object.
         """
         media_type = 'application/vnd.dspadcreativeassocationadgrouplisteligiblecreativesresource+json'
         headers = {"Accept": media_type, "Content-Type": media_type}
@@ -199,35 +434,103 @@ class DspAdCreativeAssociation(Client):
         r"""
         Lists the moderation status of the creatives on an ad group. Read only.
 
+        **selector** (str): ``profile_id`` or ``account_id`` [optional]
+
         Request Body [Optional]
             Media type: ``application/vnd.dspcreativeAssociationModeration.v1+json``
-            | **filters** (object): Filter criteria. [optional]
-            |   **adGroupIdFilter** (object): Filter by ad group ID.
-            |     **adGroupIds** (list[str]): Array of ad group IDs.
-            |   **creativeIdFilter** (object): Filter by creative IDs.
-            |     **creativeIds** (list[str]): Array of creative IDs.
-            |   **moderationStatusFilter** (object): Filter by moderation status.
-            |     **statuses** (list[str]): Array of statuses (``APPROVED``, ``REJECTED``, ``PENDING``).
-            | **pagination** (object): Pagination settings.
-            |   **pageSize** (int): Page size [1,1000], default 100.
-            |   **nextToken** (str): Pagination token from previous response.
 
-        Keyword Args
+            .. list-table::
+               :header-rows: 1
+               :widths: 20 20 10 50
 
-        - ``selector`` (str): ``profile_id`` or ``account_id``. [optional]
+               * - Field
+                 - Type
+                 - Required
+                 - Description
+               * - **filters**
+                 - object
+                 - No
+                 - Filter criteria.
+               * - **filters.adGroupIdFilter**
+                 - object
+                 - No
+                 - Filter by ad group ID.
+               * - **filters.adGroupIdFilter.adGroupIds**
+                 - list[str]
+                 - No
+                 - Array of ad group IDs.
+               * - **filters.creativeIdFilter**
+                 - object
+                 - No
+                 - Filter by creative IDs.
+               * - **filters.creativeIdFilter.creativeIds**
+                 - list[str]
+                 - No
+                 - Array of creative IDs.
+               * - **filters.moderationStatusFilter**
+                 - object
+                 - No
+                 - Filter by moderation status.
+               * - **filters.moderationStatusFilter.statuses**
+                 - list[str]
+                 - No
+                 - Array of statuses (``APPROVED``, ``REJECTED``, ``PENDING``).
+               * - **pagination**
+                 - object
+                 - No
+                 - Pagination settings.
+               * - **pagination.pageSize**
+                 - int
+                 - No
+                 - Page size [1,1000], default 100.
+               * - **pagination.nextToken**
+                 - str
+                 - No
+                 - Pagination token from previous response.
 
         Returns
-            ApiResponse, ``200``, with the moderation status.
-            Response schema: ``CreativeModerationsListResponse``.
-            | **moderations** (list): Array of moderation objects.
-            |   Each: **creativeId** (str), **adGroupId** (str), **moderationStatus** (str),
-            |     **rejectionReasons** (list[str]), **submittedAt** (str), **reviewedAt** (str).
-            | **nextToken** (str): Pagination token for next page.
-            | **totalResults** (int): Total matching results.
+            ApiResponse: ``200``.
+
+            .. list-table::
+               :header-rows: 1
+               :widths: 20 20 60
+
+               * - Field
+                 - Type
+                 - Description
+               * - **moderations**
+                 - list
+                 - Array of moderation objects.
+               * - **moderations[].creativeId**
+                 - str
+                 - Creative identifier.
+               * - **moderations[].adGroupId**
+                 - str
+                 - Ad group identifier.
+               * - **moderations[].moderationStatus**
+                 - str
+                 - Moderation status (``APPROVED``, ``REJECTED``, ``PENDING``).
+               * - **moderations[].rejectionReasons**
+                 - list[str]
+                 - Rejection reasons if any.
+               * - **moderations[].submittedAt**
+                 - str
+                 - ISO 8601 submission timestamp.
+               * - **moderations[].reviewedAt**
+                 - str
+                 - ISO 8601 review timestamp.
+               * - **nextToken**
+                 - str
+                 - Pagination token for next page.
+               * - **totalResults**
+                 - int
+                 - Total matching results.
 
         Note
             This is the only route of the family whose media type carries a
             version: ``vnd.dspcreativeAssociationModeration.v1``.
+
+        Error responses: ``400``, ``401``, ``403``, ``429``, ``500`` as application/json Error object.
         """
         media_type = 'application/vnd.dspcreativeAssociationModeration.v1+json'
         headers = {"Accept": media_type, "Content-Type": media_type}
