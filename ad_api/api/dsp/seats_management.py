@@ -23,6 +23,11 @@ class DspSeatsManagement(Client):
     r"""Seats - /dsp/v1/seats
 
     Documentation: https://advertising.amazon.com/API/docs/en-us/dsp-seats
+
+    Manages DSP seats (advertiser seat assignments). Plain ``application/json``.
+    Requires ``ClientId``; ``Scope`` and ``AccountId`` optional on first two.
+    Reconcile route: no headers, no ``/dsp`` prefix. Create: **202** accepted.
+    Others: **200**. ``selector`` chooses ``profile_id`` | ``account_id``.
     """
 
     @sp_endpoint('/dsp/v1/seats/advertisers/create', method='POST',
@@ -31,25 +36,60 @@ class DspSeatsManagement(Client):
         r"""
         Creates a seat for an advertiser.
 
+        **selector** (str): ``profile_id`` or ``account_id`` [optional]
+
         Request Body [Required]
-            Plain ``application/json``.
-            | **advertiserId** (str): The advertiser identifier. [required]
-            | **seatType** (str): The seat type. Enum: ``STANDARD``, ``PRIVILEGED``. [required]
+            Media type: ``application/json``
 
-        Keyword Args
+            .. list-table::
+               :header-rows: 1
+               :widths: 25 20 10 45
 
-        - ``selector`` (str): ``profile_id`` or ``account_id``. [optional]
+               * - Field
+                 - Type
+                 - Required
+                 - Description
+               * - **advertiserId**
+                 - str
+                 - **Yes**
+                 - The advertiser identifier.
+               * - **seatType**
+                 - str
+                 - **Yes**
+                 - The seat type. Enum: ``STANDARD``, ``PRIVILEGED``.
+
+        Headers
+
+        - **Amazon-Advertising-API-ClientId** (str, required): Client identifier.
+        - **Amazon-Advertising-API-Scope** (str, optional): Profile identifier.
+        - **Amazon-Ads-AccountId** (str, optional): Account identifier.
+        - **Content-Type**: application/json (set automatically)
+        - **Accept**: application/json (set automatically)
 
         Returns
-            ApiResponse, **202 accepted**: the seat is created asynchronously.
-            Response schema: ``SeatCreateResponse``.
-            | **seatId** (str): Created seat identifier.
-            | **status** (str): Creation status.
+
+        ApiResponse: **202 accepted**, the seat is created asynchronously.
+
+        .. list-table::
+           :header-rows: 1
+           :widths: 25 20 55
+
+           * - Field
+             - Type
+             - Description
+           * - **seatId**
+             - str
+             - Created seat identifier.
+           * - **status**
+             - str
+             - Creation status.
+
+        Error responses: ``400``, ``401``, ``403``, ``429``, ``500`` as application/json Error object.
         """
         headers = {'Accept': 'application/json',
                    'Content-Type': 'application/json'}
         body = Utils.convert_body(kwargs.pop('body'), False)
-        return self._request(kwargs.pop('path'),
+        return self._request(fill_query_params(kwargs.pop('path')),
                              data=body, params=kwargs, headers=headers)
 
     @sp_endpoint('/dsp/v1/seats/advertisers/current/list', method='POST',
@@ -59,27 +99,75 @@ class DspSeatsManagement(Client):
         Lists the seats the caller holds right now. Read only, POST because the
         filter goes in the body.
 
+        **selector** (str): ``profile_id`` or ``account_id`` [optional]
+
         Request Body [Optional]
-            Plain ``application/json`` filter object.
-            | **maxResults** (int): Page size [1,100], default 20. [optional]
-            | **nextToken** (str): Pagination token from previous response. [optional]
+            Media type: ``application/json``
 
-        Keyword Args
+            .. list-table::
+               :header-rows: 1
+               :widths: 25 20 10 45
 
-        - ``selector`` (str): ``profile_id`` or ``account_id``. [optional]
+               * - Field
+                 - Type
+                 - Required
+                 - Description
+               * - **maxResults**
+                 - int
+                 - No
+                 - Page size [1,100], default 20.
+               * - **nextToken**
+                 - str
+                 - No
+                 - Pagination token from previous response.
+
+        Headers
+
+        - **Amazon-Advertising-API-ClientId** (str, required): Client identifier.
+        - **Amazon-Advertising-API-Scope** (str, optional): Profile identifier.
+        - **Amazon-Ads-AccountId** (str, optional): Account identifier.
+        - **Content-Type**: application/json (set automatically)
+        - **Accept**: application/json (set automatically)
 
         Returns
-            ApiResponse, ``200``, with the seats.
-            Response schema: ``SeatsListResponse``.
-            | **seats** (list): Array of seat objects.
-            |   Each: **seatId** (str), **advertiserId** (str), **status** (str), **seatType** (str).
-            | **nextToken** (str): Pagination token.
-            | **totalResults** (int): Total matching results.
+
+        ApiResponse: ``200``, with the seats.
+
+        .. list-table::
+           :header-rows: 1
+           :widths: 25 20 55
+
+           * - Field
+             - Type
+             - Description
+           * - **seats**
+             - list
+             - Array of seat objects.
+           * - **seats[].seatId**
+             - str
+             - Seat identifier.
+           * - **seats[].advertiserId**
+             - str
+             - Advertiser identifier.
+           * - **seats[].status**
+             - str
+             - Seat status.
+           * - **seats[].seatType**
+             - str
+             - Seat type (STANDARD or PRIVILEGED).
+           * - **nextToken**
+             - str
+             - Pagination token.
+           * - **totalResults**
+             - int
+             - Total matching results.
+
+        Error responses: ``400``, ``401``, ``403``, ``429``, ``500`` as application/json Error object.
         """
         headers = {'Accept': 'application/json',
                    'Content-Type': 'application/json'}
         body = Utils.convert_body(kwargs.pop('body'), False)
-        return self._request(kwargs.pop('path'),
+        return self._request(fill_query_params(kwargs.pop('path')),
                              data=body, params=kwargs, headers=headers)
 
     @sp_endpoint('/v1/seats/reconcile', method='POST', headers=[])
@@ -88,22 +176,57 @@ class DspSeatsManagement(Client):
         Reconciles the seats of the caller.
 
         Request Body [Optional]
-            Plain ``application/json``.
-            | **seatIds** (list[str]): Array of seat IDs to reconcile. [optional]
+            Media type: ``application/json``
+
+            .. list-table::
+               :header-rows: 1
+               :widths: 25 20 10 45
+
+               * - Field
+                 - Type
+                 - Required
+                 - Description
+               * - **seatIds**
+                 - list[str]
+                 - No
+                 - Array of seat IDs to reconcile.
+
+        Headers
+
+        - **Content-Type**: application/json (set automatically)
+        - **Accept**: application/json (set automatically)
+        - No ``ClientId``, ``Scope``, or ``AccountId`` headers per contract.
 
         Returns
-            ApiResponse, ``200``.
-            Response schema: ``SeatReconcileResponse``.
-            | **reconciledSeats** (list): Array of reconciled seat objects.
-            |   Each: **seatId** (str), **status** (str).
+
+        ApiResponse: ``200``.
+
+        .. list-table::
+           :header-rows: 1
+           :widths: 25 20 55
+
+           * - Field
+             - Type
+             - Description
+           * - **reconciledSeats**
+             - list
+             - Array of reconciled seat objects.
+           * - **reconciledSeats[].seatId**
+             - str
+             - Seat identifier.
+           * - **reconciledSeats[].status**
+             - str
+             - Reconciliation status.
 
         Note
             The contract declares **no parameters at all** for this route: no
             client id, no scope, no account. It is also the only route here
             without ``/dsp`` in the path.
+
+        Error responses: ``400``, ``401``, ``403``, ``429``, ``500`` as application/json Error object.
         """
         headers = {'Accept': 'application/json',
                    'Content-Type': 'application/json'}
         body = Utils.convert_body(kwargs.pop('body'), False)
-        return self._request(kwargs.pop('path'),
+        return self._request(fill_query_params(kwargs.pop('path')),
                              data=body, params=kwargs, headers=headers)
