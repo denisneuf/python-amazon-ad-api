@@ -35,18 +35,41 @@ class DspFrequencyAssociations(Client):
         r"""
         Associates frequency groups with advertisers.
 
+        **selector** (str): ``profile_id`` or ``account_id`` [optional]
+
         Request Body [Required]
             Media type: ``application/json``
-            | **frequencyGroupId** (str): Frequency group identifier. [required]
-            | **advertiserIds** (list[str]): Array of advertiser IDs to associate. [required]
 
-        Keyword Args
+            .. list-table::
+               :header-rows: 1
+               :widths: 25 20 10 45
 
-        - ``selector`` (str): ``profile_id`` or ``account_id``. [optional]
+               * - Field
+                 - Type
+                 - Required
+                 - Description
+               * - **frequencyGroupId**
+                 - str
+                 - **Yes**
+                 - Frequency group identifier.
+               * - **advertiserIds**
+                 - list[str]
+                 - **Yes**
+                 - Array of advertiser IDs to associate.
+
+        Headers
+
+        - **Amazon-Advertising-API-ClientId** (str, required): Client identifier.
+        - **Amazon-Advertising-API-Scope** (str, required): Profile identifier.
+        - **Amazon-Ads-AccountId** (str, required): Account identifier.
+        - **Content-Type**: application/json (set automatically)
+        - **Accept**: application/json (set automatically)
 
         Returns
-            ApiResponse, **201**, with **no body**. Do not read the payload.
-            Success indicates the association was created.
+
+        ApiResponse: **201**, with **no body**. Success indicates the association was created.
+
+        Error responses: ``400``, ``401``, ``403``, ``429``, ``500`` as application/json Error object.
         """
         headers = {'Accept': 'application/json',
                    'Content-Type': 'application/json'}
@@ -60,29 +83,94 @@ class DspFrequencyAssociations(Client):
         r"""
         Lists the advertiser associations. Read only.
 
+        **selector** (str): ``profile_id`` or ``account_id`` [optional]
+
         Request Body [Optional]
             Media type: ``application/json``
-            | **filters** (object): Filter criteria. [optional]
-            |   **frequencyGroupIdFilter** (object): Filter by frequency group ID.
-            |     **frequencyGroupIds** (list[str]): Array of frequency group IDs.
-            |   **advertiserIdFilter** (object): Filter by advertiser IDs.
-            |     **advertiserIds** (list[str]): Array of advertiser IDs.
-            | **pagination** (object): Pagination settings.
-            |   **pageSize** (int): Page size [1,1000], default 100.
-            |   **nextToken** (str): Pagination token from previous response.
 
-        Keyword Args
+            .. list-table::
+               :header-rows: 1
+               :widths: 30 20 10 40
 
-        - ``selector`` (str): ``profile_id`` or ``account_id``. [optional]
+               * - Field
+                 - Type
+                 - Required
+                 - Description
+               * - **filters**
+                 - object
+                 - No
+                 - Filter criteria.
+               * - **filters.frequencyGroupIdFilter**
+                 - object
+                 - No
+                 - Filter by frequency group ID.
+               * - **filters.frequencyGroupIdFilter.frequencyGroupIds**
+                 - list[str]
+                 - No
+                 - Array of frequency group IDs.
+               * - **filters.advertiserIdFilter**
+                 - object
+                 - No
+                 - Filter by advertiser IDs.
+               * - **filters.advertiserIdFilter.advertiserIds**
+                 - list[str]
+                 - No
+                 - Array of advertiser IDs.
+               * - **pagination**
+                 - object
+                 - No
+                 - Pagination settings.
+               * - **pagination.pageSize**
+                 - int
+                 - No
+                 - Page size [1,1000], default 100.
+               * - **pagination.nextToken**
+                 - str
+                 - No
+                 - Pagination token from previous response.
+
+        Headers
+
+        - **Amazon-Advertising-API-ClientId** (str, required): Client identifier.
+        - **Amazon-Advertising-API-Scope** (str, required): Profile identifier.
+        - **Amazon-Ads-AccountId** (str, required): Account identifier.
+        - **Content-Type**: application/json (set automatically)
+        - **Accept**: application/json (set automatically)
 
         Returns
-            ApiResponse, **207** multi-status, with the associations.
-            Response schema: ``AdvertiserAssociationsListResponse``.
-            | **associations** (list): Array of association objects.
-            |   Each: **frequencyGroupId** (str), **advertiserId** (str),
-            |     **status** (str), **errors** (list).
-            | **nextToken** (str): Pagination token for next page.
-            | **totalResults** (int): Total matching results.
+
+        ApiResponse: **207** multi-status, with the associations.
+
+        .. list-table::
+           :header-rows: 1
+           :widths: 30 20 50
+
+           * - Field
+             - Type
+             - Description
+           * - **associations**
+             - list
+             - Array of association objects.
+           * - **associations[].frequencyGroupId**
+             - str
+             - Frequency group identifier.
+           * - **associations[].advertiserId**
+             - str
+             - Advertiser identifier.
+           * - **associations[].status**
+             - str
+             - Association status.
+           * - **associations[].errors**
+             - list
+             - Error objects if any.
+           * - **nextToken**
+             - str
+             - Pagination token for next page.
+           * - **totalResults**
+             - int
+             - Total matching results.
+
+        Error responses: ``400``, ``401``, ``403``, ``429``, ``500`` as application/json Error object.
         """
         headers = {'Accept': 'application/json',
                    'Content-Type': 'application/json'}
@@ -96,26 +184,83 @@ class DspFrequencyAssociations(Client):
         r"""
         Lists the advertisers a frequency group can be associated with. Read only.
 
+        **selector** (str): ``profile_id`` or ``account_id`` [optional]
+
         Request Body [Optional]
             Media type: ``application/json``
-            | **filters** (object): Filter criteria. [optional]
-            |   **frequencyGroupIdFilter** (object): Filter by frequency group ID. [required]
-            |     **frequencyGroupIds** (list[str]): Array of frequency group IDs.
-            | **pagination** (object): Pagination settings.
-            |   **pageSize** (int): Page size [1,1000], default 100.
-            |   **nextToken** (str): Pagination token from previous response.
 
-        Keyword Args
+            .. list-table::
+               :header-rows: 1
+               :widths: 30 20 10 40
 
-        - ``selector`` (str): ``profile_id`` or ``account_id``. [optional]
+               * - Field
+                 - Type
+                 - Required
+                 - Description
+               * - **filters**
+                 - object
+                 - No
+                 - Filter criteria.
+               * - **filters.frequencyGroupIdFilter**
+                 - object
+                 - **Yes**
+                 - Filter by frequency group ID.
+               * - **filters.frequencyGroupIdFilter.frequencyGroupIds**
+                 - list[str]
+                 - **Yes**
+                 - Array of frequency group IDs.
+               * - **pagination**
+                 - object
+                 - No
+                 - Pagination settings.
+               * - **pagination.pageSize**
+                 - int
+                 - No
+                 - Page size [1,1000], default 100.
+               * - **pagination.nextToken**
+                 - str
+                 - No
+                 - Pagination token from previous response.
+
+        Headers
+
+        - **Amazon-Advertising-API-ClientId** (str, required): Client identifier.
+        - **Amazon-Advertising-API-Scope** (str, required): Profile identifier.
+        - **Amazon-Ads-AccountId** (str, required): Account identifier.
+        - **Content-Type**: application/json (set automatically)
+        - **Accept**: application/json (set automatically)
 
         Returns
-            ApiResponse, ``200``, with the eligible advertisers.
-            Response schema: ``EligibleAdvertisersListResponse``.
-            | **advertisers** (list): Array of advertiser objects.
-            |   Each: **advertiserId** (str), **name** (str), **status** (str).
-            | **nextToken** (str): Pagination token for next page.
-            | **totalResults** (int): Total matching results.
+
+        ApiResponse: ``200``, with the eligible advertisers.
+
+        .. list-table::
+           :header-rows: 1
+           :widths: 30 20 50
+
+           * - Field
+             - Type
+             - Description
+           * - **advertisers**
+             - list
+             - Array of advertiser objects.
+           * - **advertisers[].advertiserId**
+             - str
+             - Advertiser identifier.
+           * - **advertisers[].name**
+             - str
+             - Advertiser name.
+           * - **advertisers[].status**
+             - str
+             - Advertiser status.
+           * - **nextToken**
+             - str
+             - Pagination token for next page.
+           * - **totalResults**
+             - int
+             - Total matching results.
+
+        Error responses: ``400``, ``401``, ``403``, ``429``, ``500`` as application/json Error object.
         """
         headers = {'Accept': 'application/json',
                    'Content-Type': 'application/json'}
@@ -129,18 +274,41 @@ class DspFrequencyAssociations(Client):
         r"""
         Associates frequency groups with campaigns.
 
+        **selector** (str): ``profile_id`` or ``account_id`` [optional]
+
         Request Body [Required]
             Media type: ``application/json``
-            | **frequencyGroupId** (str): Frequency group identifier. [required]
-            | **campaignIds** (list[str]): Array of campaign IDs to associate. [required]
 
-        Keyword Args
+            .. list-table::
+               :header-rows: 1
+               :widths: 25 20 10 45
 
-        - ``selector`` (str): ``profile_id`` or ``account_id``. [optional]
+               * - Field
+                 - Type
+                 - Required
+                 - Description
+               * - **frequencyGroupId**
+                 - str
+                 - **Yes**
+                 - Frequency group identifier.
+               * - **campaignIds**
+                 - list[str]
+                 - **Yes**
+                 - Array of campaign IDs to associate.
+
+        Headers
+
+        - **Amazon-Advertising-API-ClientId** (str, required): Client identifier.
+        - **Amazon-Advertising-API-Scope** (str, required): Profile identifier.
+        - **Amazon-Ads-AccountId** (str, required): Account identifier.
+        - **Content-Type**: application/json (set automatically)
+        - **Accept**: application/json (set automatically)
 
         Returns
-            ApiResponse, **204**, with **no body**.
-            Success indicates the association was created.
+
+        ApiResponse: **204**, with **no body**. Success indicates the association was created.
+
+        Error responses: ``400``, ``401``, ``403``, ``429``, ``500`` as application/json Error object.
         """
         headers = {'Accept': 'application/json',
                    'Content-Type': 'application/json'}
@@ -154,29 +322,94 @@ class DspFrequencyAssociations(Client):
         r"""
         Lists the campaign associations. Read only.
 
+        **selector** (str): ``profile_id`` or ``account_id`` [optional]
+
         Request Body [Optional]
             Media type: ``application/json``
-            | **filters** (object): Filter criteria. [optional]
-            |   **frequencyGroupIdFilter** (object): Filter by frequency group ID.
-            |     **frequencyGroupIds** (list[str]): Array of frequency group IDs.
-            |   **campaignIdFilter** (object): Filter by campaign IDs.
-            |     **campaignIds** (list[str]): Array of campaign IDs.
-            | **pagination** (object): Pagination settings.
-            |   **pageSize** (int): Page size [1,1000], default 100.
-            |   **nextToken** (str): Pagination token from previous response.
 
-        Keyword Args
+            .. list-table::
+               :header-rows: 1
+               :widths: 30 20 10 40
 
-        - ``selector`` (str): ``profile_id`` or ``account_id``. [optional]
+               * - Field
+                 - Type
+                 - Required
+                 - Description
+               * - **filters**
+                 - object
+                 - No
+                 - Filter criteria.
+               * - **filters.frequencyGroupIdFilter**
+                 - object
+                 - No
+                 - Filter by frequency group ID.
+               * - **filters.frequencyGroupIdFilter.frequencyGroupIds**
+                 - list[str]
+                 - No
+                 - Array of frequency group IDs.
+               * - **filters.campaignIdFilter**
+                 - object
+                 - No
+                 - Filter by campaign IDs.
+               * - **filters.campaignIdFilter.campaignIds**
+                 - list[str]
+                 - No
+                 - Array of campaign IDs.
+               * - **pagination**
+                 - object
+                 - No
+                 - Pagination settings.
+               * - **pagination.pageSize**
+                 - int
+                 - No
+                 - Page size [1,1000], default 100.
+               * - **pagination.nextToken**
+                 - str
+                 - No
+                 - Pagination token from previous response.
+
+        Headers
+
+        - **Amazon-Advertising-API-ClientId** (str, required): Client identifier.
+        - **Amazon-Advertising-API-Scope** (str, required): Profile identifier.
+        - **Amazon-Ads-AccountId** (str, required): Account identifier.
+        - **Content-Type**: application/json (set automatically)
+        - **Accept**: application/json (set automatically)
 
         Returns
-            ApiResponse, **207** multi-status, with the associations.
-            Response schema: ``CampaignAssociationsListResponse``.
-            | **associations** (list): Array of association objects.
-            |   Each: **frequencyGroupId** (str), **campaignId** (str),
-            |     **status** (str), **errors** (list).
-            | **nextToken** (str): Pagination token for next page.
-            | **totalResults** (int): Total matching results.
+
+        ApiResponse: **207** multi-status, with the associations.
+
+        .. list-table::
+           :header-rows: 1
+           :widths: 30 20 50
+
+           * - Field
+             - Type
+             - Description
+           * - **associations**
+             - list
+             - Array of association objects.
+           * - **associations[].frequencyGroupId**
+             - str
+             - Frequency group identifier.
+           * - **associations[].campaignId**
+             - str
+             - Campaign identifier.
+           * - **associations[].status**
+             - str
+             - Association status.
+           * - **associations[].errors**
+             - list
+             - Error objects if any.
+           * - **nextToken**
+             - str
+             - Pagination token for next page.
+           * - **totalResults**
+             - int
+             - Total matching results.
+
+        Error responses: ``400``, ``401``, ``403``, ``429``, ``500`` as application/json Error object.
         """
         headers = {'Accept': 'application/json',
                    'Content-Type': 'application/json'}
@@ -190,26 +423,83 @@ class DspFrequencyAssociations(Client):
         r"""
         Lists the campaigns a frequency group can be associated with. Read only.
 
+        **selector** (str): ``profile_id`` or ``account_id`` [optional]
+
         Request Body [Optional]
             Media type: ``application/json``
-            | **filters** (object): Filter criteria. [optional]
-            |   **frequencyGroupIdFilter** (object): Filter by frequency group ID. [required]
-            |     **frequencyGroupIds** (list[str]): Array of frequency group IDs.
-            | **pagination** (object): Pagination settings.
-            |   **pageSize** (int): Page size [1,1000], default 100.
-            |   **nextToken** (str): Pagination token from previous response.
 
-        Keyword Args
+            .. list-table::
+               :header-rows: 1
+               :widths: 30 20 10 40
 
-        - ``selector`` (str): ``profile_id`` or ``account_id``. [optional]
+               * - Field
+                 - Type
+                 - Required
+                 - Description
+               * - **filters**
+                 - object
+                 - No
+                 - Filter criteria.
+               * - **filters.frequencyGroupIdFilter**
+                 - object
+                 - **Yes**
+                 - Filter by frequency group ID.
+               * - **filters.frequencyGroupIdFilter.frequencyGroupIds**
+                 - list[str]
+                 - **Yes**
+                 - Array of frequency group IDs.
+               * - **pagination**
+                 - object
+                 - No
+                 - Pagination settings.
+               * - **pagination.pageSize**
+                 - int
+                 - No
+                 - Page size [1,1000], default 100.
+               * - **pagination.nextToken**
+                 - str
+                 - No
+                 - Pagination token from previous response.
+
+        Headers
+
+        - **Amazon-Advertising-API-ClientId** (str, required): Client identifier.
+        - **Amazon-Advertising-API-Scope** (str, required): Profile identifier.
+        - **Amazon-Ads-AccountId** (str, required): Account identifier.
+        - **Content-Type**: application/json (set automatically)
+        - **Accept**: application/json (set automatically)
 
         Returns
-            ApiResponse, ``200``, with the eligible campaigns.
-            Response schema: ``EligibleCampaignsListResponse``.
-            | **campaigns** (list): Array of campaign objects.
-            |   Each: **campaignId** (str), **name** (str), **status** (str).
-            | **nextToken** (str): Pagination token for next page.
-            | **totalResults** (int): Total matching results.
+
+        ApiResponse: ``200``, with the eligible campaigns.
+
+        .. list-table::
+           :header-rows: 1
+           :widths: 30 20 50
+
+           * - Field
+             - Type
+             - Description
+           * - **campaigns**
+             - list
+             - Array of campaign objects.
+           * - **campaigns[].campaignId**
+             - str
+             - Campaign identifier.
+           * - **campaigns[].name**
+             - str
+             - Campaign name.
+           * - **campaigns[].status**
+             - str
+             - Campaign status.
+           * - **nextToken**
+             - str
+             - Pagination token for next page.
+           * - **totalResults**
+             - int
+             - Total matching results.
+
+        Error responses: ``400``, ``401``, ``403``, ``429``, ``500`` as application/json Error object.
         """
         headers = {'Accept': 'application/json',
                    'Content-Type': 'application/json'}
