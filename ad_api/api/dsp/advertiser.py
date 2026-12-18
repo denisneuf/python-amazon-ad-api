@@ -14,33 +14,62 @@ class DspAdvertiser(Client):
         r"""
         Lists the DSP advertisers the profile can see. Read only.
 
-        Operation ID: ``listAdvertisers``
+        **selector** (str): ``profile_id`` or ``account_id`` [optional]
 
         Query Parameters
 
-        - **startIndex** (int, optional): Index of the first result, zero-based. Default: 0.
-        - **count** (int, optional): Number of results to return [1, 1000]. Default: 100.
-        - **advertiserIdFilter** (str, optional): Filter by specific advertiser ID.
+        .. list-table::
+           :header-rows: 1
+           :widths: 25 20 10 45
 
-        Headers
-            Amazon-Advertising-API-Scope (str, required): Profile identifier.
-            Amazon-Ads-AccountId (str, required): Account identifier.
-            Accept: application/json (set automatically)
+           * - Parameter
+             - Type
+             - Required
+             - Description
+           * - **startIndex**
+             - int
+             - No
+             - Index of the first result, zero-based. Default: 0.
+           * - **count**
+             - int
+             - No
+             - Number of results to return [1, 1000]. Default: 100.
+           * - **advertiserIdFilter**
+             - str
+             - No
+             - Filter by specific advertiser ID.
 
         Returns
             ApiResponse: ``200`` with AdvertisersListResponse.
 
-            - **advertisers** (list): Array of advertiser objects.
+            .. list-table::
+               :header-rows: 1
+               :widths: 25 20 55
 
-              Each advertiser object:
-
-              - **advertiserId** (str): Advertiser identifier.
-              - **name** (str): Advertiser name.
-              - **entityId** (str): Entity identifier.
-              - **entityName** (str): Entity name.
-
-            - **totalResults** (int): Total matching results.
-            - **startIndex** (int): Index of first result returned.
+               * - Field
+                 - Type
+                 - Description
+               * - **advertisers**
+                 - list
+                 - Array of advertiser objects.
+               * - **advertisers[].advertiserId**
+                 - str
+                 - Advertiser identifier.
+               * - **advertisers[].name**
+                 - str
+                 - Advertiser name.
+               * - **advertisers[].entityId**
+                 - str
+                 - Entity identifier.
+               * - **advertisers[].entityName**
+                 - str
+                 - Entity name.
+               * - **totalResults**
+                 - int
+                 - Total matching results.
+               * - **startIndex**
+                 - int
+                 - Index of first result returned.
 
         Error responses: ``400``, ``401``, ``403``, ``429``, ``500`` as application/json Error object.
         """
@@ -51,28 +80,35 @@ class DspAdvertiser(Client):
         r"""
         Retrieves one DSP advertiser by ID. Read only.
 
-        Operation ID: ``getAdvertiser``
+        **advertiserId** (str): The advertiser identifier (path parameter, required)
 
-        Path Parameters
-
-        - **advertiserId** (str, required): The advertiser identifier.
-
-        Query Parameters
-            None.
-
-        Headers
-            Amazon-Advertising-API-Scope (str, required): Profile identifier.
-            Amazon-Ads-AccountId (str, required): Account identifier.
-            Accept: application/json (set automatically)
+        **selector** (str): ``profile_id`` or ``account_id`` [optional]
 
         Returns
             ApiResponse: ``200`` with AdvertiserResponse.
 
-            - **advertiserId** (str): Advertiser identifier.
-            - **name** (str): Advertiser name.
-            - **entityId** (str): Entity identifier.
-            - **entityName** (str): Entity name.
-            - **accountInfo** (object): Account information (type, subType).
+            .. list-table::
+               :header-rows: 1
+               :widths: 25 20 55
+
+               * - Field
+                 - Type
+                 - Description
+               * - **advertiserId**
+                 - str
+                 - Advertiser identifier.
+               * - **name**
+                 - str
+                 - Advertiser name.
+               * - **entityId**
+                 - str
+                 - Entity identifier.
+               * - **entityName**
+                 - str
+                 - Entity name.
+               * - **accountInfo**
+                 - object
+                 - Account information (type, subType).
 
         Error responses: ``400``, ``401``, ``403``, ``404``, ``429``, ``500`` as application/json Error object.
         """
