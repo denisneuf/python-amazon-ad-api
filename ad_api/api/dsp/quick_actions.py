@@ -65,26 +65,84 @@ class DspQuickActions(Client):
         r"""
         Creates executions in bulk.
 
+        **advertiserId** (str): The advertiser ID (goes in ``Amazon-Advertising-API-AdvertiserId``, required)
+
+        **marketplaceId** (str): The marketplace ID (goes in ``Amazon-Advertising-API-MarketplaceId``, required)
+
+        **version** (str): Version in the media type, ``1.0`` [optional]
+
+        **selector** (str): ``profile_id`` or ``account_id`` [optional]
+
         Request Body [Required]
             Media type: ``application/vnd.dspbatchcreateexecutionsrequest.v{version}+json``
-            | **executions** (list): Array of execution objects to create. [required]
-            |   Each: **actionId** (str), **parameters** (object), **preview** (bool).
 
-        Keyword Args
+            .. list-table::
+               :header-rows: 1
+               :widths: 25 20 10 45
 
-        - ``advertiserId`` (str): goes in ``Amazon-Advertising-API-AdvertiserId``. [required]
-        - ``marketplaceId`` (str): goes in ``Amazon-Advertising-API-MarketplaceId``. [required]
-        - ``version`` (str): version in the media type, ``1.0``. [optional]
-        - ``selector`` (str): ``profile_id`` or ``account_id``. [optional]
+               * - Field
+                 - Type
+                 - Required
+                 - Description
+               * - **executions**
+                 - list[object]
+                 - **Yes**
+                 - Array of execution objects to create.
+               * - **executions[].actionId**
+                 - str
+                 - **Yes**
+                 - Action identifier.
+               * - **executions[].parameters**
+                 - object
+                 - **Yes**
+                 - Action-specific parameters.
+               * - **executions[].preview**
+                 - bool
+                 - **Yes**
+                 - Run in preview mode (no changes applied).
+
+        Headers
+
+        - **Amazon-Advertising-API-AdvertiserId** (str, required): Advertiser identifier.
+        - **Amazon-Advertising-API-MarketplaceId** (str, required): Marketplace identifier.
+        - **Amazon-Ads-AccountId** (str, optional): Account identifier.
+        - **Content-Type**: application/vnd.dspbatchcreateexecutionsrequest.v{version}+json (set automatically)
+        - **Accept**: application/vnd.dspbatchcreateexecutionsresponse.v{major}+json (set automatically)
 
         Returns
-            ApiResponse, **207** multi-status, one per execution.
-            Response schema: ``BatchCreateExecutionsResponse`` (media type:
-            ``application/vnd.dspbatchcreateexecutionsresponse.v{major}+json``).
-            | **executions** (list): Array of execution results.
-            |   Each: **executionId** (str), **actionId** (str), **status** (str),
-            |     **errors** (list), **createdAt** (str).
-            | **requestId** (str): Request identifier.
+
+        ApiResponse: **207** multi-status, one per execution.
+
+        .. list-table::
+           :header-rows: 1
+           :widths: 25 20 55
+
+           * - Field
+             - Type
+             - Description
+           * - **executions**
+             - list
+             - Array of execution results.
+           * - **executions[].executionId**
+             - str
+             - Execution identifier.
+           * - **executions[].actionId**
+             - str
+             - Action identifier.
+           * - **executions[].status**
+             - str
+             - Execution status.
+           * - **executions[].errors**
+             - list
+             - Error objects if failed.
+           * - **executions[].createdAt**
+             - str
+             - ISO timestamp of creation.
+           * - **requestId**
+             - str
+             - Request identifier.
+
+        Error responses: ``400``, ``401``, ``403``, ``429``, ``500`` as application/json Error object.
         """
         media_type = 'application/vnd.dspbatchcreateexecutionsrequest.v' + version + '+json'
         accept = 'application/vnd.dspbatchcreateexecutionsresponse.v' + version.split('.')[0] + '+json'
@@ -100,26 +158,81 @@ class DspQuickActions(Client):
         r"""
         Reads executions in bulk.
 
+        **advertiserId** (str): The advertiser ID (goes in ``Amazon-Advertising-API-AdvertiserId``, required)
+
+        **marketplaceId** (str): The marketplace ID (goes in ``Amazon-Advertising-API-MarketplaceId``, required)
+
+        **version** (str): Version in the media type, ``1.0`` [optional]
+
+        **selector** (str): ``profile_id`` or ``account_id`` [optional]
+
         Request Body [Required]
             Media type: ``application/vnd.dspbatchgetexecutionsrequest.v{version}+json``
-            | **executionIds** (list[str]): Array of execution IDs to retrieve. [required]
 
-        Keyword Args
+            .. list-table::
+               :header-rows: 1
+               :widths: 25 20 10 45
 
-        - ``advertiserId`` (str): goes in ``Amazon-Advertising-API-AdvertiserId``. [required]
-        - ``marketplaceId`` (str): goes in ``Amazon-Advertising-API-MarketplaceId``. [required]
-        - ``version`` (str): version in the media type, ``1.0``. [optional]
-        - ``selector`` (str): ``profile_id`` or ``account_id``. [optional]
+               * - Field
+                 - Type
+                 - Required
+                 - Description
+               * - **executionIds**
+                 - list[str]
+                 - **Yes**
+                 - Array of execution IDs to retrieve.
+
+        Headers
+
+        - **Amazon-Advertising-API-AdvertiserId** (str, required): Advertiser identifier.
+        - **Amazon-Advertising-API-MarketplaceId** (str, required): Marketplace identifier.
+        - **Amazon-Ads-AccountId** (str, optional): Account identifier.
+        - **Content-Type**: application/vnd.dspbatchgetexecutionsrequest.v{version}+json (set automatically)
+        - **Accept**: application/vnd.dspbatchgetexecutionsresponse.v{major}+json (set automatically)
 
         Returns
-            ApiResponse, **207** multi-status.
-            Response schema: ``BatchGetExecutionsResponse`` (media type:
-            ``application/vnd.dspbatchgetexecutionsresponse.v{major}+json``).
-            | **executions** (list): Array of execution objects.
-            |   Each: **executionId** (str), **actionId** (str), **status** (str),
-            |     **parameters** (object), **result** (object), **createdAt** (str),
-            |     **startedAt** (str), **completedAt** (str).
-            | **requestId** (str): Request identifier.
+
+        ApiResponse: **207** multi-status.
+
+        .. list-table::
+           :header-rows: 1
+           :widths: 25 20 55
+
+           * - Field
+             - Type
+             - Description
+           * - **executions**
+             - list
+             - Array of execution objects.
+           * - **executions[].executionId**
+             - str
+             - Execution identifier.
+           * - **executions[].actionId**
+             - str
+             - Action identifier.
+           * - **executions[].status**
+             - str
+             - Execution status.
+           * - **executions[].parameters**
+             - object
+             - Action-specific parameters.
+           * - **executions[].result**
+             - object
+             - Execution result object.
+           * - **executions[].createdAt**
+             - str
+             - ISO timestamp of creation.
+           * - **executions[].startedAt**
+             - str
+             - ISO timestamp of start.
+           * - **executions[].completedAt**
+             - str
+             - ISO timestamp of completion.
+           * - **requestId**
+             - str
+             - Request identifier.
+
+        Error responses: ``400``, ``401``, ``403``, ``429``, ``500`` as application/json Error object.
         """
         media_type = 'application/vnd.dspbatchgetexecutionsrequest.v' + version + '+json'
         accept = 'application/vnd.dspbatchgetexecutionsresponse.v' + version.split('.')[0] + '+json'
@@ -135,28 +248,77 @@ class DspQuickActions(Client):
         r"""
         Executes one quick action.
 
-        Path Parameters
-            | **actionId** (str): The action identifier. [required]
+        **actionId** (str): The action identifier (path parameter, required)
+
+        **advertiserId** (str): The advertiser ID (goes in ``Amazon-Advertising-API-AdvertiserId``, required)
+
+        **marketplaceId** (str): The marketplace ID (goes in ``Amazon-Advertising-API-MarketplaceId``, required)
+
+        **version** (str): Version in the media type, ``1.0`` [optional]
+
+        **selector** (str): ``profile_id`` or ``account_id`` [optional]
+
+        **preview** (str): ``preview`` query, run without applying [optional]
 
         Request Body [Optional]
             Media type: ``application/vnd.dspexecution.v{major}+json``
-            | **parameters** (object): Action-specific parameters. [optional]
-            | **preview** (bool): Run in preview mode (no changes applied). [optional]
 
-        Keyword Args
+            .. list-table::
+               :header-rows: 1
+               :widths: 25 20 10 45
 
-        - ``advertiserId`` (str): the advertiser header. [required]
-        - ``marketplaceId`` (str): the marketplace header. [required]
-        - ``preview`` (str): ``preview`` query, run it without applying. [optional]
-        - ``version`` (str): version in the media type, ``1.0``. [optional]
-        - ``selector`` (str): ``profile_id`` or ``account_id``. [optional]
+               * - Field
+                 - Type
+                 - Required
+                 - Description
+               * - **parameters**
+                 - object
+                 - No
+                 - Action-specific parameters.
+               * - **preview**
+                 - bool
+                 - No
+                 - Run in preview mode (no changes applied).
+
+        Headers
+
+        - **Amazon-Advertising-API-AdvertiserId** (str, required): Advertiser identifier.
+        - **Amazon-Advertising-API-MarketplaceId** (str, required): Marketplace identifier.
+        - **Amazon-Ads-AccountId** (str, optional): Account identifier.
+        - **Content-Type**: application/vnd.dspexecution.v{major}+json (set automatically)
+        - **Accept**: application/vnd.dspexecution.v{major}+json (set automatically)
 
         Returns
-            ApiResponse, **201 created**, with the execution.
-            Response schema: ``ExecutionCreateResponse`` (media type:
-            ``application/vnd.dspexecution.v{major}+json``).
-            | **executionId** (str), **actionId** (str), **status** (str),
-            |   **parameters** (object), **preview** (bool), **createdAt** (str).
+
+        ApiResponse: **201 created**, with the execution.
+
+        .. list-table::
+           :header-rows: 1
+           :widths: 25 20 55
+
+           * - Field
+             - Type
+             - Description
+           * - **executionId**
+             - str
+             - Execution identifier.
+           * - **actionId**
+             - str
+             - Action identifier.
+           * - **status**
+             - str
+             - Execution status.
+           * - **parameters**
+             - object
+             - Action-specific parameters.
+           * - **preview**
+             - bool
+             - Preview mode flag.
+           * - **createdAt**
+             - str
+             - ISO timestamp of creation.
+
+        Error responses: ``400``, ``401``, ``403``, ``429``, ``500`` as application/json Error object.
         """
         media_type = 'application/vnd.dspexecution.v' + version.split('.')[0] + '+json'
         headers = {"Accept": media_type, "Content-Type": media_type}
@@ -170,25 +332,68 @@ class DspQuickActions(Client):
         r"""
         Reads one execution.
 
-        Path Parameters
-            | **actionId** (str): The action identifier. [required]
-            | **executionId** (str): The execution identifier. [required]
+        **actionId** (str): The action identifier (path parameter, required)
 
-        Keyword Args
+        **executionId** (str): The execution identifier (path parameter, required)
 
-        - ``advertiserId`` (str): the advertiser header. [required]
-        - ``marketplaceId`` (str): the marketplace header. [required]
-        - ``version`` (str): version in the media type, ``1.0``. [optional]
-        - ``selector`` (str): ``profile_id`` or ``account_id``. [optional]
+        **advertiserId** (str): The advertiser ID (goes in ``Amazon-Advertising-API-AdvertiserId``, required)
+
+        **marketplaceId** (str): The marketplace ID (goes in ``Amazon-Advertising-API-MarketplaceId``, required)
+
+        **version** (str): Version in the media type, ``1.0`` [optional]
+
+        **selector** (str): ``profile_id`` or ``account_id`` [optional]
+
+        Headers
+
+        - **Amazon-Advertising-API-AdvertiserId** (str, required): Advertiser identifier.
+        - **Amazon-Advertising-API-MarketplaceId** (str, required): Marketplace identifier.
+        - **Amazon-Ads-AccountId** (str, optional): Account identifier.
+        - **Accept**: application/vnd.dspexecution.v{major}+json (set automatically)
 
         Returns
-            ApiResponse, ``200``, with the execution.
-            Response schema: ``ExecutionGetResponse`` (media type:
-            ``application/vnd.dspexecution.v{major}+json``).
-            | **executionId** (str), **actionId** (str), **status** (str),
-            |   **parameters** (object), **result** (object), **preview** (bool),
-            |   **createdAt** (str), **startedAt** (str), **completedAt** (str),
-            |   **error** (object).
+
+        ApiResponse: ``200``, with the execution.
+
+        .. list-table::
+           :header-rows: 1
+           :widths: 25 20 55
+
+           * - Field
+             - Type
+             - Description
+           * - **executionId**
+             - str
+             - Execution identifier.
+           * - **actionId**
+             - str
+             - Action identifier.
+           * - **status**
+             - str
+             - Execution status.
+           * - **parameters**
+             - object
+             - Action-specific parameters.
+           * - **result**
+             - object
+             - Execution result object.
+           * - **preview**
+             - bool
+             - Preview mode flag.
+           * - **createdAt**
+             - str
+             - ISO timestamp of creation.
+           * - **startedAt**
+             - str
+             - ISO timestamp of start.
+           * - **completedAt**
+             - str
+             - ISO timestamp of completion.
+           * - **error**
+             - object
+             - Error object if failed.
+
+        Error responses: ``400``, ``401``, ``403``, ``429``, ``500`` as application/json Error object.
         """
         media_type = 'application/vnd.dspexecution.v' + version.split('.')[0] + '+json'
         headers = {"Accept": media_type}
@@ -202,29 +407,80 @@ class DspQuickActions(Client):
         r"""
         Starts an execution that was created in preview mode.
 
-        Path Parameters
-            | **actionId** (str): The action identifier. [required]
-            | **executionId** (str): The execution identifier. [required]
+        **actionId** (str): The action identifier (path parameter, required)
+
+        **executionId** (str): The execution identifier (path parameter, required)
+
+        **advertiserId** (str): The advertiser ID (goes in ``Amazon-Advertising-API-AdvertiserId``, required)
+
+        **marketplaceId** (str): The marketplace ID (goes in ``Amazon-Advertising-API-MarketplaceId``, required)
+
+        **version** (str): Version in the media type, ``1.0`` [optional]
+
+        **selector** (str): ``profile_id`` or ``account_id`` [optional]
+
+        **omitStepIds** (list[str]): Step IDs to skip during execution [optional]
 
         Request Body [Optional]
             Media type: ``application/vnd.dspexecution.v{major}+json``
-            | **omitStepIds** (list[str]): Step IDs to skip during execution. [optional]
 
-        Keyword Args
+            .. list-table::
+               :header-rows: 1
+               :widths: 25 20 10 45
 
-        - ``advertiserId`` (str): the advertiser header. [required]
-        - ``marketplaceId`` (str): the marketplace header. [required]
-        - ``omitStepIds``: steps to skip. [optional]
-        - ``version`` (str): version in the media type, ``1.0``. [optional]
-        - ``selector`` (str): ``profile_id`` or ``account_id``. [optional]
+               * - Field
+                 - Type
+                 - Required
+                 - Description
+               * - **omitStepIds**
+                 - list[str]
+                 - No
+                 - Step IDs to skip during execution.
+
+        Headers
+
+        - **Amazon-Advertising-API-AdvertiserId** (str, required): Advertiser identifier.
+        - **Amazon-Advertising-API-MarketplaceId** (str, required): Marketplace identifier.
+        - **Amazon-Ads-AccountId** (str, optional): Account identifier.
+        - **Accept**: application/vnd.dspexecution.v{major}+json (set automatically)
 
         Returns
-            ApiResponse, ``200``, with the execution.
-            Response schema: ``ExecutionStartResponse`` (media type:
-            ``application/vnd.dspexecution.v{major}+json``).
-            | **executionId** (str), **actionId** (str), **status** (str),
-            |   **parameters** (object), **result** (object), **createdAt** (str),
-            |   **startedAt** (str), **completedAt** (str).
+
+        ApiResponse: ``200``, with the execution.
+
+        .. list-table::
+           :header-rows: 1
+           :widths: 25 20 55
+
+           * - Field
+             - Type
+             - Description
+           * - **executionId**
+             - str
+             - Execution identifier.
+           * - **actionId**
+             - str
+             - Action identifier.
+           * - **status**
+             - str
+             - Execution status.
+           * - **parameters**
+             - object
+             - Action-specific parameters.
+           * - **result**
+             - object
+             - Execution result object.
+           * - **createdAt**
+             - str
+             - ISO timestamp of creation.
+           * - **startedAt**
+             - str
+             - ISO timestamp of start.
+           * - **completedAt**
+             - str
+             - ISO timestamp of completion.
+
+        Error responses: ``400``, ``401``, ``403``, ``429``, ``500`` as application/json Error object.
         """
         media_type = 'application/vnd.dspexecution.v' + version.split('.')[0] + '+json'
         headers = {"Accept": media_type}
