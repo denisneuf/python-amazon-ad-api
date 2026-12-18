@@ -36,48 +36,73 @@ class DspCombinedAudiences(Client):
         r"""
         Creates a new combined audience from an audience expression.
 
-        Operation ID: ``CreateCombinedAudience``
+        **version** (str): Media type version (default: "1") [optional]
 
-        Query Parameters
-            advertiserId (str, required): The DSP advertiser ID (Rodeo Entity ID).
+        **advertiserId** (str): The DSP advertiser ID (Rodeo Entity ID) [required]
 
-        Request Body (application/vnd.createcombinedaudiencerequestbody.v1+json, required)
+        Request Body [Required]
+            Media type: ``application/vnd.createcombinedaudiencerequestbody.v{version}+json``
 
-        CreateCombinedAudienceRequestBody:
+            .. list-table::
+               :header-rows: 1
+               :widths: 20 20 10 50
 
-        - name (str, required): Combined audience name, 1-128 chars.
-        - description (str, required): Combined audience description, 1-1000 chars.
-        - idempotencyKey (str, required): Unique UUID (format: xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx).
-        - inputExpression (Expression, required): The audience targeting expression.
-
-          - audienceTargetingExpression (AudienceTargetingExpression, required):
-
-            - audiences (list[AudienceV1], required, min 1, max 100):
-
-              - audienceId (str, required): Audience ID from audiences/list.
-              - groupId (str, required): Customer-provided group identifier (not stored).
-              - negative (bool, required): true = exclude, false = include. Only one state per groupId.
-
-            - Up to 10 include groups, 1 exclude group. Up to 100 audienceIds per group.
-
-        Headers
-            Amazon-Advertising-API-ClientId (str, required): Client identifier.
-            Amazon-Advertising-API-Scope (str, required): Profile identifier.
-            Content-Type: application/vnd.createcombinedaudiencerequestbody.v1+json (set automatically)
-            Accept: application/vnd.createcombinedaudienceresponse.v1+json (set automatically)
+               * - Field
+                 - Type
+                 - Required
+                 - Description
+               * - **name**
+                 - str
+                 - **Yes**
+                 - Combined audience name, 1-128 chars.
+               * - **description**
+                 - str
+                 - **Yes**
+                 - Combined audience description, 1-1000 chars.
+               * - **idempotencyKey**
+                 - str
+                 - **Yes**
+                 - Unique UUID (format: xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx).
+               * - **inputExpression**
+                 - object
+                 - **Yes**
+                 - The audience targeting expression.
+               * - **inputExpression.audienceTargetingExpression**
+                 - object
+                 - **Yes**
+                 - Audience targeting expression.
+               * - **inputExpression.audienceTargetingExpression.audiences**
+                 - list[object]
+                 - **Yes**
+                 - Array of audience objects (min 1, max 100).
+               * - **inputExpression.audienceTargetingExpression.audiences[].audienceId**
+                 - str
+                 - **Yes**
+                 - Audience ID from audiences/list.
+               * - **inputExpression.audienceTargetingExpression.audiences[].groupId**
+                 - str
+                 - **Yes**
+                 - Customer-provided group identifier (not stored).
+               * - **inputExpression.audienceTargetingExpression.audiences[].negative**
+                 - bool
+                 - **Yes**
+                 - true = exclude, false = include. Only one state per groupId.
 
         Returns
-            ApiResponse: ``200`` with CreateCombinedAudienceResponseContent.
-                - audienceId (str): Created combined audience identifier.
-            Error responses:
-                ``400`` DspBadRequestExceptionV1ResponseContent
-                ``401`` DspUnauthorizedExceptionV1ResponseContent
-                ``403`` DspForbiddenExceptionV1ResponseContent
-                ``404`` DspNotFoundExceptionV1ResponseContent
-                ``409`` DspConflictExceptionV1ResponseContent
-                ``415`` DspUnsupportedMediaTypeExceptionV1ResponseContent
-                ``429`` DspTooManyRequestsExceptionV1ResponseContent
-                ``500`` DspInternalServerExceptionV1ResponseContent
+            ApiResponse: ``200``. Response media type: ``application/vnd.createcombinedaudienceresponse.v{version}+json``.
+
+            .. list-table::
+               :header-rows: 1
+               :widths: 20 20 60
+
+               * - Field
+                 - Type
+                 - Description
+               * - **audienceId**
+                 - str
+                 - Created combined audience identifier.
+
+        Error responses: ``400``, ``401``, ``403``, ``404``, ``409``, ``415``, ``429``, ``500`` as application/json Error object.
         """
         request_type = ('application/vnd.createcombinedaudiencerequestbody.v'
                         + version + '+json')
@@ -94,41 +119,57 @@ class DspCombinedAudiences(Client):
         r"""
         Gets details of an existing combined audience. Read only.
 
-        Operation ID: ``GetCombinedAudienceDetails``
+        **audienceId** (str): The combined audience identifier (path parameter, required)
 
-        Path Parameters
-            audienceId (str, required): The combined audience identifier.
+        **version** (str): Media type version (default: "1") [optional]
 
-        Query Parameters
-            advertiserId (str, required): The DSP advertiser ID (Rodeo Entity ID).
-
-        Headers
-            Amazon-Advertising-API-ClientId (str, required): Client identifier.
-            Amazon-Advertising-API-Scope (str, required): Profile identifier.
-            Accept: application/vnd.getcombinedaudiencedetailsresponse.v1+json (set automatically)
+        **advertiserId** (str): The DSP advertiser ID (Rodeo Entity ID) [required]
 
         Returns
-            ApiResponse: ``200`` with GetCombinedAudienceDetailsResponseContent.
-                - audienceId (str): Audience segment identifier.
-                - audienceName (str): Audience name.
-                - category (str): Audience segment category.
-                - subCategory (str, optional): Audience segment sub-category.
-                - description (str): Audience description.
-                - createDate (str): ISO timestamp of creation.
-                - updateDate (str): ISO timestamp of last update.
-                - status (AUDIENCESTATUS): Enum - ACTIVE, ARCHIVED, etc.
-                - expression (Expression): The audience targeting expression used.
-                - fees (list[Fee], optional): Fees that apply to this segment.
-                - forecast (ExternalAudienceForecast, optional): Forecast data with buckets.
-            Error responses:
-                ``400`` DspBadRequestExceptionV1ResponseContent
-                ``401`` DspUnauthorizedExceptionV1ResponseContent
-                ``403`` DspForbiddenExceptionV1ResponseContent
-                ``404`` DspNotFoundExceptionV1ResponseContent
-                ``409`` DspConflictExceptionV1ResponseContent
-                ``415`` DspUnsupportedMediaTypeExceptionV1ResponseContent
-                ``429`` DspTooManyRequestsExceptionV1ResponseContent
-                ``500`` DspInternalServerExceptionV1ResponseContent
+            ApiResponse: ``200``. Response media type: ``application/vnd.getcombinedaudiencedetailsresponse.v{version}+json``.
+
+            .. list-table::
+               :header-rows: 1
+               :widths: 20 20 60
+
+               * - Field
+                 - Type
+                 - Description
+               * - **audienceId**
+                 - str
+                 - Audience segment identifier.
+               * - **audienceName**
+                 - str
+                 - Audience name.
+               * - **category**
+                 - str
+                 - Audience segment category.
+               * - **subCategory**
+                 - str
+                 - Audience segment sub-category.
+               * - **description**
+                 - str
+                 - Audience description.
+               * - **createDate**
+                 - str
+                 - ISO timestamp of creation.
+               * - **updateDate**
+                 - str
+                 - ISO timestamp of last update.
+               * - **status**
+                 - str
+                 - Audience status (e.g., ``ACTIVE``, ``ARCHIVED``).
+               * - **expression**
+                 - object
+                 - The audience targeting expression used.
+               * - **fees**
+                 - list
+                 - Fees that apply to this segment (optional).
+               * - **forecast**
+                 - object
+                 - Forecast data with buckets (optional).
+
+        Error responses: ``400``, ``401``, ``403``, ``404``, ``409``, ``415``, ``429``, ``500`` as application/json Error object.
         """
         accept = ('application/vnd.getcombinedaudiencedetailsresponse.v'
                   + version + '+json')
