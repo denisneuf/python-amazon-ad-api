@@ -41,35 +41,122 @@ class DspFrequencyInsights(Client):
         Lists the frequency distribution insights: how many unique users saw the
         ads once, twice, and so on up to ten or more. Read only.
 
+        **version** (str): Media type version, e.g., ``1`` [optional]
+
+        **selector** (str): ``profile_id`` or ``account_id`` [optional]
+
         Request Body [Optional]
             Media type: ``application/vnd.dspFrequencyDistributionInsight.v{version}+json``
-            | **filters** (object): Filter criteria for the insight query. [optional]
-            |   **campaignIdFilter** (object): Filter by campaign IDs.
-            |     **campaignIds** (list[str]): Array of campaign IDs.
-            |   **adGroupIdFilter** (object): Filter by ad group IDs.
-            |     **adGroupIds** (list[str]): Array of ad group IDs.
-            |   **advertiserIdFilter** (object): Filter by advertiser IDs.
-            |     **advertiserIds** (list[str]): Array of advertiser IDs.
-            |   **dateRange** (object): Date range for the insight.
-            |     **startDate** (str): Start date (YYYY-MM-DD).
-            |     **endDate** (str): End date (YYYY-MM-DD).
-            | **pagination** (object): Pagination settings.
-            |   **maxResults** (int): Page size [1,1000], default 100.
-            |   **nextToken** (str): Pagination token from previous response.
 
-        Keyword Args
+            .. list-table::
+               :header-rows: 1
+               :widths: 30 20 10 40
 
-        - ``version`` (str): media type version. Defaults to ``1``. [optional]
-        - ``selector`` (str): ``profile_id`` or ``account_id``. [optional]
+               * - Field
+                 - Type
+                 - Required
+                 - Description
+               * - **filters**
+                 - object
+                 - No
+                 - Filter criteria for the insight query.
+               * - **filters.campaignIdFilter**
+                 - object
+                 - No
+                 - Filter by campaign IDs.
+               * - **filters.campaignIdFilter.campaignIds**
+                 - list[str]
+                 - No
+                 - Array of campaign IDs.
+               * - **filters.adGroupIdFilter**
+                 - object
+                 - No
+                 - Filter by ad group IDs.
+               * - **filters.adGroupIdFilter.adGroupIds**
+                 - list[str]
+                 - No
+                 - Array of ad group IDs.
+               * - **filters.advertiserIdFilter**
+                 - object
+                 - No
+                 - Filter by advertiser IDs.
+               * - **filters.advertiserIdFilter.advertiserIds**
+                 - list[str]
+                 - No
+                 - Array of advertiser IDs.
+               * - **filters.dateRange**
+                 - object
+                 - No
+                 - Date range for the insight.
+               * - **filters.dateRange.startDate**
+                 - str
+                 - No
+                 - Start date (YYYY-MM-DD).
+               * - **filters.dateRange.endDate**
+                 - str
+                 - No
+                 - End date (YYYY-MM-DD).
+               * - **pagination**
+                 - object
+                 - No
+                 - Pagination settings.
+               * - **pagination.maxResults**
+                 - int
+                 - No
+                 - Page size [1,1000], default 100.
+               * - **pagination.nextToken**
+                 - str
+                 - No
+                 - Pagination token from previous response.
+
+        Headers
+
+        - **Amazon-Advertising-API-ClientId** (str, required): Client identifier.
+        - **Amazon-Advertising-API-Scope** (str, required): Profile identifier.
+        - **Amazon-Ads-AccountId** (str, required): Account identifier.
+        - **Content-Type**: versioned media type (set automatically)
+        - **Accept**: versioned media type (set automatically)
 
         Returns
-            ApiResponse, ``200``, with the distribution.
-            Response schema: ``FrequencyDistributionInsightsResponse``.
-            | **insights** (list): Array of insight objects.
-            |   Each: **frequency** (int), **uniqueUsers** (int), **impressions** (int),
-            |     **date** (str), **campaignId** (str), **adGroupId** (str).
-            | **nextToken** (str): Pagination token for next page.
-            | **totalResults** (int): Total matching results.
+
+        ApiResponse: ``200``, with the distribution.
+
+        .. list-table::
+           :header-rows: 1
+           :widths: 30 20 50
+
+           * - Field
+             - Type
+             - Description
+           * - **insights**
+             - list
+             - Array of insight objects.
+           * - **insights[].frequency**
+             - int
+             - Frequency band.
+           * - **insights[].uniqueUsers**
+             - int
+             - Number of unique users.
+           * - **insights[].impressions**
+             - int
+             - Number of impressions.
+           * - **insights[].date**
+             - str
+             - Date of the insight.
+           * - **insights[].campaignId**
+             - str
+             - Campaign identifier.
+           * - **insights[].adGroupId**
+             - str
+             - Ad group identifier.
+           * - **nextToken**
+             - str
+             - Pagination token for next page.
+           * - **totalResults**
+             - int
+             - Total matching results.
+
+        Error responses: ``400``, ``401``, ``403``, ``429``, ``500`` as application/json Error object.
         """
         media_type = ('application/vnd.dspFrequencyDistributionInsight.v'
                       + version + '+json')
@@ -86,37 +173,129 @@ class DspFrequencyInsights(Client):
         Lists the frequency savings insights: what a different frequency cap would
         have cost or saved. Read only.
 
+        **version** (str): Media type version, e.g., ``1`` [optional]
+
+        **selector** (str): ``profile_id`` or ``account_id`` [optional]
+
         Request Body [Optional]
             Media type: ``application/vnd.dspFrequencySavingsInsight.v{version}+json``
-            | **filters** (object): Filter criteria for the insight query. [optional]
-            |   **campaignIdFilter** (object): Filter by campaign IDs.
-            |     **campaignIds** (list[str]): Array of campaign IDs.
-            |   **adGroupIdFilter** (object): Filter by ad group IDs.
-            |     **adGroupIds** (list[str]): Array of ad group IDs.
-            |   **advertiserIdFilter** (object): Filter by advertiser IDs.
-            |     **advertiserIds** (list[str]): Array of advertiser IDs.
-            |   **frequencyCap** (int): The frequency cap to evaluate.
-            |   **dateRange** (object): Date range for the insight.
-            |     **startDate** (str): Start date (YYYY-MM-DD).
-            |     **endDate** (str): End date (YYYY-MM-DD).
-            | **pagination** (object): Pagination settings.
-            |   **maxResults** (int): Page size [1,1000], default 100.
-            |   **nextToken** (str): Pagination token from previous response.
 
-        Keyword Args
+            .. list-table::
+               :header-rows: 1
+               :widths: 30 20 10 40
 
-        - ``version`` (str): media type version. Defaults to ``1``. [optional]
-        - ``selector`` (str): ``profile_id`` or ``account_id``. [optional]
+               * - Field
+                 - Type
+                 - Required
+                 - Description
+               * - **filters**
+                 - object
+                 - No
+                 - Filter criteria for the insight query.
+               * - **filters.campaignIdFilter**
+                 - object
+                 - No
+                 - Filter by campaign IDs.
+               * - **filters.campaignIdFilter.campaignIds**
+                 - list[str]
+                 - No
+                 - Array of campaign IDs.
+               * - **filters.adGroupIdFilter**
+                 - object
+                 - No
+                 - Filter by ad group IDs.
+               * - **filters.adGroupIdFilter.adGroupIds**
+                 - list[str]
+                 - No
+                 - Array of ad group IDs.
+               * - **filters.advertiserIdFilter**
+                 - object
+                 - No
+                 - Filter by advertiser IDs.
+               * - **filters.advertiserIdFilter.advertiserIds**
+                 - list[str]
+                 - No
+                 - Array of advertiser IDs.
+               * - **filters.frequencyCap**
+                 - int
+                 - **Yes**
+                 - The frequency cap to evaluate.
+               * - **filters.dateRange**
+                 - object
+                 - No
+                 - Date range for the insight.
+               * - **filters.dateRange.startDate**
+                 - str
+                 - No
+                 - Start date (YYYY-MM-DD).
+               * - **filters.dateRange.endDate**
+                 - str
+                 - No
+                 - End date (YYYY-MM-DD).
+               * - **pagination**
+                 - object
+                 - No
+                 - Pagination settings.
+               * - **pagination.maxResults**
+                 - int
+                 - No
+                 - Page size [1,1000], default 100.
+               * - **pagination.nextToken**
+                 - str
+                 - No
+                 - Pagination token from previous response.
+
+        Headers
+
+        - **Amazon-Advertising-API-ClientId** (str, required): Client identifier.
+        - **Amazon-Advertising-API-Scope** (str, required): Profile identifier.
+        - **Amazon-Ads-AccountId** (str, required): Account identifier.
+        - **Content-Type**: versioned media type (set automatically)
+        - **Accept**: versioned media type (set automatically)
 
         Returns
-            ApiResponse, ``200``, with the savings.
-            Response schema: ``FrequencySavingsInsightsResponse``.
-            | **insights** (list): Array of insight objects.
-            |   Each: **frequencyCap** (int), **estimatedSavings** (float),
-            |     **estimatedImpressionsSaved** (int), **estimatedCostSaved** (float),
-            |     **date** (str), **campaignId** (str), **adGroupId** (str).
-            | **nextToken** (str): Pagination token for next page.
-            | **totalResults** (int): Total matching results.
+
+        ApiResponse: ``200``, with the savings.
+
+        .. list-table::
+           :header-rows: 1
+           :widths: 30 20 50
+
+           * - Field
+             - Type
+             - Description
+           * - **insights**
+             - list
+             - Array of insight objects.
+           * - **insights[].frequencyCap**
+             - int
+             - Frequency cap evaluated.
+           * - **insights[].estimatedSavings**
+             - float
+             - Estimated savings amount.
+           * - **insights[].estimatedImpressionsSaved**
+             - int
+             - Estimated impressions saved.
+           * - **insights[].estimatedCostSaved**
+             - float
+             - Estimated cost saved.
+           * - **insights[].date**
+             - str
+             - Date of the insight.
+           * - **insights[].campaignId**
+             - str
+             - Campaign identifier.
+           * - **insights[].adGroupId**
+             - str
+             - Ad group identifier.
+           * - **nextToken**
+             - str
+             - Pagination token for next page.
+           * - **totalResults**
+             - int
+             - Total matching results.
+
+        Error responses: ``400``, ``401``, ``403``, ``429``, ``500`` as application/json Error object.
         """
         media_type = ('application/vnd.dspFrequencySavingsInsight.v'
                       + version + '+json')
