@@ -27,6 +27,9 @@ class DspGuidance(Client):
     Requires ``ClientId`` and ``AccountId``; ``Scope`` and ``Accept-Language``
     optional via ``accept_language``. ``selector`` chooses ``profile_id`` | ``account_id``.
     Reads: **200**.
+
+    .. deprecated:: 3.0
+       All endpoints in this family are deprecated by Amazon. Use ``POST /adsApi/v1/query/recommendations`` instead.
     """
 
     @sp_endpoint("/dsp/v1/guidance/adGroups/list", method="POST",
@@ -41,35 +44,110 @@ class DspGuidance(Client):
         .. deprecated:: 3.0
            This endpoint is deprecated by Amazon. Use ``POST /adsApi/v1/query/recommendations`` instead.
 
+        **version** (str): The version, ``1.0``. Appears as ``V1`` and ``.v1.0`` in media type [optional]
+
+        **accept_language** (str): The ``Accept-Language`` header [optional]
+
+        **selector** (str): ``profile_id`` or ``account_id`` [optional]
+
         Request Body [Optional]
             Media type: ``application/vnd.dspRecommendationsListAdGroupGuidanceV{major}Request.v{version}+json``
-            | **filters** (object): Filter criteria. [optional]
-            |   **adGroupIdFilter** (object): Filter by ad group IDs.
-            |     **adGroupIds** (list[str]): Array of ad group IDs.
-            |   **campaignIdFilter** (object): Filter by campaign IDs.
-            |     **campaignIds** (list[str]): Array of campaign IDs.
-            |   **advertiserIdFilter** (object): Filter by advertiser IDs.
-            |     **advertiserIds** (list[str]): Array of advertiser IDs.
-            | **pagination** (object): Pagination settings.
-            |   **pageSize** (int): Page size [1,1000], default 100.
-            |   **nextToken** (str): Pagination token from previous response.
 
-        Keyword Args
+            .. list-table::
+               :header-rows: 1
+               :widths: 30 20 10 40
 
-        - ``version`` (str): the version, ``1.0``. Appears as ``V1`` and ``.v1.0`` in media type. [optional]
-        - ``accept_language`` (str): the ``Accept-Language`` header. [optional]
-        - ``selector`` (str): ``profile_id`` or ``account_id``. [optional]
+               * - Field
+                 - Type
+                 - Required
+                 - Description
+               * - **filters**
+                 - object
+                 - No
+                 - Filter criteria.
+               * - **filters.adGroupIdFilter**
+                 - object
+                 - No
+                 - Filter by ad group IDs.
+               * - **filters.adGroupIdFilter.adGroupIds**
+                 - list[str]
+                 - No
+                 - Array of ad group IDs.
+               * - **filters.campaignIdFilter**
+                 - object
+                 - No
+                 - Filter by campaign IDs.
+               * - **filters.campaignIdFilter.campaignIds**
+                 - list[str]
+                 - No
+                 - Array of campaign IDs.
+               * - **filters.advertiserIdFilter**
+                 - object
+                 - No
+                 - Filter by advertiser IDs.
+               * - **filters.advertiserIdFilter.advertiserIds**
+                 - list[str]
+                 - No
+                 - Array of advertiser IDs.
+               * - **pagination**
+                 - object
+                 - No
+                 - Pagination settings.
+               * - **pagination.pageSize**
+                 - int
+                 - No
+                 - Page size [1,1000], default 100.
+               * - **pagination.nextToken**
+                 - str
+                 - No
+                 - Pagination token from previous response.
 
         Returns
-            ApiResponse, ``200``.
-            Response schema: ``AdGroupGuidanceListResponse`` (media type:
-            ``application/vnd.dspRecommendationsListGuidanceV{major}Response.v{version}+json``).
-            | **guidance** (list): Array of guidance objects.
-            |   Each: **adGroupId** (str), **recommendationType** (str),
-            |     **title** (str), **description** (str), **priority** (str),
-            |     **estimatedImpact** (object), **actionRequired** (bool).
-            | **nextToken** (str): Pagination token for next page.
-            | **totalResults** (int): Total matching results.
+
+        ApiResponse: ``200``.
+
+        Response schema: ``AdGroupGuidanceListResponse`` (media type:
+        ``application/vnd.dspRecommendationsListGuidanceV{major}Response.v{version}+json``).
+
+        .. list-table::
+           :header-rows: 1
+           :widths: 30 20 50
+
+           * - Field
+             - Type
+             - Description
+           * - **guidance**
+             - list
+             - Array of guidance objects.
+           * - **guidance[].adGroupId**
+             - str
+             - Ad group identifier.
+           * - **guidance[].recommendationType**
+             - str
+             - Recommendation type.
+           * - **guidance[].title**
+             - str
+             - Recommendation title.
+           * - **guidance[].description**
+             - str
+             - Recommendation description.
+           * - **guidance[].priority**
+             - str
+             - Priority level.
+           * - **guidance[].estimatedImpact**
+             - object
+             - Estimated impact object.
+           * - **guidance[].actionRequired**
+             - bool
+             - Whether action is required.
+           * - **nextToken**
+             - str
+             - Pagination token for next page.
+           * - **totalResults**
+             - int
+             - Total matching results.
+
+        Error responses: ``400``, ``401``, ``403``, ``429``, ``500`` as application/json Error object.
         """
         media_type = ("application/vnd.dspRecommendationsListAdGroupGuidanceV"
                       + version.split(".")[0] + "Request.v" + version + "+json")
@@ -94,31 +172,94 @@ class DspGuidance(Client):
         .. deprecated:: 3.0
            This endpoint is deprecated by Amazon. Use ``POST /adsApi/v1/query/recommendations`` instead.
 
+        **version** (str): The version, ``1.0``. Appears as ``V1`` and ``.v1.0`` in media type [optional]
+
+        **accept_language** (str): The ``Accept-Language`` header [optional]
+
+        **selector** (str): ``profile_id`` or ``account_id`` [optional]
+
         Request Body [Optional]
             Media type: ``application/vnd.dspRecommendationsListAdvertiserGuidanceV{major}Request.v{version}+json``
-            | **filters** (object): Filter criteria. [optional]
-            |   **advertiserIdFilter** (object): Filter by advertiser IDs. [required]
-            |     **advertiserIds** (list[str]): Array of advertiser IDs.
-            | **pagination** (object): Pagination settings.
-            |   **pageSize** (int): Page size [1,1000], default 100.
-            |   **nextToken** (str): Pagination token from previous response.
 
-        Keyword Args
+            .. list-table::
+               :header-rows: 1
+               :widths: 30 20 10 40
 
-        - ``version`` (str): the version, ``1.0``. Appears as ``V1`` and ``.v1.0`` in media type. [optional]
-        - ``accept_language`` (str): the ``Accept-Language`` header. [optional]
-        - ``selector`` (str): ``profile_id`` or ``account_id``. [optional]
+               * - Field
+                 - Type
+                 - Required
+                 - Description
+               * - **filters**
+                 - object
+                 - No
+                 - Filter criteria.
+               * - **filters.advertiserIdFilter**
+                 - object
+                 - **Yes**
+                 - Filter by advertiser IDs.
+               * - **filters.advertiserIdFilter.advertiserIds**
+                 - list[str]
+                 - **Yes**
+                 - Array of advertiser IDs.
+               * - **pagination**
+                 - object
+                 - No
+                 - Pagination settings.
+               * - **pagination.pageSize**
+                 - int
+                 - No
+                 - Page size [1,1000], default 100.
+               * - **pagination.nextToken**
+                 - str
+                 - No
+                 - Pagination token from previous response.
 
         Returns
-            ApiResponse, ``200``.
-            Response schema: ``AdvertiserGuidanceListResponse`` (media type:
-            ``application/vnd.dspRecommendationsListGuidanceV{major}Response.v{version}+json``).
-            | **guidance** (list): Array of guidance objects.
-            |   Each: **advertiserId** (str), **recommendationType** (str),
-            |     **title** (str), **description** (str), **priority** (str),
-            |     **estimatedImpact** (object), **actionRequired** (bool).
-            | **nextToken** (str): Pagination token for next page.
-            | **totalResults** (int): Total matching results.
+
+        ApiResponse: ``200``.
+
+        Response schema: ``AdvertiserGuidanceListResponse`` (media type:
+        ``application/vnd.dspRecommendationsListGuidanceV{major}Response.v{version}+json``).
+
+        .. list-table::
+           :header-rows: 1
+           :widths: 30 20 50
+
+           * - Field
+             - Type
+             - Description
+           * - **guidance**
+             - list
+             - Array of guidance objects.
+           * - **guidance[].advertiserId**
+             - str
+             - Advertiser identifier.
+           * - **guidance[].recommendationType**
+             - str
+             - Recommendation type.
+           * - **guidance[].title**
+             - str
+             - Recommendation title.
+           * - **guidance[].description**
+             - str
+             - Recommendation description.
+           * - **guidance[].priority**
+             - str
+             - Priority level.
+           * - **guidance[].estimatedImpact**
+             - object
+             - Estimated impact object.
+           * - **guidance[].actionRequired**
+             - bool
+             - Whether action is required.
+           * - **nextToken**
+             - str
+             - Pagination token for next page.
+           * - **totalResults**
+             - int
+             - Total matching results.
+
+        Error responses: ``400``, ``401``, ``403``, ``429``, ``500`` as application/json Error object.
         """
         media_type = ("application/vnd.dspRecommendationsListAdvertiserGuidanceV"
                       + version.split(".")[0] + "Request.v" + version + "+json")
@@ -143,33 +284,102 @@ class DspGuidance(Client):
         .. deprecated:: 3.0
            This endpoint is deprecated by Amazon. Use ``POST /adsApi/v1/query/recommendations`` instead.
 
+        **version** (str): The version, ``1.0``. Appears as ``V1`` and ``.v1.0`` in media type [optional]
+
+        **accept_language** (str): The ``Accept-Language`` header [optional]
+
+        **selector** (str): ``profile_id`` or ``account_id`` [optional]
+
         Request Body [Optional]
             Media type: ``application/vnd.dspRecommendationsListCampaignGuidanceV{major}Request.v{version}+json``
-            | **filters** (object): Filter criteria. [optional]
-            |   **campaignIdFilter** (object): Filter by campaign IDs. [required]
-            |     **campaignIds** (list[str]): Array of campaign IDs.
-            |   **advertiserIdFilter** (object): Filter by advertiser IDs.
-            |     **advertiserIds** (list[str]): Array of advertiser IDs.
-            | **pagination** (object): Pagination settings.
-            |   **pageSize** (int): Page size [1,1000], default 100.
-            |   **nextToken** (str): Pagination token from previous response.
 
-        Keyword Args
+            .. list-table::
+               :header-rows: 1
+               :widths: 30 20 10 40
 
-        - ``version`` (str): the version, ``1.0``. Appears as ``V1`` and ``.v1.0`` in media type. [optional]
-        - ``accept_language`` (str): the ``Accept-Language`` header. [optional]
-        - ``selector`` (str): ``profile_id`` or ``account_id``. [optional]
+               * - Field
+                 - Type
+                 - Required
+                 - Description
+               * - **filters**
+                 - object
+                 - No
+                 - Filter criteria.
+               * - **filters.campaignIdFilter**
+                 - object
+                 - **Yes**
+                 - Filter by campaign IDs.
+               * - **filters.campaignIdFilter.campaignIds**
+                 - list[str]
+                 - **Yes**
+                 - Array of campaign IDs.
+               * - **filters.advertiserIdFilter**
+                 - object
+                 - No
+                 - Filter by advertiser IDs.
+               * - **filters.advertiserIdFilter.advertiserIds**
+                 - list[str]
+                 - No
+                 - Array of advertiser IDs.
+               * - **pagination**
+                 - object
+                 - No
+                 - Pagination settings.
+               * - **pagination.pageSize**
+                 - int
+                 - No
+                 - Page size [1,1000], default 100.
+               * - **pagination.nextToken**
+                 - str
+                 - No
+                 - Pagination token from previous response.
 
         Returns
-            ApiResponse, ``200``.
-            Response schema: ``CampaignGuidanceListResponse`` (media type:
-            ``application/vnd.dspRecommendationsListGuidanceV{major}Response.v{version}+json``).
-            | **guidance** (list): Array of guidance objects.
-            |   Each: **campaignId** (str), **recommendationType** (str),
-            |     **title** (str), **description** (str), **priority** (str),
-            |     **estimatedImpact** (object), **actionRequired** (bool).
-            | **nextToken** (str): Pagination token for next page.
-            | **totalResults** (int): Total matching results.
+
+        ApiResponse: ``200``.
+
+        Response schema: ``CampaignGuidanceListResponse`` (media type:
+        ``application/vnd.dspRecommendationsListGuidanceV{major}Response.v{version}+json``).
+
+        .. list-table::
+           :header-rows: 1
+           :widths: 30 20 50
+
+           * - Field
+             - Type
+             - Description
+           * - **guidance**
+             - list
+             - Array of guidance objects.
+           * - **guidance[].campaignId**
+             - str
+             - Campaign identifier.
+           * - **guidance[].recommendationType**
+             - str
+             - Recommendation type.
+           * - **guidance[].title**
+             - str
+             - Recommendation title.
+           * - **guidance[].description**
+             - str
+             - Recommendation description.
+           * - **guidance[].priority**
+             - str
+             - Priority level.
+           * - **guidance[].estimatedImpact**
+             - object
+             - Estimated impact object.
+           * - **guidance[].actionRequired**
+             - bool
+             - Whether action is required.
+           * - **nextToken**
+             - str
+             - Pagination token for next page.
+           * - **totalResults**
+             - int
+             - Total matching results.
+
+        Error responses: ``400``, ``401``, ``403``, ``429``, ``500`` as application/json Error object.
         """
         media_type = ("application/vnd.dspRecommendationsListCampaignGuidanceV"
                       + version.split(".")[0] + "Request.v" + version + "+json")
