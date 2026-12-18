@@ -17,6 +17,11 @@ class DspConversionTrackingProducts(Client):
     r"""Conversion Tracking - Products - /dsp/v1/campaigns/{campaignId}/conversionTracking
 
     Documentation: https://advertising.amazon.com/API/docs/en-us/dsp-ad-group-cvrtracking-products
+
+    Manages products tracked by campaign conversions. Uses plain ``application/json``.
+    Requires ``Amazon-Advertising-API-ClientId`` and ``Amazon-Ads-AccountId``;
+    ``Amazon-Advertising-API-Scope`` optional. ``selector`` chooses ``profile_id`` | ``account_id``.
+    Read: **200**; Writes: **207** multi-status (one result per product).
     """
 
     @sp_endpoint('/dsp/v1/campaigns/{}/conversionTracking/products', method='GET',
@@ -25,20 +30,62 @@ class DspConversionTrackingProducts(Client):
         r"""
         Lists the products a campaign conversion tracks. Read only.
 
-        Path Parameters
+        **campaignId** (str): The campaign identifier (path parameter, required)
 
-        - ``campaignId`` (str): the campaign. [required]
+        **selector** (str): ``profile_id`` or ``account_id`` [optional]
 
-        Query Params
+        Query Parameters
 
-        - ``maxResults``, ``nextToken``. [optional]
+        .. list-table::
+           :header-rows: 1
+           :widths: 20 20 10 50
 
-        Keyword Args
-
-        - ``selector`` (str): ``profile_id`` or ``account_id``. [optional]
+           * - Parameter
+             - Type
+             - Required
+             - Description
+           * - **maxResults**
+             - int
+             - No
+             - Maximum results to return.
+           * - **nextToken**
+             - str
+             - No
+             - Pagination token from previous response.
 
         Returns
-            ApiResponse, ``200``, with the products and the pagination.
+            ApiResponse: ``200``.
+
+            .. list-table::
+               :header-rows: 1
+               :widths: 20 20 60
+
+               * - Field
+                 - Type
+                 - Description
+               * - **products**
+                 - list
+                 - Array of product objects.
+               * - **products[].productId**
+                 - str
+                 - Product identifier.
+               * - **products[].productName**
+                 - str
+                 - Product name.
+               * - **products[].productType**
+                 - str
+                 - Product type.
+               * - **products[].asin**
+                 - str
+                 - ASIN (Amazon Standard Identification Number).
+               * - **products[].sku**
+                 - str
+                 - SKU (Stock Keeping Unit).
+               * - **nextToken**
+                 - str
+                 - Pagination token for next page.
+
+        Error responses: ``400``, ``401``, ``403``, ``429``, ``500`` as application/json Error object.
         """
         headers = {'Accept': 'application/json'}
         return self._request(fill_query_params(kwargs.pop('path'), campaignId),
@@ -50,16 +97,58 @@ class DspConversionTrackingProducts(Client):
         r"""
         Adds products to a campaign conversion.
 
-        Path Parameters
+        **campaignId** (str): The campaign identifier (path parameter, required)
 
-        - ``campaignId`` (str): the campaign. [required]
+        **selector** (str): ``profile_id`` or ``account_id`` [optional]
 
-        Keyword Args
+        Request Body [Required]
+            Media type: ``application/json``
 
-        - ``selector`` (str): ``profile_id`` or ``account_id``. [optional]
+            .. list-table::
+               :header-rows: 1
+               :widths: 20 20 10 50
+
+               * - Field
+                 - Type
+                 - Required
+                 - Description
+               * - **products**
+                 - list[object]
+                 - **Yes**
+                 - Array of product objects to add.
+               * - **products[].productId**
+                 - str
+                 - **Yes**
+                 - Product identifier.
+               * - **products[].productType**
+                 - str
+                 - **Yes**
+                 - Product type (e.g., ``ASIN``, ``SKU``).
 
         Returns
-            ApiResponse, **207** multi-status, one per product.
+            ApiResponse: **207** multi-status, one result per product.
+
+            .. list-table::
+               :header-rows: 1
+               :widths: 20 20 60
+
+               * - Field
+                 - Type
+                 - Description
+               * - **results**
+                 - list
+                 - Array of results (one per product).
+               * - **results[].productId**
+                 - str
+                 - Product identifier.
+               * - **results[].status**
+                 - str
+                 - Operation status (e.g., ``SUCCESS``, ``FAILED``).
+               * - **results[].errors**
+                 - list
+                 - Error details if failed.
+
+        Error responses: ``400``, ``401``, ``403``, ``429``, ``500`` as application/json Error object.
         """
         headers = {'Accept': 'application/json'}
         headers['Content-Type'] = 'application/json'
@@ -74,16 +163,58 @@ class DspConversionTrackingProducts(Client):
         Removes products from a campaign conversion. A POST with ``/delete``,
         because the list travels in the body.
 
-        Path Parameters
+        **campaignId** (str): The campaign identifier (path parameter, required)
 
-        - ``campaignId`` (str): the campaign. [required]
+        **selector** (str): ``profile_id`` or ``account_id`` [optional]
 
-        Keyword Args
+        Request Body [Required]
+            Media type: ``application/json``
 
-        - ``selector`` (str): ``profile_id`` or ``account_id``. [optional]
+            .. list-table::
+               :header-rows: 1
+               :widths: 20 20 10 50
+
+               * - Field
+                 - Type
+                 - Required
+                 - Description
+               * - **products**
+                 - list[object]
+                 - **Yes**
+                 - Array of product objects to remove.
+               * - **products[].productId**
+                 - str
+                 - **Yes**
+                 - Product identifier.
+               * - **products[].productType**
+                 - str
+                 - **Yes**
+                 - Product type (e.g., ``ASIN``, ``SKU``).
 
         Returns
-            ApiResponse, **207** multi-status.
+            ApiResponse: **207** multi-status, one result per product.
+
+            .. list-table::
+               :header-rows: 1
+               :widths: 20 20 60
+
+               * - Field
+                 - Type
+                 - Description
+               * - **results**
+                 - list
+                 - Array of results (one per product).
+               * - **results[].productId**
+                 - str
+                 - Product identifier.
+               * - **results[].status**
+                 - str
+                 - Operation status (e.g., ``SUCCESS``, ``FAILED``).
+               * - **results[].errors**
+                 - list
+                 - Error details if failed.
+
+        Error responses: ``400``, ``401``, ``403``, ``429``, ``500`` as application/json Error object.
         """
         headers = {'Accept': 'application/json'}
         headers['Content-Type'] = 'application/json'
