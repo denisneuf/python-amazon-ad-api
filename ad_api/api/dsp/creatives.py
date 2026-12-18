@@ -29,20 +29,63 @@ class DspCreatives(Client):
         Operation ID: ``listCreatives``
 
         Query Parameters
-            startIndex (int): 0-indexed record offset for pagination. Default: 0.
-            count (int): Number of creatives per page. Default: API max page size.
-            adGroupIdFilter (str): Comma-delimited ad group IDs (AND chained with other filters).
-            creativeIdFilter (str): Comma-delimited creative IDs (mutually exclusive with adGroupIdFilter).
-            moderationStatusFilter (str): Filter by moderation status.
+
+        .. list-table::
+           :header-rows: 1
+           :widths: 25 15 10 50
+
+           * - Parameter
+             - Type
+             - Required
+             - Description
+           * - **startIndex**
+             - int
+             - No
+             - 0-indexed record offset for pagination. Default: 0.
+           * - **count**
+             - int
+             - No
+             - Number of creatives per page. Default: API max page size.
+           * - **adGroupIdFilter**
+             - str
+             - No
+             - Comma-delimited ad group IDs (AND chained with other filters).
+           * - **creativeIdFilter**
+             - str
+             - No
+             - Comma-delimited creative IDs (mutually exclusive with adGroupIdFilter).
+           * - **moderationStatusFilter**
+             - str
+             - No
+             - Filter by moderation status.
 
         Headers
-            Amazon-Advertising-API-Scope (str, required): Profile identifier.
+
+        - **Amazon-Advertising-API-Scope** (str, required): Profile identifier.
 
         Returns
 
         ApiResponse: ``200`` with array of Creative objects.
 
-        Creative fields: creativeId, adGroupId, creativeType (IMAGE|VIDEO), properties.
+        .. list-table::
+           :header-rows: 1
+           :widths: 25 20 55
+
+           * - Field
+             - Type
+             - Description
+           * - **creativeId**
+             - int
+             - Creative identifier.
+           * - **adGroupId**
+             - int
+             - Ad group identifier.
+           * - **creativeType**
+             - str
+             - Creative type (IMAGE or VIDEO).
+           * - **properties**
+             - object
+             - Creative properties object.
 
         Error responses: ``400``, ``401``, ``403``, ``429``, ``500`` as application/json Error object.
         """
@@ -58,26 +101,60 @@ class DspCreatives(Client):
 
         Operation ID: ``createCreatives``
 
-        Request Body (application/json, required)
+        Request Body [Required]
+            Media type: ``application/json``
 
-        Array of CreateCreative objects (min 1, max 100). Each requires:
+            Array of CreateCreative objects (min 1, max 100).
 
-        - adGroupId (int, required): Ad group identifier.
-        - creativeType (str, required): "IMAGE" or "VIDEO".
-        - properties (CreativeProperties, required): Creative properties object.
+            .. list-table::
+               :header-rows: 1
+               :widths: 25 20 10 45
 
-          Mutable fields: brandLogo, headline, squareImages, horizontalImages,
-          verticalImages, squareCustomImage, rectCustomImage, video, callToActions, hasTermsAndConditions.
+               * - Field
+                 - Type
+                 - Required
+                 - Description
+               * - **adGroupId**
+                 - int
+                 - **Yes**
+                 - Ad group identifier.
+               * - **creativeType**
+                 - str
+                 - **Yes**
+                 - "IMAGE" or "VIDEO".
+               * - **properties**
+                 - object
+                 - **Yes**
+                 - CreativeProperties object. Mutable fields: brandLogo, headline,
+                   squareImages, horizontalImages, verticalImages, squareCustomImage,
+                   rectCustomImage, video, callToActions, hasTermsAndConditions.
 
         Headers
-            Amazon-Advertising-API-Scope (str, required): Profile identifier.
-            Content-Type: application/json (set automatically)
-            Accept: application/json (set automatically)
+
+        - **Amazon-Advertising-API-Scope** (str, required): Profile identifier.
+        - **Content-Type**: application/json (set automatically)
+        - **Accept**: application/json (set automatically)
 
         Returns
-            ApiResponse: ``207`` Multi-Status with array of CreativeResponse objects.
 
-        Each: creativeId (int), code (str), details (str).
+        ApiResponse: ``207`` Multi-Status with array of CreativeResponse objects.
+
+        .. list-table::
+           :header-rows: 1
+           :widths: 25 20 55
+
+           * - Field
+             - Type
+             - Description
+           * - **creativeId**
+             - int
+             - Created creative identifier.
+           * - **code**
+             - str
+             - Response code.
+           * - **details**
+             - str
+             - Response details.
 
         Error responses: ``400``, ``401``, ``403``, ``429``, ``500`` as application/json Error object.
         """
@@ -97,23 +174,55 @@ class DspCreatives(Client):
 
         Operation ID: ``updateCreatives``
 
-        Request Body (application/json, required)
+        Request Body [Required]
+            Media type: ``application/json``
 
-        Array of CreativeUpdate objects. Each requires:
+            Array of CreativeUpdate objects.
 
-        - creativeId (int, required, readOnly): Creative identifier.
-        - properties (CreativeProperties, required): Only mutable fields accepted:
-          brandLogo, headline. Other property fields are ignored.
+            .. list-table::
+               :header-rows: 1
+               :widths: 25 20 10 45
+
+               * - Field
+                 - Type
+                 - Required
+                 - Description
+               * - **creativeId**
+                 - int
+                 - **Yes**
+                 - Creative identifier (readOnly).
+               * - **properties**
+                 - object
+                 - **Yes**
+                 - CreativeProperties object. Only mutable fields accepted:
+                   brandLogo, headline. Other property fields are ignored.
 
         Headers
-            Amazon-Advertising-API-Scope (str, required): Profile identifier.
-            Content-Type: application/json (set automatically)
-            Accept: application/json (set automatically)
+
+        - **Amazon-Advertising-API-Scope** (str, required): Profile identifier.
+        - **Content-Type**: application/json (set automatically)
+        - **Accept**: application/json (set automatically)
 
         Returns
-            ApiResponse: ``207`` Multi-Status with array of CreativeResponse objects.
 
-        Each: creativeId (int), code (str), details (str).
+        ApiResponse: ``207`` Multi-Status with array of CreativeResponse objects.
+
+        .. list-table::
+           :header-rows: 1
+           :widths: 25 20 55
+
+           * - Field
+             - Type
+             - Description
+           * - **creativeId**
+             - int
+             - Creative identifier.
+           * - **code**
+             - str
+             - Response code.
+           * - **details**
+             - str
+             - Response details.
 
         Error responses: ``400``, ``401``, ``403``, ``429``, ``500`` as application/json Error object.
         """
@@ -133,20 +242,48 @@ class DspCreatives(Client):
 
         Operation ID: ``postCreativePreview``
 
-        Request Body (application/json, required)
-            CreativePreviewRequest object with:
-            - creative (Creative, required): Full creative model.
-            - previewConfiguration (CreativePreviewConfiguration, required): Preview settings.
+        Request Body [Required]
+            Media type: ``application/json``
+
+            CreativePreviewRequest object.
+
+            .. list-table::
+               :header-rows: 1
+               :widths: 25 20 10 45
+
+               * - Field
+                 - Type
+                 - Required
+                 - Description
+               * - **creative**
+                 - object
+                 - **Yes**
+                 - Full creative model (Creative object).
+               * - **previewConfiguration**
+                 - object
+                 - **Yes**
+                 - Preview settings (CreativePreviewConfiguration object).
 
         Headers
-            Amazon-Advertising-API-Scope (str, required): Profile identifier.
-            Content-Type: application/json (set automatically)
-            Accept: application/json (set automatically)
+
+        - **Amazon-Advertising-API-Scope** (str, required): Profile identifier.
+        - **Content-Type**: application/json (set automatically)
+        - **Accept**: application/json (set automatically)
 
         Returns
-            ApiResponse: ``200`` with CreativePreviewResponse.
 
-        Field: previewHtml (str) - rendered preview HTML.
+        ApiResponse: ``200`` with CreativePreviewResponse.
+
+        .. list-table::
+           :header-rows: 1
+           :widths: 25 20 55
+
+           * - Field
+             - Type
+             - Description
+           * - **previewHtml**
+             - str
+             - Rendered preview HTML.
 
         Error responses: ``400``, ``401``, ``403``, ``429``, ``500`` as application/json Error object.
         """
@@ -167,19 +304,66 @@ class DspCreatives(Client):
         Operation ID: ``listCreativeModerations``
 
         Query Parameters
-            language (str, required): Locale code for returned moderation metadata.
-            startIndex (int): Pagination offset. Default: 0.
-            count (int): Page size. Default: 5000, max: 5000.
-            adGroupIdFilter (str): Comma-delimited ad group IDs (mutually exclusive with creativeIdFilter).
-            creativeIdFilter (str): Comma-delimited creative IDs (mutually exclusive with adGroupIdFilter).
+
+        .. list-table::
+           :header-rows: 1
+           :widths: 25 15 10 50
+
+           * - Parameter
+             - Type
+             - Required
+             - Description
+           * - **language**
+             - str
+             - **Yes**
+             - Locale code for returned moderation metadata.
+           * - **startIndex**
+             - int
+             - No
+             - Pagination offset. Default: 0.
+           * - **count**
+             - int
+             - No
+             - Page size. Default: 5000, max: 5000.
+           * - **adGroupIdFilter**
+             - str
+             - No
+             - Comma-delimited ad group IDs (mutually exclusive with creativeIdFilter).
+           * - **creativeIdFilter**
+             - str
+             - No
+             - Comma-delimited creative IDs (mutually exclusive with adGroupIdFilter).
 
         Headers
-            Amazon-Advertising-API-Scope (str, required): Profile identifier.
+
+        - **Amazon-Advertising-API-Scope** (str, required): Profile identifier.
 
         Returns
-            ApiResponse: ``200`` with array of CreativeModeration objects.
 
-        Fields: creativeId, adGroupId, moderationStatus, moderationDetails, locale.
+        ApiResponse: ``200`` with array of CreativeModeration objects.
+
+        .. list-table::
+           :header-rows: 1
+           :widths: 25 20 55
+
+           * - Field
+             - Type
+             - Description
+           * - **creativeId**
+             - int
+             - Creative identifier.
+           * - **adGroupId**
+             - int
+             - Ad group identifier.
+           * - **moderationStatus**
+             - str
+             - Moderation status.
+           * - **moderationDetails**
+             - list
+             - Moderation detail objects.
+           * - **locale**
+             - str
+             - Locale code.
 
         Error responses: ``400``, ``401``, ``403``, ``429``, ``500`` as application/json Error object.
         """
@@ -213,49 +397,96 @@ class DspAdCreatives(Client):
 
         Operation ID: ``createAdCreativeV1``
 
-        Request Body (application/vnd.dspadcreativeresource+json, required)
-            DspCreateAdCreativeRequestContent object with:
+        Request Body [Required]
+            Media type: ``application/vnd.dspadcreativeresource+json``
 
-            name
-                (str, required): Creative name, 1-255 chars.
-            language
-                (str, required): Creative language code (e.g., "en_US").
-            hostedType
-                (str, required): "HOSTED" or "EXTERNAL".
-            adCreativeFormatProperties
-                (dict, required): Format-specific properties object.
-                Structure varies by adCreativeFormatType (AUDIO, DISPLAY, VIDEO, etc.).
-            country
-                (str): Country code (ISO 3166-1 alpha-2).
-            externalId
-                (str): External tracking ID, 1-255 chars.
-            adCreativeCategories
-                (list): Category codes, max 20 items.
-            adCreativeAttributes
-                (list): Attribute codes, max 20 items.
-            accessibilityText
-                (str): Screen reader accessible name.
-            adChoicesPosition
-                (str): "TOP_LEFT", "TOP_RIGHT", "BOTTOM_LEFT", "BOTTOM_RIGHT".
-            additionalHtml
-                (str): Supplemental HTML for surveys, max 5000 chars.
-            autoLocalization
-                (dict): Localization settings object.
+            DspCreateAdCreativeRequestContent object.
+
+            .. list-table::
+               :header-rows: 1
+               :widths: 25 20 10 45
+
+               * - Field
+                 - Type
+                 - Required
+                 - Description
+               * - **name**
+                 - str
+                 - **Yes**
+                 - Creative name, 1-255 chars.
+               * - **language**
+                 - str
+                 - **Yes**
+                 - Creative language code (e.g., "en_US").
+               * - **hostedType**
+                 - str
+                 - **Yes**
+                 - "HOSTED" or "EXTERNAL".
+               * - **adCreativeFormatProperties**
+                 - dict
+                 - **Yes**
+                 - Format-specific properties object. Structure varies by adCreativeFormatType
+                   (AUDIO, DISPLAY, VIDEO, etc.).
+               * - **country**
+                 - str
+                 - No
+                 - Country code (ISO 3166-1 alpha-2).
+               * - **externalId**
+                 - str
+                 - No
+                 - External tracking ID, 1-255 chars.
+               * - **adCreativeCategories**
+                 - list
+                 - No
+                 - Category codes, max 20 items.
+               * - **adCreativeAttributes**
+                 - list
+                 - No
+                 - Attribute codes, max 20 items.
+               * - **accessibilityText**
+                 - str
+                 - No
+                 - Screen reader accessible name.
+               * - **adChoicesPosition**
+                 - str
+                 - No
+                 - "TOP_LEFT", "TOP_RIGHT", "BOTTOM_LEFT", "BOTTOM_RIGHT".
+               * - **additionalHtml**
+                 - str
+                 - No
+                 - Supplemental HTML for surveys, max 5000 chars.
+               * - **autoLocalization**
+                 - dict
+                 - No
+                 - Localization settings object.
 
         Headers
-            Amazon-Advertising-API-Scope (str, required): Profile identifier.
-            Amazon-Ads-AccountId (str, required): DSP Advertiser ID.
-            Content-Type: application/vnd.dspadcreativeresource+json (set automatically)
-            Accept: application/vnd.dspadcreativeresource+json (set automatically)
+
+        - **Amazon-Advertising-API-Scope** (str, required): Profile identifier.
+        - **Amazon-Ads-AccountId** (str, required): DSP Advertiser ID.
+        - **Content-Type**: application/vnd.dspadcreativeresource+json (set automatically)
+        - **Accept**: application/vnd.dspadcreativeresource+json (set automatically)
 
         Returns
-            ApiResponse: ``200`` with createAdCreativeV1ResponseContent.
-                Field: adCreativeId (str) - the created creative ID.
-            Error responses (application/json):
-                ``400`` DspBadRequestException, ``401`` DspUnauthorizedException,
-                ``403`` DspForbiddenException, ``404`` DspNotFoundException,
-                ``409`` DspConflictException, ``415`` DspUnsupportedMediaTypeException,
-                ``429`` DspTooManyRequestsException, ``500`` DspInternalServerException.
+
+        ApiResponse: ``200`` with createAdCreativeV1ResponseContent.
+
+        .. list-table::
+           :header-rows: 1
+           :widths: 25 20 55
+
+           * - Field
+             - Type
+             - Description
+           * - **adCreativeId**
+             - str
+             - The created creative ID.
+
+        Error responses (application/json):
+        ``400`` DspBadRequestException, ``401`` DspUnauthorizedException,
+        ``403`` DspForbiddenException, ``404`` DspNotFoundException,
+        ``409`` DspConflictException, ``415`` DspUnsupportedMediaTypeException,
+        ``429`` DspTooManyRequestsException, ``500`` DspInternalServerException.
         """
         media_type = 'application/vnd.dspadcreativeresource+json'
         headers = {
@@ -274,15 +505,31 @@ class DspAdCreatives(Client):
 
         Operation ID: ``listAdCreativesV1``
 
-        Request Body (application/vnd.dspadcreativeresource+json, required)
+        Request Body [Required]
+            Media type: ``application/vnd.dspadcreativeresource+json``
 
-        DspListAdCreativeRequestContent object with:
+            DspListAdCreativeRequestContent object.
 
-        - **adCreativeIdFilter** (dict): ObjectIdFilter with:
-          - **ids** (list[str]): Creative IDs to include.
-          - **exclude** (bool): Whether to exclude the listed IDs.
-        - **maxResults** (int): Page size, 1-100. Default: API max.
-        - **nextToken** (str): Pagination token from previous response.
+            .. list-table::
+               :header-rows: 1
+               :widths: 25 20 10 45
+
+               * - Field
+                 - Type
+                 - Required
+                 - Description
+               * - **adCreativeIdFilter**
+                 - object
+                 - No
+                 - ObjectIdFilter with: ids (list[str]), exclude (bool).
+               * - **maxResults**
+                 - int
+                 - No
+                 - Page size, 1-100. Default: API max.
+               * - **nextToken**
+                 - str
+                 - No
+                 - Pagination token from previous response.
 
         Headers
 
@@ -295,15 +542,58 @@ class DspAdCreatives(Client):
 
         ApiResponse: ``200`` with listAdCreativesV1ResponseContent.
 
-        Fields:
+        .. list-table::
+           :header-rows: 1
+           :widths: 25 20 55
 
-        - **adCreatives** (list[DspAdCreativeListObject]): Creative summaries.
-          Each contains: adCreativeId, name, adCreativeFormatType,
-          adCreativeFormatProperties, hostedType, language, country,
-          externalId, adCreativeCategories, adCreativeAttributes,
-          creationTime, lastUpdateTime.
-        - **nextToken** (str): Token for next page.
-        - **totalResults** (int): Total matching creatives.
+           * - Field
+             - Type
+             - Description
+           * - **adCreatives**
+             - list
+             - Array of DspAdCreativeListObject summaries.
+           * - **adCreatives[].adCreativeId**
+             - str
+             - Creative identifier.
+           * - **adCreatives[].name**
+             - str
+             - Creative name.
+           * - **adCreatives[].adCreativeFormatType**
+             - str
+             - Format type (AUDIO, DISPLAY, VIDEO, etc.).
+           * - **adCreatives[].adCreativeFormatProperties**
+             - dict
+             - Format-specific properties.
+           * - **adCreatives[].hostedType**
+             - str
+             - "HOSTED" or "EXTERNAL".
+           * - **adCreatives[].language**
+             - str
+             - Language code.
+           * - **adCreatives[].country**
+             - str
+             - Country code.
+           * - **adCreatives[].externalId**
+             - str
+             - External tracking ID.
+           * - **adCreatives[].adCreativeCategories**
+             - list
+             - Category codes.
+           * - **adCreatives[].adCreativeAttributes**
+             - list
+             - Attribute codes.
+           * - **adCreatives[].creationTime**
+             - str
+             - ISO timestamp of creation.
+           * - **adCreatives[].lastUpdateTime**
+             - str
+             - ISO timestamp of last update.
+           * - **nextToken**
+             - str
+             - Token for next page.
+           * - **totalResults**
+             - int
+             - Total matching creatives.
 
         Error responses (application/json):
         ``400``, ``401``, ``403``, ``404``, ``409``, ``415``, ``429``, ``500``.
@@ -327,23 +617,76 @@ class DspAdCreatives(Client):
 
         Path Parameters
 
-        - **adCreativeId** (str, required): The creative ID.
+        .. list-table::
+           :header-rows: 1
+           :widths: 25 15 10 50
 
-        Request Body (application/vnd.dspadcreativeresource+json, required)
+           * - Parameter
+             - Type
+             - Required
+             - Description
+           * - **adCreativeId**
+             - str
+             - **Yes**
+             - The creative ID (path parameter).
 
-        DspUpdateAdCreativeRequestContent object (all fields optional):
+        Request Body [Required]
+            Media type: ``application/vnd.dspadcreativeresource+json``
 
-        - **name** (str): Creative name, 1-255 chars.
-        - **language** (str): Creative language code.
-        - **adCreativeFormatProperties** (dict): Format-specific properties (update shape).
-        - **country** (str): Country code.
-        - **externalId** (str): External tracking ID, 0-255 chars.
-        - **adCreativeCategories** (list): Category codes, max 20.
-        - **adCreativeAttributes** (list): Attribute codes, max 20.
-        - **accessibilityText** (str): Screen reader text.
-        - **adChoicesPosition** (str): "TOP_LEFT", "TOP_RIGHT", "BOTTOM_LEFT", "BOTTOM_RIGHT".
-        - **additionalHtml** (str): Supplemental HTML, max 5000 chars.
-        - **autoLocalization** (dict): Localization settings.
+            DspUpdateAdCreativeRequestContent object (all fields optional).
+
+            .. list-table::
+               :header-rows: 1
+               :widths: 25 20 10 45
+
+               * - Field
+                 - Type
+                 - Required
+                 - Description
+               * - **name**
+                 - str
+                 - No
+                 - Creative name, 1-255 chars.
+               * - **language**
+                 - str
+                 - No
+                 - Creative language code.
+               * - **adCreativeFormatProperties**
+                 - dict
+                 - No
+                 - Format-specific properties (update shape).
+               * - **country**
+                 - str
+                 - No
+                 - Country code.
+               * - **externalId**
+                 - str
+                 - No
+                 - External tracking ID, 0-255 chars.
+               * - **adCreativeCategories**
+                 - list
+                 - No
+                 - Category codes, max 20.
+               * - **adCreativeAttributes**
+                 - list
+                 - No
+                 - Attribute codes, max 20.
+               * - **accessibilityText**
+                 - str
+                 - No
+                 - Screen reader text.
+               * - **adChoicesPosition**
+                 - str
+                 - No
+                 - "TOP_LEFT", "TOP_RIGHT", "BOTTOM_LEFT", "BOTTOM_RIGHT".
+               * - **additionalHtml**
+                 - str
+                 - No
+                 - Supplemental HTML, max 5000 chars.
+               * - **autoLocalization**
+                 - dict
+                 - No
+                 - Localization settings.
 
         Headers
 
@@ -379,17 +722,44 @@ class DspAdCreatives(Client):
 
         Query Parameters
 
-        - **version** (str): Request media type version. Default: "1".
+        .. list-table::
+           :header-rows: 1
+           :widths: 25 15 10 50
 
-        Request Body (application/vnd.dspmoderation.v{version}+json, required)
+           * - Parameter
+             - Type
+             - Required
+             - Description
+           * - **version**
+             - str
+             - No
+             - Request media type version. Default: "1".
 
-        DspListAdCreativeModerationRequestContent object with:
+        Request Body [Required]
+            Media type: ``application/vnd.dspmoderation.v{version}+json``
 
-        - **adCreativeIdFilter** (dict): ObjectIdFilter with:
-          - **ids** (list[str]): Creative IDs to include.
-          - **exclude** (bool): Whether to exclude the listed IDs.
-        - **maxResults** (int): Page size, 1-100. Default: API max.
-        - **nextToken** (str): Pagination token.
+            DspListAdCreativeModerationRequestContent object.
+
+            .. list-table::
+               :header-rows: 1
+               :widths: 25 20 10 45
+
+               * - Field
+                 - Type
+                 - Required
+                 - Description
+               * - **adCreativeIdFilter**
+                 - object
+                 - No
+                 - ObjectIdFilter with: ids (list[str]), exclude (bool).
+               * - **maxResults**
+                 - int
+                 - No
+                 - Page size, 1-100. Default: API max.
+               * - **nextToken**
+                 - str
+                 - No
+                 - Pagination token.
 
         Headers
 
@@ -402,13 +772,37 @@ class DspAdCreatives(Client):
 
         ApiResponse: ``200`` with listAdCreativeModerationV1ResponseContent.
 
-        Fields:
+        .. list-table::
+           :header-rows: 1
+           :widths: 25 20 55
 
-        - **adCreativeStatuses** (list[DspAdCreativeModerationStatusListItem]): Status per creative.
-          Each: adCreativeId, adExperienceStatuses[] with adExperience,
-          moderationStatus (APPROVED|REJECTED|PENDING|...), moderationDetails[].
-        - **nextToken** (str): Pagination token.
-        - **totalResults** (int): Total matching creatives.
+           * - Field
+             - Type
+             - Description
+           * - **adCreativeStatuses**
+             - list
+             - Array of DspAdCreativeModerationStatusListItem per creative.
+           * - **adCreativeStatuses[].adCreativeId**
+             - str
+             - Creative identifier.
+           * - **adCreativeStatuses[].adExperienceStatuses**
+             - list
+             - Per ad experience status array.
+           * - **adCreativeStatuses[].adExperienceStatuses[].adExperience**
+             - str
+             - Ad experience enum value.
+           * - **adCreativeStatuses[].adExperienceStatuses[].moderationStatus**
+             - str
+             - Moderation status (APPROVED, REJECTED, PENDING, etc.).
+           * - **adCreativeStatuses[].adExperienceStatuses[].moderationDetails**
+             - list
+             - Moderation detail objects.
+           * - **nextToken**
+             - str
+             - Pagination token.
+           * - **totalResults**
+             - int
+             - Total matching creatives.
 
         Error responses (application/json):
         ``400``, ``401``, ``403``, ``404``, ``409``, ``415``, ``429``, ``500``.
@@ -433,15 +827,44 @@ class DspAdCreatives(Client):
 
         Query Parameters
 
-        - **version** (str): Request media type version. Default: "1".
+        .. list-table::
+           :header-rows: 1
+           :widths: 25 15 10 50
 
-        Request Body (application/vnd.dspmoderation.v{version}+json, required)
+           * - Parameter
+             - Type
+             - Required
+             - Description
+           * - **version**
+             - str
+             - No
+             - Request media type version. Default: "1".
 
-        DspAdCreativeComponentModerationRequestPayload object with:
+        Request Body [Required]
+            Media type: ``application/vnd.dspmoderation.v{version}+json``
 
-        - **adCreativeId** (str, required): Creative ID.
-        - **maxResults** (int): Page size, 1-100. Default: API max.
-        - **nextToken** (str): Pagination token.
+            DspAdCreativeComponentModerationRequestPayload object.
+
+            .. list-table::
+               :header-rows: 1
+               :widths: 25 20 10 45
+
+               * - Field
+                 - Type
+                 - Required
+                 - Description
+               * - **adCreativeId**
+                 - str
+                 - **Yes**
+                 - Creative ID.
+               * - **maxResults**
+                 - int
+                 - No
+                 - Page size, 1-100. Default: API max.
+               * - **nextToken**
+                 - str
+                 - No
+                 - Pagination token.
 
         Headers
 
@@ -454,13 +877,34 @@ class DspAdCreatives(Client):
 
         ApiResponse: ``200`` with DspPostAdCreativeComponentModerationV1ResponseContent.
 
-        Fields:
+        .. list-table::
+           :header-rows: 1
+           :widths: 25 20 55
 
-        - **adCreativeId** (str): The creative ID.
-        - **componentModerations** (list): Per-component moderation details.
-          Each: componentType, moderationStatus, moderationDetails[].
-        - **nextToken** (str): Pagination token.
-        - **totalResults** (int): Total components.
+           * - Field
+             - Type
+             - Description
+           * - **adCreativeId**
+             - str
+             - The creative ID.
+           * - **componentModerations**
+             - list
+             - Per-component moderation details.
+           * - **componentModerations[].componentType**
+             - str
+             - Component type.
+           * - **componentModerations[].moderationStatus**
+             - str
+             - Moderation status.
+           * - **componentModerations[].moderationDetails**
+             - list
+             - Moderation detail objects.
+           * - **nextToken**
+             - str
+             - Pagination token.
+           * - **totalResults**
+             - int
+             - Total components.
 
         Error responses (application/json):
         ``400``, ``401``, ``403``, ``404``, ``409``, ``415``, ``429``, ``500``.
@@ -489,23 +933,69 @@ class DspAdCreatives(Client):
 
         Query Parameters
 
-        - **version** (str): Response media type version. Default: "1".
+        .. list-table::
+           :header-rows: 1
+           :widths: 25 15 10 50
 
-        Request Body (application/vnd.dspadcreativepreviewresource+json, required)
+           * - Parameter
+             - Type
+             - Required
+             - Description
+           * - **version**
+             - str
+             - No
+             - Response media type version. Default: "1".
 
-        DspPreviewAdCreativeRequestContent (oneOf two shapes):
+        Request Body [Required]
+            Media type: ``application/vnd.dspadcreativepreviewresource+json``
 
-        **1. By creative ID:**
+            DspPreviewAdCreativeRequestContent (oneOf two shapes).
 
-        - **adCreativeId** (str, required): Existing creative ID.
-        - **adExperience** (str, required): Ad experience enum value.
-        - **previewOverrides** (dict, optional): DspAdCreativePreviewFilters.
+            **Shape 1: By creative ID**
 
-        **2. By creative model:**
+            .. list-table::
+               :header-rows: 1
+               :widths: 25 20 10 45
 
-        - **creative** (dict, required): Full DspCreateAdCreativeRequestContent object.
-        - **adExperience** (str, required): Ad experience enum value.
-        - **previewOverrides** (dict, optional): DspAdCreativePreviewFilters.
+               * - Field
+                 - Type
+                 - Required
+                 - Description
+               * - **adCreativeId**
+                 - str
+                 - **Yes**
+                 - Existing creative ID.
+               * - **adExperience**
+                 - str
+                 - **Yes**
+                 - Ad experience enum value.
+               * - **previewOverrides**
+                 - dict
+                 - No
+                 - DspAdCreativePreviewFilters.
+
+            **Shape 2: By creative model**
+
+            .. list-table::
+               :header-rows: 1
+               :widths: 25 20 10 45
+
+               * - Field
+                 - Type
+                 - Required
+                 - Description
+               * - **creative**
+                 - dict
+                 - **Yes**
+                 - Full DspCreateAdCreativeRequestContent object.
+               * - **adExperience**
+                 - str
+                 - **Yes**
+                 - Ad experience enum value.
+               * - **previewOverrides**
+                 - dict
+                 - No
+                 - DspAdCreativePreviewFilters.
 
         Ad experience values: ASSET_BASED_CREATIVE, BRAND_STORE, IMAGE,
         IMAGE_MOBILE_AAP, IMAGE_MOBILE_OO, LEGACY_THIRD_PARTY_DESKTOP,
@@ -526,7 +1016,16 @@ class DspAdCreatives(Client):
 
         ApiResponse: ``200`` with previewAdCreativeV1ResponseContent.
 
-        Field: **previewContent** (str) - rendered preview HTML/content.
+        .. list-table::
+           :header-rows: 1
+           :widths: 25 20 55
+
+           * - Field
+             - Type
+             - Description
+           * - **previewContent**
+             - str
+             - Rendered preview HTML/content.
 
         Error responses (application/json):
         ``400``, ``401``, ``403``, ``404``, ``409``, ``415``, ``429``, ``500``.
@@ -551,11 +1050,33 @@ class DspAdCreatives(Client):
 
         Path Parameters
 
-        - **adCreativeId** (str, required): The creative ID.
+        .. list-table::
+           :header-rows: 1
+           :widths: 25 15 10 50
+
+           * - Parameter
+             - Type
+             - Required
+             - Description
+           * - **adCreativeId**
+             - str
+             - **Yes**
+             - The creative ID (path parameter).
 
         Query Parameters
 
-        - **nextToken** (str): Pagination token for validation results.
+        .. list-table::
+           :header-rows: 1
+           :widths: 25 15 10 50
+
+           * - Parameter
+             - Type
+             - Required
+             - Description
+           * - **nextToken**
+             - str
+             - No
+             - Pagination token for validation results.
 
         Headers
 
@@ -567,13 +1088,31 @@ class DspAdCreatives(Client):
 
         ApiResponse: ``200`` with validateAdCreativeV1ResponseContent.
 
-        Fields:
+        .. list-table::
+           :header-rows: 1
+           :widths: 25 20 55
 
-        - **validations** (list[DspAdExperienceValidationListItem]): Per ad experience.
-          Each: adExperience (str), validationStatus (VALID|INVALID),
-          errors[] with errorCode, errorMessage, errorDetails.
-        - **nextToken** (str): Pagination token.
-        - **totalResults** (int): Total ad experiences validated.
+           * - Field
+             - Type
+             - Description
+           * - **validations**
+             - list
+             - Array of DspAdExperienceValidationListItem per ad experience.
+           * - **validations[].adExperience**
+             - str
+             - Ad experience enum value.
+           * - **validations[].validationStatus**
+             - str
+             - VALID or INVALID.
+           * - **validations[].errors**
+             - list
+             - Error objects with errorCode, errorMessage, errorDetails.
+           * - **nextToken**
+             - str
+             - Pagination token.
+           * - **totalResults**
+             - int
+             - Total ad experiences validated.
 
         Error responses (application/json):
         ``400``, ``401``, ``403``, ``404``, ``409``, ``415``, ``429``, ``500``.
@@ -594,18 +1133,34 @@ class DspAdCreatives(Client):
 
         Operation ID: ``updateAdExperiencesV1``
 
-        Request Body (application/vnd.dspadexperienceresource+json, required)
+        Request Body [Required]
+            Media type: ``application/vnd.dspadexperienceresource+json``
 
-        Object with:
+            Object with:
 
-        - **adCreativeId** (str, required): Creative ID.
-        - **adExperiences** (list[str], required): Array of ad experience enum values.
-          Min 1, max 10 items. Valid values:
-          ASSET_BASED_CREATIVE, BRAND_STORE, IMAGE, IMAGE_MOBILE_AAP,
-          IMAGE_MOBILE_OO, LEGACY_THIRD_PARTY_DESKTOP, LEGACY_THIRD_PARTY_MOBILE_AAP,
-          LEGACY_THIRD_PARTY_MOBILE_OO, LEGACY_THIRD_PARTY_VIDEO, LEGACY_VIDEO,
-          ONLINE_VIDEO, RESPONSIVE_ECOMMERCE, STANDARD_AUDIO, STANDARD_DISPLAY,
-          STREAMING_TV_VIDEO, THIRD_PARTY_AUDIO, THIRD_PARTY_DISPLAY, THIRD_PARTY_VIDEO.
+            .. list-table::
+               :header-rows: 1
+               :widths: 25 20 10 45
+
+               * - Field
+                 - Type
+                 - Required
+                 - Description
+               * - **adCreativeId**
+                 - str
+                 - **Yes**
+                 - Creative ID.
+               * - **adExperiences**
+                 - list[str]
+                 - **Yes**
+                 - Array of ad experience enum values. Min 1, max 10 items.
+
+        Valid ad experience values:
+        ASSET_BASED_CREATIVE, BRAND_STORE, IMAGE, IMAGE_MOBILE_AAP,
+        IMAGE_MOBILE_OO, LEGACY_THIRD_PARTY_DESKTOP, LEGACY_THIRD_PARTY_MOBILE_AAP,
+        LEGACY_THIRD_PARTY_MOBILE_OO, LEGACY_THIRD_PARTY_VIDEO, LEGACY_VIDEO,
+        ONLINE_VIDEO, RESPONSIVE_ECOMMERCE, STANDARD_AUDIO, STANDARD_DISPLAY,
+        STREAMING_TV_VIDEO, THIRD_PARTY_AUDIO, THIRD_PARTY_DISPLAY, THIRD_PARTY_VIDEO.
 
         Headers
 
@@ -640,16 +1195,44 @@ class DspAdCreatives(Client):
 
         Query Parameters
 
-        - **version** (str): Request media type version. Default: "1".
+        .. list-table::
+           :header-rows: 1
+           :widths: 25 15 10 50
 
-        Request Body (application/vnd.dspadExperience.v{version}+json, required)
+           * - Parameter
+             - Type
+             - Required
+             - Description
+           * - **version**
+             - str
+             - No
+             - Request media type version. Default: "1".
 
-        Object with:
+        Request Body [Required]
+            Media type: ``application/vnd.dspadExperience.v{version}+json``
 
-        - **adCreativeIdFilter** (dict): ObjectIdFilter with:
-          - **include** (list[str]): Creative IDs to include (max 100).
-        - **maxResults** (int): Page size, 1-100. Default: API max.
-        - **nextToken** (str): Pagination token.
+            Object with:
+
+            .. list-table::
+               :header-rows: 1
+               :widths: 25 20 10 45
+
+               * - Field
+                 - Type
+                 - Required
+                 - Description
+               * - **adCreativeIdFilter**
+                 - object
+                 - No
+                 - ObjectIdFilter with: include (list[str], max 100).
+               * - **maxResults**
+                 - int
+                 - No
+                 - Page size, 1-100. Default: API max.
+               * - **nextToken**
+                 - str
+                 - No
+                 - Pagination token.
 
         Headers
 
@@ -662,12 +1245,28 @@ class DspAdCreatives(Client):
 
         ApiResponse: ``200`` with listAdExperiencesV1ResponseContent.
 
-        Fields:
+        .. list-table::
+           :header-rows: 1
+           :widths: 25 20 55
 
-        - **adCreatives** (list[DspAdCreativeExperienceListItem]): Per creative.
-          Each: adCreativeId (str), adExperiences (list[str]).
-        - **nextToken** (str): Pagination token.
-        - **totalResults** (int): Total creatives.
+           * - Field
+             - Type
+             - Description
+           * - **adCreatives**
+             - list
+             - Array of DspAdCreativeExperienceListItem per creative.
+           * - **adCreatives[].adCreativeId**
+             - str
+             - Creative identifier.
+           * - **adCreatives[].adExperiences**
+             - list[str]
+             - Array of ad experience enum values.
+           * - **nextToken**
+             - str
+             - Pagination token.
+           * - **totalResults**
+             - int
+             - Total creatives.
 
         Error responses (application/json):
         ``400``, ``401``, ``403``, ``404``, ``409``, ``415``, ``429``, ``500``.
