@@ -3,8 +3,10 @@
 Contract: Discovery - Inventory Source Exchanges - V1 3.0. One read route, plain
 ``application/json``.
 
-``ClientId`` is required; ``Scope`` and ``Amazon-Ads-AccountId`` are optional.
+``Amazon-Advertising-API-ClientId`` is required; ``Scope`` and
+``Amazon-Ads-AccountId`` are optional.
 
+Success code: **200**.
 """
 
 from ad_api.base import Client, sp_endpoint, fill_query_params, ApiResponse, Utils
@@ -14,6 +16,11 @@ class DspDiscoveryInventorySourceExchanges(Client):
     r"""Discovery - Inventory Source Exchanges - /dsp/v1/inventorySourceExchanges
 
     Documentation: https://advertising.amazon.com/API/docs/en-us/dsp-discovery-inventory-source-exchanges
+
+    Discovers inventory source exchanges for DSP campaigns. Single POST route
+    with plain ``application/json``. Only ``ClientId`` required; ``Scope`` and
+    ``AccountId`` optional. ``selector`` chooses ``profile_id`` | ``account_id``.
+    Reads: **200**.
     """
 
     @sp_endpoint('/dsp/v1/inventorySourceExchanges/list', method='POST',
@@ -22,43 +29,70 @@ class DspDiscoveryInventorySourceExchanges(Client):
         r"""
         Lists the inventory source exchanges. Read only.
 
-        Operation ID: ``listInventorySourceExchangesV1``
+        **selector** (str): ``profile_id`` or ``account_id`` [optional]
 
-        Request Body (application/json, optional)
-            Filter object for pagination.
+        Request Body [Optional]
+            Media type: ``application/json``
 
-            - **maxResults** (int): Page size. [optional]
-            - **nextToken** (str): Pagination token from previous response. [optional]
+            .. list-table::
+               :header-rows: 1
+               :widths: 30 20 10 40
 
-        Query Parameters
-            None.
+               * - Field
+                 - Type
+                 - Required
+                 - Description
+               * - **maxResults**
+                 - int
+                 - No
+                 - Page size.
+               * - **nextToken**
+                 - str
+                 - No
+                 - Pagination token from previous response.
 
         Headers
-            Amazon-Advertising-API-Scope (str, required): Profile identifier.
-            Amazon-Ads-AccountId (str, required): Advertiser account identifier.
-            Content-Type: application/json (set automatically)
-            Accept: application/json (set automatically)
+
+        - **Amazon-Advertising-API-ClientId** (str, required): Client identifier.
+        - **Amazon-Advertising-API-Scope** (str, optional): Profile identifier.
+        - **Amazon-Ads-AccountId** (str, optional): Advertiser account identifier.
+        - **Content-Type**: application/json (set automatically)
+        - **Accept**: application/json (set automatically)
 
         Returns
-            ApiResponse: ``200`` with InventorySourceExchangesListResponse.
 
-            - **exchanges** (list): Array of exchange objects.
+        ApiResponse: ``200`` with InventorySourceExchangesListResponse.
 
-              Each exchange object:
+        .. list-table::
+           :header-rows: 1
+           :widths: 30 20 50
 
-              - **exchangeId** (str): Exchange identifier.
-              - **name** (str): Exchange name.
-              - **country** (str): Country code.
-
-            - **nextToken** (str): Pagination token for next page.
-            - **totalResults** (int): Total matching results.
+           * - Field
+             - Type
+             - Description
+           * - **exchanges**
+             - list
+             - Array of exchange objects.
+           * - **exchanges[].exchangeId**
+             - str
+             - Exchange identifier.
+           * - **exchanges[].name**
+             - str
+             - Exchange name.
+           * - **exchanges[].country**
+             - str
+             - Country code.
+           * - **nextToken**
+             - str
+             - Pagination token for next page.
+           * - **totalResults**
+             - int
+             - Total matching results.
 
         Error responses: ``400``, ``401``, ``403``, ``429``, ``500`` as application/json Error object.
         """
-        headers = {
-            'Accept': 'application/json',
-            'Content-Type': 'application/json'
-        }
+        headers = {'Accept': 'application/json',
+                   'Content-Type': 'application/json'}
         body = Utils.convert_body(kwargs.pop('body'), False)
-        return self._request(kwargs.pop('path'),
+        return self._request(fill_query_params(kwargs.pop('path')),
                              data=body, params=kwargs, headers=headers)
