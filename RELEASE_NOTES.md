@@ -1,3 +1,30 @@
+# Release Notes - python-amazon-ad-api v2.6.18
+
+## Summary
+This release syncs 13 Amazon Ads API contracts from issue #353 and includes minor docstring fixes.
+
+## Changes
+
+### 📦 Contract sync (issue #353)
+Updated `specs/` and `specs/contracts.json` with new contract versions for 13 Amazon Ads API contracts:
+- Amazon Ads API v1 (merged), Ad extensions, Ad groups, Ads, Campaigns, Portfolios, Recommendations, Reports, Targets
+- Billing, DSP Ad Creative, Deals
+
+### 📚 Documentation fixes
+- `reports.py`: added `formatOptions (CreateFormatOptions)` to `ReportCreate` request body schema
+- `ad_groups.py`: marked `dailyMinSpendValue` as nullable in `budgetSettings`
+
+### 📦 Version
+- `setup.py`: 2.6.17 → 2.6.18
+- `setup.cfg`: 2.6.17 → 2.6.18
+- `ad_api/version.py`: 2.6.17 → 2.6.18
+
+## Migration Notes
+- No breaking changes — documentation and contract sync only
+- All endpoints maintain existing signatures and behavior
+
+---
+
 # Release Notes - python-amazon-ad-api v2.6.17
 
 ## Summary
