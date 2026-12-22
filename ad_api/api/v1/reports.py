@@ -52,6 +52,7 @@ class Reports(Client):
                     | **datePeriod** (CreateDatePeriod) : [required]
                         | **startDate** (date) : [required]
                         | **endDate** (date) : [required]
+                | **formatOptions** (CreateFormatOptions) : [optional]
                 | **query** (CreateReportingQuery) : [required]
                     | **fields** (list<string>) : [required] 1..1000
                     | **filter** (CreateFilter) : [optional]
