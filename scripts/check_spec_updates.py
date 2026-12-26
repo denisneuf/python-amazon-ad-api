@@ -19,6 +19,7 @@ import argparse
 import hashlib
 import json
 import sys
+import time
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
@@ -28,6 +29,7 @@ SPECS_DIR = REPO_ROOT / "specs"
 CONTRACTS = SPECS_DIR / "contracts.json"
 
 TIMEOUT = 45
+RETRY_WAITS = (2, 5, 10)  # seconds between attempts; 4 tries in total
 
 
 def load_catalog() -> dict:
@@ -43,22 +45,46 @@ def load_catalog() -> dict:
 def remote_hash(url: str) -> tuple:
     """Download one contract and return (sha256, size, error)."""
 
-    request = urllib.request.Request(
-        url, headers={"User-Agent": "python-amazon-ad-api/spec-check"}
-    )
+    last_error = None
 
-    try:
-        with urllib.request.urlopen(request, timeout=TIMEOUT) as response:
-            data = response.read()
-            return hashlib.sha256(data).hexdigest(), len(data), None
-    except Exception as error:  # noqa: BLE001 - any network failure is one case
-        return "", 0, str(error)
+    for wait in (0,) + RETRY_WAITS:
+        if wait:
+            time.sleep(wait)
+
+        request = urllib.request.Request(
+            url, headers={"User-Agent": "python-amazon-ad-api/spec-check"}
+        )
+
+        try:
+            with urllib.request.urlopen(request, timeout=TIMEOUT) as response:
+                data = response.read()
+        except Exception as error:  # noqa: BLE001 - any network failure is one case
+            last_error = error
+            continue
+
+        try:
+            json.loads(data)
+        except ValueError as error:
+            # A truncated download or an error page is not a contract
+            # change; retry, and report it as unreachable if it persists.
+            last_error = ValueError("downloaded contract is not valid JSON: %s" % error)
+            continue
+
+        return hashlib.sha256(data).hexdigest(), len(data), None
+
+    return "", 0, str(last_error)
 
 
-def check(names: list, catalog: dict) -> list:
-    """Compare every contract with the recorded hash, in parallel."""
+def check(names: list, catalog: dict) -> tuple:
+    """Compare every contract with the recorded hash, in parallel.
+
+    Returns (changes, errors): real content changes, and contracts that
+    could not be downloaded or parsed even after retries. Only changes
+    open an issue; errors are reported in the workflow log.
+    """
 
     changes = []
+    errors = []
 
     with ThreadPoolExecutor(max_workers=8) as pool:
         futures = {
@@ -72,7 +98,7 @@ def check(names: list, catalog: dict) -> list:
             recorded = catalog[name]
 
             if error:
-                changes.append({
+                errors.append({
                     "contract": name,
                     "status": "unreachable",
                     "detail": error,
@@ -89,7 +115,8 @@ def check(names: list, catalog: dict) -> list:
                     "modules": recorded["modules"],
                 })
 
-    return sorted(changes, key=lambda c: c["contract"])
+    return (sorted(changes, key=lambda c: c["contract"]),
+            sorted(errors, key=lambda c: c["contract"]))
 
 
 def main() -> int:
@@ -112,14 +139,20 @@ def main() -> int:
         print("unknown contract(s): %s" % ", ".join(missing), file=sys.stderr)
         return 1
 
-    changes = check(names, catalog)
+    changes, errors = check(names, catalog)
 
     if args.json:
         json.dump({"has_updates": bool(changes), "checked": len(names),
-                   "changes": changes}, sys.stdout, indent=2)
+                   "changes": changes, "errors": errors}, sys.stdout, indent=2)
         print()
     else:
         print("checked %d contract(s)" % len(names))
+
+        if errors:
+            print()
+            for error in errors:
+                print("[unreachable] %s" % error["contract"])
+                print("    %s" % error["detail"])
 
         if not changes:
             print("no changes")

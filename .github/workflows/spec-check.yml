@@ -24,7 +24,7 @@ jobs:
       - name: Check contracts
         id: check
         run: |
-          python scripts/check_spec_updates.py --json > /tmp/report.json || true
+          python scripts/check_spec_updates.py --json > /tmp/report.json
           cat /tmp/report.json
           echo "report<<EOF" >> "$GITHUB_OUTPUT"
           cat /tmp/report.json >> "$GITHUB_OUTPUT"
