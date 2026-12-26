@@ -1,17 +1,21 @@
 import logging
-from ad_api.base import AdvertisingApiException
-from ad_api.api.sp import Campaigns
 
-logging.basicConfig(level=logging.DEBUG, format="%(asctime)s:%(levelname)s:%(message)s")
+from ad_api.api import ads_api_v1
+from ad_api.base import AdvertisingApiException
+
+logging.basicConfig(level=logging.INFO, format="%(asctime)s:%(levelname)s:%(message)s")
 
 try:
-    states = 'enabled'
-    result = Campaigns().list_campaigns_extended_request(stateFilter=states)
+    # Credentials come from credentials.yml; leaving account empty uses
+    # the 'default' account. Pass account="germany" to use another one.
+    result = ads_api_v1.Campaigns().query_campaigns(body={
+        "adProductFilter": {
+            "include": ["SPONSORED_PRODUCTS"]
+        }
+    })
 
-    campaigns = result.payload
-    for campaign in campaigns:
-        logging.info(campaign)
-
+    logging.info("status: %s", result.status_code)
+    logging.info(result.payload)
 
 except AdvertisingApiException as e:
     logging.error(e)

@@ -1,7 +1,7 @@
 Python Amazon Advertising API documentation
 ===========================================
 
-This project helps you using python 3.8 to use the *Python Amazon Advertising API*.
+This project helps you using Python 3.9 or newer to use the *Python Amazon Advertising API*.
 
 
 .. toctree::
