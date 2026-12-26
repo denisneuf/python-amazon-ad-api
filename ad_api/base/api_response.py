@@ -2,11 +2,11 @@ import pprint
 
 
 class ApiResponse:
-    def __init__(self, payload=None, nextToken=None, **kwargs):
-        # self.payload = payload or kwargs
+    def __init__(self, payload=None, nextToken=None, headers=None, status_code=None, **kwargs):
         self.payload = payload
-        self.headers = kwargs
+        self.headers = headers if headers is not None else kwargs
         self.next_token = nextToken
+        self.status_code = status_code
 
     def __str__(self):
         return pprint.pformat(self.__dict__)
