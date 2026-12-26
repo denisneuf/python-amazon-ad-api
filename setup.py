@@ -22,7 +22,6 @@ setup(
     install_requires=[
         "requests>=2.27.1,<2.35.0",
         "cachetools>=5.0,<8.1",
-        "pycryptodome>=3.13,<4.9",
         "confuse>=1.7,<2.4",
     ],
     packages=[
