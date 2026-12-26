@@ -11,7 +11,7 @@
   "Ad creative association": {
     "file": "DSPAdCreativeAssociationAPIV1_prod_3p.json",
     "modules": [
-      "dsp_ad_creative_association.py"
+      "dsp/ad_creative_association.py"
     ],
     "sha256": "40fffb908d1991be2ad0a68ee47b32a587cc33de72f80500a6ccf587a8caac09",
     "size": 41414,
@@ -20,7 +20,7 @@
   "Ad Group and Campaign": {
     "file": "AdGroupandCampaign-V1_prod_3p.json",
     "modules": [
-      "dsp_ad_group_and_campaign.py"
+      "dsp/ad_group_and_campaign.py"
     ],
     "sha256": "ff9fb90437ccc5855e16cc3932920bf99a0ab30197fe8be4d9d21b60bb293548",
     "size": 102947,
@@ -305,6 +305,24 @@
     "size": 102380,
     "url": "https://d1y2lf8k3vrkfu.cloudfront.net/openapi/en-us/dest/AMCAdministration_prod_3p.json"
   },
+  "AMC Advertiser Data Upload": {
+    "file": "AdvertiserDataUpload_prod_3p.json",
+    "modules": [
+      "amc/advertiser_data_upload.py"
+    ],
+    "sha256": "df578daf46f5d5cc23fefa9e53ee9955679d39b5bb60496e70785dc8df8e8cdb",
+    "size": 79624,
+    "url": "https://d1y2lf8k3vrkfu.cloudfront.net/openapi/en-us/dest/AdvertiserDataUpload_prod_3p.json"
+  },
+  "AMC Custom Models": {
+    "file": "AMCCustomModels_prod_3p.json",
+    "modules": [
+      "amc/custom_models.py"
+    ],
+    "sha256": "dcbf73d87bea48539ed7a26b2c1b00934ddf28790340b3e274b21caaf6d2b451",
+    "size": 67968,
+    "url": "https://d1y2lf8k3vrkfu.cloudfront.net/openapi/en-us/dest/AMCCustomModels_prod_3p.json"
+  },
   "Asset library": {
     "file": "creative-asset-library-openapi.yaml",
     "modules": [
@@ -317,7 +335,7 @@
   "Audience create": {
     "file": "ADSPAudiences_prod_3p.json",
     "modules": [
-      "dsp_audience_create.py"
+      "dsp/audience_create.py"
     ],
     "sha256": "008037435727cd31f82cb25ca2f8b99cbdc0aebb9f3e9c08feecc0ee398425f0",
     "size": 9577,
@@ -344,7 +362,7 @@
   "Bid adjustments": {
     "file": "BidAdjustments_prod_3p.json",
     "modules": [
-      "dsp_bid_adjustments.py"
+      "dsp/bid_adjustments.py"
     ],
     "sha256": "ff859468539d81775b723b882b621e95d653d08fb96e11e0a2ad56971a5ef4c2",
     "size": 100617,
@@ -398,7 +416,7 @@
   "Campaign flights": {
     "file": "CampaignFlights-V1_prod_3p.json",
     "modules": [
-      "dsp_campaign_flights.py"
+      "dsp/campaign_flights.py"
     ],
     "sha256": "76822d7dfd47b0c0cb14742c67781fa99317677df6ca53e6b9c29c9b5b90da67",
     "size": 24360,
@@ -425,7 +443,7 @@
   "Combined audiences": {
     "file": "CombinedAudienceAPI_prod_3p.json",
     "modules": [
-      "dsp_combined_audiences.py"
+      "dsp/combined_audiences.py"
     ],
     "sha256": "2b0bfcfdedc20cc7c57dd1e55cb8144c73b0c6159543469ff2f41a197e1995fc",
     "size": 16373,
@@ -434,7 +452,7 @@
   "Conversion tracking products": {
     "file": "CampaignConversionTracking-Products-V1_prod_3p.json",
     "modules": [
-      "dsp_conversion_tracking_products.py"
+      "dsp/conversion_tracking_products.py"
     ],
     "sha256": "57305321c3733bd18f437e7b99f74116a930033554836ad14ab9d68c7059ec7f",
     "size": 21415,
@@ -443,7 +461,7 @@
   "Conversions": {
     "file": "ConversionsAPI_prod_3p.json",
     "modules": [
-      "dsp_conversions.py"
+      "dsp/conversions.py"
     ],
     "sha256": "d4d8ab3e7cda163b93967c49ca4a2077aac6b299676ce8cc4768c8bf13122e9d",
     "size": 80981,
@@ -452,7 +470,7 @@
   "Creative management": {
     "file": "CreativeManagement_prod_3p.json",
     "modules": [
-      "dsp_creatives.py"
+      "dsp/creatives.py"
     ],
     "sha256": "b17dedb40edac7247d9f6a28d5137a92aa608c8223cabb706e87536fe7e77049",
     "size": 24867,
@@ -461,7 +479,7 @@
   "Deal advertiser permissions": {
     "file": "DealAdvertiserPermissions_prod_3p.json",
     "modules": [
-      "dsp_deal_permissions.py"
+      "dsp/deal_permissions.py"
     ],
     "sha256": "377e2c7042ea90c0852671219e9a00e020079b42a834f896e257e22d9983581b",
     "size": 30776,
@@ -470,7 +488,7 @@
   "Deal proposals": {
     "file": "DealProposals_prod_3p.json",
     "modules": [
-      "dsp_deal_proposals.py"
+      "dsp/deal_proposals.py"
     ],
     "sha256": "5e3f21c5a16441c255ced74053f7c690e5a60020df6e9fb0617313274462ddf4",
     "size": 143121,
@@ -479,7 +497,7 @@
   "Deals": {
     "file": "Deals_prod_3p.json",
     "modules": [
-      "dsp_deals.py"
+      "dsp/deals.py"
     ],
     "sha256": "3cb0b780172c4e0f61d0f93785ffc162bfed991d5d52e2ac11d20d73c3a5f910",
     "size": 59983,
@@ -488,7 +506,7 @@
   "Deals management": {
     "file": "D16GDspApiDeals_prod_3p.json",
     "modules": [
-      "dsp_deals_management.py"
+      "dsp/deals_management.py"
     ],
     "sha256": "1d24eb921e7d7d27afaea2160e01ebfbd1b1b1397bb08abc43cd7c035a6c93b2",
     "size": 11856,
@@ -497,7 +515,7 @@
   "Discovery advertised product categories": {
     "file": "Discovery-AdvertisedProductCategories-V1_prod_3p.json",
     "modules": [
-      "dsp_discovery_advertised_product_categories.py"
+      "dsp/discovery_advertised_product_categories.py"
     ],
     "sha256": "5e7cfc72881ff51514ad50eef17f515aa90df806331a66460c20ff93483e7c59",
     "size": 7530,
@@ -506,7 +524,7 @@
   "Discovery apps": {
     "file": "Discovery-Apps-V1_prod_3p.json",
     "modules": [
-      "dsp_discovery_apps.py"
+      "dsp/discovery_apps.py"
     ],
     "sha256": "23226850f7df378900015248425f543ae711896e10155ded3faa6c5b91987d12",
     "size": 7847,
@@ -515,7 +533,7 @@
   "Discovery domain lists": {
     "file": "Discovery-DomainLists-V1_prod_3p.json",
     "modules": [
-      "dsp_discovery_domain_lists.py"
+      "dsp/discovery_domain_lists.py"
     ],
     "sha256": "4d83e39f7780b3e88177db5e4a0c585e97ac911c908c866ad6388b90f831c713",
     "size": 7491,
@@ -524,7 +542,7 @@
   "Discovery geo locations": {
     "file": "DSPDiscovery_prod_3p.json",
     "modules": [
-      "dsp_discovery_geo_locations.py"
+      "dsp/discovery_geo_locations.py"
     ],
     "sha256": "7e6a4720a1cd8105b02d59bc3534ea71ee8797eb6c4367f01b4ef35c3e43d3aa",
     "size": 6349,
@@ -533,7 +551,7 @@
   "Discovery IAB content categories": {
     "file": "Discovery-IABContentCategories-V1_prod_3p.json",
     "modules": [
-      "dsp_discovery_iab_content.py"
+      "dsp/discovery_iab_content.py"
     ],
     "sha256": "c8ae346a5d6af966f2b3df4ad487851a7dfb5d4860f0da3f1d3c126d89095113",
     "size": 7213,
@@ -542,7 +560,7 @@
   "Discovery inventory source exchanges": {
     "file": "Discovery-InventorySourceExchanges-V1_prod_3p.json",
     "modules": [
-      "dsp_discovery_inventory_source_exchanges.py"
+      "dsp/discovery_inventory_source_exchanges.py"
     ],
     "sha256": "4b2f8fc5c294fe65a6690ab6d9e3e533b5d91c249f4e572c1322bb3d5c0c0751",
     "size": 10697,
@@ -551,7 +569,7 @@
   "Discovery products": {
     "file": "Discovery-ProductandProductCategory_prod_3p.json",
     "modules": [
-      "dsp_discovery_products.py"
+      "dsp/discovery_products.py"
     ],
     "sha256": "ad88467ad73d8d189652b433d11ee4771a9070bcf238f416fc6f956216c9d5a1",
     "size": 38453,
@@ -560,7 +578,7 @@
   "Discovery third-party target segments": {
     "file": "Discovery-Third-partyTargetSegments-V1_prod_3p.json",
     "modules": [
-      "dsp_discovery_third_party_target_segments.py"
+      "dsp/discovery_third_party_target_segments.py"
     ],
     "sha256": "cf37212a5fd5ee10365f09884b6731b9f712731cf9e125ce10fa2f43d51401f9",
     "size": 7942,
@@ -578,7 +596,7 @@
   "DSP advertisers": {
     "file": "dsp_advertiser_3-0.yaml",
     "modules": [
-      "dsp_advertiser.py"
+      "dsp/advertiser.py"
     ],
     "sha256": "af663a79025be5535114e049217bdc3a61286dc008746ba81de1179564f186b3",
     "size": 16373,
@@ -596,7 +614,7 @@
   "Frequency groups": {
     "file": "D16GFMApiFrequencyGroupV1_prod_3p.json",
     "modules": [
-      "dsp_frequency_groups.py"
+      "dsp/frequency_groups.py"
     ],
     "sha256": "e5656c4b8e587908da87407a7dc01c90b9599d54bdac849cf77ca2ac12c247b8",
     "size": 24176,
@@ -605,7 +623,7 @@
   "Frequency groups associations": {
     "file": "D16GFMApiFrequencyGroupAssociationV1_prod_3p.json",
     "modules": [
-      "dsp_frequency_associations.py"
+      "dsp/frequency_associations.py"
     ],
     "sha256": "5db15a2df2d57028fda9710ebf0591bbd7009ca28d36b800658a2811f014473e",
     "size": 37244,
@@ -614,7 +632,7 @@
   "Frequency savings insight": {
     "file": "D16GDspApiActionableInsights_prod_3p.json",
     "modules": [
-      "dsp_frequency_insights.py"
+      "dsp/frequency_insights.py"
     ],
     "sha256": "66467ce59901d2c95850c6abe287cbb21fb762189235b54d9b3320cc67cec6ce",
     "size": 21101,
@@ -623,7 +641,7 @@
   "Guidance": {
     "file": "DSPGuidance_prod_3p.json",
     "modules": [
-      "dsp_guidance.py"
+      "dsp/guidance.py"
     ],
     "sha256": "1945f7462ad99a11483281188fa189ab51d2a651fee40cfc859a54afb5ac6413",
     "size": 108604,
@@ -632,7 +650,7 @@
   "Hashed records": {
     "file": "HashedRecords_prod_3p.json",
     "modules": [
-      "data_provider.py"
+      "hashed_records.py"
     ],
     "sha256": "2f68607a46df24bc86d0316ccc4d17fe22dffbf37b68530479df2e6cbc2542f9",
     "size": 8176,
@@ -650,7 +668,7 @@
   "Inherited settings": {
     "file": "InheritedSettingsAPI-V1_prod_3p.json",
     "modules": [
-      "dsp_inherited_settings.py"
+      "dsp/inherited_settings.py"
     ],
     "sha256": "3c40da16ad6ca96b44a1a8afea018fd6926bc9f45225967278a307d4b250942d",
     "size": 44905,
@@ -659,7 +677,7 @@
   "Inventory groups": {
     "file": "InventoryGroups_prod_3p.json",
     "modules": [
-      "dsp_inventory_groups.py"
+      "dsp/inventory_groups.py"
     ],
     "sha256": "47113e48a99fd217dbbf146b5327dd2a18cb4f74e4c247bb84466de7b46fb89a",
     "size": 34256,
@@ -713,7 +731,7 @@
   "Measurement": {
     "file": "Measurement_prod_3p.json",
     "modules": [
-      "dsp_measurement.py"
+      "dsp/measurement.py"
     ],
     "sha256": "d147183f9232f1de91911109d627bfa99da4d9c64f8642ba41bea21175136d22",
     "size": 248342,
@@ -740,7 +758,7 @@
   "Performance+ insights": {
     "file": "D16GDspApiCampaignInsightsV1_prod_3p.json",
     "modules": [
-      "dsp_campaign_insights.py"
+      "dsp/campaign_insights.py"
     ],
     "sha256": "b039bacfa4711f6dcede98a8b448b60777258b325781a4922f63dc3124002e00",
     "size": 12751,
@@ -821,7 +839,7 @@
   "Quick actions": {
     "file": "DSPQuickActions_prod_3p.json",
     "modules": [
-      "dsp_quick_actions.py"
+      "dsp/quick_actions.py"
     ],
     "sha256": "16bec4ed0ecf7160ba03bc21e9e70ae78c472643a8638db21cc6068cbb2bb2e3",
     "size": 19670,
@@ -839,7 +857,7 @@
   "Record management": {
     "file": "data-provider-openapi.yaml",
     "modules": [
-      "data_provider.py"
+      "record_management.py"
     ],
     "sha256": "e0d1b4eee7094e86b975f11fac9e29d4515262c91d5b8c6ffba0cfffd08ea59c",
     "size": 37321,
@@ -884,7 +902,7 @@
   "Seat IDs": {
     "file": "SeatIDs_prod_3p.json",
     "modules": [
-      "dsp_seats.py"
+      "dsp/seats.py"
     ],
     "sha256": "6b164fc8ec8eb26f1822c4ce49a1d6da49f3404a647eee488a44a4cb13e9453c",
     "size": 7469,
@@ -893,7 +911,7 @@
   "Seats": {
     "file": "D16GSeatsApiService_prod_3p.json",
     "modules": [
-      "dsp_seats_management.py"
+      "dsp/seats_management.py"
     ],
     "sha256": "26c974bb360ea5573bc856a6aeb46422d1fdeebd4596f0b36c68c239318478da",
     "size": 11491,
@@ -1033,7 +1051,7 @@
   "Target KPI recommendations": {
     "file": "GoalSeekingBidderTargetKPIRecommendation_prod_3p.json",
     "modules": [
-      "dsp_target_kpi_recommendations.py"
+      "dsp/target_kpi_recommendations.py"
     ],
     "sha256": "70cf0decfc6a0a80fa3a3f0c08d3ef277e2b81c250e4a67715463e191ce58068",
     "size": 5571,
@@ -1051,7 +1069,7 @@
   "Targeting": {
     "file": "AmazonAdsDSPAPITargets-V1_prod_3p.json",
     "modules": [
-      "dsp_targeting.py"
+      "dsp/targeting.py"
     ],
     "sha256": "97323678a62c26cfdd9fb20b0aa2cef27818f5a9295b9238f2281ad53dc35b76",
     "size": 88421,
