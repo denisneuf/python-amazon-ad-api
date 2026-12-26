@@ -1,9 +1,5 @@
 import functools
-from io import BytesIO
 from typing import TypeVar
-
-import hashlib
-
 
 
 def fill_query_params(query, *args):
@@ -43,24 +39,6 @@ def sp_endpoint(path, method="GET", headers=None):
         return wrapper
 
     return decorator
-
-
-
-def create_md5(file):
-    hash_md5 = hashlib.md5()
-    if isinstance(file, BytesIO):
-        for chunk in iter(lambda: file.read(4096), b""):
-            hash_md5.update(chunk)
-        file.seek(0)
-        return hash_md5.hexdigest()
-    if isinstance(file, str):
-        with open(file, "rb") as f:
-            for chunk in iter(lambda: f.read(4096), b""):
-                hash_md5.update(chunk)
-        return hash_md5.hexdigest()
-    for chunk in iter(lambda: file.read(4096), b""):
-        hash_md5.update(chunk)
-    return hash_md5.hexdigest()
 
 
 def nest_dict(flat: dict()):
