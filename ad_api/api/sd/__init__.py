@@ -20,6 +20,7 @@ __all__ = [
     "Campaigns",
     "AdGroups",
     "Reports",
+    "Snapshots",
     "ProductAds",
     "Targets",
     "NegativeTargets",

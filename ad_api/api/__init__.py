@@ -60,6 +60,8 @@ __all__ = [
     "sponsored_products",
     "sponsored_brands",
     "sponsored_display",
+    "st",
+    "sponsored_tv",
     "amc",
     "amazon_marketing_cloud",
     "Profiles",
