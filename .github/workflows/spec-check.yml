@@ -37,7 +37,7 @@ jobs:
 
       - name: Open or update the issue
         if: steps.check.outputs.has_updates == 'true'
-        uses: actions/github-script@v7
+        uses: actions/github-script@v9
         env:
           REPORT: ${{ steps.check.outputs.report }}
         with:
