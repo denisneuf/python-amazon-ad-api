@@ -341,5 +341,3 @@ We are not affiliated with Amazon but they used our api :)
 ![License](https://img.shields.io/badge/license-MIT-green)
 
 
----
-*Last release: v2.2.3*
