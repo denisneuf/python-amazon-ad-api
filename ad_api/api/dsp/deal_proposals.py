@@ -65,6 +65,7 @@ class DspDealProposals(Client):
                  - Total matching results.
 
             **Proposal** object:
+
             .. list-table::
                :header-rows: 1
                :widths: 20 20 60
@@ -138,6 +139,7 @@ class DspDealProposals(Client):
                  - Total matching results.
 
             **Created Proposal** object:
+
             .. list-table::
                :header-rows: 1
                :widths: 20 20 60
@@ -208,6 +210,7 @@ class DspDealProposals(Client):
                  - Total matching results.
 
             **Updated Proposal** object:
+
             .. list-table::
                :header-rows: 1
                :widths: 20 20 60
@@ -274,6 +277,7 @@ class DspDealProposals(Client):
                  - Total matching results.
 
             **Transaction Result** object:
+
             .. list-table::
                :header-rows: 1
                :widths: 20 20 60
@@ -382,6 +386,7 @@ class DspDealProposals(Client):
                  - Total matching results.
 
             **Source** object:
+
             .. list-table::
                :header-rows: 1
                :widths: 20 20 60
@@ -446,6 +451,7 @@ class DspDealProposals(Client):
                  - Total matching results.
 
             **Publisher** object:
+
             .. list-table::
                :header-rows: 1
                :widths: 20 20 60
@@ -510,6 +516,7 @@ class DspDealProposals(Client):
                  - Total matching results.
 
             **Product** object:
+
             .. list-table::
                :header-rows: 1
                :widths: 20 20 60
@@ -577,6 +584,7 @@ class DspDealProposals(Client):
                  - Total matching results.
 
             **Offering** object:
+
             .. list-table::
                :header-rows: 1
                :widths: 20 20 60
@@ -692,6 +700,7 @@ class DspDealProposals(Client):
                  - Total matching results.
 
             **Signal Collection** object:
+
             .. list-table::
                :header-rows: 1
                :widths: 20 20 60
@@ -756,6 +765,7 @@ class DspDealProposals(Client):
                  - Total matching results.
 
             **Proposed Deal** object:
+
             .. list-table::
                :header-rows: 1
                :widths: 20 20 60
@@ -829,6 +839,7 @@ class DspDealProposals(Client):
                  - Total matching results.
 
             **Created Proposed Deal** object:
+
             .. list-table::
                :header-rows: 1
                :widths: 20 20 60
@@ -899,6 +910,7 @@ class DspDealProposals(Client):
                  - Total matching results.
 
             **Updated Proposed Deal** object:
+
             .. list-table::
                :header-rows: 1
                :widths: 20 20 60
@@ -1012,6 +1024,7 @@ class DspDealProposals(Client):
                  - Total matching results.
 
             **Status Update Result** object:
+
             .. list-table::
                :header-rows: 1
                :widths: 20 20 60
@@ -1082,6 +1095,7 @@ class DspDealProposals(Client):
                  - Total matching results.
 
             **Created Revision** object:
+
             .. list-table::
                :header-rows: 1
                :widths: 20 20 60
@@ -1155,6 +1169,7 @@ class DspDealProposals(Client):
                  - Total matching results.
 
             **Updated Revision** object:
+
             .. list-table::
                :header-rows: 1
                :widths: 20 20 60
@@ -1217,6 +1232,7 @@ class DspDealProposals(Client):
                  - Total matching results.
 
             **Deletion Result** object:
+
             .. list-table::
                :header-rows: 1
                :widths: 20 20 60

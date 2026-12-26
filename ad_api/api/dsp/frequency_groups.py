@@ -137,6 +137,7 @@ class DspFrequencyGroups(Client):
                  - Total matching results.
 
             **FrequencyGroupResponse** object:
+
             .. list-table::
                :header-rows: 1
                :widths: 20 20 60
@@ -274,8 +275,7 @@ class DspFrequencyGroups(Client):
               - **frequencyGroupAdvertiserAssociations** (list): Array of association objects. [required, min 1, max 100]
                 Each object:
                 - **advertiserId** (str): Advertiser identifier. [required]
-                - **frequencyGroupIds** (list[str]): Complete list of frequency group IDs to associate.
-                  Max 20 per advertiser. Empty list removes all associations for that advertiser.
+                - **frequencyGroupIds** (list[str]): Complete list of frequency group IDs to associate. Max 20 per advertiser. Empty list removes all associations for that advertiser.
 
         Returns
             ApiResponse: ``201`` Created. **No response body**.
@@ -334,6 +334,7 @@ class DspFrequencyGroups(Client):
                  - Total matching results.
 
             **Association** object:
+
             .. list-table::
                :header-rows: 1
                :widths: 20 20 60
@@ -425,6 +426,7 @@ class DspFrequencyGroups(Client):
                  - Number of items returned.
 
             **Advertiser** object:
+
             .. list-table::
                :header-rows: 1
                :widths: 20 20 60
@@ -470,10 +472,7 @@ class DspFrequencyGroups(Client):
                 Each object:
                 - **campaignId** (str): Campaign identifier. [required]
                 - **frequencyGroupId** (str): Frequency group ID (for DSP advertiser-owned groups). [optional]
-                - **frequencyGroups** (list): Frequency groups (for DSP entity/Manager Account groups). [optional]
-                  Max 3 items, each with **id** (str).
-                  Either ``frequencyGroupId`` OR ``frequencyGroups`` must be provided, not both.
-                  Empty ``frequencyGroupId`` or empty ``frequencyGroups`` list removes all associations for that campaign.
+                - **frequencyGroups** (list): Frequency groups (for DSP entity/Manager Account groups). [optional] Max 3 items, each with **id** (str). Either ``frequencyGroupId`` OR ``frequencyGroups`` must be provided, not both. Empty ``frequencyGroupId`` or empty ``frequencyGroups`` list removes all associations for that campaign.
 
         Returns
             ApiResponse: ``204`` No Content. **No response body**.
@@ -532,6 +531,7 @@ class DspFrequencyGroups(Client):
                  - Total matching results.
 
             **Association** object:
+
             .. list-table::
                :header-rows: 1
                :widths: 20 20 60
@@ -627,6 +627,7 @@ class DspFrequencyGroups(Client):
                  - Number of items returned.
 
             **Campaign Association** object:
+
             .. list-table::
                :header-rows: 1
                :widths: 20 20 60

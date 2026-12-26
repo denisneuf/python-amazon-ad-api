@@ -78,6 +78,7 @@ class DspDeals(Client):
                  - Total matching results.
 
             **Deal** object:
+
             .. list-table::
                :header-rows: 1
                :widths: 20 20 60
@@ -162,6 +163,7 @@ class DspDeals(Client):
                  - Total matching results.
 
             **Deal Performance** object:
+
             .. list-table::
                :header-rows: 1
                :widths: 20 20 60
@@ -241,6 +243,7 @@ class DspDeals(Client):
                  - Total matching results.
 
             **Exchange** object:
+
             .. list-table::
                :header-rows: 1
                :widths: 20 20 60
@@ -322,6 +325,7 @@ class DspDeals(Client):
                  - Total matching results.
 
             **Inferred Attribute** object:
+
             .. list-table::
                :header-rows: 1
                :widths: 20 20 60
@@ -467,6 +471,7 @@ class DspDeals(Client):
                  - Total matching results.
 
             **Supply Seller** object:
+
             .. list-table::
                :header-rows: 1
                :widths: 20 20 60
@@ -525,6 +530,7 @@ class DspDeals(Client):
                  - Total matching results.
 
             **Line Item** object:
+
             .. list-table::
                :header-rows: 1
                :widths: 20 20 60
@@ -610,6 +616,7 @@ class DspDeals(Client):
                  - Total matching results.
 
             **Deal** object:
+
             .. list-table::
                :header-rows: 1
                :widths: 20 20 60

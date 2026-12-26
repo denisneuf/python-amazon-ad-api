@@ -61,6 +61,7 @@ class DspSeats(Client):
                  - Total matching results.
 
             Each seat object:
+
             .. list-table::
                :header-rows: 1
                :widths: 20 20 60

@@ -84,6 +84,7 @@ class DspTargetKpiRecommendations(Client):
                  - Confidence level (e.g., ``HIGH``, ``MEDIUM``, ``LOW``).
 
             **recommendedBid** object:
+
             .. list-table::
                :header-rows: 1
                :widths: 20 20 60
@@ -99,6 +100,7 @@ class DspTargetKpiRecommendations(Client):
                  - Currency code.
 
             **recommendedBudget** object:
+
             .. list-table::
                :header-rows: 1
                :widths: 20 20 60
@@ -117,6 +119,7 @@ class DspTargetKpiRecommendations(Client):
                  - Budget type - ``LIFETIME`` or ``DAILY``.
 
             **estimatedKpi** object:
+
             .. list-table::
                :header-rows: 1
                :widths: 20 20 60

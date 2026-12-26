@@ -131,7 +131,7 @@ class DspInventoryGroups(Client):
                  - No
                  - Filter criteria.
                    - **supplyPackageIdFilter** (dict): Filter by package IDs.
-                     - **supplyPackageIds** (list[str]): Array of package IDs.
+                   - **supplyPackageIds** (list[str]): Array of package IDs.
                * - **pagination** (dict)
                  - object
                  - No
@@ -160,6 +160,7 @@ class DspInventoryGroups(Client):
                  - Total matching results.
 
             **Package** object:
+
             .. list-table::
                :header-rows: 1
                :widths: 20 20 60
@@ -276,7 +277,7 @@ class DspInventoryGroups(Client):
                  - No
                  - Filter criteria.
                    - **inventorySourceIdFilter** (dict): Filter by inventory source IDs.
-                     - **inventorySourceIds** (list[str]): Array of inventory source IDs.
+                   - **inventorySourceIds** (list[str]): Array of inventory source IDs.
                * - **pagination** (dict)
                  - object
                  - No
@@ -305,6 +306,7 @@ class DspInventoryGroups(Client):
                  - Total matching results.
 
             **Group** object:
+
             .. list-table::
                :header-rows: 1
                :widths: 20 20 60
@@ -359,7 +361,7 @@ class DspInventoryGroups(Client):
                  - No
                  - Filter criteria.
                    - **inventoryGroupIdFilter** (dict): Filter by inventory group IDs.
-                     - **inventoryGroupIds** (list[str]): Array of inventory group IDs.
+                   - **inventoryGroupIds** (list[str]): Array of inventory group IDs.
                * - **pagination** (dict)
                  - object
                  - No
@@ -388,6 +390,7 @@ class DspInventoryGroups(Client):
                  - Total matching results.
 
             **Eligible Inventory Group** object:
+
             .. list-table::
                :header-rows: 1
                :widths: 20 20 60
@@ -603,6 +606,7 @@ class DspInventoryGroups(Client):
                  - Total matching results.
 
             **Inventory Group** object:
+
             .. list-table::
                :header-rows: 1
                :widths: 20 20 60
@@ -668,7 +672,7 @@ class DspInventoryGroups(Client):
                  - No
                  - Filter criteria.
                    - **adGroupIdFilter** (dict): Filter by ad group IDs.
-                     - **adGroupIds** (list[str]): Array of ad group IDs.
+                   - **adGroupIds** (list[str]): Array of ad group IDs.
                * - **pagination** (dict)
                  - object
                  - No
@@ -697,6 +701,7 @@ class DspInventoryGroups(Client):
                  - Total matching results.
 
             **Ad Group** object:
+
             .. list-table::
                :header-rows: 1
                :widths: 20 20 60
