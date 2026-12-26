@@ -35,9 +35,9 @@ You need obtain your own credentials with Amazon that may include an amazon deve
 
 
 ### Code Credentials
-You can use your credentials as follows passing it to the client as a dict. Please review the full [documentation](https://github.com/sponsors/denisneuf) to see all posibilities to include your credentials.
+You can use your credentials as follows passing it to the client as a dict. Please review the full [documentation](https://python-amazon-ad-api.readthedocs.io/en/latest/credentials.html) to see all posibilities to include your credentials.
 
-```javascript
+```python
 from ad_api.api import ads_api_v1
 
 
@@ -74,7 +74,7 @@ Use a credentials.yml file with your credentials for more convenience and manage
 
 Create a file credentials.yml
 
-```javascript
+```yaml
 version: '1.0'
 
 default:
