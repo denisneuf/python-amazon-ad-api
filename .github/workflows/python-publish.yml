@@ -15,7 +15,7 @@ on:
 jobs:
   deploy:
 
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-22.04  # ubuntu-latest no longer offers Python 3.9
 
     permissions:
       id-token: write  # trusted publishing to PyPI, no stored token
