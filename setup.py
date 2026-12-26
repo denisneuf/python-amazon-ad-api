@@ -1,8 +1,23 @@
+import re
+from pathlib import Path
+
 from setuptools import setup
+
+
+def read_version():
+    # ad_api/version.py is the single source of the version: it is what
+    # reaches the User-Agent and the docs. Read it as text instead of
+    # importing the package, whose dependencies may not be installed yet
+    # when setuptools builds.
+    text = Path('ad_api/version.py').read_text(encoding='utf-8')
+    match = re.search(r'__version__\s*=\s*"([^"]+)"', text)
+    if match is None:
+        raise RuntimeError('no __version__ found in ad_api/version.py')
+    return match.group(1)
 
 setup(
     name='python-amazon-ad-api',
-    version='2.7.0',
+    version=read_version(),
     python_requires='>=3.9',
     install_requires=[
         "requests>=2.27.1,<2.35.0",
