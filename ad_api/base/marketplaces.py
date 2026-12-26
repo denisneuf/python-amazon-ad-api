@@ -1,23 +1,5 @@
-import sys
-import os
-import logging
 from enum import Enum
 
-logging.basicConfig(
-    level=logging.INFO,
-    format="%(asctime)s:%(levelname)s:%(message)s"
-)
-
-'''
-class AuthorizationError(Exception):
-    def __init__(self, code, message=".env problem set your file in the root project"):
-        logging.warning(message)
-
-
-class AWS_ENV(Enum):
-    PRODUCTION = "PRODUCTION"
-    SANDBOX = "SANDBOX"
-'''
 
 class CurrencySymbols(Enum):
     EUR = "€"
