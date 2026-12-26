@@ -350,7 +350,7 @@ class Client(BaseClient):
         )
 
         if self.debug:
-            log.info(headers or self.headers)
+            log.info(self._masked_headers(headers or self.headers))
 
             if params:
                 str_query = ""
@@ -364,9 +364,19 @@ class Client(BaseClient):
             if data is not None:
                 log.info(data)
 
-            log.info(vars(res))
+            log.info('Response %s %s', res.status_code, dict(res.headers))
 
         return self._check_response(res)
+
+    @staticmethod
+    def _masked_headers(headers):
+        # Debug logs get pasted into issues; the access token must never
+        # be in them. Everything else stays visible on purpose: client id
+        # and scope are what tells you which account a call went to.
+        masked = dict(headers)
+        if 'Authorization' in masked:
+            masked['Authorization'] = 'Bearer ***'
+        return masked
 
     @staticmethod
     def _check_response(res: requests.Response) -> ApiResponse:
