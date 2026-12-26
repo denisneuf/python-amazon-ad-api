@@ -1,19 +1,7 @@
-# MÍNIMO necesario para construir documentación
+# Only what building the documentation needs. The package itself is
+# installed by ReadTheDocs from the repository (see .readthedocs.yaml),
+# so autodoc imports it with the real dependencies from setup.py instead
+# of a hand-copied list that drifts.
 sphinx>=8.2.3,<10
 sphinx_rtd_theme
 sphinxcontrib-napoleon
-sphinx-jinja2-compat>=0.4.1
-sphinx-toolbox>=4.4.0
-pydata-sphinx-theme
-
-# Dependencias REALES del paquete (para que autodoc pueda importar)
-requests>=2.34.2,<2.35.0
-six>=1.17.0,<1.18
-cachetools>=8.0.5,<8.1
-pycryptodome>=4.8.0,<4.9
-pytz>=2026.6,<2027.0
-confuse>=2.3.1,<2.4
-python-dotenv
-pyyaml
-
-alabaster<1.0
