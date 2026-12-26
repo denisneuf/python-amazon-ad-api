@@ -998,7 +998,7 @@
       "sp/campaign_negative_targets.py",
       "sp/campaigns_budget_usage.py",
       "sp/campaigns_v3.py",
-      "sp/campaings_optimization.py",
+      "sp/campaigns_optimization.py",
       "sp/keywords_v3.py",
       "sp/negative_keywords_v3.py",
       "sp/negative_product_targeting_v3.py",

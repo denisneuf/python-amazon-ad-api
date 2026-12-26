@@ -591,7 +591,7 @@ when none is; the last column groups what is left to do.
       - ``0/1``
       - ``pending``
       - ``1 unmarked``
-    * - sp/campaings_optimization.py
+    * - sp/campaigns_optimization.py
       - ``sp``
       - ``0/6``
       - ``pending``

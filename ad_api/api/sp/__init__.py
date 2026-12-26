@@ -10,7 +10,7 @@ from .product_targeting_v3 import TargetsV3
 from .campaign_negative_targets import CampaignNegativeTargets
 from .budget_rules import BudgetRules
 from .budget_initial_recommendation import InitialBudgetRecommendation
-from .campaings_optimization import CampaignOptimization
+from .campaigns_optimization import CampaignOptimization
 from .campaign_consolidated_recommendations import CampaignsRecommendations
 from .ranked_keywords_recommendations import RankedKeywordsRecommendations
 from .budget_recommendations import BudgetRecommendations
