@@ -76,6 +76,11 @@ class Stores(Client):
         headers['Accept'] = '*/*'
         headers['Content-Disposition'] = f'attachment; filename="{filename}"'
 
+        # sp_endpoint injects path and method into kwargs; they are not
+        # query parameters and must not leak into the request URL.
+        kwargs.pop('path', None)
+        kwargs.pop('method', None)
+
         response = requests.post(
             self.endpoint + '/stores/assets',
             headers=headers,
