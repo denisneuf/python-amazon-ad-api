@@ -22,3 +22,15 @@ updates:
       # floor is raised by hand when something actually needs a newer one.
       - dependency-name: "setuptools"
         update-types: ["version-update:semver-major"]
+
+  # Keep the workflow actions current too: without this entry they never
+  # get update PRs, which is how CodeQL stayed on the deprecated v1.
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    assignees:
+      - "denisneuf"
+    commit-message:
+      prefix: "DEP"
+      include: "scope"
