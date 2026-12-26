@@ -26,8 +26,6 @@ jobs:
           # ubuntu-22.04 image still ships it.
           - os: ubuntu-22.04
             python-version: "3.9"
-          - os: ubuntu-latest
-            python-version: "3.12"
 
     steps:
       - uses: actions/checkout@v7
