@@ -79,11 +79,13 @@ class MissingEndpointHeader(Exception):
 
 class AdvertisingApiException(Exception):
     def __init__(self, code, error, headers):
-        try:
+        self.message = None
+        self.amzn_code = None
+        if isinstance(error, dict):
             self.message = error.get('details')
             self.amzn_code = error.get('code')
-        except (IndexError, AttributeError):
-            pass
+        elif error:
+            self.message = error
         self.code = code
         self.error = error
         self.headers = headers
@@ -229,4 +231,4 @@ def get_exception_for_code(code: int):
 
 
 def get_exception_for_content(content: object):
-    return {'InvalidParameterValue': AdvertisingApiInvalidParameterValueException}.get(422, AdvertisingApiException)
+    return {'InvalidParameterValue': AdvertisingApiInvalidParameterValueException}.get(content, AdvertisingApiException)
