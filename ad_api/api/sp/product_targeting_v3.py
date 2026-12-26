@@ -124,7 +124,6 @@ class TargetsV3(Client):
         # headers = {'Content-Type': contentType}
         return self._request(kwargs.pop('path'), data=Utils.convert_body(kwargs.pop('body'), False), params=kwargs, headers=headers)
 
-    # TODO add the prefer header boolen and param the version in case upper version amazon release
     @sp_endpoint('/sp/targets/products/count', method='POST')
     def get_products_targets_count(self, version: int = 3, prefer: bool = False, **kwargs) -> ApiResponse:
         r"""
@@ -146,7 +145,6 @@ class TargetsV3(Client):
             headers.update({"Prefer": prefer_value})
         return self._request(kwargs.pop('path'), data=Utils.convert_body(kwargs.pop('body'), False), params=kwargs, headers=headers)
 
-    # TODO add the prefer header boolen
     @sp_endpoint('/sp/targets/categories', method='GET')
     def list_targets_categories(self, prefer: bool = False, **kwargs) -> ApiResponse:
         r"""
