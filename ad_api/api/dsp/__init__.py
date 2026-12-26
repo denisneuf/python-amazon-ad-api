@@ -14,7 +14,7 @@ from .campaign_insights import DspCampaignInsights
 from .combined_audiences import DspCombinedAudiences
 from .conversion_tracking_products import DspConversionTrackingProducts
 from .conversions import DspConversions
-from .creatives import DspCreatives
+from .creatives import DspAdCreatives, DspCreatives
 from .deal_permissions import DspDealAdvertiserPermissions
 from .deal_proposals import DspDealProposals
 from .deals_management import DspDealsManagement
@@ -54,6 +54,7 @@ __all__ = [
     "DspCombinedAudiences",
     "DspConversionTrackingProducts",
     "DspConversions",
+    "DspAdCreatives",
     "DspCreatives",
     "DspDealAdvertiserPermissions",
     "DspDealProposals",

@@ -13,6 +13,9 @@ The Creative management section of the Amazon DSP tree.
     * - :doc:`DSP ad creative <creative_management/creatives>`
       - yes
       - https://advertising.amazon.com/API/docs/en-us/dsp-ad-creative
+    * - :doc:`DSP ad creative (native) <creative_management/dsp_ad_creatives>`
+      - yes
+      - https://advertising.amazon.com/API/docs/en-us/dsp-ad-creative
     * - :doc:`DSP ad creative association <creative_management/dsp_ad_creative_association>`
       - no
       - https://advertising.amazon.com/API/docs/en-us/dsp-ad-creative-association
@@ -22,4 +25,5 @@ The Creative management section of the Amazon DSP tree.
     :hidden:
 
     DSP ad creative <creative_management/creatives>
+    DSP ad creative (native) <creative_management/dsp_ad_creatives>
     DSP ad creative association <creative_management/dsp_ad_creative_association>

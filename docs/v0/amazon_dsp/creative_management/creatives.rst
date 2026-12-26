@@ -6,7 +6,7 @@ DSP ad creative
     :widths: 18 82
 
     * - **Vendor docs**
-      - https://advertising.amazon.com/API/docs/en-us/dsp-ad-creative
+      - https://advertising.amazon.com/API/docs/en-us/sponsored-display/3-0/openapi
     * - **Specification**
       - https://d1y2lf8k3vrkfu.cloudfront.net/openapi/en-us/dest/CreativeManagement_prod_3p.json
 
