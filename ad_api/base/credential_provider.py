@@ -126,17 +126,17 @@ class CredentialProvider:
         client_secret_env = self._get_env('AD_API_CLIENT_SECRET')
         refresh_token_env = self._get_env('AD_API_REFRESH_TOKEN')
 
-        if client_id_env is not None and client_secret_env is not None and refresh_token_env is not None:
+        if isinstance(credentials, dict):
             try:
-                self.credentials = FromEnvCredentialProvider().load_credentials(verify_additional_credentials)
+                self.credentials = FromCodeCredentialProvider(credentials).load_credentials(verify_additional_credentials)
+
             except MissingCredentials:
                 logging.error("MissingCredentials")
                 logging.error(MissingCredentials)
 
-        elif isinstance(credentials, dict):
+        elif client_id_env is not None and client_secret_env is not None and refresh_token_env is not None:
             try:
-                self.credentials = FromCodeCredentialProvider(credentials).load_credentials(verify_additional_credentials)
-
+                self.credentials = FromEnvCredentialProvider().load_credentials(verify_additional_credentials)
             except MissingCredentials:
                 logging.error("MissingCredentials")
                 logging.error(MissingCredentials)
