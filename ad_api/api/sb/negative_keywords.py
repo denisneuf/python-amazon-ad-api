@@ -13,7 +13,7 @@ class NegativeKeywords(Client):
         """Response media type the v3 contract declares for these routes."""
         return {"Accept": cls._ACCEPT}
 
-    @sp_endpoint('/sb/negativeKeywords', method='GET')
+    @sp_endpoint('/sb/negativeKeywords', method='GET', headers=['Amazon-Advertising-API-Scope'])
     def list_negative_keywords(self, **kwargs) -> ApiResponse:
         r"""
 
@@ -54,7 +54,7 @@ class NegativeKeywords(Client):
         """
         return self._request(kwargs.pop('path'), params=kwargs, headers=self._accept())
 
-    @sp_endpoint('/sb/negativeKeywords', method='PUT')
+    @sp_endpoint('/sb/negativeKeywords', method='PUT', headers=['Amazon-Advertising-API-Scope'])
     def edit_negative_keywords(self, **kwargs) -> ApiResponse:
         r"""
 
@@ -77,7 +77,7 @@ class NegativeKeywords(Client):
         body = Utils.convert_body(kwargs.pop('body'), wrap=False)
         return self._request(kwargs.pop('path'), data=body, params=kwargs)
 
-    @sp_endpoint('/sb/negativeKeywords', method='POST')
+    @sp_endpoint('/sb/negativeKeywords', method='POST', headers=['Amazon-Advertising-API-Scope'])
     def create_negative_keywords(self, **kwargs) -> ApiResponse:
         r"""
         Creates one or more negative keywords.
@@ -104,7 +104,7 @@ class NegativeKeywords(Client):
         body = Utils.convert_body(kwargs.pop('body'), wrap=False)
         return self._request(kwargs.pop('path'), data=body, params=kwargs)
 
-    @sp_endpoint('/sb/negativeKeywords/{}', method='GET')
+    @sp_endpoint('/sb/negativeKeywords/{}', method='GET', headers=['Amazon-Advertising-API-Scope'])
     def get_negative_keyword(self, keywordId, **kwargs) -> ApiResponse:
         r"""
 
@@ -120,7 +120,7 @@ class NegativeKeywords(Client):
         """
         return self._request(fill_query_params(kwargs.pop('path'), keywordId), params=kwargs)
 
-    @sp_endpoint('/sb/negativeKeywords/{}', method='DELETE')
+    @sp_endpoint('/sb/negativeKeywords/{}', method='DELETE', headers=['Amazon-Advertising-API-Scope'])
     def delete_negative_keyword(self, keywordId, **kwargs) -> ApiResponse:
         r"""
 

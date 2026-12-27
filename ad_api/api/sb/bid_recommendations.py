@@ -13,7 +13,7 @@ class BidRecommendations(Client):
         """Response media type the v3 contract declares for these routes."""
         return {"Accept": cls._ACCEPT}
 
-    @sp_endpoint('/sb/recommendations/bids', method='POST')
+    @sp_endpoint('/sb/recommendations/bids', method='POST', headers=['Amazon-Advertising-API-Scope'])
     def get_bid_recommendations(self, **kwargs) -> ApiResponse:
         r"""
         Get a list of bid recommendation objects for a specified list of keywords or products.

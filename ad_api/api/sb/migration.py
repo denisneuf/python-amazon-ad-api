@@ -30,7 +30,7 @@ class Migration(Client):
                      'SponsoredBrandsMigrationApi.v4+json')
     _MEDIA_ADMIG = 'application/vnd.sbAdMigration.v4+json'
 
-    @sp_endpoint('/sb/v4/legacyCampaigns/migrationJob', method='POST')
+    @sp_endpoint('/sb/v4/legacyCampaigns/migrationJob', method='POST', headers=['Amazon-Advertising-API-Scope'])
     def start_migration_job(self, campaignIds, enableThemeTargeting, **kwargs) -> ApiResponse:
         """
         Starts a migration job for 3.0 campaigns.
@@ -65,7 +65,7 @@ class Migration(Client):
                              params=kwargs, headers={'Accept': self._MEDIA_LEGACY,
                                                      'Content-Type': self._MEDIA_LEGACY})
 
-    @sp_endpoint('/sb/v4/legacyCampaigns/migrationJob/status', method='POST')
+    @sp_endpoint('/sb/v4/legacyCampaigns/migrationJob/status', method='POST', headers=['Amazon-Advertising-API-Scope'])
     def migration_job_status(self, jobId, **kwargs) -> ApiResponse:
         """
         Gets the status of a migration job.
@@ -85,7 +85,7 @@ class Migration(Client):
                              params=kwargs, headers={'Accept': self._MEDIA_LEGACY,
                                                      'Content-Type': self._MEDIA_LEGACY})
 
-    @sp_endpoint('/sb/v4/legacyCampaigns/migrationJob/results', method='POST')
+    @sp_endpoint('/sb/v4/legacyCampaigns/migrationJob/results', method='POST', headers=['Amazon-Advertising-API-Scope'])
     def migration_job_results(self, jobId, **kwargs) -> ApiResponse:
         """
         Lists the per-campaign results of a migration job.
@@ -106,7 +106,7 @@ class Migration(Client):
                              params=kwargs, headers={'Accept': self._MEDIA_LEGACY,
                                                      'Content-Type': self._MEDIA_LEGACY})
 
-    @sp_endpoint('/sb/v4/legacyCampaigns/overallMigrationResults', method='POST')
+    @sp_endpoint('/sb/v4/legacyCampaigns/overallMigrationResults', method='POST', headers=['Amazon-Advertising-API-Scope'])
     def overall_migration_results(self, **kwargs) -> ApiResponse:
         """
         Lists every campaign migration result for the advertiser.
@@ -125,7 +125,7 @@ class Migration(Client):
                              params=kwargs, headers={'Accept': self._MEDIA_LEGACY,
                                                      'Content-Type': self._MEDIA_LEGACY})
 
-    @sp_endpoint('/sb/v4/migrations/list', method='POST')
+    @sp_endpoint('/sb/v4/migrations/list', method='POST', headers=['Amazon-Advertising-API-Scope'])
     def list_migrations(self, **kwargs) -> ApiResponse:
         """
         Lists ad migrations.

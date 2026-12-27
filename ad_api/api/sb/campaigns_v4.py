@@ -6,7 +6,7 @@ class CampaignsV4(Client):
     Version 4 of the SB Campaigns
     """
 
-    @sp_endpoint('/sb/v4/campaigns', method='POST')
+    @sp_endpoint('/sb/v4/campaigns', method='POST', headers=['Amazon-Advertising-API-Scope'])
     def create_campaigns(self, version: int = 4, **kwargs) -> ApiResponse:
         """
         Creates Sponsored Brands campaigns.
@@ -33,7 +33,7 @@ class CampaignsV4(Client):
 
         return self._request(kwargs.pop('path'), data=Utils.convert_body(kwargs.pop('body'), False), params=kwargs, headers=headers)
 
-    @sp_endpoint('/sb/v4/campaigns', method='PUT')
+    @sp_endpoint('/sb/v4/campaigns', method='PUT', headers=['Amazon-Advertising-API-Scope'])
     def edit_campaigns(self, version: int = 4, **kwargs) -> ApiResponse:
         """
         Update Sponsored Brand Campaigns
@@ -58,7 +58,7 @@ class CampaignsV4(Client):
 
         return self._request(kwargs.pop('path'), data=Utils.convert_body(kwargs.pop('body'), False), params=kwargs, headers=headers)
 
-    @sp_endpoint('/sb/v4/campaigns/delete', method='POST')
+    @sp_endpoint('/sb/v4/campaigns/delete', method='POST', headers=['Amazon-Advertising-API-Scope'])
     def delete_campaigns(self, version: int = 4, **kwargs) -> ApiResponse:
         """
         The operation is currently not supported subject to potential change.
@@ -77,7 +77,7 @@ class CampaignsV4(Client):
 
         return self._request(kwargs.pop('path'), data=Utils.convert_body(kwargs.pop('body'), False), params=kwargs, headers=headers)
 
-    @sp_endpoint('/sb/campaigns/insights', method='POST')
+    @sp_endpoint('/sb/campaigns/insights', method='POST', headers=['Amazon-Advertising-API-Scope'])
     def get_campaign_insights(self, version: int = 4, **kwargs) -> ApiResponse:
         """
         Gets insights for campaign ad groups.
@@ -104,7 +104,7 @@ class CampaignsV4(Client):
 
         return self._request(kwargs.pop('path'), data=Utils.convert_body(kwargs.pop('body'), False), params=kwargs, headers=headers)
 
-    @sp_endpoint('/sb/v4/campaigns/list', method='POST')
+    @sp_endpoint('/sb/v4/campaigns/list', method='POST', headers=['Amazon-Advertising-API-Scope'])
     def list_campaigns(self, version: int = 4, **kwargs) -> ApiResponse:
         """
         Lists Sponsored Brands campaigns.

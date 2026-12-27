@@ -15,7 +15,7 @@ class Reports(Client):
         """Response media type the v3 contract declares for these routes."""
         return {"Accept": cls._ACCEPT}
 
-    @sp_endpoint('/v2/hsa/{}/report', method='POST')
+    @sp_endpoint('/v2/hsa/{}/report', method='POST', headers=['Amazon-Advertising-API-Scope'])
     def post_report(self, recordType, **kwargs) -> ApiResponse:
         r"""Requests a Sponsored Brands report.
 
@@ -37,7 +37,7 @@ class Reports(Client):
         return self._request(fill_query_params(kwargs.pop('path'), recordType), data=Utils.convert_body(kwargs.pop('body'), False),
                              params=kwargs, headers=self._accept())
 
-    @sp_endpoint('/v2/reports/{}', method='GET')
+    @sp_endpoint('/v2/reports/{}', method='GET', headers=['Amazon-Advertising-API-Scope'])
     def get_report(self, reportId, **kwargs) -> ApiResponse:
         r"""Gets a previously requested report specified by identifier.
 

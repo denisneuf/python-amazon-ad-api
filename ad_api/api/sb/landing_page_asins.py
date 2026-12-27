@@ -13,7 +13,7 @@ class PageAsins(Client):
         """Response media type the v3 contract declares for these routes."""
         return {"Accept": cls._ACCEPT}
 
-    @sp_endpoint('/pageAsins', method='GET')
+    @sp_endpoint('/pageAsins', method='GET', headers=['Amazon-Advertising-API-Scope'])
     def get_page_asins(self, **kwargs) -> ApiResponse:
         """
 

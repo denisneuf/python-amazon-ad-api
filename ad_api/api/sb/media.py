@@ -61,7 +61,7 @@ class Media(Client):
         """
         return self._request(kwargs.pop('path'), data=Utils.convert_body(kwargs.pop('body'), False), params=kwargs)
 
-    @sp_endpoint('/media/describe', method='GET')
+    @sp_endpoint('/media/describe', method='GET', headers=['Amazon-Advertising-API-Scope'])
     def describe_media(self, mediaId, **kwargs) -> ApiResponse:
         """
         Describes an uploaded media resource.

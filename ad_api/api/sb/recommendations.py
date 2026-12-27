@@ -11,7 +11,7 @@ class Recommendations(Client):
     creative, so it is safe to run while a campaign is live.
     """
 
-    @sp_endpoint('/sb/recommendations/creative/headline', method='POST')
+    @sp_endpoint('/sb/recommendations/creative/headline', method='POST', headers=['Amazon-Advertising-API-Scope'])
     def list_recommendations(self, **kwargs) -> ApiResponse:
         """
         Returns suggested headlines for the products or store pages given.

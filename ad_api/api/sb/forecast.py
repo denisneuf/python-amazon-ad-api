@@ -28,7 +28,7 @@ class Forecast(Client):
     def _accept(cls):
         return {"Accept": cls._ACCEPT, "Content-Type": cls._ACCEPT}
 
-    @sp_endpoint('/sb/forecasts', method='POST')
+    @sp_endpoint('/sb/forecasts', method='POST', headers=['Amazon-Advertising-API-Scope'])
     def list_forecast(self, campaigns, version: int = 4, **kwargs) -> ApiResponse:
         r"""
         Gets performance forecasts for new campaigns.

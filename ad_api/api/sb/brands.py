@@ -13,7 +13,7 @@ class Brands(Client):
         """Response media type the v3 contract declares for these routes."""
         return {"Accept": cls._ACCEPT}
 
-    @sp_endpoint('/brands', method='GET')
+    @sp_endpoint('/brands', method='GET', headers=['Amazon-Advertising-API-Scope'])
     def list_brands(self, **kwargs) -> ApiResponse:
         """
         Gets an array of Brand data objects for the Brand associated with the profile ID passed in the header. For more information about Brands, see [Brand Services](https://brandservices.amazon.com/).

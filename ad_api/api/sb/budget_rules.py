@@ -23,7 +23,7 @@ class BudgetRules(Client):
     _MEDIA_USAGE = 'application/vnd.sbcampaignbudgetusage.v1+json'
     _MEDIA_RECS = 'application/vnd.sbbudgetrecommendation.v4+json'
 
-    @sp_endpoint('/sb/budgetRules', method='GET')
+    @sp_endpoint('/sb/budgetRules', method='GET', headers=['Amazon-Advertising-API-Scope'])
     def list_budget_rules(self, pageSize, **kwargs) -> ApiResponse:
         """
         Gets the budget rules of the advertiser.
@@ -39,7 +39,7 @@ class BudgetRules(Client):
         return self._request(kwargs.pop('path'), params=kwargs,
                              headers={'Accept': self._MEDIA_JSON})
 
-    @sp_endpoint('/sb/budgetRules/{}', method='GET')
+    @sp_endpoint('/sb/budgetRules/{}', method='GET', headers=['Amazon-Advertising-API-Scope'])
     def get_budget_rule(self, budgetRuleId, **kwargs) -> ApiResponse:
         """
         Gets one budget rule by identifier.
@@ -50,7 +50,7 @@ class BudgetRules(Client):
         return self._request(fill_query_params(kwargs.pop('path'), budgetRuleId),
                              params=kwargs, headers={'Accept': self._MEDIA_JSON})
 
-    @sp_endpoint('/sb/budgetRules/{}/campaigns', method='GET')
+    @sp_endpoint('/sb/budgetRules/{}/campaigns', method='GET', headers=['Amazon-Advertising-API-Scope'])
     def list_rule_campaigns(self, budgetRuleId, pageSize, **kwargs) -> ApiResponse:
         """
         Gets the campaigns associated with a budget rule.
@@ -63,7 +63,7 @@ class BudgetRules(Client):
         return self._request(fill_query_params(kwargs.pop('path'), budgetRuleId),
                              params=kwargs, headers={'Accept': self._MEDIA_JSON})
 
-    @sp_endpoint('/sb/campaigns/{}/budgetRules', method='GET')
+    @sp_endpoint('/sb/campaigns/{}/budgetRules', method='GET', headers=['Amazon-Advertising-API-Scope'])
     def list_campaign_rules(self, campaignId, **kwargs) -> ApiResponse:
         """
         Gets the budget rules associated with a campaign.
@@ -77,7 +77,7 @@ class BudgetRules(Client):
         return self._request(fill_query_params(kwargs.pop('path'), campaignId),
                              params=kwargs, headers={'Accept': self._MEDIA_JSON})
 
-    @sp_endpoint('/sb/budgetRules', method='POST')
+    @sp_endpoint('/sb/budgetRules', method='POST', headers=['Amazon-Advertising-API-Scope'])
     def create_budget_rules(self, budgetRulesDetails, **kwargs) -> ApiResponse:
         """
         Creates budget rules.
@@ -107,7 +107,7 @@ class BudgetRules(Client):
                              params=kwargs, headers={'Accept': self._MEDIA_JSON,
                                                      'Content-Type': self._MEDIA_JSON})
 
-    @sp_endpoint('/sb/budgetRules', method='PUT')
+    @sp_endpoint('/sb/budgetRules', method='PUT', headers=['Amazon-Advertising-API-Scope'])
     def update_budget_rules(self, budgetRulesDetails, **kwargs) -> ApiResponse:
         """
         Updates budget rules.
@@ -128,7 +128,7 @@ class BudgetRules(Client):
                              params=kwargs, headers={'Accept': self._MEDIA_JSON,
                                                      'Content-Type': self._MEDIA_JSON})
 
-    @sp_endpoint('/sb/campaigns/{}/budgetRules', method='POST')
+    @sp_endpoint('/sb/campaigns/{}/budgetRules', method='POST', headers=['Amazon-Advertising-API-Scope'])
     def associate_budget_rules(self, campaignId, budgetRuleIds, **kwargs) -> ApiResponse:
         """
         Associates budget rules with a campaign.
@@ -150,7 +150,7 @@ class BudgetRules(Client):
                              params=kwargs, headers={'Accept': self._MEDIA_JSON,
                                                      'Content-Type': self._MEDIA_JSON})
 
-    @sp_endpoint('/sb/campaigns/{}/budgetRules/{}', method='DELETE')
+    @sp_endpoint('/sb/campaigns/{}/budgetRules/{}', method='DELETE', headers=['Amazon-Advertising-API-Scope'])
     def disassociate_budget_rule(self, campaignId, budgetRuleId, **kwargs) -> ApiResponse:
         """
         Disassociates one budget rule from a campaign.
@@ -169,7 +169,7 @@ class BudgetRules(Client):
         return self._request(fill_query_params(path, budgetRuleId),
                              params=kwargs, headers={'Accept': self._MEDIA_JSON})
 
-    @sp_endpoint('/sb/campaigns/budget/usage', method='POST')
+    @sp_endpoint('/sb/campaigns/budget/usage', method='POST', headers=['Amazon-Advertising-API-Scope'])
     def get_budget_usage(self, campaignIds, **kwargs) -> ApiResponse:
         """
         Gets budget usage for campaigns.
@@ -195,7 +195,7 @@ class BudgetRules(Client):
                              params=kwargs, headers={'Accept': self._MEDIA_USAGE,
                                                      'Content-Type': self._MEDIA_USAGE})
 
-    @sp_endpoint('/sb/campaigns/budgetRecommendations', method='POST')
+    @sp_endpoint('/sb/campaigns/budgetRecommendations', method='POST', headers=['Amazon-Advertising-API-Scope', 'Amazon-Ads-AccountId'])
     def get_budget_recommendations(self, campaignIds, **kwargs) -> ApiResponse:
         """
         Gets budget recommendations for campaigns.
@@ -216,7 +216,7 @@ class BudgetRules(Client):
                              params=kwargs, headers={'Accept': self._MEDIA_RECS,
                                                      'Content-Type': self._MEDIA_RECS})
 
-    @sp_endpoint('/sb/campaigns/budgetRules/recommendations', method='POST')
+    @sp_endpoint('/sb/campaigns/budgetRules/recommendations', method='POST', headers=['Amazon-Advertising-API-Scope'])
     def get_budget_rules_recommendation(self, **kwargs) -> ApiResponse:
         """
         Gets budget rule recommendations.

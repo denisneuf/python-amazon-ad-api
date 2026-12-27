@@ -11,7 +11,7 @@ class Stores(Client):
     Use the Amazon Advertising API for Sponsored Brands for campaign, ad group, keyword, negative keyword, drafts, Stores, landing pages, and Brands management operations. For more information about Sponsored Brands, see the Sponsored Brands Support Center. For onboarding information, see the account setup topic.
     """
 
-    @sp_endpoint('/stores/assets', method='GET')
+    @sp_endpoint('/stores/assets', method='GET', headers=['Amazon-Advertising-API-Scope'])
     def list_assets(self, **kwargs) -> ApiResponse:
         """
         For sellers or vendors, gets an array of assets associated with the specified brand entity identifier. Vendors are not required to specify a brand entity identifier, and in this case all assets associated with the vendor are returned.
@@ -27,7 +27,7 @@ class Stores(Client):
         return self._request(kwargs.pop('path'), params=kwargs,
                              headers={'Accept': 'application/vnd.mediaasset.v3+json'})
 
-    @sp_endpoint('/stores/assets', method='POST')
+    @sp_endpoint('/stores/assets', method='POST', headers=['Amazon-Advertising-API-Scope'])
     def create_asset(self, image, brandEntityId, mediaType='brandLogo', filename=None, **kwargs) -> ApiResponse:
         """
         Creates a new image asset and stores it in the Store Assets Library.
@@ -80,6 +80,7 @@ class Stores(Client):
         # query parameters and must not leak into the request URL.
         kwargs.pop('path', None)
         kwargs.pop('method', None)
+        kwargs.pop('endpoint_headers', None)
 
         response = requests.post(
             self.endpoint + '/stores/assets',

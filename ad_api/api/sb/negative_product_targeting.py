@@ -13,7 +13,7 @@ class NegativeTargets(Client):
         """Response media type the v3 contract declares for the listing route."""
         return {'Accept': cls._ACCEPT}
 
-    @sp_endpoint('/sb/negativeTargets/list', method='POST')
+    @sp_endpoint('/sb/negativeTargets/list', method='POST', headers=['Amazon-Advertising-API-Scope'])
     def list_negative_targets(self, **kwargs) -> ApiResponse:
         r"""
         Gets a list of product negative targets associated with the client identifier passed in the authorization header, filtered by specified criteria.
@@ -38,7 +38,7 @@ class NegativeTargets(Client):
         return self._request(kwargs.pop('path'), data=Utils.convert_body(kwargs.pop('body'), False),
                              params=kwargs, headers=self._accept())
 
-    @sp_endpoint('/sb/negativeTargets', method='PUT')
+    @sp_endpoint('/sb/negativeTargets', method='PUT', headers=['Amazon-Advertising-API-Scope'])
     def edit_negative_targets(self, **kwargs) -> ApiResponse:
         r"""
         Updates one or more negative targeting clauses.
@@ -53,7 +53,7 @@ class NegativeTargets(Client):
         """
         return self._request(kwargs.pop('path'), data=Utils.convert_body(kwargs.pop('body'), False), params=kwargs)
 
-    @sp_endpoint('/sb/negativeTargets', method='POST')
+    @sp_endpoint('/sb/negativeTargets', method='POST', headers=['Amazon-Advertising-API-Scope'])
     def create_negative_targets(self, **kwargs) -> ApiResponse:
         r"""
         Creates one or more targeting expressions.
@@ -73,7 +73,7 @@ class NegativeTargets(Client):
         """
         return self._request(kwargs.pop('path'), data=Utils.convert_body(kwargs.pop('body'), False), params=kwargs)
 
-    @sp_endpoint('/sb/negativeTargets/{}', method='GET')
+    @sp_endpoint('/sb/negativeTargets/{}', method='GET', headers=['Amazon-Advertising-API-Scope'])
     def get_negative_target(self, negativeTargetId, **kwargs) -> ApiResponse:
         r"""
         Get a negative targeting clause specified by identifier.
@@ -86,7 +86,7 @@ class NegativeTargets(Client):
         """
         return self._request(fill_query_params(kwargs.pop('path'), negativeTargetId), params=kwargs)
 
-    @sp_endpoint('/sb/negativeTargets/{}', method='DELETE')
+    @sp_endpoint('/sb/negativeTargets/{}', method='DELETE', headers=['Amazon-Advertising-API-Scope'])
     def delete_negative_target(self, negativeTargetId, **kwargs) -> ApiResponse:
         r"""
         Archives a negative targeting clause.

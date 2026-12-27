@@ -948,6 +948,7 @@
       "sb/keywords.py",
       "sb/keywords_recommendations.py",
       "sb/landing_page_asins.py",
+      "sb/media.py",
       "sb/negative_keywords.py",
       "sb/negative_product_targeting.py",
       "sb/product_targeting.py",

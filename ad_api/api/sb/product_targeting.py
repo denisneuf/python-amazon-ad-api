@@ -6,7 +6,7 @@ class Targets(Client):
     Use the Amazon Advertising API for Sponsored Brands for campaign, ad group, keyword, negative keyword, drafts, Stores, landing pages, and Brands management operations. For more information about Sponsored Brands, see the Sponsored Brands Support Center. For onboarding information, see the account setup topic.
     """
 
-    @sp_endpoint('/sb/targets/list', method='POST')
+    @sp_endpoint('/sb/targets/list', method='POST', headers=['Amazon-Advertising-API-Scope'])
     def list_products_targets(self, version: float = 3.2, **kwargs) -> ApiResponse:
         r"""
         Gets a list of product targets associated with the client identifier passed in the authorization header, filtered by specified criteria.
@@ -33,7 +33,7 @@ class Targets(Client):
         headers = {'Accept': json_version}
         return self._request(kwargs.pop('path'), data=Utils.convert_body(kwargs.pop('body'), False), params=kwargs, headers=headers)
 
-    @sp_endpoint('/sb/targets', method='PUT')
+    @sp_endpoint('/sb/targets', method='PUT', headers=['Amazon-Advertising-API-Scope'])
     def edit_products_targets(self, **kwargs) -> ApiResponse:
         r"""
         Updates one or more targets.
@@ -51,7 +51,7 @@ class Targets(Client):
         """
         return self._request(kwargs.pop('path'), data=Utils.convert_body(kwargs.pop('body'), False), params=kwargs)
 
-    @sp_endpoint('/sb/targets', method='POST')
+    @sp_endpoint('/sb/targets', method='POST', headers=['Amazon-Advertising-API-Scope'])
     def create_products_targets(self, **kwargs) -> ApiResponse:
         r"""
         Create one or more targets.
@@ -67,7 +67,7 @@ class Targets(Client):
         """
         return self._request(kwargs.pop('path'), data=Utils.convert_body(kwargs.pop('body'), False), params=kwargs)
 
-    @sp_endpoint('/sb/targets/{}', method='GET')
+    @sp_endpoint('/sb/targets/{}', method='GET', headers=['Amazon-Advertising-API-Scope'])
     def get_products_target(self, targetId, **kwargs) -> ApiResponse:
         r"""
         Gets a target specified by identifier.
@@ -80,7 +80,7 @@ class Targets(Client):
         """
         return self._request(fill_query_params(kwargs.pop('path'), targetId), params=kwargs)
 
-    @sp_endpoint('/sb/targets/{}', method='DELETE')
+    @sp_endpoint('/sb/targets/{}', method='DELETE', headers=['Amazon-Advertising-API-Scope'])
     def delete_products_target(self, targetId, **kwargs) -> ApiResponse:
         r"""
         Archives a target specified by identifier. Note that archiving is permanent, and once a target has been archived it can't be made active again.

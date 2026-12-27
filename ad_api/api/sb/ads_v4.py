@@ -2,7 +2,7 @@ from ad_api.base import Client, sp_endpoint, ApiResponse, Utils
 
 
 class AdsV4(Client):
-    @sp_endpoint('/sb/v4/ads/list', method='POST')
+    @sp_endpoint('/sb/v4/ads/list', method='POST', headers=['Amazon-Advertising-API-Scope'])
     def list_ads(self, version: int = 4, **kwargs) -> ApiResponse:
         """
         Lists all Sponsored Brands ads.
@@ -27,7 +27,7 @@ class AdsV4(Client):
 
         return self._request(kwargs.pop('path'), data=Utils.convert_body(kwargs.pop('body'), False), params=kwargs, headers=headers)
 
-    @sp_endpoint('/sb/v4/ads/video', method='POST')
+    @sp_endpoint('/sb/v4/ads/video', method='POST', headers=['Amazon-Advertising-API-Scope'])
     def create_video_ads(self, version: int = 4, **kwargs) -> ApiResponse:
         """
         Creates Sponsored Brand video ads.
@@ -51,7 +51,7 @@ class AdsV4(Client):
 
         return self._request(kwargs.pop('path'), data=Utils.convert_body(kwargs.pop('body'), False), params=kwargs, headers=headers)
 
-    @sp_endpoint('/sb/v4/ads/productCollection', method='POST')
+    @sp_endpoint('/sb/v4/ads/productCollection', method='POST', headers=['Amazon-Advertising-API-Scope'])
     def create_product_collection_ads(self, version: int = 4, **kwargs) -> ApiResponse:
         """
         Creates Sponsored Brands product collection ads.
@@ -83,7 +83,7 @@ class AdsV4(Client):
 
         return self._request(kwargs.pop('path'), data=Utils.convert_body(kwargs.pop('body'), False), params=kwargs, headers=headers)
 
-    @sp_endpoint('/sb/v4/ads/brandVideo', method='POST')
+    @sp_endpoint('/sb/v4/ads/brandVideo', method='POST', headers=['Amazon-Advertising-API-Scope'])
     def create_brand_video_ads(self, version: int = 4, **kwargs) -> ApiResponse:
         """
         Creates Sponsored Brands brand video ads.
@@ -114,7 +114,7 @@ class AdsV4(Client):
 
         return self._request(kwargs.pop('path'), data=Utils.convert_body(kwargs.pop('body'), False), params=kwargs, headers=headers)
 
-    @sp_endpoint('/sb/v4/ads/storeSpotlight', method='POST')
+    @sp_endpoint('/sb/v4/ads/storeSpotlight', method='POST', headers=['Amazon-Advertising-API-Scope'])
     def create_store_spotlight_ads(self, version: int = 4, **kwargs) -> ApiResponse:
         """
         Creates Sponsored Brands store spotlight ads.
@@ -144,7 +144,7 @@ class AdsV4(Client):
 
         return self._request(kwargs.pop('path'), data=Utils.convert_body(kwargs.pop('body'), False), params=kwargs, headers=headers)
 
-    @sp_endpoint('/sb/v4/ads', method='PUT')
+    @sp_endpoint('/sb/v4/ads', method='PUT', headers=['Amazon-Advertising-API-Scope'])
     def update_ads(self, version: int = 4, **kwargs) -> ApiResponse:
         """
         Updates the Sponsored Brands ads.
@@ -165,7 +165,7 @@ class AdsV4(Client):
 
         return self._request(kwargs.pop('path'), data=Utils.convert_body(kwargs.pop('body'), False), params=kwargs, headers=headers)
 
-    @sp_endpoint('/sb/v4/ads/autoCollection', method='POST')
+    @sp_endpoint('/sb/v4/ads/autoCollection', method='POST', headers=['Amazon-Advertising-API-Scope'])
     def create_auto_collection_ads(self, version: int = 4, **kwargs) -> ApiResponse:
         """
         Creates Sponsored Brands auto collection ads.
@@ -197,7 +197,7 @@ class AdsV4(Client):
 
         return self._request(kwargs.pop('path'), data=Utils.convert_body(kwargs.pop('body'), False), params=kwargs, headers=headers)
 
-    @sp_endpoint('/sb/v4/ads/manualCollection', method='POST')
+    @sp_endpoint('/sb/v4/ads/manualCollection', method='POST', headers=['Amazon-Advertising-API-Scope'])
     def create_manual_collection_ads(self, version: int = 4, **kwargs) -> ApiResponse:
         """
         Creates Sponsored Brands manual collection ads.
@@ -218,7 +218,7 @@ class AdsV4(Client):
 
         return self._request(kwargs.pop('path'), data=Utils.convert_body(kwargs.pop('body'), False), params=kwargs, headers=headers)
 
-    @sp_endpoint('/sb/v4/ads/productCollectionExtended', method='POST')
+    @sp_endpoint('/sb/v4/ads/productCollectionExtended', method='POST', headers=['Amazon-Advertising-API-Scope'])
     @Utils.deprecated
     def create_product_collection_extended_ads(self, version: int = 4, **kwargs) -> ApiResponse:
         """
@@ -244,7 +244,7 @@ class AdsV4(Client):
 
         return self._request(kwargs.pop('path'), data=Utils.convert_body(kwargs.pop('body'), False), params=kwargs, headers=headers)
 
-    @sp_endpoint('/sb/v4/ads/delete', method='POST')
+    @sp_endpoint('/sb/v4/ads/delete', method='POST', headers=['Amazon-Advertising-API-Scope'])
     def delete_ads(self, version: int = 4, **kwargs) -> ApiResponse:
         """
         Deletes Sponsored Brands ads.

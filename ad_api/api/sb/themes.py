@@ -8,7 +8,7 @@ class Themes(Client):
     Theme targeting automatically targets keywords related to your brand or landing pages.
     """
 
-    @sp_endpoint('/sb/themes/list', method='POST')
+    @sp_endpoint('/sb/themes/list', method='POST', headers=['Amazon-Advertising-API-Scope'])
     def list_themes(self, **kwargs) -> ApiResponse:
         r"""
         Gets a list of theme targets associated with the client identifier, filtered by specified criteria.
@@ -29,7 +29,7 @@ class Themes(Client):
         body = Utils.convert_body(kwargs.pop('body'), wrap=False)
         return self._request(kwargs.pop('path'), data=body, params=kwargs, headers=headers)
 
-    @sp_endpoint('/sb/themes', method='POST')
+    @sp_endpoint('/sb/themes', method='POST', headers=['Amazon-Advertising-API-Scope'])
     def create_themes(self, **kwargs) -> ApiResponse:
         r"""
         Create one or more theme targets.
@@ -53,7 +53,7 @@ class Themes(Client):
         body = Utils.convert_body(kwargs.pop('body'), wrap=False)
         return self._request(kwargs.pop('path'), data=body, params=kwargs, headers=headers)
 
-    @sp_endpoint('/sb/themes', method='PUT')
+    @sp_endpoint('/sb/themes', method='PUT', headers=['Amazon-Advertising-API-Scope'])
     def update_themes(self, **kwargs) -> ApiResponse:
         r"""
         Updates one or more theme targets.

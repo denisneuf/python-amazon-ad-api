@@ -22,7 +22,7 @@ class TargetingCategories(Client):
 
     _MEDIA = 'application/vnd.sbtargeting.v4+json'
 
-    @sp_endpoint('/sb/targets/categories', method='GET')
+    @sp_endpoint('/sb/targets/categories', method='GET', headers=['Amazon-Advertising-API-Scope'])
     def list_categories(self, supplySource, **kwargs) -> ApiResponse:
         """
         Gets the targetable category tree.
@@ -50,7 +50,7 @@ class TargetingCategories(Client):
         return self._request(kwargs.pop('path'), params=kwargs,
                              headers={'Accept': self._MEDIA, 'Content-Type': self._MEDIA})
 
-    @sp_endpoint('/sb/targets/categories/{}/refinements', method='GET')
+    @sp_endpoint('/sb/targets/categories/{}/refinements', method='GET', headers=['Amazon-Advertising-API-Scope'])
     def list_refinements(self, categoryRefinementId, **kwargs) -> ApiResponse:
         """
         Gets the refinements of a category.
@@ -67,7 +67,7 @@ class TargetingCategories(Client):
                              params=kwargs,
                              headers={'Accept': self._MEDIA, 'Content-Type': self._MEDIA})
 
-    @sp_endpoint('/sb/negativeTargets/brands/recommendations', method='GET')
+    @sp_endpoint('/sb/negativeTargets/brands/recommendations', method='GET', headers=['Amazon-Advertising-API-Scope'])
     def list_negative_brand_recommendations(self, **kwargs) -> ApiResponse:
         """
         Gets brand recommendations for negative targeting.
@@ -90,7 +90,7 @@ class TargetingCategories(Client):
         return self._request(kwargs.pop('path'), params=kwargs,
                              headers={'Accept': self._MEDIA, 'Content-Type': self._MEDIA})
 
-    @sp_endpoint('/sb/targets/products/count', method='POST')
+    @sp_endpoint('/sb/targets/products/count', method='POST', headers=['Amazon-Advertising-API-Scope'])
     def get_product_count(self, category, **kwargs) -> ApiResponse:
         """
         Gets the number of products in a category.

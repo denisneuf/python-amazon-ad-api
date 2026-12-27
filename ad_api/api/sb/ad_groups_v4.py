@@ -6,7 +6,7 @@ class AdGroupsV4(Client):
     Version 4 of Sponsored Brands
     """
 
-    @sp_endpoint('/sb/v4/adGroups', method='POST')
+    @sp_endpoint('/sb/v4/adGroups', method='POST', headers=['Amazon-Advertising-API-Scope'])
     def create_ad_groups(self, version: int = 4, **kwargs) -> ApiResponse:
         """
         Creates Sponsored Brand Ad Group.
@@ -26,7 +26,7 @@ class AdGroupsV4(Client):
 
         return self._request(kwargs.pop('path'), data=Utils.convert_body(kwargs.pop('body'), False), params=kwargs, headers=headers)
 
-    @sp_endpoint('/sb/v4/adGroups', method='PUT')
+    @sp_endpoint('/sb/v4/adGroups', method='PUT', headers=['Amazon-Advertising-API-Scope'])
     def edit_ad_groups(self, version: int = 4, **kwargs) -> ApiResponse:
         """
         Update Sponsored Brand Ad groups.
@@ -49,7 +49,7 @@ class AdGroupsV4(Client):
 
         return self._request(kwargs.pop('path'), data=Utils.convert_body(kwargs.pop('body'), False), params=kwargs, headers=headers)
 
-    @sp_endpoint('/sb/v4/adGroups/list', method='POST')
+    @sp_endpoint('/sb/v4/adGroups/list', method='POST', headers=['Amazon-Advertising-API-Scope'])
     def list_ad_groups(self, version: int = 4, **kwargs) -> ApiResponse:
         """
         List Sponsored Brand Ad groups.
@@ -72,7 +72,7 @@ class AdGroupsV4(Client):
 
         return self._request(kwargs.pop('path'), data=Utils.convert_body(kwargs.pop('body'), False), params=kwargs, headers=headers)
 
-    @sp_endpoint("/sb/v4/adGroups/delete", method="POST")
+    @sp_endpoint("/sb/v4/adGroups/delete", method="POST", headers=['Amazon-Advertising-API-Scope'])
     def delete_ad_groups(self, version: int = 4, **kwargs) -> ApiResponse:
         """
         Delete Sponsored Brands ad groups.

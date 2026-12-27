@@ -6,7 +6,7 @@ class Keywords(Client):
     Use the Amazon Advertising API for Sponsored Brands for campaign, ad group, keyword, negative keyword, drafts, Stores, landing pages, and Brands management operations. For more information about Sponsored Brands, see the Sponsored Brands Support Center. For onboarding information, see the account setup topic.
     """
 
-    @sp_endpoint('/sb/keywords', method='GET')
+    @sp_endpoint('/sb/keywords', method='GET', headers=['Amazon-Advertising-API-Scope'])
     def list_keywords(self, version: float = 3.2, **kwargs) -> ApiResponse:
         r"""
         Gets an array of keywords, filtered by optional criteria.
@@ -31,7 +31,7 @@ class Keywords(Client):
         headers = {'Accept': json_version}
         return self._request(kwargs.pop('path'), params=kwargs, headers=headers)
 
-    @sp_endpoint('/sb/keywords', method='PUT')
+    @sp_endpoint('/sb/keywords', method='PUT', headers=['Amazon-Advertising-API-Scope'])
     def edit_keywords(self, **kwargs) -> ApiResponse:
         """
         Updates one or more keywords.
@@ -52,7 +52,7 @@ class Keywords(Client):
         """
         return self._request(kwargs.pop('path'), data=Utils.convert_body(kwargs.pop('body'), False), params=kwargs)
 
-    @sp_endpoint('/sb/keywords', method='POST')
+    @sp_endpoint('/sb/keywords', method='POST', headers=['Amazon-Advertising-API-Scope'])
     def create_keywords(self, **kwargs) -> ApiResponse:
         """
         Creates one or more keywords.
@@ -77,7 +77,7 @@ class Keywords(Client):
         """
         return self._request(kwargs.pop('path'), data=Utils.convert_body(kwargs.pop('body'), False), params=kwargs)
 
-    @sp_endpoint('/sb/keywords/{}', method='GET')
+    @sp_endpoint('/sb/keywords/{}', method='GET', headers=['Amazon-Advertising-API-Scope'])
     def get_keyword(self, keywordId, **kwargs) -> ApiResponse:
         """
         Gets a keyword specified by identifier.
@@ -91,7 +91,7 @@ class Keywords(Client):
         """
         return self._request(fill_query_params(kwargs.pop('path'), keywordId), params=kwargs)
 
-    @sp_endpoint('/sb/keywords/{}', method='DELETE')
+    @sp_endpoint('/sb/keywords/{}', method='DELETE', headers=['Amazon-Advertising-API-Scope'])
     def delete_keyword(self, keywordId, **kwargs) -> ApiResponse:
         """
         Archives a keyword specified by identifier.

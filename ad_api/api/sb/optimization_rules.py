@@ -20,7 +20,7 @@ class OptimizationRules(Client):
     _MEDIA_RULES = 'application/vnd.sbruleoptimization.v4+json'
     _MEDIA_RECS = 'application/vnd.sboptimizationrecommendationresource.v4+json'
 
-    @sp_endpoint('/sb/rules/optimization/list', method='POST')
+    @sp_endpoint('/sb/rules/optimization/list', method='POST', headers=['Amazon-Advertising-API-Scope'])
     def list_optimization_rules(self, **kwargs) -> ApiResponse:
         """
         Lists optimization rules.
@@ -43,7 +43,7 @@ class OptimizationRules(Client):
                              params=kwargs, headers={'Accept': self._MEDIA_RULES,
                                                      'Content-Type': self._MEDIA_RULES})
 
-    @sp_endpoint('/sb/recommendations/optimization', method='POST')
+    @sp_endpoint('/sb/recommendations/optimization', method='POST', headers=['Amazon-Advertising-API-Scope'])
     def get_optimization_recommendation(self, costControlMetric, landingPages, **kwargs) -> ApiResponse:
         """
         Gets an optimization rule recommendation.
@@ -66,7 +66,7 @@ class OptimizationRules(Client):
                              params=kwargs, headers={'Accept': self._MEDIA_RECS,
                                                      'Content-Type': self._MEDIA_RECS})
 
-    @sp_endpoint('/sb/rules/optimization', method='POST')
+    @sp_endpoint('/sb/rules/optimization', method='POST', headers=['Amazon-Advertising-API-Scope'])
     def create_optimization_rules(self, optimizationRules, **kwargs) -> ApiResponse:
         """
         Creates optimization rules.
@@ -89,7 +89,7 @@ class OptimizationRules(Client):
                              params=kwargs, headers={'Accept': self._MEDIA_RULES,
                                                      'Content-Type': self._MEDIA_RULES})
 
-    @sp_endpoint('/sb/rules/optimization', method='PUT')
+    @sp_endpoint('/sb/rules/optimization', method='PUT', headers=['Amazon-Advertising-API-Scope'])
     def update_optimization_rules(self, optimizationRules, **kwargs) -> ApiResponse:
         """
         Updates optimization rules.
@@ -109,7 +109,7 @@ class OptimizationRules(Client):
                              params=kwargs, headers={'Accept': self._MEDIA_RULES,
                                                      'Content-Type': self._MEDIA_RULES})
 
-    @sp_endpoint('/sb/rules/optimization/associate', method='POST')
+    @sp_endpoint('/sb/rules/optimization/associate', method='POST', headers=['Amazon-Advertising-API-Scope'])
     def associate_optimization_rules(self, optimizationRuleAssociations, **kwargs) -> ApiResponse:
         """
         Associates optimization rules with entities.
@@ -130,7 +130,7 @@ class OptimizationRules(Client):
                              params=kwargs, headers={'Accept': self._MEDIA_RULES,
                                                      'Content-Type': self._MEDIA_RULES})
 
-    @sp_endpoint('/sb/rules/optimization/disassociate', method='POST')
+    @sp_endpoint('/sb/rules/optimization/disassociate', method='POST', headers=['Amazon-Advertising-API-Scope'])
     def disassociate_optimization_rules(self, optimizationRuleDisassociations, **kwargs) -> ApiResponse:
         """
         Disassociates optimization rules from entities.

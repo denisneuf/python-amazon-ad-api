@@ -2,7 +2,7 @@ from ad_api.base import Client, sp_endpoint, ApiResponse, Utils
 
 
 class AdCreativesV4(Client):
-    @sp_endpoint('/sb/ads/creatives/brandVideo', method='POST')
+    @sp_endpoint('/sb/ads/creatives/brandVideo', method='POST', headers=['Amazon-Advertising-API-Scope'])
     def create_video_ad_creative(self, version: int = 4, **kwargs) -> ApiResponse:
         """
         Creates a new version of an existing creative for given Sponsored Brands Ad by supplying brand video creative content.
@@ -36,7 +36,7 @@ class AdCreativesV4(Client):
 
         return self._request(kwargs.pop('path'), data=Utils.convert_body(kwargs.pop('body'), False), params=kwargs, headers=headers)
 
-    @sp_endpoint('/sb/ads/creatives/video', method='POST')
+    @sp_endpoint('/sb/ads/creatives/video', method='POST', headers=['Amazon-Advertising-API-Scope'])
     def create_new_version_video_ad_creative(self, version: int = 4, **kwargs) -> ApiResponse:
         """
         Creates a new version of an existing creative for given Sponsored Brands ad by supplying video creative content.
@@ -57,7 +57,7 @@ class AdCreativesV4(Client):
 
         return self._request(kwargs.pop('path'), data=Utils.convert_body(kwargs.pop('body'), False), params=kwargs, headers=headers)
 
-    @sp_endpoint('/sb/ads/creatives/productCollection', method='POST')
+    @sp_endpoint('/sb/ads/creatives/productCollection', method='POST', headers=['Amazon-Advertising-API-Scope'])
     @Utils.deprecated
     def create_new_version_product_collection_ad_creative(self, version: int = 4, **kwargs) -> ApiResponse:
         """
@@ -92,7 +92,7 @@ class AdCreativesV4(Client):
 
         return self._request(kwargs.pop('path'), data=Utils.convert_body(kwargs.pop('body'), False), params=kwargs, headers=headers)
 
-    @sp_endpoint('/sb/ads/creatives/storeSpotlight', method='POST')
+    @sp_endpoint('/sb/ads/creatives/storeSpotlight', method='POST', headers=['Amazon-Advertising-API-Scope'])
     def create_new_version_store_spotlight_ad_creative(self, version: int = 4, **kwargs) -> ApiResponse:
         """
         Creates a new version of creative for a given Sponsored Brands ad by supplying store spotlight creative content.
@@ -128,7 +128,7 @@ class AdCreativesV4(Client):
 
         return self._request(kwargs.pop('path'), data=Utils.convert_body(kwargs.pop('body'), False), params=kwargs, headers=headers)
 
-    @sp_endpoint('/sb/ads/creatives/autoCollection', method='POST')
+    @sp_endpoint('/sb/ads/creatives/autoCollection', method='POST', headers=['Amazon-Advertising-API-Scope'])
     def create_auto_collection_ad_creative(self, version: int = 4, **kwargs) -> ApiResponse:
         """
         Creates a new version of an auto collection creative for an existing ad.
@@ -155,7 +155,7 @@ class AdCreativesV4(Client):
 
         return self._request(kwargs.pop('path'), data=Utils.convert_body(kwargs.pop('body'), False), params=kwargs, headers=headers)
 
-    @sp_endpoint('/sb/ads/creatives/manualCollection', method='POST')
+    @sp_endpoint('/sb/ads/creatives/manualCollection', method='POST', headers=['Amazon-Advertising-API-Scope'])
     def create_manual_collection_ad_creative(self, version: int = 4, **kwargs) -> ApiResponse:
         """
         Creates a new version of a manual collection creative for an existing ad.
@@ -175,7 +175,7 @@ class AdCreativesV4(Client):
 
         return self._request(kwargs.pop('path'), data=Utils.convert_body(kwargs.pop('body'), False), params=kwargs, headers=headers)
 
-    @sp_endpoint('/sb/ads/creatives/productCollectionExtended', method='POST')
+    @sp_endpoint('/sb/ads/creatives/productCollectionExtended', method='POST', headers=['Amazon-Advertising-API-Scope'])
     @Utils.deprecated
     def create_new_version_product_collection_extended_ad_creative(self, version: int = 4, **kwargs) -> ApiResponse:
         """
@@ -214,7 +214,7 @@ class AdCreativesV4(Client):
 
         return self._request(kwargs.pop('path'), data=Utils.convert_body(kwargs.pop('body'), False), params=kwargs, headers=headers)
 
-    @sp_endpoint('/sb/ads/creatives/list', method='POST')
+    @sp_endpoint('/sb/ads/creatives/list', method='POST', headers=['Amazon-Advertising-API-Scope'])
     def list_ad_creatives(self, version: int = 4, **kwargs) -> ApiResponse:
         """
         Creates a new version of creative for given Sponsored Brands ad by supplying product collection creative content.

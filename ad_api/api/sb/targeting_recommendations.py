@@ -6,7 +6,7 @@ class TargetsRecommendations(Client):
     Use the Amazon Advertising API for Sponsored Brands for campaign, ad group, keyword, negative keyword, drafts, Stores, landing pages, and Brands management operations. For more information about Sponsored Brands, see the Sponsored Brands Support Center. For onboarding information, see the account setup topic.
     """
 
-    @sp_endpoint('/sb/recommendations/targets/product/list', method='POST')
+    @sp_endpoint('/sb/recommendations/targets/product/list', method='POST', headers=['Amazon-Advertising-API-Scope'])
     def list_products_targets(self, **kwargs) -> ApiResponse:
         r"""
         Gets a list of recommended categories for targeting.
@@ -23,7 +23,7 @@ class TargetsRecommendations(Client):
         """
         return self._request(kwargs.pop('path'), data=Utils.convert_body(kwargs.pop('body'), False), params=kwargs)
 
-    @sp_endpoint('/sb/recommendations/targets/category', method='POST')
+    @sp_endpoint('/sb/recommendations/targets/category', method='POST', headers=['Amazon-Advertising-API-Scope'])
     def list_category_targets(self, **kwargs) -> ApiResponse:
         r"""
         Gets a list of recommended categories for targeting.
@@ -38,7 +38,7 @@ class TargetsRecommendations(Client):
         """
         return self._request(kwargs.pop('path'), data=Utils.convert_body(kwargs.pop('body'), False), params=kwargs)
 
-    @sp_endpoint('/sb/recommendations/targets/brand', method='POST')
+    @sp_endpoint('/sb/recommendations/targets/brand', method='POST', headers=['Amazon-Advertising-API-Scope'])
     def list_brand_targets(self, **kwargs) -> ApiResponse:
         r"""
         Gets a list of brand suggestions.
