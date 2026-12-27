@@ -12,7 +12,7 @@ class KeywordGroupsRecommendations(Client):
     The route is in beta.
     """
 
-    @sp_endpoint('/sp/targeting/recommendations/keywordGroups', method='POST')
+    @sp_endpoint('/sp/targeting/recommendations/keywordGroups', method='POST', headers=['Amazon-Advertising-API-Scope'])
     def get_keyword_group_recommendations(self, **kwargs) -> ApiResponse:
         r"""
         Recommends keyword group targets for a list of ad ASINs.

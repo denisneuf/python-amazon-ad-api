@@ -6,7 +6,7 @@ class RankedKeywordsRecommendations(Client):
     Specification: https://dtrnk0o2zy01c.cloudfront.net/openapi/en-us/dest/SponsoredProducts_prod_3p.json
     """
 
-    @sp_endpoint('/sp/targets/keywords/recommendations', method='POST')
+    @sp_endpoint('/sp/targets/keywords/recommendations', method='POST', headers=['Amazon-Advertising-API-Scope'])
     def list_ranked_keywords_recommendations(self, version: int = 3, **kwargs) -> ApiResponse:
         r"""
         Get keyword recommendations
