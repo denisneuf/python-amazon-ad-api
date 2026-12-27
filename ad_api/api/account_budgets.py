@@ -4,7 +4,7 @@ from ad_api.base import Client, sp_endpoint, ApiResponse, Utils
 class AccountBudgets(Client):
     """ """
 
-    @sp_endpoint('/accountBudgets/featureFlags', method='GET')
+    @sp_endpoint('/accountBudgets/featureFlags', method='GET', headers=['Amazon-Advertising-API-Scope'])
     def get_feature_flags(self, **kwargs) -> ApiResponse:
         r"""
         Reports whether the account has opted out of automatic budget increases.
@@ -19,7 +19,7 @@ class AccountBudgets(Client):
         headers = {'Accept': 'application/vnd.accountBudgetFeatureFlags.v1+json'}
         return self._request(kwargs.pop('path'), params=kwargs, headers=headers)
 
-    @sp_endpoint('/accountBudgets/featureFlags', method='POST')
+    @sp_endpoint('/accountBudgets/featureFlags', method='POST', headers=['Amazon-Advertising-API-Scope'])
     def update_feature_flags(self, **kwargs) -> ApiResponse:
         r"""
         Changes whether the account opts out of automatic budget increases.

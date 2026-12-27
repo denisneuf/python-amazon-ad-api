@@ -4,7 +4,7 @@ from ad_api.base import Client, sp_endpoint, fill_query_params, ApiResponse, Uti
 class CreativeAssets(Client):
     """ """
 
-    @sp_endpoint('/assets/register', method='POST')
+    @sp_endpoint('/assets/register', method='POST', headers=['Amazon-Advertising-API-Scope', 'Amazon-Ads-AccountId'])
     def register_asset(self, **kwargs) -> ApiResponse:
         r"""
         register_asset(body: (dict, str, file)) -> ApiResponse
@@ -44,7 +44,7 @@ class CreativeAssets(Client):
         body = Utils.convert_body(kwargs.pop('body'), wrap=False)
         return self._request(kwargs.pop('path'), data=body, params=kwargs)
 
-    @sp_endpoint('/assets/upload', method='POST')
+    @sp_endpoint('/assets/upload', method='POST', headers=['Amazon-Advertising-API-Scope', 'Amazon-Ads-AccountId'])
     def upload_asset(self, **kwargs) -> ApiResponse:
         r"""
 
@@ -60,7 +60,7 @@ class CreativeAssets(Client):
         body = Utils.convert_body(kwargs.pop('body'), wrap=False)
         return self._request(kwargs.pop('path'), data=body, params=kwargs)
 
-    @sp_endpoint('/assets/search', method='POST')
+    @sp_endpoint('/assets/search', method='POST', headers=['Amazon-Advertising-API-Scope'])
     def search_assets(self, **kwargs) -> ApiResponse:
         r"""
 
@@ -107,7 +107,7 @@ class CreativeAssets(Client):
         body = Utils.convert_body(kwargs.pop('body'), wrap=False)
         return self._request(kwargs.pop('path'), data=body, params=kwargs)
 
-    @sp_endpoint('/assets', method='GET')
+    @sp_endpoint('/assets', method='GET', headers=['Amazon-Advertising-API-Scope'])
     def get_asset(self, **kwargs) -> ApiResponse:
         r"""
 
@@ -122,7 +122,7 @@ class CreativeAssets(Client):
         """
         return self._request(kwargs.pop('path'), params=kwargs)
 
-    @sp_endpoint('/assets/batchRegister', method='POST')
+    @sp_endpoint('/assets/batchRegister', method='POST', headers=['Amazon-Advertising-API-Scope'])
     def batch_register_assets(self, **kwargs) -> ApiResponse:
         r"""
         Registers several uploaded assets in one call.
@@ -166,7 +166,7 @@ class CreativeAssets(Client):
         body = Utils.convert_body(kwargs.pop('body'), wrap=False)
         return self._request(kwargs.pop('path'), data=body, params=kwargs, headers=headers)
 
-    @sp_endpoint('/assets/batchRegister/{}', method='GET')
+    @sp_endpoint('/assets/batchRegister/{}', method='GET', headers=['Amazon-Advertising-API-Scope'])
     def get_batch_register_status(self, requestId, **kwargs) -> ApiResponse:
         r"""
         Reports whether a batch registration has finished.

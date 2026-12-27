@@ -12,7 +12,7 @@ import json
 class Localization(Client):
     """ """
 
-    @sp_endpoint('/currencies/localize', method='POST')
+    @sp_endpoint('/currencies/localize', method='POST', headers=['Amazon-Advertising-API-Scope', 'Amazon-Ads-AccountId'])
     def get_currency_extended(self, version: int = 1, **kwargs) -> ApiResponse:
         r"""
         get_currency_extended(body: (dict, str), version: int = 1) -> ApiResponse
@@ -100,7 +100,7 @@ class Localization(Client):
 
         return api_response
 
-    @sp_endpoint('/currencies/localize', method='POST')
+    @sp_endpoint('/currencies/localize', method='POST', headers=['Amazon-Advertising-API-Scope', 'Amazon-Ads-AccountId'])
     def get_currency(self, version: int = 1, **kwargs) -> ApiResponse:
         r"""
         get_currency(body: (dict, str), version: int = 1, **kwargs) -> ApiResponse
@@ -139,7 +139,7 @@ class Localization(Client):
         body = Utils.convert_body(kwargs.pop('body'), wrap=False)
         return self._request(kwargs.pop('path'), data=body, params=kwargs, headers=headers)
 
-    @sp_endpoint('/products/localize', method='POST')
+    @sp_endpoint('/products/localize', method='POST', headers=['Amazon-Advertising-API-Scope', 'Amazon-Ads-AccountId'])
     def get_products(self, version: int = 1, **kwargs) -> ApiResponse:
         r"""
         get_products(body: (dict, str), version: int = 1, **kwargs) -> ApiResponse
@@ -183,7 +183,7 @@ class Localization(Client):
         body = Utils.convert_body(kwargs.pop('body'), wrap=False)
         return self._request(kwargs.pop('path'), data=body, params=kwargs, headers=headers)
 
-    @sp_endpoint('/keywords/localize', method='POST')
+    @sp_endpoint('/keywords/localize', method='POST', headers=['Amazon-Advertising-API-Scope', 'Amazon-Ads-AccountId'])
     def get_keywords(self, version: int = 1, **kwargs) -> ApiResponse:
         r"""
         get_keywords(body: (dict, str), version: int = 1, **kwargs) -> ApiResponse
@@ -231,7 +231,7 @@ class Localization(Client):
         body = Utils.convert_body(kwargs.pop('body'), wrap=False)
         return self._request(kwargs.pop('path'), data=body, params=kwargs, headers=headers)
 
-    @sp_endpoint('/targetingExpression/localize', method='POST')
+    @sp_endpoint('/targetingExpression/localize', method='POST', headers=['Amazon-Advertising-API-Scope', 'Amazon-Ads-AccountId'])
     def get_targeting_expression(self, version: int = 1, **kwargs) -> ApiResponse:
         r"""
         Localizes targeting expressions used for advertising targeting.

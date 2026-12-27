@@ -32,7 +32,7 @@ class Eligibility(Client):
     UNBRANDED_RESERVATIONS_FEATURE_NOT_ELIGIBLE, UNKNOWN, VETTING_FAILURE
     """
 
-    @sp_endpoint('/eligibility/product/list', method='POST')
+    @sp_endpoint('/eligibility/product/list', method='POST', headers=['Amazon-Advertising-API-Scope'])
     def get_eligibility(self, **kwargs) -> ApiResponse:
         r"""
         get_eligibility(body: (dict, str)) -> ApiResponse
@@ -50,7 +50,7 @@ class Eligibility(Client):
         body = Utils.convert_body(kwargs.pop('body'), wrap=False)
         return self._request(kwargs.pop('path'), data=body, params=kwargs)
 
-    @sp_endpoint('/eligibility/product/list', method='POST')
+    @sp_endpoint('/eligibility/product/list', method='POST', headers=['Amazon-Advertising-API-Scope'])
     def get_eligibility_assistant(self, asin_list: list, sku_list: list = None,
                                   ad_type: str = 'sp', locale: str = 'en-GB',
                                   **kwargs) -> ApiResponse:
@@ -92,7 +92,7 @@ class Eligibility(Client):
 
         return self.get_eligibility(body=body, **kwargs)
 
-    @sp_endpoint('/eligibility/programs', method='POST')
+    @sp_endpoint('/eligibility/programs', method='POST', headers=['Amazon-Advertising-API-Scope', 'Amazon-Ads-AccountId'])
     def get_program_eligibility(self, **kwargs) -> ApiResponse:
         r"""
         get_program_eligibility(body: dict) -> ApiResponse

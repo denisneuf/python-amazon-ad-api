@@ -15,7 +15,7 @@ class BrandBenchmarks(Client):
     ``Amazon-Advertising-API-Manager-Account`` entry of the client headers.
     """
 
-    @sp_endpoint('/insights/brandBenchmarks/advertisers/{}/allReportMetadata', method='GET')
+    @sp_endpoint('/insights/brandBenchmarks/advertisers/{}/allReportMetadata', method='GET', headers=['Amazon-Advertising-API-Manager-Account'])
     def list_advertiser_report_metadata(self, advertiserId, **kwargs) -> ApiResponse:
         r"""Lists the benchmark reports published for an advertiser.
 
@@ -38,7 +38,7 @@ class BrandBenchmarks(Client):
         """
         return self._request(fill_query_params(kwargs.pop('path'), advertiserId), params=kwargs)
 
-    @sp_endpoint('/insights/brandBenchmarks/advertisers/{}/reports/{}/indexDates/{}', method='GET')
+    @sp_endpoint('/insights/brandBenchmarks/advertisers/{}/reports/{}/indexDates/{}', method='GET', headers=['Amazon-Advertising-API-Manager-Account'])
     def get_advertiser_report(self, advertiserId, reportType, indexDate, **kwargs) -> ApiResponse:
         r"""Gets the download link for one benchmark report.
 

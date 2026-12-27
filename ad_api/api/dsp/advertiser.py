@@ -9,7 +9,7 @@ class DspAdvertiser(Client):
     Requires a DSP profile (accountInfo.type = agency, subType != AMAZON_ATTRIBUTION).
     """
 
-    @sp_endpoint('/dsp/advertisers', method='GET')
+    @sp_endpoint('/dsp/advertisers', method='GET', headers=['Amazon-Advertising-API-Scope'])
     def list_advertisers(self, **kwargs) -> ApiResponse:
         r"""
         Lists the DSP advertisers the profile can see. Read only.
@@ -75,7 +75,7 @@ class DspAdvertiser(Client):
         """
         return self._request(kwargs.pop('path'), params=kwargs)
 
-    @sp_endpoint('/dsp/advertisers/{}', method='GET')
+    @sp_endpoint('/dsp/advertisers/{}', method='GET', headers=['Amazon-Advertising-API-Scope'])
     def get_advertiser(self, advertiserId: str, **kwargs) -> ApiResponse:
         r"""
         Retrieves one DSP advertiser by ID. Read only.

@@ -2,7 +2,7 @@ from ad_api.base import Client, sp_endpoint, fill_query_params, ApiResponse, Uti
 
 
 class AdvertisingInvitations(Client):
-    @sp_endpoint('/user-invitations', method='POST')
+    @sp_endpoint('/user-invitations', method='POST', headers=['Amazon-Advertising-API-Scope', 'Amazon-Ads-AccountId'])
     def create_user_invitations(self, **kwargs) -> ApiResponse:
         r"""
         create_user_invitations(body: (dict, str)) -> ApiResponse
@@ -27,7 +27,7 @@ class AdvertisingInvitations(Client):
         body = Utils.convert_body(kwargs.pop('body'), wrap=False)
         return self._request(kwargs.pop('path'), data=body, params=kwargs, headers=headers)
 
-    @sp_endpoint('/user-invitations', method='PUT')
+    @sp_endpoint('/user-invitations', method='PUT', headers=['Amazon-Advertising-API-Scope', 'Amazon-Ads-AccountId'])
     def update_user_invitations(self, **kwargs) -> ApiResponse:
         r"""
         update_user_invitations(body: (dict, str)) -> ApiResponse
@@ -51,7 +51,7 @@ class AdvertisingInvitations(Client):
         body = Utils.convert_body(kwargs.pop('body'), wrap=False)
         return self._request(kwargs.pop('path'), data=body, params=kwargs, headers=headers)
 
-    @sp_endpoint('/user-invitations/list', method='POST')
+    @sp_endpoint('/user-invitations/list', method='POST', headers=['Amazon-Advertising-API-Scope', 'Amazon-Ads-AccountId'])
     def list_user_invitations(self, **kwargs) -> ApiResponse:
         r"""
         list_user_invitations(body: (dict, str)) -> ApiResponse
@@ -73,7 +73,7 @@ class AdvertisingInvitations(Client):
         body = Utils.convert_body(kwargs.pop('body'), wrap=False)
         return self._request(kwargs.pop('path'), data=body, params=kwargs, headers=headers)
 
-    @sp_endpoint('/user-invitations/redeem', method='PUT')
+    @sp_endpoint('/user-invitations/redeem', method='PUT', headers=[])
     def redeem_user_invitation(self, **kwargs) -> ApiResponse:
         r"""
         redeem_user_invitation(body: (dict, str)) -> ApiResponse
@@ -97,7 +97,7 @@ class AdvertisingInvitations(Client):
         body = Utils.convert_body(kwargs.pop('body'), wrap=False)
         return self._request(kwargs.pop('path'), data=body, params=kwargs, headers=headers)
 
-    @sp_endpoint('/user-invitations/{}', method='GET')
+    @sp_endpoint('/user-invitations/{}', method='GET', headers=[])
     def get_user_invitation(self, invitationId: str, **kwargs) -> ApiResponse:
         r"""
         get_user_invitation(invitationId: str) -> ApiResponse

@@ -2,7 +2,7 @@ from ad_api.base import Client, sp_endpoint, fill_query_params, ApiResponse, Uti
 
 
 class AdvertisingUserPermissions(Client):
-    @sp_endpoint('/userPermissions', method='PUT')
+    @sp_endpoint('/userPermissions', method='PUT', headers=['Amazon-Advertising-API-Scope', 'Amazon-Ads-AccountId'])
     def update_user_permissions(self, **kwargs) -> ApiResponse:
         r"""
         update_user_permissions(body: (dict, str)) -> ApiResponse
@@ -26,7 +26,7 @@ class AdvertisingUserPermissions(Client):
         body = Utils.convert_body(kwargs.pop('body'), wrap=False)
         return self._request(kwargs.pop('path'), data=body, params=kwargs, headers=headers)
 
-    @sp_endpoint('/userPermissions/delete', method='POST')
+    @sp_endpoint('/userPermissions/delete', method='POST', headers=['Amazon-Advertising-API-Scope', 'Amazon-Ads-AccountId'])
     def delete_user_permissions(self, **kwargs) -> ApiResponse:
         r"""
         delete_user_permissions(body: (dict, str)) -> ApiResponse
@@ -47,7 +47,7 @@ class AdvertisingUserPermissions(Client):
         body = Utils.convert_body(kwargs.pop('body'), wrap=False)
         return self._request(kwargs.pop('path'), data=body, params=kwargs, headers=headers)
 
-    @sp_endpoint('/userPermissions/list', method='POST')
+    @sp_endpoint('/userPermissions/list', method='POST', headers=['Amazon-Advertising-API-Scope', 'Amazon-Ads-AccountId'])
     def query_user_permissions(self, **kwargs) -> ApiResponse:
         r"""
         query_user_permissions(body: (dict, str)) -> ApiResponse
@@ -72,7 +72,7 @@ class AdvertisingUserPermissions(Client):
         body = Utils.convert_body(kwargs.pop('body'), wrap=False)
         return self._request(kwargs.pop('path'), data=body, params=kwargs, headers=headers)
 
-    @sp_endpoint('/userRoles/list', method='POST')
+    @sp_endpoint('/userRoles/list', method='POST', headers=['Amazon-Advertising-API-Scope', 'Amazon-Ads-AccountId'])
     def query_user_roles(self, **kwargs) -> ApiResponse:
         r"""
         query_user_roles(body: (dict, str)) -> ApiResponse
@@ -96,7 +96,7 @@ class AdvertisingUserPermissions(Client):
         body = Utils.convert_body(kwargs.pop('body'), wrap=False)
         return self._request(kwargs.pop('path'), data=body, params=kwargs, headers=headers)
 
-    @sp_endpoint('/users/list', method='POST')
+    @sp_endpoint('/users/list', method='POST', headers=['Amazon-Advertising-API-Scope', 'Amazon-Ads-AccountId'])
     def list_users(self, **kwargs) -> ApiResponse:
         r"""
         list_users(body: (dict, str)) -> ApiResponse
