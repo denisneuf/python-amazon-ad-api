@@ -2,7 +2,7 @@ from ad_api.base import Client, sp_endpoint, ApiResponse, Utils
 
 
 class Recommendations(Client):
-    @sp_endpoint('/sd/recommendations/creative/headline', method='POST')
+    @sp_endpoint('/sd/recommendations/creative/headline', method='POST', headers=['Amazon-Advertising-API-Scope'])
     def list_headline_recommendations(self, version: float = 4.0, **kwargs) -> ApiResponse:
         r"""
         You can use this Sponsored Display API to retrieve creative headline recommendations from an array of ASINs.

@@ -2,7 +2,7 @@ from ad_api.base import Client, sp_endpoint, fill_query_params, ApiResponse, Uti
 
 
 class AdGroups(Client):
-    @sp_endpoint('/sd/adGroups', method='GET')
+    @sp_endpoint('/sd/adGroups', method='GET', headers=['Amazon-Advertising-API-Scope'])
     def list_ad_groups(self, **kwargs) -> ApiResponse:
         r"""
         list_ad_groups(self, \*\*kwargs) -> ApiResponse
@@ -30,7 +30,7 @@ class AdGroups(Client):
         """
         return self._request(kwargs.pop('path'), params=kwargs)
 
-    @sp_endpoint('/sd/adGroups', method='PUT')
+    @sp_endpoint('/sd/adGroups', method='PUT', headers=['Amazon-Advertising-API-Scope'])
     def edit_ad_groups(self, **kwargs) -> ApiResponse:
         r"""
         edit_ad_group(self, \*\*kwargs) -> ApiResponse
@@ -51,7 +51,7 @@ class AdGroups(Client):
         """
         return self._request(kwargs.pop('path'), data=Utils.convert_body(kwargs.pop('body'), False), params=kwargs)
 
-    @sp_endpoint('/sd/adGroups', method='POST')
+    @sp_endpoint('/sd/adGroups', method='POST', headers=['Amazon-Advertising-API-Scope'])
     def create_ad_groups(self, **kwargs) -> ApiResponse:
         r"""
         create_ad_groups(self, \*\*kwargs) -> ApiResponse
@@ -73,7 +73,7 @@ class AdGroups(Client):
         """
         return self._request(kwargs.pop('path'), data=Utils.convert_body(kwargs.pop('body'), False), params=kwargs)
 
-    @sp_endpoint('/sd/adGroups/{}', method='GET')
+    @sp_endpoint('/sd/adGroups/{}', method='GET', headers=['Amazon-Advertising-API-Scope'])
     def get_ad_group(self, adGroupId, **kwargs) -> ApiResponse:
         r"""
 
@@ -90,7 +90,7 @@ class AdGroups(Client):
         """
         return self._request(fill_query_params(kwargs.pop('path'), adGroupId), params=kwargs)
 
-    @sp_endpoint('/sd/adGroups/{}', method='DELETE')
+    @sp_endpoint('/sd/adGroups/{}', method='DELETE', headers=['Amazon-Advertising-API-Scope'])
     def delete_ad_group(self, adGroupId, **kwargs) -> ApiResponse:
         r"""
 
@@ -107,7 +107,7 @@ class AdGroups(Client):
         """
         return self._request(fill_query_params(kwargs.pop('path'), adGroupId), params=kwargs)
 
-    @sp_endpoint('/sd/adGroups/extended', method='GET')
+    @sp_endpoint('/sd/adGroups/extended', method='GET', headers=['Amazon-Advertising-API-Scope'])
     def list_ad_groups_extended(self, **kwargs) -> ApiResponse:
         r"""
         list_ad_groups_extended(self, \*\*kwargs) -> ApiResponse
@@ -133,7 +133,7 @@ class AdGroups(Client):
         """
         return self._request(kwargs.pop('path'), params=kwargs)
 
-    @sp_endpoint('/sd/adGroups/extended/{}', method='GET')
+    @sp_endpoint('/sd/adGroups/extended/{}', method='GET', headers=['Amazon-Advertising-API-Scope'])
     def get_ad_group_extended(self, adGroupId, **kwargs) -> ApiResponse:
         r"""
 

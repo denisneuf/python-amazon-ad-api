@@ -12,7 +12,7 @@ class TargetsRecommendations(Client):
 
     """
 
-    @sp_endpoint('/sd/targets/recommendations', method='POST')
+    @sp_endpoint('/sd/targets/recommendations', method='POST', headers=['Amazon-Advertising-API-Scope'])
     def list_targets_recommendations(self, **kwargs) -> ApiResponse:
         r"""
         Note that version application/vnd.sdtargetingrecommendations.v3.1+json is now supported.

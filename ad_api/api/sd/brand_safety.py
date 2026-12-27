@@ -2,7 +2,7 @@ from ad_api.base import Client, sp_endpoint, fill_query_params, ApiResponse, Uti
 
 
 class BrandSafety(Client):
-    @sp_endpoint('/sd/brandSafety/deny', method='GET')
+    @sp_endpoint('/sd/brandSafety/deny', method='GET', headers=['Amazon-Advertising-API-Scope'])
     def list_brand_safety(self, **kwargs) -> ApiResponse:
         r"""
         Gets an array of websites/apps that are on the advertiser's Brand Safety Deny List. It can take up to 15 minutes from the time a domain is added/deleted to the time it is reflected in the deny list.
@@ -18,7 +18,7 @@ class BrandSafety(Client):
         """
         return self._request(kwargs.pop('path'), params=kwargs)
 
-    @sp_endpoint('/sd/brandSafety/deny', method='POST')
+    @sp_endpoint('/sd/brandSafety/deny', method='POST', headers=['Amazon-Advertising-API-Scope'])
     def post_brand_safety(self, **kwargs) -> ApiResponse:
         r"""
         Creates one or more domains to add to a Brand Safety Deny List. The Brand Safety Deny List is at the advertiser level. It can take up to 15 minutes from the time a domain is added to the time it is reflected in the deny list.
@@ -38,7 +38,7 @@ class BrandSafety(Client):
         """
         return self._request(kwargs.pop('path'), data=Utils.convert_body(kwargs.pop('body'), False), params=kwargs)
 
-    @sp_endpoint('/sd/brandSafety/deny', method='DELETE')
+    @sp_endpoint('/sd/brandSafety/deny', method='DELETE', headers=['Amazon-Advertising-API-Scope'])
     def delete_brand_safety(self, **kwargs) -> ApiResponse:
         r"""
         Archives all of the domains in the Brand Safety Deny List. It can take several hours from the time a domain is deleted to the time it is reflected in the deny list. You can check the status of the delete request by calling GET /sd/brandSafety/{requestId}/status. If the status is "COMPLETED", you can call GET /sd/brandSafety/deny to validate that your deny list has been successfully deleted.
@@ -50,7 +50,7 @@ class BrandSafety(Client):
         """
         return self._request(kwargs.pop('path'), params=kwargs)
 
-    @sp_endpoint('/sd/brandSafety/{}/results', method='GET')
+    @sp_endpoint('/sd/brandSafety/{}/results', method='GET', headers=['Amazon-Advertising-API-Scope'])
     def get_result_brand_safety_request(self, requestId, **kwargs) -> ApiResponse:
         r"""
         When a user adds domains to their Brand Safety Deny List, the request is processed asynchronously, and a requestId is provided to the user. This requestId can be used to view the request results for up to 90 days from when the request was submitted. The results provide the status of each domain in the given request. Request results may contain multiple pages. This endpoint will only be available once the request has completed processing. To see the status of the request you can call GET /sd/brandSafety/{requestId}/status. Note that this endpoint only lists the results of POST requests to /sd/brandSafety/deny - it does not reflect the results of DELETE requests.
@@ -68,7 +68,7 @@ class BrandSafety(Client):
         """
         return self._request(fill_query_params(kwargs.pop('path'), requestId), params=kwargs)
 
-    @sp_endpoint('/sd/brandSafety/{}/status', method='GET')
+    @sp_endpoint('/sd/brandSafety/{}/status', method='GET', headers=['Amazon-Advertising-API-Scope'])
     def get_status_brand_safety_request(self, requestId, **kwargs) -> ApiResponse:
         r"""
         When a user modifies their Brand Safety Deny List, the request is processed asynchronously, and a requestId is provided to the user. This requestId can be used to check the status of the request for up to 90 days from when the request was submitted.
@@ -82,7 +82,7 @@ class BrandSafety(Client):
         """
         return self._request(fill_query_params(kwargs.pop('path'), requestId), params=kwargs)
 
-    @sp_endpoint('/sd/brandSafety/status', method='GET')
+    @sp_endpoint('/sd/brandSafety/status', method='GET', headers=['Amazon-Advertising-API-Scope'])
     def list_brand_safety_requests_history(self, **kwargs) -> ApiResponse:
         r"""
         List status of all Brand Safety List requests. The list will contain requests that were submitted in the past 90 days.

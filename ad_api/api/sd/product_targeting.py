@@ -12,7 +12,7 @@ class Targets(Client):
 
     """
 
-    @sp_endpoint('/sd/targets', method='GET')
+    @sp_endpoint('/sd/targets', method='GET', headers=['Amazon-Advertising-API-Scope'])
     def list_products_targets(self, **kwargs) -> ApiResponse:
         r"""
         Gets a list of targeting clauses objects for a requested set of Sponsored Display targets. Note that the Targeting Clause object is designed for performance, and includes a small set of commonly used fields to reduce size. If the extended set of fields is required, use the target operations that return the TargetingClauseEx object.
@@ -31,7 +31,7 @@ class Targets(Client):
         """
         return self._request(kwargs.pop('path'), params=kwargs)
 
-    @sp_endpoint('/sd/targets', method='POST')
+    @sp_endpoint('/sd/targets', method='POST', headers=['Amazon-Advertising-API-Scope'])
     def create_products_targets(self, **kwargs) -> ApiResponse:
         r"""
         Creates one or more targeting expressions.
@@ -117,7 +117,7 @@ class Targets(Client):
         """
         return self._request(kwargs.pop('path'), data=Utils.convert_body(kwargs.pop('body'), False), params=kwargs)
 
-    @sp_endpoint('/sd/targets', method='PUT')
+    @sp_endpoint('/sd/targets', method='PUT', headers=['Amazon-Advertising-API-Scope'])
     def edit_products_targets(self, **kwargs) -> ApiResponse:
         r"""
         Updates one or more targeting clauses. Targeting clauses are identified using their targetId. The mutable fields are bid and state. Maximum length of the array is 100 objects.
@@ -135,7 +135,7 @@ class Targets(Client):
         """
         return self._request(kwargs.pop('path'), data=Utils.convert_body(kwargs.pop('body'), False), params=kwargs)
 
-    @sp_endpoint('/sd/targets/{}', method='GET')
+    @sp_endpoint('/sd/targets/{}', method='GET', headers=['Amazon-Advertising-API-Scope'])
     def get_products_target(self, targetId, **kwargs) -> ApiResponse:
         r"""
         This call returns the minimal set of targeting clause fields.
@@ -149,7 +149,7 @@ class Targets(Client):
         """
         return self._request(fill_query_params(kwargs.pop('path'), targetId), params=kwargs)
 
-    @sp_endpoint('/sd/targets/{}', method='DELETE')
+    @sp_endpoint('/sd/targets/{}', method='DELETE', headers=['Amazon-Advertising-API-Scope'])
     def delete_products_target(self, targetId, **kwargs) -> ApiResponse:
         r"""
         Equivalent to using the updateTargetingClauses operation to set the state property of a targeting clause to archived. See Developer Notes for more information.
@@ -163,7 +163,7 @@ class Targets(Client):
         """
         return self._request(fill_query_params(kwargs.pop('path'), targetId), params=kwargs)
 
-    @sp_endpoint('/sd/targets/extended', method='GET')
+    @sp_endpoint('/sd/targets/extended', method='GET', headers=['Amazon-Advertising-API-Scope'])
     def list_products_targets_extended(self, **kwargs) -> ApiResponse:
         r"""
         Gets an array of TargetingClauseEx objects for a set of requested targets. Note that this call returns the full set of targeting clause extended fields, but is less efficient than getTargets.
@@ -182,7 +182,7 @@ class Targets(Client):
         """
         return self._request(kwargs.pop('path'), params=kwargs)
 
-    @sp_endpoint('/sd/targets/extended/{}', method='GET')
+    @sp_endpoint('/sd/targets/extended/{}', method='GET', headers=['Amazon-Advertising-API-Scope'])
     def get_products_target_extended(self, targetId, **kwargs) -> ApiResponse:
         r"""
         Gets a targeting clause object with extended fields. Note that this call returns the full set of targeting clause extended fields, but is less efficient than getTarget.

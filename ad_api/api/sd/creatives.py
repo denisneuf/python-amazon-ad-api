@@ -2,7 +2,7 @@ from ad_api.base import Client, sp_endpoint, ApiResponse, Utils
 
 
 class Creatives(Client):
-    @sp_endpoint('/sd/creatives', method='GET')
+    @sp_endpoint('/sd/creatives', method='GET', headers=['Amazon-Advertising-API-Scope'])
     def list_creatives(self, **kwargs) -> ApiResponse:
         r"""
         Gets a list of creatives
@@ -22,7 +22,7 @@ class Creatives(Client):
         """
         return self._request(kwargs.pop('path'), params=kwargs)
 
-    @sp_endpoint('/sd/creatives', method='PUT')
+    @sp_endpoint('/sd/creatives', method='PUT', headers=['Amazon-Advertising-API-Scope'])
     def edit_creatives(self, **kwargs) -> ApiResponse:
         r"""
         Updates one or more creatives.
@@ -87,7 +87,7 @@ class Creatives(Client):
         """
         return self._request(kwargs.pop('path'), data=Utils.convert_body(kwargs.pop('body'), False), params=kwargs)
 
-    @sp_endpoint('/sd/creatives', method='POST')
+    @sp_endpoint('/sd/creatives', method='POST', headers=['Amazon-Advertising-API-Scope'])
     def create_creatives(self, **kwargs) -> ApiResponse:
         r"""
         A POST request of one or more creatives.
@@ -152,7 +152,7 @@ class Creatives(Client):
         """
         return self._request(kwargs.pop('path'), data=Utils.convert_body(kwargs.pop('body'), False), params=kwargs)
 
-    @sp_endpoint('/sd/moderation/creatives', method='GET')
+    @sp_endpoint('/sd/moderation/creatives', method='GET', headers=['Amazon-Advertising-API-Scope'])
     def list_moderation_creatives(self, **kwargs) -> ApiResponse:
         r"""
         Gets a list of creative moderations
@@ -174,7 +174,7 @@ class Creatives(Client):
         """
         return self._request(kwargs.pop('path'), params=kwargs)
 
-    @sp_endpoint('/sd/creatives/preview', method='POST')
+    @sp_endpoint('/sd/creatives/preview', method='POST', headers=['Amazon-Advertising-API-Scope'])
     def show_creative_preview(self, **kwargs) -> ApiResponse:
         r"""
         A POST request of one or more creatives.

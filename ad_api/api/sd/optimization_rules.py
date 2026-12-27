@@ -2,7 +2,7 @@ from ad_api.base import Client, sp_endpoint, fill_query_params, ApiResponse, Uti
 
 
 class OptimizationRules(Client):
-    @sp_endpoint('/sd/optimizationRules', method='GET')
+    @sp_endpoint('/sd/optimizationRules', method='GET', headers=['Amazon-Advertising-API-Scope'])
     def list_optimization_rules(self, **kwargs) -> ApiResponse:
         r"""
         list_optimization_rules(self, **kwargs) -> ApiResponse
@@ -28,7 +28,7 @@ class OptimizationRules(Client):
         """
         return self._request(kwargs.pop('path'), params=kwargs)
 
-    @sp_endpoint('/sd/optimizationRules', method='PUT')
+    @sp_endpoint('/sd/optimizationRules', method='PUT', headers=['Amazon-Advertising-API-Scope'])
     def update_optimization_rules(self, **kwargs) -> ApiResponse:
         r"""
         update_optimization_rules(self, **kwargs) -> ApiResponse
@@ -49,7 +49,7 @@ class OptimizationRules(Client):
         """
         return self._request(kwargs.pop('path'), data=Utils.convert_body(kwargs.pop('body'), False), params=kwargs)
 
-    @sp_endpoint('/sd/optimizationRules', method='POST')
+    @sp_endpoint('/sd/optimizationRules', method='POST', headers=['Amazon-Advertising-API-Scope'])
     def create_optimization_rules(self, **kwargs) -> ApiResponse:
         r"""
         create_optimization_rules(self, **kwargs) -> ApiResponse
@@ -69,7 +69,7 @@ class OptimizationRules(Client):
         """
         return self._request(kwargs.pop('path'), data=Utils.convert_body(kwargs.pop('body'), False), params=kwargs)
 
-    @sp_endpoint('/sd/optimizationRules/{}', method='GET')
+    @sp_endpoint('/sd/optimizationRules/{}', method='GET', headers=['Amazon-Advertising-API-Scope'])
     def get_optimization_rule(self, optimizationRuleId, **kwargs) -> ApiResponse:
         r"""
         get_optimization_rule(self, optimizationRuleId, **kwargs) -> ApiResponse
@@ -85,7 +85,7 @@ class OptimizationRules(Client):
         """
         return self._request(fill_query_params(kwargs.pop('path'), optimizationRuleId), params=kwargs)
 
-    @sp_endpoint('/sd/adGroups/{}/optimizationRules', method='POST')
+    @sp_endpoint('/sd/adGroups/{}/optimizationRules', method='POST', headers=['Amazon-Advertising-API-Scope'])
     def associate_optimization_rules_with_ad_group(self, adGroupId, **kwargs) -> ApiResponse:
         r"""
         associate_optimization_rules_with_ad_group(self, adGroupId, **kwargs) -> ApiResponse
@@ -105,7 +105,7 @@ class OptimizationRules(Client):
         """
         return self._request(fill_query_params(kwargs.pop('path'), adGroupId), data=Utils.convert_body(kwargs.pop('body'), False), params=kwargs)
 
-    @sp_endpoint('/sd/adGroups/{}/optimizationRules', method='GET')
+    @sp_endpoint('/sd/adGroups/{}/optimizationRules', method='GET', headers=['Amazon-Advertising-API-Scope'])
     def list_optimization_rules_for_ad_group(self, adGroupId, **kwargs) -> ApiResponse:
         r"""
         list_optimization_rules_for_ad_group(self, adGroupId, **kwargs) -> ApiResponse
@@ -121,7 +121,7 @@ class OptimizationRules(Client):
         """
         return self._request(fill_query_params(kwargs.pop('path'), adGroupId), params=kwargs)
 
-    @sp_endpoint('/sd/adGroups/{}/optimizationRules/disassociate', method='POST')
+    @sp_endpoint('/sd/adGroups/{}/optimizationRules/disassociate', method='POST', headers=['Amazon-Advertising-API-Scope'])
     def disassociate_optimization_rules_from_ad_group(self, adGroupId, **kwargs) -> ApiResponse:
         r"""
         disassociate_optimization_rules_from_ad_group(self, adGroupId, **kwargs) -> ApiResponse

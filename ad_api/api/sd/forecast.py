@@ -2,7 +2,7 @@ from ad_api.base import Client, sp_endpoint, ApiResponse, Utils
 
 
 class Forecast(Client):
-    @sp_endpoint('/sd/forecasts', method='POST')
+    @sp_endpoint('/sd/forecasts', method='POST', headers=['Amazon-Advertising-API-Scope'])
     def list_forecasts(self, **kwargs) -> ApiResponse:
         r"""
         Return forecasts for an ad group that may or may not exist.

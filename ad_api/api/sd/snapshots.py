@@ -17,7 +17,7 @@ class Snapshots(Client):
     client sends its own headers, which download_snapshot below already does.
     """
 
-    @sp_endpoint('/sd/{}/snapshot', method='POST')
+    @sp_endpoint('/sd/{}/snapshot', method='POST', headers=['Amazon-Advertising-API-Scope'])
     @Utils.deprecated
     def post_snapshot(self, recordType, **kwargs) -> ApiResponse:
         """
@@ -36,7 +36,7 @@ class Snapshots(Client):
         """
         return self._request(fill_query_params(kwargs.pop('path'), recordType), data=Utils.convert_body(kwargs.pop('body'), False), params=kwargs)
 
-    @sp_endpoint('/sd/snapshots/{}', method='GET')
+    @sp_endpoint('/sd/snapshots/{}', method='GET', headers=['Amazon-Advertising-API-Scope'])
     @Utils.deprecated
     def get_snapshot(self, snapshotId, **kwargs) -> ApiResponse:
         r"""

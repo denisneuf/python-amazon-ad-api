@@ -12,7 +12,7 @@ class NegativeTargets(Client):
 
     """
 
-    @sp_endpoint('/sd/negativeTargets', method='GET')
+    @sp_endpoint('/sd/negativeTargets', method='GET', headers=['Amazon-Advertising-API-Scope'])
     def list_negative_targets(self, **kwargs) -> ApiResponse:
         r"""
         list_negative_targets(self, \*\*kwargs) -> ApiResponse
@@ -33,7 +33,7 @@ class NegativeTargets(Client):
         """
         return self._request(kwargs.pop('path'), params=kwargs)
 
-    @sp_endpoint('/sd/negativeTargets', method='PUT')
+    @sp_endpoint('/sd/negativeTargets', method='PUT', headers=['Amazon-Advertising-API-Scope'])
     def edit_negative_targets(self, **kwargs) -> ApiResponse:
         r"""
         Updates one or more negative targeting clauses. Negative targeting clauses are identified using their targetId. The mutable field is state. Maximum length of the array is 100 objects.
@@ -51,7 +51,7 @@ class NegativeTargets(Client):
         """
         return self._request(kwargs.pop('path'), data=Utils.convert_body(kwargs.pop('body'), False), params=kwargs)
 
-    @sp_endpoint('/sd/negativeTargets', method='POST')
+    @sp_endpoint('/sd/negativeTargets', method='POST', headers=['Amazon-Advertising-API-Scope'])
     def create_negative_targets(self, **kwargs) -> ApiResponse:
         r"""
         create_products_targets(self, \*\*kwargs) -> ApiResponse:
@@ -75,7 +75,7 @@ class NegativeTargets(Client):
         """
         return self._request(kwargs.pop('path'), data=Utils.convert_body(kwargs.pop('body'), False), params=kwargs)
 
-    @sp_endpoint('/sd/negativeTargets/{}', method='GET')
+    @sp_endpoint('/sd/negativeTargets/{}', method='GET', headers=['Amazon-Advertising-API-Scope'])
     def get_negative_target(self, targetId, **kwargs) -> ApiResponse:
         r"""
 
@@ -92,7 +92,7 @@ class NegativeTargets(Client):
         """
         return self._request(fill_query_params(kwargs.pop('path'), targetId), params=kwargs)
 
-    @sp_endpoint('/sd/negativeTargets/{}', method='DELETE')
+    @sp_endpoint('/sd/negativeTargets/{}', method='DELETE', headers=['Amazon-Advertising-API-Scope'])
     def delete_negative_targets(self, targetId, **kwargs) -> ApiResponse:
         r"""
 
@@ -109,7 +109,7 @@ class NegativeTargets(Client):
         """
         return self._request(fill_query_params(kwargs.pop('path'), targetId), params=kwargs)
 
-    @sp_endpoint('/sd/negativeTargets/extended', method='GET')
+    @sp_endpoint('/sd/negativeTargets/extended', method='GET', headers=['Amazon-Advertising-API-Scope'])
     def list_negative_targets_extended(self, **kwargs) -> ApiResponse:
         r"""
         Gets an array of NegativeTargetingClauseEx objects for a set of requested negative targets. Note that this call returns the full set of negative targeting clause extended fields, but is less efficient than getNegativeTargets.
@@ -128,7 +128,7 @@ class NegativeTargets(Client):
         """
         return self._request(kwargs.pop('path'), params=kwargs)
 
-    @sp_endpoint('/sd/negativeTargets/extended/{}', method='GET')
+    @sp_endpoint('/sd/negativeTargets/extended/{}', method='GET', headers=['Amazon-Advertising-API-Scope'])
     def get_negative_target_extended(self, targetId, **kwargs) -> ApiResponse:
         r"""
         Gets a negative targeting clause with extended fields. Note that this call returns the full set of negative targeting clause extended fields, but is less efficient than getNegativeTarget.

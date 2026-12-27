@@ -2,7 +2,7 @@ from ad_api.base import Client, sp_endpoint, fill_query_params, ApiResponse, Uti
 
 
 class Campaigns(Client):
-    @sp_endpoint('/sd/campaigns', method='GET')
+    @sp_endpoint('/sd/campaigns', method='GET', headers=['Amazon-Advertising-API-Scope'])
     def list_campaigns(self, **kwargs) -> ApiResponse:
         r"""
         list_campaigns(self, **kwargs) -> ApiResponse
@@ -28,7 +28,7 @@ class Campaigns(Client):
         """
         return self._request(kwargs.pop('path'), params=kwargs)
 
-    @sp_endpoint('/sd/campaigns', method='PUT')
+    @sp_endpoint('/sd/campaigns', method='PUT', headers=['Amazon-Advertising-API-Scope'])
     def edit_campaigns(self, **kwargs) -> ApiResponse:
         r"""
         edit_campaigns(self, **kwargs) -> ApiResponse
@@ -55,7 +55,7 @@ class Campaigns(Client):
         """
         return self._request(kwargs.pop('path'), data=Utils.convert_body(kwargs.pop('body'), False), params=kwargs)
 
-    @sp_endpoint('/sd/campaigns', method='POST')
+    @sp_endpoint('/sd/campaigns', method='POST', headers=['Amazon-Advertising-API-Scope'])
     def create_campaigns(self, **kwargs) -> ApiResponse:
         r"""
         create_campaigns(self, **kwargs) -> ApiResponse
@@ -83,7 +83,7 @@ class Campaigns(Client):
         """
         return self._request(kwargs.pop('path'), data=Utils.convert_body(kwargs.pop('body'), False), params=kwargs)
 
-    @sp_endpoint('/sd/campaigns/{}/budgetRecommendations', method='POST')
+    @sp_endpoint('/sd/campaigns/{}/budgetRecommendations', method='POST', headers=['Amazon-Advertising-API-Scope'])
     def budget_recommendations(self, campaignId, version: int = 3, **kwargs) -> ApiResponse:
         r"""
         Retrieves budget recommendations for a specific campaign using the Sponsored Display 3.0 API.
@@ -104,7 +104,7 @@ class Campaigns(Client):
         headers = {'Content-Type': schema}
         return self._request(fill_query_params(kwargs.pop('path'), campaignId), data=Utils.convert_body(kwargs.pop('body'), False), params=kwargs, headers=headers)
 
-    @sp_endpoint('/sd/campaigns/{}', method='DELETE')
+    @sp_endpoint('/sd/campaigns/{}', method='DELETE', headers=['Amazon-Advertising-API-Scope'])
     def delete_campaign(self, campaignId, **kwargs) -> ApiResponse:
         r"""
 
@@ -121,7 +121,7 @@ class Campaigns(Client):
         """
         return self._request(fill_query_params(kwargs.pop('path'), campaignId), params=kwargs)
 
-    @sp_endpoint('/sd/campaigns/extended', method='GET')
+    @sp_endpoint('/sd/campaigns/extended', method='GET', headers=['Amazon-Advertising-API-Scope'])
     def list_campaigns_extended(self, **kwargs) -> ApiResponse:
         r"""
         list_campaigns_extended(self, **kwargs) -> ApiResponse
@@ -147,7 +147,7 @@ class Campaigns(Client):
         """
         return self._request(kwargs.pop('path'), params=kwargs)
 
-    @sp_endpoint('/sd/campaigns/{}', method='GET')
+    @sp_endpoint('/sd/campaigns/{}', method='GET', headers=['Amazon-Advertising-API-Scope'])
     def get_campaign(self, campaignId, **kwargs) -> ApiResponse:
         r"""
 
@@ -164,7 +164,7 @@ class Campaigns(Client):
         """
         return self._request(fill_query_params(kwargs.pop('path'), campaignId), params=kwargs)
 
-    @sp_endpoint('/sd/campaigns/extended/{}', method='GET')
+    @sp_endpoint('/sd/campaigns/extended/{}', method='GET', headers=['Amazon-Advertising-API-Scope'])
     def get_campaign_extended(self, campaignId, **kwargs) -> ApiResponse:
         r"""
 

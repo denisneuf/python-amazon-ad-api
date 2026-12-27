@@ -2,7 +2,7 @@ from ad_api.base import Client, sp_endpoint, fill_query_params, ApiResponse, Uti
 
 
 class Locations(Client):
-    @sp_endpoint('/sd/locations', method='GET')
+    @sp_endpoint('/sd/locations', method='GET', headers=['Amazon-Advertising-API-Scope'])
     def list_locations(self, **kwargs) -> ApiResponse:
         r"""
         list_locations(self, **kwargs) -> ApiResponse
@@ -26,7 +26,7 @@ class Locations(Client):
         """
         return self._request(kwargs.pop('path'), params=kwargs)
 
-    @sp_endpoint('/sd/locations', method='POST')
+    @sp_endpoint('/sd/locations', method='POST', headers=['Amazon-Advertising-API-Scope'])
     def create_locations(self, **kwargs) -> ApiResponse:
         r"""
         create_locations(self, **kwargs) -> ApiResponse
@@ -46,7 +46,7 @@ class Locations(Client):
         """
         return self._request(kwargs.pop('path'), data=Utils.convert_body(kwargs.pop('body'), False), params=kwargs)
 
-    @sp_endpoint('/sd/locations/delete', method='POST')
+    @sp_endpoint('/sd/locations/delete', method='POST', headers=['Amazon-Advertising-API-Scope'])
     def archive_locations(self, **kwargs) -> ApiResponse:
         r"""
         archive_locations(self, **kwargs) -> ApiResponse

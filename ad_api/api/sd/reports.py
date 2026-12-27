@@ -9,7 +9,7 @@ class Reports(Client):
     The Sponsored Display API supports creation of reports for campaigns, ad groups, product ads, targets, and asins. Create a ReportRequest object specifying the fields corresponding to performance data metrics to include in the report. See ReportRequest object for more information about the performance data metric fields and their descriptions.
     """
 
-    @sp_endpoint('/sd/{}/report', method='POST')
+    @sp_endpoint('/sd/{}/report', method='POST', headers=['Amazon-Advertising-API-Scope'])
     def post_report(self, recordType, **kwargs) -> ApiResponse:
         r"""Requests a Sponsored Display report.
 
@@ -40,7 +40,7 @@ class Reports(Client):
         """
         return self._request(fill_query_params(kwargs.pop('path'), recordType), data=Utils.convert_body(kwargs.pop('body'), False), params=kwargs)
 
-    @sp_endpoint('/v2/reports/{}', method='GET')
+    @sp_endpoint('/v2/reports/{}', method='GET', headers=['Amazon-Advertising-API-Scope'])
     def get_report(self, reportId, **kwargs) -> ApiResponse:
         r"""Gets a previously requested report specified by identifier.
 

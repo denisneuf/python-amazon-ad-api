@@ -12,7 +12,7 @@ class BidRecommendations(Client):
 
     """
 
-    @sp_endpoint('/sd/targets/bid/recommendations', method='POST')
+    @sp_endpoint('/sd/targets/bid/recommendations', method='POST', headers=['Amazon-Advertising-API-Scope'])
     def list_targets_bid_recommendations(self, **kwargs) -> ApiResponse:
         r"""
         Provides a list of bid recommendations based on the list of input advertised ASINs and targeting clauses in the same format as the targeting API. For each targeting clause in the request a corresponding bid recommendation will be returned in the response. Currently the API will accept up to 100 targeting clauses.

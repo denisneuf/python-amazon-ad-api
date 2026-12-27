@@ -9,7 +9,7 @@ class ProductAds(Client):
     The Sponsored Display API supports creation of reports for campaigns, ad groups, product ads, targets, and asins. Create a ReportRequest object specifying the fields corresponding to performance data metrics to include in the report. See ReportRequest object for more information about the performance data metric fields and their descriptions.
     """
 
-    @sp_endpoint('/sd/productAds', method='GET')
+    @sp_endpoint('/sd/productAds', method='GET', headers=['Amazon-Advertising-API-Scope'])
     def list_product_ads(self, **kwargs) -> ApiResponse:
         r"""Gets a list of product ads.
 
@@ -34,7 +34,7 @@ class ProductAds(Client):
         """
         return self._request(kwargs.pop('path'), params=kwargs)
 
-    @sp_endpoint('/sd/productAds', method='PUT')
+    @sp_endpoint('/sd/productAds', method='PUT', headers=['Amazon-Advertising-API-Scope'])
     def edit_product_ads(self, **kwargs) -> ApiResponse:
         r"""
         edit_product_ads(self, \*\*kwargs) -> ApiResponse
@@ -53,7 +53,7 @@ class ProductAds(Client):
         """
         return self._request(kwargs.pop('path'), data=Utils.convert_body(kwargs.pop('body'), False), params=kwargs)
 
-    @sp_endpoint('/sd/productAds', method='POST')
+    @sp_endpoint('/sd/productAds', method='POST', headers=['Amazon-Advertising-API-Scope'])
     def create_product_ads(self, **kwargs) -> ApiResponse:
         r"""
         create_product_ads(self, \*\*kwargs) -> ApiResponse
@@ -75,7 +75,7 @@ class ProductAds(Client):
         """
         return self._request(kwargs.pop('path'), data=Utils.convert_body(kwargs.pop('body'), False), params=kwargs)
 
-    @sp_endpoint('/sd/productAds/{}', method='GET')
+    @sp_endpoint('/sd/productAds/{}', method='GET', headers=['Amazon-Advertising-API-Scope'])
     def get_product_ad(self, adId, **kwargs) -> ApiResponse:
         r"""
 
@@ -92,7 +92,7 @@ class ProductAds(Client):
         """
         return self._request(fill_query_params(kwargs.pop('path'), adId), params=kwargs)
 
-    @sp_endpoint('/sd/productAds/{}', method='DELETE')
+    @sp_endpoint('/sd/productAds/{}', method='DELETE', headers=['Amazon-Advertising-API-Scope'])
     def delete_product_ad(self, adId, **kwargs) -> ApiResponse:
         r"""
 
@@ -109,7 +109,7 @@ class ProductAds(Client):
         """
         return self._request(fill_query_params(kwargs.pop('path'), adId), params=kwargs)
 
-    @sp_endpoint('/sd/productAds/extended', method='GET')
+    @sp_endpoint('/sd/productAds/extended', method='GET', headers=['Amazon-Advertising-API-Scope'])
     def list_product_ads_extended(self, **kwargs) -> ApiResponse:
         r"""
         list_product_ads_extended_request(self, \*\*kwargs) -> ApiResponse
@@ -135,7 +135,7 @@ class ProductAds(Client):
         """
         return self._request(kwargs.pop('path'), params=kwargs)
 
-    @sp_endpoint('/sd/productAds/extended/{}', method='GET')
+    @sp_endpoint('/sd/productAds/extended/{}', method='GET', headers=['Amazon-Advertising-API-Scope'])
     def get_product_ad_extended(self, adId, **kwargs) -> ApiResponse:
         r"""
 
