@@ -120,3 +120,23 @@ class OptimizationRules(Client):
 
         """
         return self._request(fill_query_params(kwargs.pop('path'), adGroupId), params=kwargs)
+
+    @sp_endpoint('/sd/adGroups/{}/optimizationRules/disassociate', method='POST')
+    def disassociate_optimization_rules_from_ad_group(self, adGroupId, **kwargs) -> ApiResponse:
+        r"""
+        disassociate_optimization_rules_from_ad_group(self, adGroupId, **kwargs) -> ApiResponse
+
+        Disassociate one or more optimization rules from an ad group specified by identifier.
+
+            path **adGroupId**:*integer* | REQUIRED | The identifier of the ad group.
+
+        body: | REQUIRED {'description': 'A list of optimization rule identifiers. Only one optimization rule identifier is currently supported per request.'}
+
+            | '**optimizationRuleIds**': *array*, {'description': 'A list of optimization rule identifiers.', 'items': {'type': 'string'}}
+
+        Returns:
+
+            ApiResponse
+
+        """
+        return self._request(fill_query_params(kwargs.pop('path'), adGroupId), data=Utils.convert_body(kwargs.pop('body'), False), params=kwargs)
