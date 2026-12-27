@@ -2,7 +2,7 @@ from ad_api.base import Client, sp_endpoint, ApiResponse, Utils
 
 
 class CampaignNegativeKeywordsV3(Client):
-    @sp_endpoint('/sp/campaignNegativeKeywords/list', method='POST')
+    @sp_endpoint('/sp/campaignNegativeKeywords/list', method='POST', headers=['Amazon-Advertising-API-Scope'])
     def list_campaign_negative_keywords(self, version: int = 3, **kwargs) -> ApiResponse:
         r"""
         List Campaign negative keywords
@@ -43,7 +43,7 @@ class CampaignNegativeKeywordsV3(Client):
         headers = {"Accept": schema_version, "Content-Type": schema_version}
         return self._request(kwargs.pop('path'), data=Utils.convert_body(kwargs.pop('body'), False), params=kwargs, headers=headers)
 
-    @sp_endpoint('/sp/campaignNegativeKeywords/delete', method='POST')
+    @sp_endpoint('/sp/campaignNegativeKeywords/delete', method='POST', headers=['Amazon-Advertising-API-Scope'])
     def delete_campaign_negative_keyword(self, version: int = 3, **kwargs) -> ApiResponse:
         r"""
         Delete Campaign negative keywords
@@ -64,7 +64,7 @@ class CampaignNegativeKeywordsV3(Client):
         headers = {"Accept": schema_version, "Content-Type": schema_version}
         return self._request(kwargs.pop('path'), data=Utils.convert_body(kwargs.pop('body'), False), params=kwargs, headers=headers)
 
-    @sp_endpoint('/sp/campaignNegativeKeywords', method='POST')
+    @sp_endpoint('/sp/campaignNegativeKeywords', method='POST', headers=['Amazon-Advertising-API-Scope'])
     def create_campaign_negative_keywords(self, version: int = 3, prefer: bool = False, **kwargs) -> ApiResponse:
         r"""
         Create Campaign negative keywords
@@ -92,7 +92,7 @@ class CampaignNegativeKeywordsV3(Client):
             headers.update({"Prefer": prefer_value})
         return self._request(kwargs.pop('path'), data=Utils.convert_body(kwargs.pop('body'), False), params=kwargs, headers=headers)
 
-    @sp_endpoint('/sp/campaignNegativeKeywords', method='PUT')
+    @sp_endpoint('/sp/campaignNegativeKeywords', method='PUT', headers=['Amazon-Advertising-API-Scope'])
     def edit_campaign_negative_keywords(self, version: int = 3, prefer: bool = False, **kwargs) -> ApiResponse:
         r"""
         Update Campaign negative keywords

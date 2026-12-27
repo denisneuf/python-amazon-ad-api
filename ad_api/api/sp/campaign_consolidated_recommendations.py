@@ -2,7 +2,7 @@ from ad_api.base import Client, sp_endpoint, ApiResponse, Utils
 
 
 class CampaignsRecommendations(Client):
-    @sp_endpoint('/sp/campaign/recommendations', method='GET')
+    @sp_endpoint('/sp/campaign/recommendations', method='GET', headers=['Amazon-Advertising-API-Scope'])
     def list_campaigns_recommendations(self, **kwargs) -> ApiResponse:
         r"""
         Gets the top consolidated recommendations across bid, budget, targeting for SP campaigns given an advertiser profile id. The recommendations are refreshed everyday.
@@ -18,7 +18,7 @@ class CampaignsRecommendations(Client):
         """
         return self._request(kwargs.pop('path'), params=kwargs)
 
-    @sp_endpoint('/sp/campaign/recommendations', method='POST')
+    @sp_endpoint('/sp/campaign/recommendations', method='POST', headers=['Amazon-Advertising-API-Scope'])
     def fetch_campaigns_recommendations(self, **kwargs) -> ApiResponse:
         r"""
         Gets the top consolidated recommendations for the campaigns named in the

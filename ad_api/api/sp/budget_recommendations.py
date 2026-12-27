@@ -2,7 +2,7 @@ from ad_api.base import Client, sp_endpoint, ApiResponse, Utils
 
 
 class BudgetRecommendations(Client):
-    @sp_endpoint('/sp/campaigns/budgetRecommendations', method='POST')
+    @sp_endpoint('/sp/campaigns/budgetRecommendations', method='POST', headers=['Amazon-Advertising-API-Scope'])
     def list_campaigns_budget_recommendations(self, version: int = 3, **kwargs) -> ApiResponse:
         r"""
         Get recommended daily budget and estimated missed opportunities for campaigns.

@@ -2,7 +2,7 @@ from ad_api.base import Client, sp_endpoint, ApiResponse, Utils
 
 
 class KeywordsV3(Client):
-    @sp_endpoint('/sp/keywords/list', method='POST')
+    @sp_endpoint('/sp/keywords/list', method='POST', headers=['Amazon-Advertising-API-Scope'])
     def list_keywords(self, version: int = 3, **kwargs) -> ApiResponse:
         r"""
         Listing product keywords.
@@ -17,7 +17,7 @@ class KeywordsV3(Client):
 
         return self._request(kwargs.pop('path'), data=Utils.convert_body(kwargs.pop('body'), False), params=kwargs, headers=headers)
 
-    @sp_endpoint('/sp/keywords', method='POST')
+    @sp_endpoint('/sp/keywords', method='POST', headers=['Amazon-Advertising-API-Scope'])
     def create_keyword(self, version: int = 3, prefer: bool = False, **kwargs) -> ApiResponse:
         r"""
         Creating product keywords.
@@ -44,7 +44,7 @@ class KeywordsV3(Client):
 
         return self._request(kwargs.pop('path'), data=Utils.convert_body(kwargs.pop('body'), False), params=kwargs, headers=headers)
 
-    @sp_endpoint('/sp/keywords', method='PUT')
+    @sp_endpoint('/sp/keywords', method='PUT', headers=['Amazon-Advertising-API-Scope'])
     def edit_keyword(self, version: int = 3, prefer: bool = False, **kwargs) -> ApiResponse:
         r"""
         Updating product keywords.
@@ -67,7 +67,7 @@ class KeywordsV3(Client):
 
         return self._request(kwargs.pop('path'), data=Utils.convert_body(kwargs.pop('body'), False), params=kwargs, headers=headers)
 
-    @sp_endpoint('/sp/keywords/delete', method='POST')
+    @sp_endpoint('/sp/keywords/delete', method='POST', headers=['Amazon-Advertising-API-Scope'])
     def delete_keywords(self, version: int = 3, **kwargs) -> ApiResponse:
         r"""
         Deleting product keywords.

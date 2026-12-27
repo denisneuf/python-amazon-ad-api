@@ -2,7 +2,7 @@ from ad_api.base import Client, sp_endpoint, ApiResponse, Utils
 
 
 class NegativeKeywordsV3(Client):
-    @sp_endpoint('/sp/negativeKeywords/list', method='POST')
+    @sp_endpoint('/sp/negativeKeywords/list', method='POST', headers=['Amazon-Advertising-API-Scope'])
     def list_negative_keywords(self, version: int = 3, **kwargs) -> ApiResponse:
         r"""
         Listing negative product keywords.
@@ -17,7 +17,7 @@ class NegativeKeywordsV3(Client):
 
         return self._request(kwargs.pop('path'), data=Utils.convert_body(kwargs.pop('body'), False), params=kwargs, headers=headers)
 
-    @sp_endpoint('/sp/negativeKeywords', method='POST')
+    @sp_endpoint('/sp/negativeKeywords', method='POST', headers=['Amazon-Advertising-API-Scope'])
     def create_negative_keyword(self, version: int = 3, prefer: bool = False, **kwargs) -> ApiResponse:
         r"""
         Creating negative product keywords.
@@ -43,7 +43,7 @@ class NegativeKeywordsV3(Client):
 
         return self._request(kwargs.pop('path'), data=Utils.convert_body(kwargs.pop('body'), False), params=kwargs, headers=headers)
 
-    @sp_endpoint('/sp/negativeKeywords', method='PUT')
+    @sp_endpoint('/sp/negativeKeywords', method='PUT', headers=['Amazon-Advertising-API-Scope'])
     def edit_negative_keyword(self, version: int = 3, prefer: bool = False, **kwargs) -> ApiResponse:
         r"""
         Updating negative product keywords.
@@ -65,7 +65,7 @@ class NegativeKeywordsV3(Client):
 
         return self._request(kwargs.pop('path'), data=Utils.convert_body(kwargs.pop('body'), False), params=kwargs, headers=headers)
 
-    @sp_endpoint('/sp/negativeKeywords/delete', method='POST')
+    @sp_endpoint('/sp/negativeKeywords/delete', method='POST', headers=['Amazon-Advertising-API-Scope'])
     def delete_negative_keywords(self, version: int = 3, **kwargs) -> ApiResponse:
         r"""
         Deleting negative product keywords.

@@ -2,7 +2,7 @@ from ad_api.base import Client, sp_endpoint, fill_query_params, ApiResponse, Uti
 
 
 class BidRecommendationsV3(Client):
-    @sp_endpoint('/sp/targets/bid/recommendations', method='POST')
+    @sp_endpoint('/sp/targets/bid/recommendations', method='POST', headers=['Amazon-Advertising-API-Scope'])
     def get_bid_recommendations(self, version: int = 3, **kwargs) -> ApiResponse:
         r"""
         Gets theme-based bid recommendations for new or existing ad groups.

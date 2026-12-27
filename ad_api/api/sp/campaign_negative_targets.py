@@ -2,7 +2,7 @@ from ad_api.base import Client, sp_endpoint, ApiResponse, Utils
 
 
 class CampaignNegativeTargets(Client):
-    @sp_endpoint('/sp/campaignNegativeTargets/delete', method='POST')
+    @sp_endpoint('/sp/campaignNegativeTargets/delete', method='POST', headers=['Amazon-Advertising-API-Scope'])
     def delete_campaign_negative_targets(self, version: int = 3, **kwargs) -> ApiResponse:
         r"""
         Deleting campaign negative targets.
@@ -25,7 +25,7 @@ class CampaignNegativeTargets(Client):
 
         return self._request(kwargs.pop('path'), data=Utils.convert_body(kwargs.pop('body'), False), params=kwargs, headers=headers)
 
-    @sp_endpoint('/sp/campaignNegativeTargets', method='POST')
+    @sp_endpoint('/sp/campaignNegativeTargets', method='POST', headers=['Amazon-Advertising-API-Scope'])
     def create_campaign_negative_targets(self, version: int = 3, prefer: bool = False, **kwargs) -> ApiResponse:
         r"""
         Create campaign negative targets.
@@ -57,7 +57,7 @@ class CampaignNegativeTargets(Client):
 
         return self._request(kwargs.pop('path'), data=Utils.convert_body(kwargs.pop('body'), False), params=kwargs, headers=headers)
 
-    @sp_endpoint('/sp/campaignNegativeTargets', method='PUT')
+    @sp_endpoint('/sp/campaignNegativeTargets', method='PUT', headers=['Amazon-Advertising-API-Scope'])
     def edit_negative_product_targets(self, version: int = 3, prefer: bool = False, **kwargs) -> ApiResponse:
         r"""
         Update campaign negative targets.
@@ -90,7 +90,7 @@ class CampaignNegativeTargets(Client):
 
         return self._request(kwargs.pop('path'), data=Utils.convert_body(kwargs.pop('body'), False), params=kwargs, headers=headers)
 
-    @sp_endpoint('/sp/campaignNegativeTargets/list', method='POST')
+    @sp_endpoint('/sp/campaignNegativeTargets/list', method='POST', headers=['Amazon-Advertising-API-Scope'])
     def list_campaign_negative_targets(self, version: int = 3, **kwargs) -> ApiResponse:
         r"""
         List campaign negative targets.

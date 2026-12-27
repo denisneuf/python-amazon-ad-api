@@ -11,7 +11,7 @@ class TargetPromotionGroups(Client):
     discovers search terms, the manual ad groups carry the promoted targets.
     """
 
-    @sp_endpoint('/sp/targetPromotionGroups/list', method='POST')
+    @sp_endpoint('/sp/targetPromotionGroups/list', method='POST', headers=['Amazon-Advertising-API-Scope'])
     def list_target_promotion_groups(self, version: int = 1, **kwargs) -> ApiResponse:
         r"""
         list_target_promotion_groups(body: (dict, str)) -> ApiResponse
@@ -37,7 +37,7 @@ class TargetPromotionGroups(Client):
 
         return self._request(kwargs.pop('path'), data=Utils.convert_body(kwargs.pop('body', {}), False), params=kwargs, headers=headers)
 
-    @sp_endpoint('/sp/targetPromotionGroups/targets/list', method='POST')
+    @sp_endpoint('/sp/targetPromotionGroups/targets/list', method='POST', headers=['Amazon-Advertising-API-Scope'])
     def list_target_promotion_group_targets(self, version: int = 1, **kwargs) -> ApiResponse:
         r"""
         list_target_promotion_group_targets(body: (dict, str)) -> ApiResponse
@@ -63,7 +63,7 @@ class TargetPromotionGroups(Client):
 
         return self._request(kwargs.pop('path'), data=Utils.convert_body(kwargs.pop('body', {}), False), params=kwargs, headers=headers)
 
-    @sp_endpoint('/sp/targetPromotionGroups/recommendations', method='POST')
+    @sp_endpoint('/sp/targetPromotionGroups/recommendations', method='POST', headers=['Amazon-Advertising-API-Scope'])
     def get_target_promotion_groups_recommendations(self, **kwargs) -> ApiResponse:
         r"""
         get_target_promotion_groups_recommendations(body: (dict, str)) -> ApiResponse
@@ -92,7 +92,7 @@ class TargetPromotionGroups(Client):
 
         return self._request(kwargs.pop('path'), data=Utils.convert_body(kwargs.pop('body', {}), False), params=kwargs, headers=headers)
 
-    @sp_endpoint('/sp/targetPromotionGroups', method='POST')
+    @sp_endpoint('/sp/targetPromotionGroups', method='POST', headers=['Amazon-Advertising-API-Scope'])
     def create_target_promotion_groups(self, version: int = 1, **kwargs) -> ApiResponse:
         r"""
         create_target_promotion_groups(body: (dict, str)) -> ApiResponse
@@ -118,7 +118,7 @@ class TargetPromotionGroups(Client):
 
         return self._request(kwargs.pop('path'), data=Utils.convert_body(kwargs.pop('body'), False), params=kwargs, headers=headers)
 
-    @sp_endpoint('/sp/targetPromotionGroups/targets', method='POST')
+    @sp_endpoint('/sp/targetPromotionGroups/targets', method='POST', headers=['Amazon-Advertising-API-Scope'])
     def create_target_promotion_group_targets(self, version: int = 1, **kwargs) -> ApiResponse:
         r"""
         create_target_promotion_group_targets(body: (dict, str)) -> ApiResponse

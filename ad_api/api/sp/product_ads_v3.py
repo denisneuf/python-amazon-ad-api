@@ -6,7 +6,7 @@ class ProductAdsV3(Client):
     Version 3 of the Sponsored Products API
     """
 
-    @sp_endpoint('/sp/productAds/list', method='POST')
+    @sp_endpoint('/sp/productAds/list', method='POST', headers=['Amazon-Advertising-API-Scope'])
     @Utils.deprecated
     def list_product_ads(self, version: int = 3, **kwargs) -> ApiResponse:
         r"""
@@ -32,7 +32,7 @@ class ProductAdsV3(Client):
 
         return self._request(kwargs.pop('path'), data=Utils.convert_body(kwargs.pop('body'), False), params=kwargs, headers=headers)
 
-    @sp_endpoint('/sp/productAds', method='POST')
+    @sp_endpoint('/sp/productAds', method='POST', headers=['Amazon-Advertising-API-Scope'])
     @Utils.deprecated
     def create_product_ads(self, version: int = 3, prefer: bool = False, **kwargs) -> ApiResponse:
         r"""
@@ -62,7 +62,7 @@ class ProductAdsV3(Client):
 
         return self._request(kwargs.pop('path'), data=Utils.convert_body(kwargs.pop('body'), False), params=kwargs, headers=headers)
 
-    @sp_endpoint('/sp/productAds', method='PUT')
+    @sp_endpoint('/sp/productAds', method='PUT', headers=['Amazon-Advertising-API-Scope'])
     @Utils.deprecated
     def edit_product_ads(self, version: int = 3, prefer: bool = False, **kwargs) -> ApiResponse:
         r"""
@@ -89,7 +89,7 @@ class ProductAdsV3(Client):
 
         return self._request(kwargs.pop('path'), data=Utils.convert_body(kwargs.pop('body'), False), params=kwargs, headers=headers)
 
-    @sp_endpoint('/sp/productAds/delete', method='POST')
+    @sp_endpoint('/sp/productAds/delete', method='POST', headers=['Amazon-Advertising-API-Scope'])
     @Utils.deprecated
     def delete_product_ads(self, version: int = 3, **kwargs) -> ApiResponse:
         r"""

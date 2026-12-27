@@ -2,7 +2,7 @@ from ad_api.base import Client, sp_endpoint, ApiResponse, Utils
 
 
 class CampaignsBudgetUsage(Client):
-    @sp_endpoint('/sp/campaigns/budget/usage', method='POST')
+    @sp_endpoint('/sp/campaigns/budget/usage', method='POST', headers=['Amazon-Advertising-API-Scope'])
     def list_campaigns_budget_usage(self, version: int = 1, **kwargs) -> ApiResponse:
         r"""
         Budget usage API for SP campaigns

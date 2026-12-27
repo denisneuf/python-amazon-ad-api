@@ -6,7 +6,7 @@ class CampaignOptimization(Client):
     Specification: https://dtrnk0o2zy01c.cloudfront.net/openapi/en-us/dest/SponsoredProducts_prod_3p.json
     """
 
-    @sp_endpoint('/sp/rules/campaignOptimization/eligibility', method='POST')
+    @sp_endpoint('/sp/rules/campaignOptimization/eligibility', method='POST', headers=['Amazon-Advertising-API-Scope'])
     def list_campaigns_optimization_eligibility(self, **kwargs) -> ApiResponse:
         r"""
         Gets a campaign optimization rule recommendation for SP campaigns.
@@ -23,7 +23,7 @@ class CampaignOptimization(Client):
         headers = {'Content-Type': contentType}
         return self._request(kwargs.pop('path'), data=Utils.convert_body(kwargs.pop('body'), False), params=kwargs, headers=headers)
 
-    @sp_endpoint('/sp/rules/campaignOptimization/{}', method='GET')
+    @sp_endpoint('/sp/rules/campaignOptimization/{}', method='GET', headers=['Amazon-Advertising-API-Scope'])
     def get_budget_campaign_optimization(self, campaignOptimizationId, **kwargs) -> ApiResponse:
         r"""
         Gets a campaign optimization rule specified by identifier.
@@ -39,7 +39,7 @@ class CampaignOptimization(Client):
 
         return self._request(fill_query_params(kwargs.pop('path'), campaignOptimizationId), params=kwargs)
 
-    @sp_endpoint('/sp/rules/campaignOptimization/{}', method='DELETE')
+    @sp_endpoint('/sp/rules/campaignOptimization/{}', method='DELETE', headers=['Amazon-Advertising-API-Scope'])
     def delete_budget_campaign_optimization(self, campaignOptimizationId, **kwargs) -> ApiResponse:
         r"""
         Deletes a campaign optimization rule specified by identifier.
@@ -54,7 +54,7 @@ class CampaignOptimization(Client):
         """
         return self._request(fill_query_params(kwargs.pop('path'), campaignOptimizationId), params=kwargs)
 
-    @sp_endpoint('/sp/rules/campaignOptimization', method='POST')
+    @sp_endpoint('/sp/rules/campaignOptimization', method='POST', headers=['Amazon-Advertising-API-Scope'])
     def create_budget_campaign_optimization(self, **kwargs) -> ApiResponse:
         r"""
         Creates a campaign optimization rule.
@@ -87,7 +87,7 @@ class CampaignOptimization(Client):
         headers = {'Content-Type': contentType}
         return self._request(kwargs.pop('path'), data=Utils.convert_body(kwargs.pop('body'), False), params=kwargs, headers=headers)
 
-    @sp_endpoint('/sp/rules/campaignOptimization', method='PUT')
+    @sp_endpoint('/sp/rules/campaignOptimization', method='PUT', headers=['Amazon-Advertising-API-Scope'])
     def edit_budget_campaign_optimization(self, **kwargs) -> ApiResponse:
         r"""
         Updates a campaign optimization rule.
@@ -121,7 +121,7 @@ class CampaignOptimization(Client):
         headers = {'Content-Type': contentType}
         return self._request(kwargs.pop('path'), data=Utils.convert_body(kwargs.pop('body'), False), params=kwargs, headers=headers)
 
-    @sp_endpoint('/sp/rules/campaignOptimization/state', method='POST')
+    @sp_endpoint('/sp/rules/campaignOptimization/state', method='POST', headers=['Amazon-Advertising-API-Scope'])
     def get_state_budget_campaign_optimization(self, **kwargs) -> ApiResponse:
         r"""
         Gets campaign optimization rule state. Recommended refresh frequency is once a day.

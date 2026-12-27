@@ -2,7 +2,7 @@ from ad_api.base import Client, sp_endpoint, fill_query_params, ApiResponse, Uti
 
 
 class BudgetRules(Client):
-    @sp_endpoint('/sp/campaigns/{}/budgetRules', method='POST')
+    @sp_endpoint('/sp/campaigns/{}/budgetRules', method='POST', headers=['Amazon-Advertising-API-Scope'])
     def create_campaign_budget_rules(self, campaignId, **kwargs) -> ApiResponse:
         r"""
         Associates one or more budget rules to a campaign specified by identifer.
@@ -21,7 +21,7 @@ class BudgetRules(Client):
             params=kwargs,
         )
 
-    @sp_endpoint('/sp/campaigns/{}/budgetRules', method='GET')
+    @sp_endpoint('/sp/campaigns/{}/budgetRules', method='GET', headers=['Amazon-Advertising-API-Scope'])
     def get_budget_rules_campaign(self, campaignId, **kwargs) -> ApiResponse:
         r"""
         Gets a list of budget rules associated to a campaign specified by identifier.
@@ -36,7 +36,7 @@ class BudgetRules(Client):
         """
         return self._request(fill_query_params(kwargs.pop('path'), campaignId), params=kwargs)
 
-    @sp_endpoint('/sp/budgetRules', method='POST')
+    @sp_endpoint('/sp/budgetRules', method='POST', headers=['Amazon-Advertising-API-Scope'])
     def create_budget_rules(self, **kwargs) -> ApiResponse:
         r"""
         Creates one or more budget rules.
@@ -93,7 +93,7 @@ class BudgetRules(Client):
         """
         return self._request(kwargs.pop('path'), data=Utils.convert_body(kwargs.pop('body'), False), params=kwargs)
 
-    @sp_endpoint('/sp/budgetRules', method='GET')
+    @sp_endpoint('/sp/budgetRules', method='GET', headers=['Amazon-Advertising-API-Scope'])
     def list_budget_rules(self, **kwargs) -> ApiResponse:
         r"""
         Get all budget rules created by an advertiser
@@ -109,7 +109,7 @@ class BudgetRules(Client):
         """
         return self._request(kwargs.pop('path'), params=kwargs)
 
-    @sp_endpoint('/sp/budgetRules', method='PUT')
+    @sp_endpoint('/sp/budgetRules', method='PUT', headers=['Amazon-Advertising-API-Scope'])
     def edit_budget_rules(self, **kwargs) -> ApiResponse:
         r"""
         Updates one or more budget rules.
@@ -172,7 +172,7 @@ class BudgetRules(Client):
         """
         return self._request(kwargs.pop('path'), data=Utils.convert_body(kwargs.pop('body'), False), params=kwargs)
 
-    @sp_endpoint('/sp/budgetRules/{}/campaigns', method='GET')
+    @sp_endpoint('/sp/budgetRules/{}/campaigns', method='GET', headers=['Amazon-Advertising-API-Scope'])
     def get_campaigns_budget_rule(self, budgetRuleId, **kwargs) -> ApiResponse:
         r"""
         Gets all the campaigns associated with a budget rule
@@ -189,7 +189,7 @@ class BudgetRules(Client):
         """
         return self._request(fill_query_params(kwargs.pop('path'), budgetRuleId), params=kwargs)
 
-    @sp_endpoint('/sp/campaigns/{}/budgetRules/{}', method='DELETE')
+    @sp_endpoint('/sp/campaigns/{}/budgetRules/{}', method='DELETE', headers=['Amazon-Advertising-API-Scope'])
     def delete_budget_rule_campaign(self, campaignId, budgetRuleId, **kwargs) -> ApiResponse:
         r"""
         Disassociates a budget rule specified by identifier from a campaign specified by identifier.
@@ -230,7 +230,7 @@ class BudgetRules(Client):
         """
         return self._request(fill_query_params(kwargs.pop('path'), campaignId), params=kwargs)
 
-    @sp_endpoint('/sp/budgetRules/{}', method='GET')
+    @sp_endpoint('/sp/budgetRules/{}', method='GET', headers=['Amazon-Advertising-API-Scope'])
     def get_budget_rule(self, budgetRuleId, **kwargs) -> ApiResponse:
         r"""
         Gets a budget rule specified by identifier.
@@ -245,7 +245,7 @@ class BudgetRules(Client):
         """
         return self._request(fill_query_params(kwargs.pop('path'), budgetRuleId), params=kwargs)
 
-    @sp_endpoint('/sp/budgetRulesAssociation', method='POST')
+    @sp_endpoint('/sp/budgetRulesAssociation', method='POST', headers=['Amazon-Advertising-API-Scope'])
     def associate_budget_rules(self, **kwargs) -> ApiResponse:
         r"""
         Associates budget rules to one or more campaigns.
@@ -267,7 +267,7 @@ class BudgetRules(Client):
         headers = {"Accept": json_version, "Content-Type": json_version}
         return self._request(kwargs.pop('path'), data=Utils.convert_body(kwargs.pop('body'), False), params=kwargs, headers=headers)
 
-    @sp_endpoint('/sp/budgetRulesAssociation/delete', method='POST')
+    @sp_endpoint('/sp/budgetRulesAssociation/delete', method='POST', headers=['Amazon-Advertising-API-Scope'])
     def disassociate_budget_rules(self, **kwargs) -> ApiResponse:
         r"""
         Disassociates budget rules from one or more campaigns.

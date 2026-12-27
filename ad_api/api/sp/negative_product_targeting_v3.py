@@ -2,7 +2,7 @@ from ad_api.base import Client, sp_endpoint, ApiResponse, Utils
 
 
 class NegativeTargetsV3(Client):
-    @sp_endpoint('/sp/negativeTargets/list', method='POST')
+    @sp_endpoint('/sp/negativeTargets/list', method='POST', headers=['Amazon-Advertising-API-Scope'])
     def list_negative_product_targets(self, version: int = 3, **kwargs) -> ApiResponse:
         r"""
         Listing negative product targets.
@@ -17,7 +17,7 @@ class NegativeTargetsV3(Client):
 
         return self._request(kwargs.pop('path'), data=Utils.convert_body(kwargs.pop('body'), False), params=kwargs, headers=headers)
 
-    @sp_endpoint('/sp/negativeTargets', method='POST')
+    @sp_endpoint('/sp/negativeTargets', method='POST', headers=['Amazon-Advertising-API-Scope'])
     def create_negative_product_targets(self, version: int = 3, prefer: bool = False, **kwargs) -> ApiResponse:
         r"""
         Creating negative product targets.
@@ -42,7 +42,7 @@ class NegativeTargetsV3(Client):
 
         return self._request(kwargs.pop('path'), data=Utils.convert_body(kwargs.pop('body'), False), params=kwargs, headers=headers)
 
-    @sp_endpoint('/sp/negativeTargets', method='PUT')
+    @sp_endpoint('/sp/negativeTargets', method='PUT', headers=['Amazon-Advertising-API-Scope'])
     def edit_negative_product_targets(self, version: int = 3, prefer: bool = False, **kwargs) -> ApiResponse:
         r"""
         Updating negative product targets.
@@ -66,7 +66,7 @@ class NegativeTargetsV3(Client):
 
         return self._request(kwargs.pop('path'), data=Utils.convert_body(kwargs.pop('body'), False), params=kwargs, headers=headers)
 
-    @sp_endpoint('/sp/negativeTargets/delete', method='POST')
+    @sp_endpoint('/sp/negativeTargets/delete', method='POST', headers=['Amazon-Advertising-API-Scope'])
     def delete_negative_product_targets(self, version: int = 3, **kwargs) -> ApiResponse:
         r"""
         Deleting negative product targets.
@@ -87,7 +87,7 @@ class NegativeTargetsV3(Client):
     # MOVE TO NegativeTargetsV3
 
     # Maybe need to move to NegativeTargetsV3 and add the prefer header boolen and param the version in case upper version amazon release
-    @sp_endpoint('/sp/negativeTargets/brands/search', method='POST')
+    @sp_endpoint('/sp/negativeTargets/brands/search', method='POST', headers=['Amazon-Advertising-API-Scope'])
     def list_negative_targets_brands_search(self, version: int = 3, prefer: bool = False, **kwargs) -> ApiResponse:
         r"""
         Returns brands related to keyword input for negative targeting.
@@ -116,7 +116,7 @@ class NegativeTargetsV3(Client):
         )
 
     # Maybe need to move to NegativeTargetsV3 and add the prefer header boolen and param the version in case upper version amazon release
-    @sp_endpoint('/sp/negativeTargets/brands/recommendations', method='GET')
+    @sp_endpoint('/sp/negativeTargets/brands/recommendations', method='GET', headers=['Amazon-Advertising-API-Scope'])
     def list_negative_targets_brands_recommendations(self, version: int = 3, prefer: bool = False, **kwargs) -> ApiResponse:
         r"""
         Returns brands recommended for negative targeting. Only available for Sellers and Vendors. These recommendations include your own brands because targeting your own brands usually results in lower performance than targeting competitors' brands.

@@ -2,7 +2,7 @@ from ad_api.base import Client, sp_endpoint, fill_query_params, ApiResponse, Uti
 
 
 class TargetsV3(Client):
-    @sp_endpoint('/sp/targets/list', method='POST')
+    @sp_endpoint('/sp/targets/list', method='POST', headers=['Amazon-Advertising-API-Scope'])
     @Utils.deprecated
     def list_product_targets(self, version: int = 3, **kwargs) -> ApiResponse:
         r"""
@@ -18,7 +18,7 @@ class TargetsV3(Client):
 
         return self._request(kwargs.pop('path'), data=Utils.convert_body(kwargs.pop('body'), False), params=kwargs, headers=headers)
 
-    @sp_endpoint('/sp/targets', method='POST')
+    @sp_endpoint('/sp/targets', method='POST', headers=['Amazon-Advertising-API-Scope'])
     @Utils.deprecated
     def create_product_targets(self, version: int = 3, prefer: bool = False, **kwargs) -> ApiResponse:
         r"""
@@ -47,7 +47,7 @@ class TargetsV3(Client):
 
         return self._request(kwargs.pop('path'), data=Utils.convert_body(kwargs.pop('body'), False), params=kwargs, headers=headers)
 
-    @sp_endpoint('/sp/targets', method='PUT')
+    @sp_endpoint('/sp/targets', method='PUT', headers=['Amazon-Advertising-API-Scope'])
     @Utils.deprecated
     def edit_product_targets(self, version: int = 3, prefer: bool = False, **kwargs) -> ApiResponse:
         r"""
@@ -74,7 +74,7 @@ class TargetsV3(Client):
 
         return self._request(kwargs.pop('path'), data=Utils.convert_body(kwargs.pop('body'), False), params=kwargs, headers=headers)
 
-    @sp_endpoint('/sp/targets/delete', method='POST')
+    @sp_endpoint('/sp/targets/delete', method='POST', headers=['Amazon-Advertising-API-Scope'])
     @Utils.deprecated
     def delete_product_targets(self, version: int = 3, **kwargs) -> ApiResponse:
         r"""
@@ -95,7 +95,7 @@ class TargetsV3(Client):
 
     # New adding from Targets v2
 
-    @sp_endpoint('/sp/targets/categories/recommendations', method='POST')
+    @sp_endpoint('/sp/targets/categories/recommendations', method='POST', headers=['Amazon-Advertising-API-Scope'])
     def list_products_targets_categories_recommendations(self, version: int = 3, prefer: bool = False, **kwargs) -> ApiResponse:
         r"""
 
@@ -124,7 +124,7 @@ class TargetsV3(Client):
         # headers = {'Content-Type': contentType}
         return self._request(kwargs.pop('path'), data=Utils.convert_body(kwargs.pop('body'), False), params=kwargs, headers=headers)
 
-    @sp_endpoint('/sp/targets/products/count', method='POST')
+    @sp_endpoint('/sp/targets/products/count', method='POST', headers=['Amazon-Advertising-API-Scope'])
     def get_products_targets_count(self, version: int = 3, prefer: bool = False, **kwargs) -> ApiResponse:
         r"""
         Get number of targetable asins based on refinements provided by the user. Please use the GetTargetableCategories API or the GetCategoryRecommendationsForASINs API to retrieve the category ID. Please use the GetRefinementsByCategory API to retrieve refinements data for a category.
@@ -145,7 +145,7 @@ class TargetsV3(Client):
             headers.update({"Prefer": prefer_value})
         return self._request(kwargs.pop('path'), data=Utils.convert_body(kwargs.pop('body'), False), params=kwargs, headers=headers)
 
-    @sp_endpoint('/sp/targets/categories', method='GET')
+    @sp_endpoint('/sp/targets/categories', method='GET', headers=['Amazon-Advertising-API-Scope'])
     def list_targets_categories(self, prefer: bool = False, **kwargs) -> ApiResponse:
         r"""
         Returns all targetable categories. This API returns a large JSON string containing a tree of category nodes. Each category node has the fields - category id, category name, and child categories.
@@ -164,7 +164,7 @@ class TargetsV3(Client):
             headers.update({"Prefer": prefer_value})
         return self._request(kwargs.pop('path'), params=kwargs, headers=headers or False)
 
-    @sp_endpoint('/sp/targets/category/{}/refinements', method='GET')
+    @sp_endpoint('/sp/targets/category/{}/refinements', method='GET', headers=['Amazon-Advertising-API-Scope'])
     def list_products_targets_category_refinements(self, categoryId, prefer: bool = False, **kwargs) -> ApiResponse:
         r"""
         Get a targeting clause specified by identifier.

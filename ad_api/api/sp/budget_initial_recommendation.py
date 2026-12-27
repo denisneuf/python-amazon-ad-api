@@ -2,7 +2,7 @@ from ad_api.base import Client, sp_endpoint, ApiResponse, Utils
 
 
 class InitialBudgetRecommendation(Client):
-    @sp_endpoint('/sp/campaigns/initialBudgetRecommendation', method='POST')
+    @sp_endpoint('/sp/campaigns/initialBudgetRecommendation', method='POST', headers=['Amazon-Advertising-API-Scope'])
     def initial_campaign_budget_recommendation(self, **kwargs) -> ApiResponse:
         r"""
         Creates a daily budget recommendation, with benchmark metrics, while

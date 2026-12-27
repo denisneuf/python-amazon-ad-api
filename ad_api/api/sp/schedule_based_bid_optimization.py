@@ -26,7 +26,7 @@ class ScheduleBasedBidOptimizationRules(Client):
         "Accept": "application/vnd.spoptimizationrules.v1+json",
     }
 
-    @sp_endpoint('/sp/rules/optimization', method='POST')
+    @sp_endpoint('/sp/rules/optimization', method='POST', headers=['Amazon-Advertising-API-Scope'])
     def create_optimization_rules(self, **kwargs) -> ApiResponse:
         return self._request(
             str(kwargs.pop('path')),
@@ -35,7 +35,7 @@ class ScheduleBasedBidOptimizationRules(Client):
             headers=self.HEADERS,
         )
 
-    @sp_endpoint('/sp/rules/optimization', method='PUT')
+    @sp_endpoint('/sp/rules/optimization', method='PUT', headers=['Amazon-Advertising-API-Scope'])
     def update_optimization_rules(self, **kwargs) -> ApiResponse:
         return self._request(
             str(kwargs.pop('path')),
@@ -44,7 +44,7 @@ class ScheduleBasedBidOptimizationRules(Client):
             headers=self.HEADERS,
         )
 
-    @sp_endpoint('/sp/campaigns/{}/optimizationRules', method='POST')
+    @sp_endpoint('/sp/campaigns/{}/optimizationRules', method='POST', headers=['Amazon-Advertising-API-Scope'])
     def associate_optimization_rules_with_campaign(self, campaignId: str, **kwargs) -> ApiResponse:
         return self._request(
             fill_query_params(kwargs.pop('path'), campaignId),
@@ -53,7 +53,7 @@ class ScheduleBasedBidOptimizationRules(Client):
             headers=self.HEADERS,
         )
 
-    @sp_endpoint('/sp/rules/optimization/search', method='POST')
+    @sp_endpoint('/sp/rules/optimization/search', method='POST', headers=['Amazon-Advertising-API-Scope'])
     def searches_optimization_rules(self, **kwargs) -> ApiResponse:
         return self._request(
             str(kwargs.pop('path')),

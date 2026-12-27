@@ -6,7 +6,7 @@ class AdGroupsV3(Client):
     Version 3 of Sponsored Products API
     """
 
-    @sp_endpoint("/sp/adGroups", method="POST")
+    @sp_endpoint("/sp/adGroups", method="POST", headers=['Amazon-Advertising-API-Scope'])
     @Utils.deprecated
     def create_ad_groups(self, version: int = 3, prefer: bool = False, **kwargs) -> ApiResponse:
         r"""
@@ -31,7 +31,7 @@ class AdGroupsV3(Client):
 
         return self._request(kwargs.pop('path'), data=Utils.convert_body(kwargs.pop('body'), False), params=kwargs, headers=headers)
 
-    @sp_endpoint("/sp/adGroups", method="PUT")
+    @sp_endpoint("/sp/adGroups", method="PUT", headers=['Amazon-Advertising-API-Scope'])
     @Utils.deprecated
     def edit_ad_groups(self, version: int = 3, prefer: bool = False, **kwargs) -> ApiResponse:
         r"""
@@ -56,7 +56,7 @@ class AdGroupsV3(Client):
 
         return self._request(kwargs.pop('path'), data=Utils.convert_body(kwargs.pop('body'), False), params=kwargs, headers=headers)
 
-    @sp_endpoint("/sp/adGroups/delete", method="POST")
+    @sp_endpoint("/sp/adGroups/delete", method="POST", headers=['Amazon-Advertising-API-Scope'])
     @Utils.deprecated
     def delete_ad_groups(self, version: int = 3, **kwargs) -> ApiResponse:
         """
@@ -76,7 +76,7 @@ class AdGroupsV3(Client):
 
         return self._request(kwargs.pop('path'), data=Utils.convert_body(kwargs.pop('body'), False), params=kwargs, headers=headers)
 
-    @sp_endpoint("/sp/adGroups/list", method="POST")
+    @sp_endpoint("/sp/adGroups/list", method="POST", headers=['Amazon-Advertising-API-Scope'])
     @Utils.deprecated
     def list_ad_groups(self, version: int = 3, **kwargs) -> ApiResponse:
         """

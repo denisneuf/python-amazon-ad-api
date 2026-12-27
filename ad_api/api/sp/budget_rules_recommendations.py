@@ -2,7 +2,7 @@ from ad_api.base import Client, sp_endpoint, ApiResponse, Utils
 
 
 class BudgetRulesRecommendations(Client):
-    @sp_endpoint('/sp/campaigns/budgetRules/recommendations', method='POST')
+    @sp_endpoint('/sp/campaigns/budgetRules/recommendations', method='POST', headers=['Amazon-Advertising-API-Scope'])
     def list_campaigns_budget_rules_recommendations(self, version: int = 3, **kwargs) -> ApiResponse:
         r"""
         Gets a list of special events with suggested date range and suggested budget increase for a campaign specified by identifier.
@@ -18,7 +18,7 @@ class BudgetRulesRecommendations(Client):
         headers = {'Content-Type': contentType, "Accept": contentType}
         return self._request(kwargs.pop('path'), data=Utils.convert_body(kwargs.pop('body'), False), params=kwargs, headers=headers)
 
-    @sp_endpoint('/sp/v1/events', method='POST')
+    @sp_endpoint('/sp/v1/events', method='POST', headers=['Amazon-Advertising-API-Scope'])
     def list_rule_events(self, **kwargs) -> ApiResponse:
         r"""
         Gets every special event, individual and grouped, with the date range
