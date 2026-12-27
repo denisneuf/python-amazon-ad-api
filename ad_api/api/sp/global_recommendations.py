@@ -18,7 +18,7 @@ class GlobalRecommendations(Client):
             a campaign and ad group that already exist
     """
 
-    @sp_endpoint('/sp/global/targets/bid/recommendations', method='POST')
+    @sp_endpoint('/sp/global/targets/bid/recommendations', method='POST', headers=['Amazon-Ads-AccountId'])
     def get_multi_country_bid_recommendations(self, **kwargs) -> ApiResponse:
         r"""
         Recommends bids for targets across several countries.
@@ -60,7 +60,7 @@ class GlobalRecommendations(Client):
         headers = {"Accept": response_version, "Content-Type": json_version}
         return self._request(kwargs.pop('path'), data=Utils.convert_body(kwargs.pop('body'), False), params=kwargs, headers=headers)
 
-    @sp_endpoint('/sp/global/targets/keywords/recommendations/list', method='POST')
+    @sp_endpoint('/sp/global/targets/keywords/recommendations/list', method='POST', headers=['Amazon-Advertising-API-Scope', 'Amazon-Ads-AccountId'])
     def list_multi_country_keyword_recommendations(self, **kwargs) -> ApiResponse:
         r"""
         Recommends keyword targets, with their bids, across several countries.

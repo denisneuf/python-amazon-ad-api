@@ -6,7 +6,7 @@ the declared headers must match the identity headers the contract
 lists. A route added without a mark, or a contract change that adds a
 header, fails this test.
 
-Exceptions are named, not silent: three routes match no contract
+Exceptions are named, not silent: two routes match no contract
 operation yet. The two recommendation routes whose contract also lists
 AdvertiserId (and MarketplaceId) answer 200 with Scope alone, probed
 2026-12-28, so they are marked Scope like the rest.
@@ -43,8 +43,6 @@ SPECIAL = set()
 # method -> no contract operation matched yet.
 UNMATCHED = {
     "get_budget_history",
-    "get_multi_country_bid_recommendations",
-    "list_multi_country_keyword_recommendations",
     # Marked Scope and probed 200, but no contract operation to cross.
     "get_keyword_group_recommendations",
 }
