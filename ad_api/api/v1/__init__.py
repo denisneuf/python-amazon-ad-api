@@ -11,6 +11,7 @@ from .branded_keywords_pricings import BrandedKeywordsPricings
 from .buyer_seats import BuyerSeats
 from .campaign_forecasts import CampaignForecasts
 from .commitment_spends import CommitmentSpends
+from .commitments import Commitments
 from .brand_store_editions import BrandStoreEditions
 from .brand_store_pages import BrandStorePages
 from .reports import Reports
@@ -40,6 +41,7 @@ __all__ = [
     "BuyerSeats",
     "CampaignForecasts",
     "CommitmentSpends",
+    "Commitments",
     "BrandStoreEditions",
     "BrandStorePages",
     "Reports",

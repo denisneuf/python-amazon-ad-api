@@ -1430,5 +1430,14 @@
     "modules": [
       "v1/commitment_spends.py"
     ]
+  },
+  "Amazon Ads API v1 - Commitments": {
+    "url": "https://d1y2lf8k3vrkfu.cloudfront.net/openapi/en-us/dest/AmazonAdsAPIALLCommitmentsContract_prod_3p.json",
+    "file": "AmazonAdsAPIALLCommitmentsContract_prod_3p.json",
+    "sha256": "1f31259245d8924f8e60ba75a35468995e7c6ad546e302fa5ef452733a1d70ff",
+    "size": 26463,
+    "modules": [
+      "v1/commitments.py"
+    ]
   }
 }

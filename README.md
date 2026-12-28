@@ -244,8 +244,8 @@ one, lives in the documentation:
 | Family | Modules | Docs |
 |---|---|---|
 | Amazon Ads API v0 | 159 | [v0](https://python-amazon-ad-api.readthedocs.io/en/latest/v0.html) |
-| Amazon Ads API v1 | 27 | [v1](https://python-amazon-ad-api.readthedocs.io/en/latest/v1.html) |
-| **Total** | **186** | |
+| Amazon Ads API v1 | 28 | [v1](https://python-amazon-ad-api.readthedocs.io/en/latest/v1.html) |
+| **Total** | **187** | |
 
 Coverage against the whole vendor tree, entries implemented and pending, is on
 [Coverage](https://python-amazon-ad-api.readthedocs.io/en/latest/v0/not_implemented.html)
