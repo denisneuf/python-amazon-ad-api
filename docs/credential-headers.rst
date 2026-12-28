@@ -210,9 +210,7 @@ identifiers themselves. Profiles does not need Scope.
      - ``DspSeatsManagement``
      - 1
 
-The v0 marking status above is working state, not reference:
-it is removed before this documentation replaces the published
-one. Every family reads closed or complete, and the rare marks
+Every family reads closed or complete, and the rare marks
 are documented as they are, in Spelling variants below.
 
 Spelling variants
