@@ -1358,5 +1358,14 @@
     "sha256": "aec57cfb5bc50e9d0865fa9af7cc1d5fa95d8a755c96d7836c215e2439789ce5",
     "size": 48142,
     "url": "https://d1y2lf8k3vrkfu.cloudfront.net/openapi/en-us/dest/AmazonAdsAPISDTargetsContract_prod_3p.json"
+  },
+  "Amazon Ads API v1 - AdvertisingDealTargets": {
+    "file": "AmazonAdsAPIALLAdvertisingDealTargetsContract_prod_3p.json",
+    "modules": [
+      "v1/advertising_deal_targets.py"
+    ],
+    "sha256": "f72f290daf539adebb36e9242260c6da34986af8ba93fad8b3fba6a81acf1867",
+    "size": 20914,
+    "url": "https://d1y2lf8k3vrkfu.cloudfront.net/openapi/en-us/dest/AmazonAdsAPIALLAdvertisingDealTargetsContract_prod_3p.json"
   }
 }

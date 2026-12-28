@@ -19,6 +19,7 @@ from .geo_locations import GeoLocations
 from .location_indexes import LocationIndexes
 from .recommendation_types import RecommendationTypes
 from .portfolios import Portfolios
+from .advertising_deal_targets import AdvertisingDealTargets
 
 __all__ = [
     "Campaigns",
@@ -42,4 +43,5 @@ __all__ = [
     "LocationIndexes",
     "RecommendationTypes",
     "Portfolios",
+    "AdvertisingDealTargets",
 ]
