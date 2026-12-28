@@ -143,6 +143,7 @@ class LocationIndexes(Client):
 
         Returns
             ApiResponse (207)
+
             | **error** (list<ErrorsIndex>) : [optional] 0..10 items
             | **success** (list<LocationIndexMultiStatusSuccess>) : [optional] 0..10 items
                 | **index** (int) : [required] range 0..9; int32
@@ -198,6 +199,7 @@ class LocationIndexes(Client):
 
         Returns
             ApiResponse (207)
+
             | **error** (list<ErrorsIndex>) : [optional] 0..10 items
             | **success** (list<LocationIndexMultiStatusSuccess>) : [optional] 0..10 items
                 | **index** (int) : [required] range 0..9; int32

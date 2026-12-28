@@ -244,6 +244,7 @@ class AdGroups(Client):
 
         Returns
             ApiResponse (207)
+
             | **error** (list<ErrorsIndex>) : [optional] 0..1000 items
             | **partialSuccess** (list<AdGroupPartialIndex>) : [optional] 0..1000 items
                 | **adGroup** (AdGroup) : [required]

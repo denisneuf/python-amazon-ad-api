@@ -211,6 +211,7 @@ class Ads(Client):
 
         Returns
             ApiResponse (207)
+
             | **error** (list<ErrorsIndex>) : [optional] 0..1000 items
             | **partialSuccess** (list<AdPartialIndex>) : [optional] 0..1000 items
                 | **ad** (Ad) : [required]

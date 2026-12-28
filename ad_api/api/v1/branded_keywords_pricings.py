@@ -30,6 +30,7 @@ class BrandedKeywordsPricings(Client):
 
         Returns
             ApiResponse (207)
+
             | **error** (list<ErrorsIndex>) : [optional] 0..10 items
             | **success** (list<SBBrandedKeywordsPricingMultiStatusSuccess>) : [optional] 0..10 items
                 | **brandedKeywordsPricing** (SBBrandedKeywordsPricing) : [required]

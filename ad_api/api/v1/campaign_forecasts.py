@@ -38,6 +38,7 @@ class CampaignForecasts(Client):
 
         Returns
             ApiResponse (207)
+
             | **error** (list<ErrorsIndex>) : [optional] 0..1 items
             | **success** (list<DSPCampaignForecastMultiStatusSuccess>) : [optional] 0..1 items
                 | **campaignForecast** (DSPCampaignForecast) : [required]

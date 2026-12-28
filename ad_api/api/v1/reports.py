@@ -140,6 +140,7 @@ class Reports(Client):
 
         Returns
             ApiResponse (207)
+
             | **error** (list<ErrorsIndex>) : [optional] 0..1 items
             | **success** (list<ReportMultiStatusSuccess>) : [optional] 0..1 items
                 | **index** (int) : [required] range 0..0; int32

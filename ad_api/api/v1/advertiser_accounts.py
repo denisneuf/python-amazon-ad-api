@@ -41,6 +41,7 @@ class AdvertiserAccounts(Client):
 
         Returns
             ApiResponse (200)
+
             | **advertiserAccounts** (list<AdvertiserAccount>) : [optional] 0..100 items
                 | **advertiserAccountId** (string) : [required] The unique identifier for the advertiser account.
                 | **alternateIds** (list<AlternateIdentifier>) : [optional] The list of additional identifiers associated with advertising account. 0..30 items

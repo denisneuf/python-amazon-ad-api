@@ -84,6 +84,7 @@ class Campaigns(Client):
 
         Returns
             ApiResponse (207)
+
             | **error** (list<ErrorsIndex>) : [optional] 0..1000 items
             | **partialSuccess** (list<CampaignPartialIndex>) : [optional] 0..1000 items
                 | **campaign** (Campaign) : [required]

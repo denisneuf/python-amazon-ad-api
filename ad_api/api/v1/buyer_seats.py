@@ -36,6 +36,7 @@ class BuyerSeats(Client):
 
         Returns
             ApiResponse (200)
+
             | **buyerSeats** (list<BuyerSeat>) : [optional] 0..200 items
                 | **adProduct** (AdProduct) : [optional] Enum [ AMAZON_DSP ]
                 | **buyerSeatId** (string) : [required] The buyer seat identifier; format varies by exchange but typically alphanumeric (e.g., 'AMZA123').
@@ -75,6 +76,7 @@ class BuyerSeats(Client):
 
         Returns
             ApiResponse (207)
+
             | **error** (list<ErrorsIndex>) : [optional] 0..10 items
             | **success** (list<BuyerSeatMultiStatusSuccess>) : [optional] 0..10 items
                 | **buyerSeat** (BuyerSeat) : [required]

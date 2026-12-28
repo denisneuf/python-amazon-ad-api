@@ -106,6 +106,7 @@ class AdvertisingDealTargets(Client):
 
         Returns
             ApiResponse (207)
+
             | **error** (list<ErrorsIndex>) : [optional] 0..1000 items
             | **success** (list<SBAdvertisingDealTargetMultiStatusSuccess>) : [optional] 0..1000 items
                 | **advertisingDealTarget** (SBAdvertisingDealTarget) : [required]
