@@ -26,7 +26,7 @@ class BrandStorePages(Client):
     contract is far larger than its siblings. Read the shape before dumping it.
     """
 
-    @sp_endpoint('/adsApi/v1/query/brandStorePages', method='POST')
+    @sp_endpoint('/adsApi/v1/query/brandStorePages', method='POST', headers=['Amazon-Advertising-API-Scope'])
     def query_brand_store_pages(self, **kwargs) -> ApiResponse:
         r"""
         query_brand_store_pages(body: dict) -> ApiResponse

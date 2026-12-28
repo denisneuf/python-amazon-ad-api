@@ -21,7 +21,7 @@ class GeoLocations(Client):
         smartLocation    postal codes picked by a sales index percentile
     """
 
-    @sp_endpoint('/adsApi/v1/create/geoLocations', method='POST')
+    @sp_endpoint('/adsApi/v1/create/geoLocations', method='POST', headers=['Amazon-Ads-AccountId'])
     def create_geo_locations(self, **kwargs) -> ApiResponse:
         r"""
         create_geo_locations(body: dict) -> ApiResponse

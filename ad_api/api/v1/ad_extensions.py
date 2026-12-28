@@ -23,7 +23,7 @@ class AdExtensions(Client):
     the enum is a single value, ``SPONSORED_PRODUCTS``.
     """
 
-    @sp_endpoint('/adsApi/v1/query/adExtensions', method='POST')
+    @sp_endpoint('/adsApi/v1/query/adExtensions', method='POST', headers=['Amazon-Ads-AccountId', 'Amazon-Advertising-API-Scope'])
     def query_ad_extensions(self, **kwargs) -> ApiResponse:
         r"""
         query_ad_extensions(body: dict) -> ApiResponse
@@ -69,7 +69,7 @@ class AdExtensions(Client):
 
         return self._request(kwargs.pop('path'), data=Utils.convert_body(kwargs.pop('body'), False), params=kwargs, headers=headers)
 
-    @sp_endpoint('/adsApi/v1/create/adExtensions', method='POST')
+    @sp_endpoint('/adsApi/v1/create/adExtensions', method='POST', headers=['Amazon-Ads-AccountId', 'Amazon-Advertising-API-Scope'])
     def create_ad_extensions(self, **kwargs) -> ApiResponse:
         r"""
         create_ad_extensions(body: dict) -> ApiResponse
@@ -107,7 +107,7 @@ class AdExtensions(Client):
 
         return self._request(kwargs.pop('path'), data=Utils.convert_body(kwargs.pop('body'), False), params=kwargs, headers=headers)
 
-    @sp_endpoint('/adsApi/v1/update/adExtensions', method='POST')
+    @sp_endpoint('/adsApi/v1/update/adExtensions', method='POST', headers=['Amazon-Ads-AccountId', 'Amazon-Advertising-API-Scope'])
     def update_ad_extensions(self, **kwargs) -> ApiResponse:
         r"""
         update_ad_extensions(body: dict) -> ApiResponse

@@ -13,7 +13,7 @@ class Ads(Client):
 
     """
 
-    @sp_endpoint('/adsApi/v1/query/ads', method='POST')
+    @sp_endpoint('/adsApi/v1/query/ads', method='POST', headers=['Amazon-Ads-AccountId', 'Amazon-Advertising-API-Scope'])
     def query_ads(self, **kwargs) -> ApiResponse:
         r"""
         query_ads(body: dict) -> ApiResponse
@@ -60,7 +60,7 @@ class Ads(Client):
 
         return self._request(kwargs.pop('path'), data=Utils.convert_body(kwargs.pop('body'), False), params=kwargs, headers=headers)
 
-    @sp_endpoint('/adsApi/v1/create/ads', method='POST')
+    @sp_endpoint('/adsApi/v1/create/ads', method='POST', headers=['Amazon-Ads-AccountId', 'Amazon-Advertising-API-Scope'])
     def create_ads(self, **kwargs) -> ApiResponse:
         r"""
         create_ads(body: dict) -> ApiResponse
@@ -119,7 +119,7 @@ class Ads(Client):
 
         return self._request(kwargs.pop('path'), data=Utils.convert_body(kwargs.pop('body'), False), params=kwargs, headers=headers)
 
-    @sp_endpoint('/adsApi/v1/update/ads', method='POST')
+    @sp_endpoint('/adsApi/v1/update/ads', method='POST', headers=['Amazon-Ads-AccountId', 'Amazon-Advertising-API-Scope'])
     def update_ads(self, **kwargs) -> ApiResponse:
         r"""
         update_ads(body: dict) -> ApiResponse
@@ -168,7 +168,7 @@ class Ads(Client):
 
         return self._request(kwargs.pop('path'), data=Utils.convert_body(kwargs.pop('body'), False), params=kwargs, headers=headers)
 
-    @sp_endpoint('/adsApi/v1/delete/ads', method='POST')
+    @sp_endpoint('/adsApi/v1/delete/ads', method='POST', headers=['Amazon-Ads-AccountId', 'Amazon-Advertising-API-Scope'])
     def delete_ads(self, **kwargs) -> ApiResponse:
         r"""
         delete_ads(body: dict) -> ApiResponse

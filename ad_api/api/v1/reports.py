@@ -35,7 +35,7 @@ class Reports(Client):
     rather than with a local rejection.
     """
 
-    @sp_endpoint('/adsApi/v1/create/reports', method='POST')
+    @sp_endpoint('/adsApi/v1/create/reports', method='POST', headers=[])
     def create_report(self, **kwargs) -> ApiResponse:
         r"""
         create_report(body: dict) -> ApiResponse
@@ -80,7 +80,7 @@ class Reports(Client):
         headers = {"Accept": schema_version, "Content-Type": schema_version}
         return self._request(kwargs.pop('path'), data=Utils.convert_body(kwargs.pop('body'), False), params=kwargs, headers=headers)
 
-    @sp_endpoint('/adsApi/v1/retrieve/reports', method='POST')
+    @sp_endpoint('/adsApi/v1/retrieve/reports', method='POST', headers=[])
     def retrieve_report(self, **kwargs) -> ApiResponse:
         r"""
         retrieve_report(body: dict) -> ApiResponse
@@ -116,7 +116,7 @@ class Reports(Client):
         headers = {"Accept": schema_version, "Content-Type": schema_version}
         return self._request(kwargs.pop('path'), data=Utils.convert_body(kwargs.pop('body'), False), params=kwargs, headers=headers)
 
-    @sp_endpoint('/adsApi/v1/delete/reports', method='POST')
+    @sp_endpoint('/adsApi/v1/delete/reports', method='POST', headers=[])
     def delete_report(self, **kwargs) -> ApiResponse:
         r"""
         delete_report(body: dict) -> ApiResponse

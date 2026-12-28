@@ -20,7 +20,7 @@ class BrandStores(Client):
     ``storeIdFilter``.
     """
 
-    @sp_endpoint('/adsApi/v1/query/brandStores', method='POST')
+    @sp_endpoint('/adsApi/v1/query/brandStores', method='POST', headers=['Amazon-Ads-AccountId', 'Amazon-Advertising-API-Scope'])
     def query_brand_stores(self, **kwargs) -> ApiResponse:
         r"""
         query_brand_stores(body: dict) -> ApiResponse

@@ -23,7 +23,7 @@ class AdAssociations(Client):
     ``adProductFilter`` -- the query filters by association, ad group or ad.
     """
 
-    @sp_endpoint('/adsApi/v1/query/adAssociations', method='POST')
+    @sp_endpoint('/adsApi/v1/query/adAssociations', method='POST', headers=['Amazon-Ads-AccountId'])
     def query_ad_associations(self, **kwargs) -> ApiResponse:
         r"""
         query_ad_associations(body: dict) -> ApiResponse
@@ -61,7 +61,7 @@ class AdAssociations(Client):
             headers=headers,
         )
 
-    @sp_endpoint('/adsApi/v1/create/adAssociations', method='POST')
+    @sp_endpoint('/adsApi/v1/create/adAssociations', method='POST', headers=['Amazon-Ads-AccountId'])
     def create_ad_associations(self, **kwargs) -> ApiResponse:
         r"""
         create_ad_associations(body: dict) -> ApiResponse
@@ -102,7 +102,7 @@ class AdAssociations(Client):
             headers=headers,
         )
 
-    @sp_endpoint('/adsApi/v1/update/adAssociations', method='POST')
+    @sp_endpoint('/adsApi/v1/update/adAssociations', method='POST', headers=['Amazon-Ads-AccountId'])
     def update_ad_associations(self, **kwargs) -> ApiResponse:
         r"""
         update_ad_associations(body: dict) -> ApiResponse
@@ -143,7 +143,7 @@ class AdAssociations(Client):
             headers=headers,
         )
 
-    @sp_endpoint('/adsApi/v1/delete/adAssociations', method='POST')
+    @sp_endpoint('/adsApi/v1/delete/adAssociations', method='POST', headers=['Amazon-Ads-AccountId'])
     def delete_ad_associations(self, **kwargs) -> ApiResponse:
         r"""
         delete_ad_associations(body: dict) -> ApiResponse

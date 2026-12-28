@@ -40,7 +40,7 @@ class Portfolios(Client):
     together, indexed the same way.
     """
 
-    @sp_endpoint('/adsApi/v1/create/portfolios', method='POST')
+    @sp_endpoint('/adsApi/v1/create/portfolios', method='POST', headers=['Amazon-Ads-AccountId', 'Amazon-Advertising-API-Scope'])
     def create_portfolios(self, **kwargs) -> ApiResponse:
         r"""
         create_portfolios(body: dict) -> ApiResponse
@@ -94,7 +94,7 @@ class Portfolios(Client):
         return self._request(kwargs.pop('path'), data=Utils.convert_body(body, False),
                              params=kwargs, headers=headers)
 
-    @sp_endpoint('/adsApi/v1/query/portfolios', method='POST')
+    @sp_endpoint('/adsApi/v1/query/portfolios', method='POST', headers=['Amazon-Ads-AccountId', 'Amazon-Advertising-API-Scope'])
     def query_portfolios(self, **kwargs) -> ApiResponse:
         r"""
         query_portfolios(body: dict) -> ApiResponse
@@ -155,7 +155,7 @@ class Portfolios(Client):
 
         return self._request(kwargs.pop('path'), data=data, params=kwargs, headers=headers)
 
-    @sp_endpoint('/adsApi/v1/update/portfolios', method='POST')
+    @sp_endpoint('/adsApi/v1/update/portfolios', method='POST', headers=['Amazon-Ads-AccountId', 'Amazon-Advertising-API-Scope'])
     def update_portfolios(self, **kwargs) -> ApiResponse:
         r"""
         update_portfolios(body: dict) -> ApiResponse

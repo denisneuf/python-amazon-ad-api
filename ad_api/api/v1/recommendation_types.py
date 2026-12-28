@@ -20,7 +20,7 @@ class RecommendationTypes(Client):
     arrive as .../sp or .../sd beside it.
     """
 
-    @sp_endpoint('/adsApi/v1/query/recommendationTypes/sb', method='POST')
+    @sp_endpoint('/adsApi/v1/query/recommendationTypes/sb', method='POST', headers=['Amazon-Ads-AccountId', 'Amazon-Advertising-API-Scope'])
     def query_sb_recommendation_types(self, **kwargs) -> ApiResponse:
         r"""
         query_sb_recommendation_types(body: dict) -> ApiResponse

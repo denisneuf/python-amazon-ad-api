@@ -308,7 +308,7 @@ class Client(BaseClient):
                             getattr(self, 'account_name', 'default'),
                             list(identity.keys()),
                             getattr(self, 'credentials_source', 'yml'),
-                            reason='not-accepted',
+                            reason='not-accepted', selector=selector,
                         )
                     if chosen not in present:
                         raise MissingEndpointHeader(

@@ -23,7 +23,7 @@ class Recommendations(Client):
     in the headers.
     """
 
-    @sp_endpoint('/adsApi/v1/query/recommendations', method='POST')
+    @sp_endpoint('/adsApi/v1/query/recommendations', method='POST', headers=[])
     def query_recommendations(self, **kwargs) -> ApiResponse:
         r"""
         query_recommendations(body: dict) -> ApiResponse
@@ -64,7 +64,7 @@ class Recommendations(Client):
 
         return self._request(kwargs.pop('path'), data=Utils.convert_body(kwargs.pop('body'), False), params=kwargs, headers=headers)
 
-    @sp_endpoint('/adsApi/v1/recommendations', method='GET')
+    @sp_endpoint('/adsApi/v1/recommendations', method='GET', headers=['Amazon-Ads-AccountId'])
     def list_recommendations(self, **kwargs) -> ApiResponse:
         r"""
         list_recommendations(**params) -> ApiResponse
@@ -105,7 +105,7 @@ class Recommendations(Client):
 
         return self._request(path, params=params, headers=headers or None)
 
-    @sp_endpoint('/adsApi/v1/create/recommendations/sb', method='POST')
+    @sp_endpoint('/adsApi/v1/create/recommendations/sb', method='POST', headers=['Amazon-Ads-AccountId', 'Amazon-Advertising-API-Scope'])
     def create_recommendations_sb(self, **kwargs) -> ApiResponse:
         r"""
         create_recommendations_sb(body: dict) -> ApiResponse

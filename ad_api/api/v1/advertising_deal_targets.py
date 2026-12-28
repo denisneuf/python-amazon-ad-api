@@ -13,7 +13,7 @@ class AdvertisingDealTargets(Client):
     Products contract. The only target type is ``BRANDED_KEYWORD``.
     """
 
-    @sp_endpoint('/adsApi/v1/query/advertisingDealTargets/sb', method='POST')
+    @sp_endpoint('/adsApi/v1/query/advertisingDealTargets/sb', method='POST', headers=['Amazon-Ads-AccountId', 'Amazon-Advertising-API-Scope'])
     def query_advertising_deal_targets(self, **kwargs) -> ApiResponse:
         r"""
         query_advertising_deal_targets(body: dict) -> ApiResponse
@@ -44,7 +44,7 @@ class AdvertisingDealTargets(Client):
             headers=headers,
         )
 
-    @sp_endpoint('/adsApi/v1/create/advertisingDealTargets/sb', method='POST')
+    @sp_endpoint('/adsApi/v1/create/advertisingDealTargets/sb', method='POST', headers=['Amazon-Ads-AccountId', 'Amazon-Advertising-API-Scope'])
     def create_advertising_deal_targets(self, **kwargs) -> ApiResponse:
         r"""
         create_advertising_deal_targets(body: dict) -> ApiResponse
@@ -78,7 +78,7 @@ class AdvertisingDealTargets(Client):
             headers=headers,
         )
 
-    @sp_endpoint('/adsApi/v1/delete/advertisingDealTargets/sb', method='POST')
+    @sp_endpoint('/adsApi/v1/delete/advertisingDealTargets/sb', method='POST', headers=['Amazon-Ads-AccountId', 'Amazon-Advertising-API-Scope'])
     def delete_advertising_deal_targets(self, **kwargs) -> ApiResponse:
         r"""
         delete_advertising_deal_targets(body: dict) -> ApiResponse

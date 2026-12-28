@@ -21,7 +21,7 @@ class LabelObjectAssociations(Client):
         AD_GROUP, CAMPAIGN, DEAL, INVENTORY_GROUP
     """
 
-    @sp_endpoint('/adsApi/v1/query/labelObjectAssociations', method='POST')
+    @sp_endpoint('/adsApi/v1/query/labelObjectAssociations', method='POST', headers=['Amazon-Ads-AccountId'])
     def query_label_object_associations(self, **kwargs) -> ApiResponse:
         r"""
         query_label_object_associations(body: dict) -> ApiResponse

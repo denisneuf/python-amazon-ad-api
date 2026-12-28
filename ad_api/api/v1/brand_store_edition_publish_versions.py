@@ -38,7 +38,7 @@ class BrandStoreEditionPublishVersions(Client):
     the status -- pass it back to update unchanged.
     """
 
-    @sp_endpoint('/adsApi/v1/query/brandStoreEditionPublishVersions', method='POST')
+    @sp_endpoint('/adsApi/v1/query/brandStoreEditionPublishVersions', method='POST', headers=['Amazon-Advertising-API-Scope'])
     def query_brand_store_edition_publish_versions(self, **kwargs) -> ApiResponse:
         r"""
         query_brand_store_edition_publish_versions(body: dict) -> ApiResponse
@@ -74,7 +74,7 @@ class BrandStoreEditionPublishVersions(Client):
             headers=headers,
         )
 
-    @sp_endpoint('/adsApi/v1/update/brandStoreEditionPublishVersions', method='POST')
+    @sp_endpoint('/adsApi/v1/update/brandStoreEditionPublishVersions', method='POST', headers=['Amazon-Advertising-API-Scope'])
     def update_brand_store_edition_publish_versions(self, **kwargs) -> ApiResponse:
         r"""
         update_brand_store_edition_publish_versions(body: dict) -> ApiResponse

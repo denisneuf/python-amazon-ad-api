@@ -18,7 +18,7 @@ class Labels(Client):
     ``adProductFilter`` is optional here and also takes exactly one value.
     """
 
-    @sp_endpoint('/adsApi/v1/query/labels', method='POST')
+    @sp_endpoint('/adsApi/v1/query/labels', method='POST', headers=['Amazon-Ads-AccountId'])
     def query_labels(self, **kwargs) -> ApiResponse:
         r"""
         query_labels(body: dict) -> ApiResponse

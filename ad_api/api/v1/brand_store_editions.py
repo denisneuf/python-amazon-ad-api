@@ -24,7 +24,7 @@ class BrandStoreEditions(Client):
     the 1-based range the other families use.
     """
 
-    @sp_endpoint('/adsApi/v1/brandStoreEditions', method='GET')
+    @sp_endpoint('/adsApi/v1/brandStoreEditions', method='GET', headers=['Amazon-Advertising-API-Scope'])
     def list_brand_store_editions(self, brandStoreId, **kwargs) -> ApiResponse:
         r"""
         list_brand_store_editions(brandStoreId, **kwargs) -> ApiResponse

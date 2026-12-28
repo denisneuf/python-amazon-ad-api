@@ -22,7 +22,7 @@ class LocationIndexes(Client):
     account, even though campaign_view is declared as enough.
     """
 
-    @sp_endpoint('/adsApi/v1/create/locationIndexes', method='POST')
+    @sp_endpoint('/adsApi/v1/create/locationIndexes', method='POST', headers=['Amazon-Ads-AccountId'])
     def create_location_index(self, **kwargs) -> ApiResponse:
         r"""
         Creates one or more Smart Location Indexes.
@@ -56,7 +56,7 @@ class LocationIndexes(Client):
 
         return self._request(kwargs.pop('path'), data=Utils.convert_body(kwargs.pop('body'), False), params=kwargs, headers=headers)
 
-    @sp_endpoint('/adsApi/v1/locationIndexes', method='GET')
+    @sp_endpoint('/adsApi/v1/locationIndexes', method='GET', headers=['Amazon-Ads-AccountId'])
     def list_location_indexes(self, **kwargs) -> ApiResponse:
         r"""
         Lists every Smart Location Index of the advertiser, with its status.
@@ -99,7 +99,7 @@ class LocationIndexes(Client):
 
         return self._request(kwargs.pop('path'), params=kwargs, headers=headers)
 
-    @sp_endpoint('/adsApi/v1/retrieve/locationIndexes', method='POST')
+    @sp_endpoint('/adsApi/v1/retrieve/locationIndexes', method='POST', headers=['Amazon-Ads-AccountId'])
     def retrieve_location_indexes(self, **kwargs) -> ApiResponse:
         r"""
         Reads one or more Smart Location Indexes by id.
@@ -128,7 +128,7 @@ class LocationIndexes(Client):
 
         return self._request(kwargs.pop('path'), data=Utils.convert_body(kwargs.pop('body'), False), params=kwargs, headers=headers)
 
-    @sp_endpoint('/adsApi/v1/update/locationIndexes', method='POST')
+    @sp_endpoint('/adsApi/v1/update/locationIndexes', method='POST', headers=['Amazon-Ads-AccountId'])
     def update_location_indexes(self, **kwargs) -> ApiResponse:
         r"""
         Replaces the data of existing Smart Location Indexes.

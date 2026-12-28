@@ -22,7 +22,7 @@ class AdvertiserAccounts(Client):
     is created for Sponsored Ads only, and DSP needs it set.
     """
 
-    @sp_endpoint('/adsApi/v1/query/advertiserAccounts', method='POST')
+    @sp_endpoint('/adsApi/v1/query/advertiserAccounts', method='POST', headers=[])
     def query_advertiser_accounts(self, **kwargs) -> ApiResponse:
         r"""
         query_advertiser_accounts(body: dict) -> ApiResponse
@@ -49,7 +49,7 @@ class AdvertiserAccounts(Client):
             **({'data': Utils.convert_body(body, False)} if body is not None else {})
         )
 
-    @sp_endpoint('/adsApi/v1/create/advertiserAccounts', method='POST')
+    @sp_endpoint('/adsApi/v1/create/advertiserAccounts', method='POST', headers=[])
     def create_advertiser_accounts(self, **kwargs) -> ApiResponse:
         r"""
         create_advertiser_accounts(body: dict) -> ApiResponse
@@ -88,7 +88,7 @@ class AdvertiserAccounts(Client):
             headers=headers,
         )
 
-    @sp_endpoint('/adsApi/v1/update/advertiserAccounts', method='POST')
+    @sp_endpoint('/adsApi/v1/update/advertiserAccounts', method='POST', headers=[])
     def update_advertiser_accounts(self, **kwargs) -> ApiResponse:
         r"""
         update_advertiser_accounts(body: dict) -> ApiResponse

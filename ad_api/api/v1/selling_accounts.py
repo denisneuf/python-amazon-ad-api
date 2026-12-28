@@ -16,7 +16,7 @@ class SellingAccounts(Client):
     body is a valid request.
     """
 
-    @sp_endpoint('/adsApi/v1/query/sellingAccounts', method='POST')
+    @sp_endpoint('/adsApi/v1/query/sellingAccounts', method='POST', headers=[])
     def query_selling_accounts(self, **kwargs) -> ApiResponse:
         r"""
         query_selling_accounts(body: dict) -> ApiResponse
