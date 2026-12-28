@@ -34,6 +34,23 @@ from .portfolios import Portfolios
 from .advertising_deal_targets import AdvertisingDealTargets
 from .advertising_deals import AdvertisingDeals
 
+from .keyword_reservation_validations import KeywordReservationValidations
+from .publishers import Publishers
+from .reserved_target_pricings import ReservedTargetPricings
+from .sellers import Sellers
+from .stream_subscriptions import StreamSubscriptions
+from .supplier_ad_product_prices import SupplierAdProductPrices
+from .supplier_ad_products import SupplierAdProducts
+from .supplier_proposal_destinations import SupplierProposalDestinations
+from .supplier_proposals import SupplierProposals
+from .supplier_proposed_deal_forecasts import SupplierProposedDealForecasts
+from .supplier_proposed_deal_historical_versions import SupplierProposedDealHistoricalVersions
+from .supplier_proposed_deal_revisions import SupplierProposedDealRevisions
+from .supplier_proposed_deals import SupplierProposedDeals
+from .supplier_publishers import SupplierPublishers
+from .supplier_target_items import SupplierTargetItems
+from .suppliers import Suppliers
+
 __all__ = [
     "Campaigns",
     "AdGroups",
@@ -70,4 +87,20 @@ __all__ = [
     "Portfolios",
     "AdvertisingDealTargets",
     "AdvertisingDeals",
+    "KeywordReservationValidations",
+    "Publishers",
+    "ReservedTargetPricings",
+    "Sellers",
+    "StreamSubscriptions",
+    "SupplierAdProductPrices",
+    "SupplierAdProducts",
+    "SupplierProposalDestinations",
+    "SupplierProposals",
+    "SupplierProposedDealForecasts",
+    "SupplierProposedDealHistoricalVersions",
+    "SupplierProposedDealRevisions",
+    "SupplierProposedDeals",
+    "SupplierPublishers",
+    "SupplierTargetItems",
+    "Suppliers",
 ]

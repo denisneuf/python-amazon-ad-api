@@ -1502,5 +1502,149 @@
     "modules": [
       "v1/events.py"
     ]
+  },
+  "Amazon Ads API v1 - KeywordReservationValidations": {
+    "url": "https://d1y2lf8k3vrkfu.cloudfront.net/openapi/en-us/dest/AmazonAdsAPIALLKeywordReservationValidationsContract_prod_3p.json",
+    "file": "AmazonAdsAPIALLKeywordReservationValidationsContract_prod_3p.json",
+    "sha256": "64a6f3cb84888de74523c51be9f8704ea4b58b753a8aa334b13e2f1b375a1e88",
+    "size": 13742,
+    "modules": [
+      "v1/keyword_reservation_validations.py"
+    ]
+  },
+  "Amazon Ads API v1 - Publishers": {
+    "url": "https://d1y2lf8k3vrkfu.cloudfront.net/openapi/en-us/dest/AmazonAdsAPIALLPublishersContract_prod_3p.json",
+    "file": "AmazonAdsAPIALLPublishersContract_prod_3p.json",
+    "sha256": "2192e11f419187df8671a0f528b3c20b8464f1f65da31d731aea8b37f4e640f4",
+    "size": 12159,
+    "modules": [
+      "v1/publishers.py"
+    ]
+  },
+  "Amazon Ads API v1 - ReservedTargetPricings": {
+    "url": "https://d1y2lf8k3vrkfu.cloudfront.net/openapi/en-us/dest/AmazonAdsAPIALLReservedTargetPricingsContract_prod_3p.json",
+    "file": "AmazonAdsAPIALLReservedTargetPricingsContract_prod_3p.json",
+    "sha256": "e6e9ff2486e0e488cea40019ec409fc7ddb201c6e804c8bebca87149a1c9195c",
+    "size": 13204,
+    "modules": [
+      "v1/reserved_target_pricings.py"
+    ]
+  },
+  "Amazon Ads API v1 - Sellers": {
+    "url": "https://d1y2lf8k3vrkfu.cloudfront.net/openapi/en-us/dest/AmazonAdsAPIALLSellersContract_prod_3p.json",
+    "file": "AmazonAdsAPIALLSellersContract_prod_3p.json",
+    "sha256": "d1d080023b84486bab0a51b7b342499b99e886745909b2129ed2712d93035bf2",
+    "size": 11473,
+    "modules": [
+      "v1/sellers.py"
+    ]
+  },
+  "Amazon Ads API v1 - StreamSubscriptions": {
+    "url": "https://d1y2lf8k3vrkfu.cloudfront.net/openapi/en-us/dest/AmazonAdsAPIALLStreamSubscriptionsContract_prod_3p.json",
+    "file": "AmazonAdsAPIALLStreamSubscriptionsContract_prod_3p.json",
+    "sha256": "daed249fb98b5f857da030dac63c7702447f0127709c3b9118d6d3df70006573",
+    "size": 23110,
+    "modules": [
+      "v1/stream_subscriptions.py"
+    ]
+  },
+  "Amazon Ads API v1 - SupplierAdProductPrices": {
+    "url": "https://d1y2lf8k3vrkfu.cloudfront.net/openapi/en-us/dest/AmazonAdsAPIALLSupplierAdProductPricesContract_prod_3p.json",
+    "file": "AmazonAdsAPIALLSupplierAdProductPricesContract_prod_3p.json",
+    "sha256": "8996599e6fe92a1cc0b2a7ba8bff80b8cd92d1165e83f95460b43108cbd96a8a",
+    "size": 88643,
+    "modules": [
+      "v1/supplier_ad_product_prices.py"
+    ]
+  },
+  "Amazon Ads API v1 - SupplierAdProducts": {
+    "url": "https://d1y2lf8k3vrkfu.cloudfront.net/openapi/en-us/dest/AmazonAdsAPIALLSupplierAdProductsContract_prod_3p.json",
+    "file": "AmazonAdsAPIALLSupplierAdProductsContract_prod_3p.json",
+    "sha256": "7b4a305b8584899d640f9b685a27027a876c22ceeb8b5ed4c1fa4545df6dbadf",
+    "size": 70100,
+    "modules": [
+      "v1/supplier_ad_products.py"
+    ]
+  },
+  "Amazon Ads API v1 - SupplierProposalDestinations": {
+    "url": "https://d1y2lf8k3vrkfu.cloudfront.net/openapi/en-us/dest/AmazonAdsAPIALLSupplierProposalDestinationsContract_prod_3p.json",
+    "file": "AmazonAdsAPIALLSupplierProposalDestinationsContract_prod_3p.json",
+    "sha256": "0b34b2963c1ae861411c06a03ea01ae3dc4d2a5a16c1e62b3c6c5095db6e6769",
+    "size": 10757,
+    "modules": [
+      "v1/supplier_proposal_destinations.py"
+    ]
+  },
+  "Amazon Ads API v1 - SupplierProposals": {
+    "url": "https://d1y2lf8k3vrkfu.cloudfront.net/openapi/en-us/dest/AmazonAdsAPIALLSupplierProposalsContract_prod_3p.json",
+    "file": "AmazonAdsAPIALLSupplierProposalsContract_prod_3p.json",
+    "sha256": "af1f7e15a158ccb2f5a3d41c5aa41b3556a33ee3705386f4d74710332dc98b4e",
+    "size": 32241,
+    "modules": [
+      "v1/supplier_proposals.py"
+    ]
+  },
+  "Amazon Ads API v1 - SupplierProposedDealForecasts": {
+    "url": "https://d1y2lf8k3vrkfu.cloudfront.net/openapi/en-us/dest/AmazonAdsAPIALLSupplierProposedDealForecastsContract_prod_3p.json",
+    "file": "AmazonAdsAPIALLSupplierProposedDealForecastsContract_prod_3p.json",
+    "sha256": "c1ca8ba17488b55ac4c06aaf7cff43743d422da6b6e5acba51d852db4cea7adb",
+    "size": 97117,
+    "modules": [
+      "v1/supplier_proposed_deal_forecasts.py"
+    ]
+  },
+  "Amazon Ads API v1 - SupplierProposedDealHistoricalVersions": {
+    "url": "https://d1y2lf8k3vrkfu.cloudfront.net/openapi/en-us/dest/AmazonAdsAPIALLSupplierProposedDealHistoricalVersionsContract_prod_3p.json",
+    "file": "AmazonAdsAPIALLSupplierProposedDealHistoricalVersionsContract_prod_3p.json",
+    "sha256": "4be7ed8f616ff40c7825e4e36ccf5ea6b665615e3e3cb2038512d61d435336f0",
+    "size": 58978,
+    "modules": [
+      "v1/supplier_proposed_deal_historical_versions.py"
+    ]
+  },
+  "Amazon Ads API v1 - SupplierProposedDealRevisions": {
+    "url": "https://d1y2lf8k3vrkfu.cloudfront.net/openapi/en-us/dest/AmazonAdsAPIALLSupplierProposedDealRevisionsContract_prod_3p.json",
+    "file": "AmazonAdsAPIALLSupplierProposedDealRevisionsContract_prod_3p.json",
+    "sha256": "43719ff1239fd01a4686a54869a25f4ed3a8ddd4599ab3fc002c423db8285a5d",
+    "size": 81858,
+    "modules": [
+      "v1/supplier_proposed_deal_revisions.py"
+    ]
+  },
+  "Amazon Ads API v1 - SupplierProposedDeals": {
+    "url": "https://d1y2lf8k3vrkfu.cloudfront.net/openapi/en-us/dest/AmazonAdsAPIALLSupplierProposedDealsContract_prod_3p.json",
+    "file": "AmazonAdsAPIALLSupplierProposedDealsContract_prod_3p.json",
+    "sha256": "e43cad0af40dd75f3f9431bee9dad19d2480bde58670324b9fe450daabda188c",
+    "size": 122665,
+    "modules": [
+      "v1/supplier_proposed_deals.py"
+    ]
+  },
+  "Amazon Ads API v1 - SupplierPublishers": {
+    "url": "https://d1y2lf8k3vrkfu.cloudfront.net/openapi/en-us/dest/AmazonAdsAPIALLSupplierPublishersContract_prod_3p.json",
+    "file": "AmazonAdsAPIALLSupplierPublishersContract_prod_3p.json",
+    "sha256": "b33123849c588b030b2565f1a979a1985bdfaff816737aa3fd8cfc3b9602a95e",
+    "size": 65775,
+    "modules": [
+      "v1/supplier_publishers.py"
+    ]
+  },
+  "Amazon Ads API v1 - SupplierTargetItems": {
+    "url": "https://d1y2lf8k3vrkfu.cloudfront.net/openapi/en-us/dest/AmazonAdsAPIALLSupplierTargetItemsContract_prod_3p.json",
+    "file": "AmazonAdsAPIALLSupplierTargetItemsContract_prod_3p.json",
+    "sha256": "9c37190cb8a0fda8a5ba9cfc8503cf7df47dd47a2fe39ca9090150aa9a3e1b61",
+    "size": 13819,
+    "modules": [
+      "v1/supplier_target_items.py"
+    ]
+  },
+  "Amazon Ads API v1 - Suppliers": {
+    "url": "https://d1y2lf8k3vrkfu.cloudfront.net/openapi/en-us/dest/AmazonAdsAPIALLSuppliersContract_prod_3p.json",
+    "file": "AmazonAdsAPIALLSuppliersContract_prod_3p.json",
+    "sha256": "f621df5b44123b51e1af53bad93a0add3f3bcbd81d0631572b07b43091d0e4ca",
+    "size": 24010,
+    "modules": [
+      "v1/suppliers.py"
+    ]
   }
 }
