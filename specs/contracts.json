@@ -1448,5 +1448,59 @@
     "modules": [
       "v1/deal_advertiser_access_entries.py"
     ]
+  },
+  "Amazon Ads API v1 - DealAdvertiserAccesses": {
+    "url": "https://d1y2lf8k3vrkfu.cloudfront.net/openapi/en-us/dest/AmazonAdsAPIALLDealAdvertiserAccessesContract_prod_3p.json",
+    "file": "AmazonAdsAPIALLDealAdvertiserAccessesContract_prod_3p.json",
+    "sha256": "51a4c1fca284b1d49397693909d93d656dcc85a6ff59e67fb95729947675db21",
+    "size": 15397,
+    "modules": [
+      "v1/deal_advertiser_accesses.py"
+    ]
+  },
+  "Amazon Ads API v1 - DealAvailses": {
+    "url": "https://d1y2lf8k3vrkfu.cloudfront.net/openapi/en-us/dest/AmazonAdsAPIALLDealAvailsesContract_prod_3p.json",
+    "file": "AmazonAdsAPIALLDealAvailsesContract_prod_3p.json",
+    "sha256": "35e592aa719b7f1528cab774f94bbd842b1956118e7d1506c595a282b2af00bc",
+    "size": 24067,
+    "modules": [
+      "v1/deal_availses.py"
+    ]
+  },
+  "Amazon Ads API v1 - DealPerformances": {
+    "url": "https://d1y2lf8k3vrkfu.cloudfront.net/openapi/en-us/dest/AmazonAdsAPIALLDealPerformancesContract_prod_3p.json",
+    "file": "AmazonAdsAPIALLDealPerformancesContract_prod_3p.json",
+    "sha256": "e546c6581c67892daa73161846fae7271be4af2e9b26003a3331f0ff8bc96394",
+    "size": 13282,
+    "modules": [
+      "v1/deal_performances.py"
+    ]
+  },
+  "Amazon Ads API v1 - DealPlanningMetricses": {
+    "url": "https://d1y2lf8k3vrkfu.cloudfront.net/openapi/en-us/dest/AmazonAdsAPIALLDealPlanningMetricsesContract_prod_3p.json",
+    "file": "AmazonAdsAPIALLDealPlanningMetricsesContract_prod_3p.json",
+    "sha256": "d0d2c1faf48618d93ec43c3c2964746b06613aded9f4ef1b9eb7ce50084ba47a",
+    "size": 14223,
+    "modules": [
+      "v1/deal_planning_metricses.py"
+    ]
+  },
+  "Amazon Ads API v1 - DealPreferences": {
+    "url": "https://d1y2lf8k3vrkfu.cloudfront.net/openapi/en-us/dest/AmazonAdsAPIALLDealPreferencesContract_prod_3p.json",
+    "file": "AmazonAdsAPIALLDealPreferencesContract_prod_3p.json",
+    "sha256": "016b2b669ec016926e25fe7eebc0bb874b33465ed353ae376808872a3e50143d",
+    "size": 16239,
+    "modules": [
+      "v1/deal_preferences.py"
+    ]
+  },
+  "Amazon Ads API v1 - Events": {
+    "url": "https://d1y2lf8k3vrkfu.cloudfront.net/openapi/en-us/dest/AmazonAdsAPIALLEventsContract_prod_3p.json",
+    "file": "AmazonAdsAPIALLEventsContract_prod_3p.json",
+    "sha256": "93d83975040c24904009588d8db5fd5cc492e1de3db274916f92ea6b94280365",
+    "size": 26681,
+    "modules": [
+      "v1/events.py"
+    ]
   }
 }

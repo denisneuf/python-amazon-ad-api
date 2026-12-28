@@ -13,6 +13,12 @@ from .campaign_forecasts import CampaignForecasts
 from .commitment_spends import CommitmentSpends
 from .commitments import Commitments
 from .deal_advertiser_access_entries import DealAdvertiserAccessEntries
+from .deal_advertiser_accesses import DealAdvertiserAccesses
+from .deal_availses import DealAvailses
+from .deal_performances import DealPerformances
+from .deal_planning_metricses import DealPlanningMetricses
+from .deal_preferences import DealPreferences
+from .events import Events
 from .brand_store_editions import BrandStoreEditions
 from .brand_store_pages import BrandStorePages
 from .reports import Reports
@@ -44,6 +50,12 @@ __all__ = [
     "CommitmentSpends",
     "Commitments",
     "DealAdvertiserAccessEntries",
+    "DealAdvertiserAccesses",
+    "DealAvailses",
+    "DealPerformances",
+    "DealPlanningMetricses",
+    "DealPreferences",
+    "Events",
     "BrandStoreEditions",
     "BrandStorePages",
     "Reports",
