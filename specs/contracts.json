@@ -1394,5 +1394,14 @@
     "sha256": "6d7de92fb6e3e7e88c058040f3f96637147fd6a0d013cabd5e00f815582d9fb2",
     "size": 35362,
     "url": "https://d1y2lf8k3vrkfu.cloudfront.net/openapi/en-us/dest/AmazonAdsAPIDSPAdvertisingDealsContract_prod_3p.json"
+  },
+  "Amazon Ads API v1 - BrandedKeywordsPricings": {
+    "url": "https://d1y2lf8k3vrkfu.cloudfront.net/openapi/en-us/dest/AmazonAdsAPIALLBrandedKeywordsPricingsContract_prod_3p.json",
+    "file": "AmazonAdsAPIALLBrandedKeywordsPricingsContract_prod_3p.json",
+    "sha256": "957a8b8d8b98e7f8915f19f4261dcb5234e06a2e52a7b33f006614c09d7f06a7",
+    "size": 16719,
+    "modules": [
+      "v1/branded_keywords_pricings.py"
+    ]
   }
 }
