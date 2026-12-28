@@ -7,7 +7,7 @@ logging.basicConfig(level=logging.INFO, format="%(asctime)s:%(levelname)s:%(mess
 
 try:
     # Credentials come from credentials.yml; leaving account empty uses
-    # the 'default' account. Pass account="germany" to use another one.
+    # the 'default' account. Pass account="another_account" for another one.
     result = ads_api_v1.Campaigns().query_campaigns(body={
         "adProductFilter": {
             "include": ["SPONSORED_PRODUCTS"]

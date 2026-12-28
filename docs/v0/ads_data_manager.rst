@@ -8,67 +8,218 @@ Ads Data Manager
     * - **Vendor docs**
       - https://advertising.amazon.com/API/docs/en-us/ads-data-manager
     * - **Specification**
-      - https://d1y2lf8k3vrkfu.cloudfront.net/openapi/en-us/dest/AdsDataManager_prod_3p.json
+      - `https://d1y2lf8k3vrkfu.cloudfront.net/openapi/en-us/dest/AdsDataManager_prod_3p.json <https://d1y2lf8k3vrkfu.cloudfront.net/openapi/en-us/dest/AdsDataManager_prod_3p.json>`_
+    * - **Class**
+      - ``ad_api.api.AdsDataManager``
 
-
-Ads data manager (ADM) lets advertisers and their partners onboard
-first-party data once and reuse it across the ad products.
-
-.. note::
-
-    The contract declares two identity headers, and it lists both on all 17
-    routes:
-
-    * ``Amazon-Ads-Manager-Account-ID``, with the ``ID`` in capitals. It is not
-      a name the client sends: credentials carry
-      ``Amazon-Advertising-API-Manager-Account``, which is a different string.
-      Measured against the service, it accepts the value of
-      ``manager_account_id`` under this name too, and rejects an invented
-      value, so the header is read rather than ignored.
-    * ``Amazon-Ads-AccountId``. On some routes it identifies a DSP Rodeo entity
-      or advertiser account, on others a global ad account, and each needs its
-      own permission set.
-
-    Where the two appear differs from route to route. Some declare both in the
-    OpenAPI ``parameters`` array; the audiences routes that list, create or
-    read a DataSet declare only the manager one there and name
-    ``Amazon-Ads-AccountId`` in the operation description instead. Read
-    together, both headers are present on every route of the family.
-
-    What the module supports today is ``Amazon-Ads-AccountId``: it is what the
-    client sends and what the 17 routes accept. ``Amazon-Ads-Manager-Account-ID``
-    stays unimplemented until there is a way to supply it, which matters for a
-    caller that has a manager id and no advertiser account.
-
-    ``Amazon-Advertising-API-Scope``, the legacy profile header, is declared on
-    none of these routes and is not what this family reads.
-
-.. toctree::
-    :maxdepth: 1
-    :titlesonly:
-    :hidden:
-
-    ads_data_manager/audiences
-    ads_data_manager/datarooms
-    ads_data_manager/datasets
-    ads_data_manager/identity_deletion
-    ads_data_manager/sharing_rules
-    ads_data_manager/terms
+Ads Data Manager operations.
 
 .. autoclass:: ad_api.api.AdsDataManager
-    :noindex:
+   :noindex:
+   :no-members:
 
-    ### Example, the read side
+.. _ads-data-manager-audiences:
 
-    .. code-block:: python
+Audiences
+---------
 
-        from ad_api.api import AdsDataManager
+.. _ads-data-manager-list-audience-datasets:
 
-        adm = AdsDataManager(account='default')
-        datasets = adm.list_audience_datasets(selector='account_id')
-        terms = adm.get_terms(selector='account_id')
-        if not terms.payload['hasAccepted']:
-            print('terms pending, token', terms.payload['agreementToken'])
+list_audience_datasets
+~~~~~~~~~~~~~~~~~~~~~~
 
-    Only the read side is here so far: the other ADM sections (data rooms,
-    datasets, identity deletion, sharing rules) are not documented yet.
+GET /adm/audiences -- ListAudienceDatasets
+
+.. automethod:: ad_api.api.AdsDataManager.list_audience_datasets
+   :noindex:
+
+.. _ads-data-manager-create-audience-dataset:
+
+create_audience_dataset
+~~~~~~~~~~~~~~~~~~~~~~~
+
+POST /adm/audiences -- CreateAudienceDataset
+
+.. automethod:: ad_api.api.AdsDataManager.create_audience_dataset
+   :noindex:
+
+.. _ads-data-manager-get-audience-dataset:
+
+get_audience_dataset
+~~~~~~~~~~~~~~~~~~~~
+
+GET /adm/audiences/{dataSetId} -- GetAudienceDataset
+
+.. automethod:: ad_api.api.AdsDataManager.get_audience_dataset
+   :noindex:
+
+.. _ads-data-manager-ingest-audiences:
+
+ingest_audiences
+~~~~~~~~~~~~~~~~
+
+POST /adm/audiences/{dataSetId}/members -- IngestAudiences
+
+Media type: ``application/vnd.admAudiences.v1+json``.
+
+.. automethod:: ad_api.api.AdsDataManager.ingest_audiences
+   :noindex:
+
+.. _ads-data-manager-data-rooms:
+
+Data rooms
+----------
+
+.. _ads-data-manager-get-dataroom:
+
+get_dataroom
+~~~~~~~~~~~~
+
+GET /adm/datarooms -- GetDataroom
+
+.. automethod:: ad_api.api.AdsDataManager.get_dataroom
+   :noindex:
+
+.. _ads-data-manager-create-dataroom:
+
+create_dataroom
+~~~~~~~~~~~~~~~
+
+POST /adm/datarooms -- CreateDataroom
+
+.. automethod:: ad_api.api.AdsDataManager.create_dataroom
+   :noindex:
+
+.. _ads-data-manager-get-dataroom-metadata:
+
+get_dataroom_metadata
+~~~~~~~~~~~~~~~~~~~~~
+
+GET /adm/datarooms/metadata -- GetDataroomMetadata
+
+.. automethod:: ad_api.api.AdsDataManager.get_dataroom_metadata
+   :noindex:
+
+.. _ads-data-manager-datasets:
+
+Datasets
+--------
+
+.. _ads-data-manager-list-dataset-details:
+
+list_dataset_details
+~~~~~~~~~~~~~~~~~~~~
+
+POST /adm/datasets/list -- ListDatasetDetails
+
+Media type: ``application/vnd.admmetrics.v1+json``.
+
+.. automethod:: ad_api.api.AdsDataManager.list_dataset_details
+   :noindex:
+
+.. _ads-data-manager-delete-dataset:
+
+delete_dataset
+~~~~~~~~~~~~~~
+
+DELETE /adm/datasets/{dataSetId} -- DeleteDataset
+
+.. automethod:: ad_api.api.AdsDataManager.delete_dataset
+   :noindex:
+
+.. _ads-data-manager-get-dataset-metrics:
+
+get_dataset_metrics
+~~~~~~~~~~~~~~~~~~~
+
+GET /adm/datasets/{dataSetId}/metrics -- GetDataSetMetrics
+
+.. automethod:: ad_api.api.AdsDataManager.get_dataset_metrics
+   :noindex:
+
+.. _ads-data-manager-get-dataset-aggregates:
+
+get_dataset_aggregates
+~~~~~~~~~~~~~~~~~~~~~~
+
+POST /adm/datasets/{dataSetId}/metrics/aggregates -- GetDatasetAggregates
+
+Media type: ``application/vnd.admmetrics.v1+json``.
+
+.. automethod:: ad_api.api.AdsDataManager.get_dataset_aggregates
+   :noindex:
+
+.. _ads-data-manager-identity-deletion:
+
+Identity Deletion
+-----------------
+
+.. _ads-data-manager-delete-identities:
+
+delete_identities
+~~~~~~~~~~~~~~~~~
+
+POST /adm/identities/delete -- DeleteIdentity
+
+.. automethod:: ad_api.api.AdsDataManager.delete_identities
+   :noindex:
+
+.. _ads-data-manager-sharing-rules:
+
+Sharing Rules
+-------------
+
+.. _ads-data-manager-create-sharing-rule:
+
+create_sharing_rule
+~~~~~~~~~~~~~~~~~~~
+
+POST /adm/sharingRules -- CreateSharingRule
+
+.. automethod:: ad_api.api.AdsDataManager.create_sharing_rule
+   :noindex:
+
+.. _ads-data-manager-list-sharing-rules:
+
+list_sharing_rules
+~~~~~~~~~~~~~~~~~~
+
+POST /adm/sharingRules/list -- ListSharingRules
+
+.. automethod:: ad_api.api.AdsDataManager.list_sharing_rules
+   :noindex:
+
+.. _ads-data-manager-revoke-sharing-rule:
+
+revoke_sharing_rule
+~~~~~~~~~~~~~~~~~~~
+
+PATCH /adm/sharingRules/{sharingRuleId}/revoke -- RevokeSharingRule
+
+.. automethod:: ad_api.api.AdsDataManager.revoke_sharing_rule
+   :noindex:
+
+.. _ads-data-manager-terms:
+
+Terms
+-----
+
+.. _ads-data-manager-get-terms:
+
+get_terms
+~~~~~~~~~
+
+GET /adm/terms -- GetTerms
+
+.. automethod:: ad_api.api.AdsDataManager.get_terms
+   :noindex:
+
+.. _ads-data-manager-set-terms-acceptance:
+
+set_terms_acceptance
+~~~~~~~~~~~~~~~~~~~~
+
+PATCH /adm/terms -- SetTermsAcceptance
+
+.. automethod:: ad_api.api.AdsDataManager.set_terms_acceptance
+   :noindex:
