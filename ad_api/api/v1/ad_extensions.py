@@ -28,7 +28,7 @@ class AdExtensions(Client):
         r"""
         query_ad_extensions(body: dict) -> ApiResponse
 
-        Amazon Ads API v1 - Query AdExtensions (operationId: QueryAdExtension)
+        Amazon Ads API v1 - Query AdExtensions (operationId: SPQueryAdExtension)
 
         Request Body
             | **adProductFilter** (dict) [optional here, required by the service in practice]
@@ -57,6 +57,16 @@ class AdExtensions(Client):
 
         Returns
             ApiResponse
+
+        Returns (200)
+            | **adExtensions** (list<AdExtension>) : [optional] 0..1000 items
+
+        Headers
+            | **Amazon-Ads-ClientId** (string) : [required] The identifier of a client associated with a 'Login with Amazon' account.
+            | **Amazon-Advertising-API-Scope** (string) : [optional] The identifier of a profile associated with the advertiser account. Use GET method on Profiles resource to list profiles associated with the access token passed in the HTTP Authorization header and choose profile id profileId from the response to pass it as input.
+
+        Requires one of these permissions:
+            advertiser_campaign_edit, advertiser_campaign_view
         """
         schema_version = 'application/json'
         headers = {"Accept": schema_version, "Content-Type": schema_version}
@@ -74,13 +84,13 @@ class AdExtensions(Client):
         r"""
         create_ad_extensions(body: dict) -> ApiResponse
 
-        Amazon Ads API v1 - Create AdExtensions (operationId: CreateAdExtension)
+        Amazon Ads API v1 - Create AdExtensions (operationId: SPCreateAdExtension)
 
         Request Body [Required]
             | **adExtensions** (list, 1..50) [required]
 
               Each element:
-                | **adExtensionSettings** (CreateAdExtensionSettings) [required]
+                | **adExtensionSettings** (SPCreateAdExtensionSettings) [required]
                 | **adExtensionType** (string) [required] Enum [ PROMPTS, VIDEO ]
                 | **adProduct** (string) [required] Enum [ SPONSORED_PRODUCTS ]
                 | **marketplaceScope** (string) [required] Enum [ SINGLE_MARKETPLACE ]
@@ -95,6 +105,18 @@ class AdExtensions(Client):
 
         Returns
             ApiResponse
+
+        Returns (207)
+            | **error** (list<ErrorsIndex>) : [optional] 0..50 items
+            | **partialSuccess** (list<AdExtensionPartialIndex>) : [optional] 0..50 items
+            | **success** (list<AdExtensionMultiStatusSuccess>) : [optional] 0..50 items
+
+        Headers
+            | **Amazon-Ads-ClientId** (string) : [required] The identifier of a client associated with a 'Login with Amazon' account.
+            | **Amazon-Advertising-API-Scope** (string) : [optional] The identifier of a profile associated with the advertiser account. Use GET method on Profiles resource to list profiles associated with the access token passed in the HTTP Authorization header and choose profile id profileId from the response to pass it as input.
+
+        Requires one of these permissions:
+            advertiser_campaign_edit
         """
         schema_version = 'application/json'
         headers = {"Accept": schema_version, "Content-Type": schema_version}
@@ -112,7 +134,7 @@ class AdExtensions(Client):
         r"""
         update_ad_extensions(body: dict) -> ApiResponse
 
-        Amazon Ads API v1 - Update AdExtensions (operationId: UpdateAdExtension)
+        Amazon Ads API v1 - Update AdExtensions (operationId: SPUpdateAdExtension)
 
         The contract now accepts ``adExtensionSettings`` for content updates
         (via ``UpdateAdExtensionSettings`` with ``UpdatePromptExtension`` or
@@ -134,6 +156,18 @@ class AdExtensions(Client):
 
         Returns
             ApiResponse
+
+        Returns (207)
+            | **error** (list<ErrorsIndex>) : [optional] 0..50 items
+            | **partialSuccess** (list<AdExtensionPartialIndex>) : [optional] 0..50 items
+            | **success** (list<AdExtensionMultiStatusSuccess>) : [optional] 0..50 items
+
+        Headers
+            | **Amazon-Ads-ClientId** (string) : [required] The identifier of a client associated with a 'Login with Amazon' account.
+            | **Amazon-Advertising-API-Scope** (string) : [optional] The identifier of a profile associated with the advertiser account. Use GET method on Profiles resource to list profiles associated with the access token passed in the HTTP Authorization header and choose profile id profileId from the response to pass it as input.
+
+        Requires one of these permissions:
+            advertiser_campaign_edit
         """
         schema_version = 'application/json'
         headers = {"Accept": schema_version, "Content-Type": schema_version}

@@ -52,6 +52,16 @@ class Recommendations(Client):
         The accounts travel in the body through ``accessRequestedAccounts``,
         each item naming an ``advertiserAccountId`` or a ``managerAccountId``.
         The contract also declares Amazon-Ads-AccountId as optional here.
+
+        Requires one of these permissions:
+            adv_billing_view, nemo_transactions_edit, user_edit, reports_view,
+            view_performance_dashboard, campaign_confidential_data_view,
+            inventory_confidential_data_view, nemo_report_view, brand_posts_view,
+            account_edit, amazon_stores_view, advertiser_campaign_view,
+            campaign_edit, MasterAccount_Manager, user_view, nemo_transactions_view,
+            MasterAccount_Viewer, brand_posts_admin, adv_billing_edit, reports_edit,
+            ManagerAccount_Dev, advertiser_campaign_edit, account_view,
+            amazon_stores_edit, brand_posts_edit, campaign_view, nemo_report_edit
         """
         schema_version = 'application/json'
         headers = {"Accept": schema_version, "Content-Type": schema_version}
@@ -89,6 +99,23 @@ class Recommendations(Client):
             | **recommendations** (list<Recommendation>) : 0..300
             | **totalResults** (int)
             | **nextToken** (string)
+
+        Query parameters
+            | **languageLocaleIso** (LanguageLocaleIso) : [optional] A combination of ISO-639 standard for language code and ISO-3166 for country code. Enum [ ak-GH, am-ET, an-ES, ar-AE, as-IN, av-RU, ay-BO, ba-RU, be-BY, bg-BG, bh-IN, bi-VU, bm-ML, bo-CN, bs-BA, ca-ES, ce-RU, ch-GU, de-DE, el-GR, en-AE, en-AU, en-CA, en-GB, en-IN, en-SG, en-US, eo-INT, es-CO, es-ES, es-MX, et-EE, eu-ES, fa-IR, fi-FI, fj-FJ, fo-FO, fr-CA, fr-FR, fy-NL, ga-IE, gd-GB, gl-ES, gn-PY, gu-IN, gv-IM, ha-NG, he-IL, hi-IN, ho-PG, hr-HR, ht-HT, hu-HU, hy-AM, hz-NA, ia-INT, id-ID, ie-INT, ig-NG, ii-CN, ik-US, io-INT, is-IS, it-IT, iu-CA, ja-JP, jv-ID, ka-GE, kg-CD, ki-KE, kj-NA, kk-KZ, kl-GL, km-KH, kn-IN, ko-KR, kr-NG, ks-IN, ku-TR, kv-RU, kw-GB, ky-KG, la-VA, lb-LU, lg-UG, li-NL, ln-CD, lo-LA, lt-LT, lu-CD, lv-LV, mg-MG, mh-MH, mi-NZ, mk-MK, ml-IN, mn-MN, mr-IN, ms-MY, mt-MT, my-MM, na-NR, nb-NO, nd-ZW, ne-NP, ng-NA, nl-NL, nn-NO, no-NO, nr-ZA, nv-US, ny-MW, oc-FR, oj-CA, om-ET, or-IN, os-RU, pa-IN, pi-IN, pl-PL, ps-AF, pt-BR, pt-PT, qu-PE, rm-CH, rn-BI, ro-RO, ru-RU, rw-RW, sa-IN, sc-IT, sd-PK, se-NO, sg-CF, si-LK, sk-SK, sl-SI, sm-WS, sn-ZW, so-SO, sq-AL, sr-RS, ss-SZ, st-LS, su-ID, sv-SE, sw-TZ, ta-IN, te-IN, tg-TJ, th-TH, ti-ET, tk-TM, tl-PH, tn-BW, to-TO, tr-TR, ts-ZA, tt-RU, tw-GH, ty-PF, ug-CN, uk-UA, ur-PK, uz-UZ, ve-ZA, vi-VN, vo-INT, wa-BE, wo-SN, xh-ZA, yi-IL, yo-NG, za-CN, zh-CN, zh-TW, zu-ZA ]
+            | **recommendationTypeEnum** (RecommendationTypeEnum) : [optional] The unique identifier of the recommendation type. Used to classify and group similar recommendations (e.g. 'BRANDED_KEYWORD'). Enum [ BID, BRAND_PRODUCT_KEYWORD, BRAND_PRODUCT_SEGMENT, KEYWORD_TARGETING, PRODUCT_CATEGORY_TARGETING, PRODUCT_READINESS, PRODUCT_SEGMENT, PRODUCT_TARGETING, PROGRAMMATIC_GUARANTEED_LINE_BUDGET ]
+
+        Headers
+            | **Amazon-Ads-ClientId** (string) : [required] The identifier of a client associated with a 'Login with Amazon' account.
+
+        Requires one of these permissions:
+            adv_billing_view, nemo_transactions_edit, user_edit, reports_view,
+            view_performance_dashboard, campaign_confidential_data_view,
+            inventory_confidential_data_view, nemo_report_view, brand_posts_view,
+            account_edit, amazon_stores_view, advertiser_campaign_view,
+            campaign_edit, MasterAccount_Manager, user_view, nemo_transactions_view,
+            MasterAccount_Viewer, brand_posts_admin, adv_billing_edit, reports_edit,
+            ManagerAccount_Dev, advertiser_campaign_edit, account_view,
+            amazon_stores_edit, brand_posts_edit, campaign_view, nemo_report_edit
         """
         path = kwargs.pop('path')
         params = dict(kwargs)
@@ -112,14 +139,30 @@ class Recommendations(Client):
 
         Amazon Ads API v1 - Create Sponsored Brands Recommendation (operationId: SBCreateRecommendation)
 
-        Request Body
-            | **recommendations** (list<SBRecommendationCreate>) : 1..1
+        Create recommendations
 
-        Answer
-            207 MultiStatus with success[] and error[] indexed.
+        Request Body [Required]
+            | **recommendations** (list<SBRecommendationCreate>) : [optional] 1..1 items
+                | **recommendationType** (string) : [required] A unique value to indicate similar recommendations, used for internal purposes only
+                | **recommendationTypeDetails** (SBCreateRecommendationTypeDetails) : [optional]
 
-        This route creates a recommendation in the account, so it is not a
-        read. It is the only route in the family with a product suffix.
+        Returns
+            ApiResponse (207)
+            | **error** (list<ErrorsIndex>) : [optional] 0..1 items
+            | **success** (list<SBRecommendationMultiStatusSuccess>) : [optional] 0..1 items
+                | **index** (int) : [required] range 0..0; int32
+                | **recommendation** (SBRecommendation) : [required]
+
+            207 MultiStatus: inspect ``error`` and ``success`` in the payload
+            to know which items succeeded and which failed.
+
+        Headers
+            | **Amazon-Ads-AccountId** (string) : [optional] The identifier of an Amazon Ads Advertiser Account.
+            | **Amazon-Ads-ClientId** (string) : [required] The identifier of a client associated with a 'Login with Amazon' account.
+            | **Amazon-Advertising-API-Scope** (string) : [optional] The identifier of a profile associated with the advertiser account. Use GET method on Profiles resource to list profiles associated with the access token passed in the HTTP Authorization header and choose profile id profileId from the response to pass it as input.
+
+        Requires one of these permissions:
+            advertiser_campaign_view
         """
         schema_version = 'application/json'
         headers = {"Accept": schema_version, "Content-Type": schema_version}

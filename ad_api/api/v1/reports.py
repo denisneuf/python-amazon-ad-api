@@ -75,6 +75,9 @@ class Reports(Client):
             MasterAccount_Viewer, MA_ReadOnly, advertiser_campaign_view,
             reports_edit, MasterAccount_Manager, nemo_report_edit,
             view_performance_dashboard
+
+        Headers
+            | **Amazon-Ads-ClientId** (string) : [required] The identifier of a client associated with a 'Login with Amazon' account.
         """
         schema_version = 'application/json'
         headers = {"Accept": schema_version, "Content-Type": schema_version}
@@ -111,6 +114,13 @@ class Reports(Client):
 
         Requires one of these permissions:
             none declared
+
+        Returns (207)
+            | **error** (list<ErrorsIndex>) : [optional] 0..1 items
+            | **success** (list<ReportMultiStatusSuccess>) : [optional] 0..1 items
+
+        Headers
+            | **Amazon-Ads-ClientId** (string) : [required] The identifier of a client associated with a 'Login with Amazon' account.
         """
         schema_version = 'application/json'
         headers = {"Accept": schema_version, "Content-Type": schema_version}
@@ -123,11 +133,23 @@ class Reports(Client):
 
         Amazon Ads API v1 - Delete a report by id (operationId: AdsApiv1DeleteReport)
 
-        Request Body [Required]
-            | **reportIds** (list<string>) : [required] exactly 1
+        Delete a report by ID
 
-        Requires one of these permissions:
-            none declared
+        Request Body [Required]
+            | **reportIds** (list<string>) : [required] 1..1 items
+
+        Returns
+            ApiResponse (207)
+            | **error** (list<ErrorsIndex>) : [optional] 0..1 items
+            | **success** (list<ReportMultiStatusSuccess>) : [optional] 0..1 items
+                | **index** (int) : [required] range 0..0; int32
+                | **report** (Report) : [required]
+
+            207 MultiStatus: inspect ``error`` and ``success`` in the payload
+            to know which items succeeded and which failed.
+
+        Headers
+            | **Amazon-Ads-ClientId** (string) : [required] The identifier of a client associated with a 'Login with Amazon' account.
         """
         schema_version = 'application/json'
         headers = {"Accept": schema_version, "Content-Type": schema_version}

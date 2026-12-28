@@ -31,6 +31,13 @@ class AdvertisingDealTargets(Client):
 
         Returns
             ApiResponse. ``payload`` holds ``advertisingDealTargets`` and ``nextToken``.
+
+        Headers
+            | **Amazon-Ads-ClientId** (string) : [required] The identifier of a client associated with a 'Login with Amazon' account.
+            | **Amazon-Advertising-API-Scope** (string) : [optional] The identifier of a profile associated with the advertiser account. Use GET method on Profiles resource to list profiles associated with the access token passed in the HTTP Authorization header and choose profile id profileId from the response to pass it as input.
+
+        Requires one of these permissions:
+            advertiser_campaign_edit, advertiser_campaign_view
         """
         schema_version = 'application/json'
         headers = {"Accept": schema_version, "Content-Type": schema_version}
@@ -65,6 +72,13 @@ class AdvertisingDealTargets(Client):
 
         Returns
             ApiResponse, 207 MultiStatus with per-item ``success`` / ``error``.
+
+        Headers
+            | **Amazon-Ads-ClientId** (string) : [required] The identifier of a client associated with a 'Login with Amazon' account.
+            | **Amazon-Advertising-API-Scope** (string) : [optional] The identifier of a profile associated with the advertiser account. Use GET method on Profiles resource to list profiles associated with the access token passed in the HTTP Authorization header and choose profile id profileId from the response to pass it as input.
+
+        Requires one of these permissions:
+            advertiser_campaign_edit
         """
         schema_version = 'application/json'
         headers = {"Accept": schema_version, "Content-Type": schema_version}
@@ -85,14 +99,32 @@ class AdvertisingDealTargets(Client):
 
         Amazon Ads API v1 - Delete AdvertisingDealTargets (operationId: SBDeleteAdvertisingDealTarget)
 
-        Request Body
-            | **advertisingDealTargetIds** (list<string>) [optional]
+        Delete advertisingDealTarget
 
-        Headers
-            | **Amazon-Ads-AccountId** (string) [optional] Advertiser account identifier
+        Request Body [Required]
+            | **advertisingDealTargetIds** (list<string>) : [optional] 1..1000 items
 
         Returns
-            ApiResponse, 207 MultiStatus with per-item ``success`` / ``error``.
+            ApiResponse (207)
+            | **error** (list<ErrorsIndex>) : [optional] 0..1000 items
+            | **success** (list<SBAdvertisingDealTargetMultiStatusSuccess>) : [optional] 0..1000 items
+                | **advertisingDealTarget** (SBAdvertisingDealTarget) : [required]
+                    | **advertisingDealId** (string) : [required] A unique identifier for the deal associated with the target.
+                    | **advertisingDealTargetId** (string) : [required] A unique identifier for a deal target.
+                    | **targetDetails** (SBAdvertisingDealTargetDetails) : [required]
+                    | **targetType** (SBAdvertisingDealTargetType) : [required] Enum [ BRANDED_KEYWORD ]
+                | **index** (int) : [required] range 0..999; int32
+
+            207 MultiStatus: inspect ``error`` and ``success`` in the payload
+            to know which items succeeded and which failed.
+
+        Headers
+            | **Amazon-Ads-AccountId** (string) : [optional] The identifier of an Amazon Ads Advertiser Account.
+            | **Amazon-Ads-ClientId** (string) : [required] The identifier of a client associated with a 'Login with Amazon' account.
+            | **Amazon-Advertising-API-Scope** (string) : [optional] The identifier of a profile associated with the advertiser account. Use GET method on Profiles resource to list profiles associated with the access token passed in the HTTP Authorization header and choose profile id profileId from the response to pass it as input.
+
+        Requires one of these permissions:
+            advertiser_campaign_edit
         """
         schema_version = 'application/json'
         headers = {"Accept": schema_version, "Content-Type": schema_version}

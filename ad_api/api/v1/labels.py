@@ -53,6 +53,9 @@ class Labels(Client):
 
         Requires one of these permissions:
             campaign_edit, campaign_view
+
+        Headers
+            | **Amazon-Ads-ClientId** (string) : [required] The identifier of a client associated with a 'Login with Amazon' account.
         """
         schema_version = 'application/json'
         headers = {"Accept": schema_version, "Content-Type": schema_version}

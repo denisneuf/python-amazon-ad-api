@@ -65,6 +65,10 @@ class BrandStoreEditionPublishVersions(Client):
             and ``nextToken``. Each entry carries ``editionId``, ``storeId``,
             ``storeEditionPublishId``, ``publishState``, ``publishStatus`` and
             ``pages`` -- the last one appears only in the answer.
+
+        Headers
+            | **Amazon-Ads-ClientId** (string) : [required] The identifier of a client associated with a 'Login with Amazon' account.
+            | **Amazon-Advertising-API-Scope** (string) : [required] The identifier of a profile associated with the advertiser account. Use GET method on Profiles resource to list profiles associated with the access token passed in the HTTP Authorization header and choose profile id profileId from the response to pass it as input.
         """
         headers = {"Accept": "application/json", "Content-Type": "application/json"}
         return self._request(
@@ -98,6 +102,14 @@ class BrandStoreEditionPublishVersions(Client):
 
         Returns
             ApiResponse
+
+        Returns (207)
+            | **error** (list<ErrorsIndex>) : [optional] 0..1 items
+            | **success** (list<BrandStoreEditionPublishVersionMultiStatusSuccess>) : [optional] 0..1 items
+
+        Headers
+            | **Amazon-Ads-ClientId** (string) : [required] The identifier of a client associated with a 'Login with Amazon' account.
+            | **Amazon-Advertising-API-Scope** (string) : [required] The identifier of a profile associated with the advertiser account. Use GET method on Profiles resource to list profiles associated with the access token passed in the HTTP Authorization header and choose profile id profileId from the response to pass it as input.
         """
         headers = {"Accept": "application/json", "Content-Type": "application/json"}
         return self._request(

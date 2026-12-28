@@ -29,16 +29,35 @@ class AdvertiserAccounts(Client):
 
         Amazon Ads API v1 - Query AdvertiserAccounts (operationId: QueryAdvertiserAccount)
 
-        Request Body
-            | **advertiserAccountIdFilter** (dict) [optional]
-                | **include** (list<string>) : advertiser account identifiers
-            | **isGlobalAccountFilter** (dict) [optional]
-                | **include** (list<boolean>) : true for global accounts
-            | **maxResults** (int) [optional] Maximum number of records in the response
-            | **nextToken** (string) [optional] Token to navigate to the next page
+        List advertiser accounts
+
+        Request Body [Optional]
+            | **advertiserAccountIdFilter** (AdvertiserAccountAdvertiserAccountIdFilter) : [optional]
+                | **include** (list<string>) : [required] 1..100 items
+            | **isGlobalAccountFilter** (AdvertiserAccountIsGlobalAccountFilter) : [optional]
+                | **include** (list<bool>) : [required] 1..1 items
+            | **maxResults** (int) : [optional] default 100; range 10..100; int32
+            | **nextToken** (string) : [optional]
 
         Returns
-            ApiResponse. ``payload`` holds ``advertiserAccounts`` and ``nextToken``.
+            ApiResponse (200)
+            | **advertiserAccounts** (list<AdvertiserAccount>) : [optional] 0..100 items
+                | **advertiserAccountId** (string) : [required] The unique identifier for the advertiser account.
+                | **alternateIds** (list<AlternateIdentifier>) : [optional] The list of additional identifiers associated with advertising account. 0..30 items
+                | **businessDetails** (list<BusinessDetail>) : [required] The business details for an advertising account, containing either an address token for sellingAccount, or an address object if the sellingAccount lacks a valid address. 1..1 items
+                | **currencyCode** (CurrencyCode) : [optional] Enum [ AED, AUD, BHD, BRL, CAD, CHF, CNY, CZK, DKK, EGP, EUR, GBP, HKD, HUF, ILS, INR, JOD, JPY, KWD, MXN, MXP, NGN, NOK, NZD, PLN, ... ]
+                | **displayName** (string) : [optional] Display name for the advertiser account.
+                | **industryVertical** (IndustryVertical) : [optional] Enum [ AMS Keyword, AMS Self Service, Automotive, Consumer Goods, Entertainment, Financial Services, Hardware & Electronics, Health, House Ads, Public Services, Remnant Networks, Retail Goods & Services, Software, Telecommunications, Travel, Twitch, Twitch TV, Web Media, eCommerce ]
+                | **isGlobalAccount** (bool) : [optional] Indicates whether the advertising account is global or not.
+                | **isTestAccount** (bool) : [optional] Indicates whether the advertising account is a test account or not.
+                | **managerAccountId** (string) : [optional] Manager Account ID to link to the advertiser account. Required for ADSP-enabled accounts. Without this parameter, accounts will only be enabled for Sponsored Ads.
+                | **sellingAccountLinkRequests** (list<SellingAccountLinkRequest>) : [optional] The selling account link requests for an advertiser account, containing details for linking. 0..1 items
+                | **status** (AdvertiserAccountStatus) : [required] The current status of an AdvertiserAccount, including a status code and a human-readable message.
+                | **timeZoneIana** (TimeZoneIana) : [optional] Each enum member is in the IANA Time Zone Database Enum [ America/Anchorage, America/Caracas, America/Chicago, America/Denver, America/Halifax, America/Los_Angeles, America/Mexico_City, America/New_York, America/Sao_Paulo, America/St_Johns, Asia/Almaty, Asia/Baghdad, Asia/Bangkok, Asia/Dubai, Asia/Hong_Kong, Asia/Kabul, Asia/Kathmandu, Asia/Kolkata, Asia/Magadan, Asia/Riyadh, Asia/Shanghai, Asia/Singapore, Asia/Tehran, Asia/Tokyo, Asia/Yekaterinburg, ... ]
+            | **nextToken** (string) : [optional]
+
+        Headers
+            | **Amazon-Ads-ClientId** (string) : [required] The identifier of a client associated with a 'Login with Amazon' account.
         """
         headers = {"Accept": "application/json", "Content-Type": "application/json"}
         body = kwargs.pop('body', None)
@@ -79,6 +98,13 @@ class AdvertiserAccounts(Client):
 
         Returns
             ApiResponse
+
+        Returns (207)
+            | **error** (list<ErrorsIndex>) : [optional] 0..100 items
+            | **success** (list<AdvertiserAccountMultiStatusSuccess>) : [optional] 0..100 items
+
+        Headers
+            | **Amazon-Ads-ClientId** (string) : [required] The identifier of a client associated with a 'Login with Amazon' account.
         """
         headers = {"Accept": "application/json", "Content-Type": "application/json"}
         return self._request(
@@ -111,6 +137,13 @@ class AdvertiserAccounts(Client):
 
         Returns
             ApiResponse
+
+        Returns (207)
+            | **error** (list<ErrorsIndex>) : [optional] 0..100 items
+            | **success** (list<AdvertiserAccountMultiStatusSuccess>) : [optional] 0..100 items
+
+        Headers
+            | **Amazon-Ads-ClientId** (string) : [required] The identifier of a client associated with a 'Login with Amazon' account.
         """
         headers = {"Accept": "application/json", "Content-Type": "application/json"}
         return self._request(

@@ -52,6 +52,13 @@ class GeoLocations(Client):
 
         A radius needs at least 0.37 miles (2000 ft, 0.6 km), and the two
         percentile values must not cross.
+
+        Headers
+            | **Amazon-Ads-ClientId** (string) : [required] The identifier of a client associated with a 'Login with Amazon' account.
+
+        Requires one of these permissions:
+            advertiser_campaign_edit, campaign_edit, dsp_campaign_edit,
+            MasterAccount_Manager
         """
         schema_version = 'application/json'
         headers = {"Accept": schema_version, "Content-Type": schema_version}

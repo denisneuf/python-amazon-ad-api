@@ -2,7 +2,7 @@ from ad_api.base import Client, sp_endpoint, ApiResponse, Utils
 
 
 class LocationIndexes(Client):
-    """
+    r"""
     Manage Smart Location Indexes for a campaign.
 
     A Smart Location Index is a named dataset that maps postal codes to index
@@ -41,6 +41,20 @@ class LocationIndexes(Client):
         Returns:
             | ApiResponse
 
+        OperationId: CreateLocationIndex
+
+        Returns (207)
+            | **error** (list<ErrorsIndex>) : [optional] 0..10 items
+            | **success** (list<LocationIndexMultiStatusSuccess>) : [optional] 0..10 items
+
+        Headers
+            | **Amazon-Ads-AccountId** (string) : [optional] The identifier of an Amazon Ads Advertiser Account.
+            | **Amazon-Ads-ClientId** (string) : [required] The identifier of a client associated with a 'Login with Amazon' account.
+            | **Amazon-Ads-Manager-AccountId** (string) : [optional] The identifier of an Amazon Ads Manager Account.
+
+        Requires one of these permissions:
+            advertiser_campaign_edit, campaign_edit, dsp_campaign_edit,
+            MasterAccount_Manager
         """
         schema_version = 'application/json'
         headers = {"Accept": schema_version, "Content-Type": schema_version}
@@ -84,6 +98,15 @@ class LocationIndexes(Client):
             | ApiResponse
                 | **locationIndexes** (array), **nextToken** (string)
 
+        OperationId: ListLocationIndex
+
+        Headers
+            | **Amazon-Ads-ClientId** (string) : [required] The identifier of a client associated with a 'Login with Amazon' account.
+
+        Requires one of these permissions:
+            advertiser_campaign_edit, MasterAccount_Viewer, dsp_campaign_view,
+            campaign_view, advertiser_campaign_view, campaign_edit,
+            dsp_campaign_edit, MasterAccount_Manager
         """
         schema_version = 'application/json'
         headers = {"Accept": schema_version, "Content-Type": schema_version}
@@ -102,17 +125,41 @@ class LocationIndexes(Client):
     @sp_endpoint('/adsApi/v1/retrieve/locationIndexes', method='POST', headers=['Amazon-Ads-AccountId'])
     def retrieve_location_indexes(self, **kwargs) -> ApiResponse:
         r"""
+        retrieve_location_indexes(body: dict) -> ApiResponse
+
+        Amazon Ads API v1 - Retrieve Location Indexes (operationId: RetrieveLocationIndex)
+
         Reads one or more Smart Location Indexes by id.
 
         An index still in PENDING is being processed and cannot yet be used for
+
+        Retrieve one or more Smart Location Indexes by ID. Returns the current
+        metadata and processing status for each requested index. An index with
+        status PENDING is still being processed and is not yet available for use in
         smart location targeting.
 
-        Request body
-            | **indexIds** (array): [required] the identifiers to read.
+        Request Body [Required]
+            | **indexIds** (list<string>) : [required] 1..10 items
 
-        Returns:
-            | ApiResponse
+        Returns
+            ApiResponse (207)
+            | **error** (list<ErrorsIndex>) : [optional] 0..10 items
+            | **success** (list<LocationIndexMultiStatusSuccess>) : [optional] 0..10 items
+                | **index** (int) : [required] range 0..9; int32
+                | **locationIndex** (LocationIndex) : [required]
 
+            207 MultiStatus: inspect ``error`` and ``success`` in the payload
+            to know which items succeeded and which failed.
+
+        Headers
+            | **Amazon-Ads-AccountId** (string) : [optional] The identifier of an Amazon Ads Advertiser Account.
+            | **Amazon-Ads-ClientId** (string) : [required] The identifier of a client associated with a 'Login with Amazon' account.
+            | **Amazon-Ads-Manager-AccountId** (string) : [optional] The identifier of an Amazon Ads Manager Account.
+
+        Requires one of these permissions:
+            advertiser_campaign_edit, MasterAccount_Viewer, dsp_campaign_view,
+            campaign_view, advertiser_campaign_view, campaign_edit,
+            dsp_campaign_edit, MasterAccount_Manager
         """
         schema_version = 'application/json'
         headers = {"Accept": schema_version, "Content-Type": schema_version}
@@ -131,20 +178,42 @@ class LocationIndexes(Client):
     @sp_endpoint('/adsApi/v1/update/locationIndexes', method='POST', headers=['Amazon-Ads-AccountId'])
     def update_location_indexes(self, **kwargs) -> ApiResponse:
         r"""
+        update_location_indexes(body: dict) -> ApiResponse
+
+        Amazon Ads API v1 - Update Location Indexes (operationId: UpdateLocationIndex)
+
         Replaces the data of existing Smart Location Indexes.
 
         The supplied values replace the ones the index held. The update is
-        asynchronous too: the index returns to PENDING until the new data has
-        been processed, and UPDATE_FAILED if that processing fails.
 
-        Request body
-            | **locationIndexes** (array): [required] one or more updates.
-                | **indexId** (string): [required] the index to rewrite.
-                | **indexData** (dict): the new values.
+        Update the data for an existing Smart Location Index. Replaces the index's
+        postal code values with the provided dataset. The update is processed
+        asynchronously; the index status will return to PENDING until the new data
+        has been fully processed.
 
-        Returns:
-            | ApiResponse
+        Request Body [Required]
+            | **locationIndexes** (list<LocationIndexUpdate>) : [required] 1..10 items
+                | **indexData** (UpdateIndexValues) : [optional]
+                | **indexId** (string) : [required] The identifier of the location index.
 
+        Returns
+            ApiResponse (207)
+            | **error** (list<ErrorsIndex>) : [optional] 0..10 items
+            | **success** (list<LocationIndexMultiStatusSuccess>) : [optional] 0..10 items
+                | **index** (int) : [required] range 0..9; int32
+                | **locationIndex** (LocationIndex) : [required]
+
+            207 MultiStatus: inspect ``error`` and ``success`` in the payload
+            to know which items succeeded and which failed.
+
+        Headers
+            | **Amazon-Ads-AccountId** (string) : [optional] The identifier of an Amazon Ads Advertiser Account.
+            | **Amazon-Ads-ClientId** (string) : [required] The identifier of a client associated with a 'Login with Amazon' account.
+            | **Amazon-Ads-Manager-AccountId** (string) : [optional] The identifier of an Amazon Ads Manager Account.
+
+        Requires one of these permissions:
+            advertiser_campaign_edit, campaign_edit, dsp_campaign_edit,
+            MasterAccount_Manager
         """
         schema_version = 'application/json'
         headers = {"Accept": schema_version, "Content-Type": schema_version}
