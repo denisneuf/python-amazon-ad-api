@@ -28,7 +28,7 @@ class AdExtensions(Client):
         r"""
         query_ad_extensions(body: dict) -> ApiResponse
 
-        Amazon Ads API v1 - Query AdExtensions (operationId: SPQueryAdExtension)
+        Amazon Ads API v1 - Query AdExtensions (operationId: QueryAdExtension)
 
         Request Body
             | **adProductFilter** (dict) [optional here, required by the service in practice]
@@ -74,13 +74,13 @@ class AdExtensions(Client):
         r"""
         create_ad_extensions(body: dict) -> ApiResponse
 
-        Amazon Ads API v1 - Create AdExtensions (operationId: SPCreateAdExtension)
+        Amazon Ads API v1 - Create AdExtensions (operationId: CreateAdExtension)
 
         Request Body [Required]
             | **adExtensions** (list, 1..50) [required]
 
               Each element:
-                | **adExtensionSettings** (SPCreateAdExtensionSettings) [required]
+                | **adExtensionSettings** (CreateAdExtensionSettings) [required]
                 | **adExtensionType** (string) [required] Enum [ PROMPTS, VIDEO ]
                 | **adProduct** (string) [required] Enum [ SPONSORED_PRODUCTS ]
                 | **marketplaceScope** (string) [required] Enum [ SINGLE_MARKETPLACE ]
@@ -112,7 +112,7 @@ class AdExtensions(Client):
         r"""
         update_ad_extensions(body: dict) -> ApiResponse
 
-        Amazon Ads API v1 - Update AdExtensions (operationId: SPUpdateAdExtension)
+        Amazon Ads API v1 - Update AdExtensions (operationId: UpdateAdExtension)
 
         The contract now accepts ``adExtensionSettings`` for content updates
         (via ``UpdateAdExtensionSettings`` with ``UpdatePromptExtension`` or
