@@ -1367,5 +1367,32 @@
     "sha256": "f72f290daf539adebb36e9242260c6da34986af8ba93fad8b3fba6a81acf1867",
     "size": 20914,
     "url": "https://d1y2lf8k3vrkfu.cloudfront.net/openapi/en-us/dest/AmazonAdsAPIALLAdvertisingDealTargetsContract_prod_3p.json"
+  },
+  "Amazon Ads API v1 - AdvertisingDeals": {
+    "file": "AmazonAdsAPIALLAdvertisingDealsContract_prod_3p.json",
+    "modules": [
+      "v1/advertising_deals.py"
+    ],
+    "sha256": "48ddd52cfc7b917b841bf5379f3c23a11d638888e6ab90028e037fd65f768211",
+    "size": 55915,
+    "url": "https://d1y2lf8k3vrkfu.cloudfront.net/openapi/en-us/dest/AmazonAdsAPIALLAdvertisingDealsContract_prod_3p.json"
+  },
+  "Amazon Ads API v1 - AdvertisingDeals (Sponsored Brands)": {
+    "file": "AmazonAdsAPISBAdvertisingDealsContract_prod_3p.json",
+    "modules": [
+      "v1/advertising_deals.py"
+    ],
+    "sha256": "ffc69daea1506e554859040a1e0aee5157c64406da6e5f51eadd0a35fe8c3350",
+    "size": 26317,
+    "url": "https://d1y2lf8k3vrkfu.cloudfront.net/openapi/en-us/dest/AmazonAdsAPISBAdvertisingDealsContract_prod_3p.json"
+  },
+  "Amazon Ads API v1 - AdvertisingDeals (Amazon DSP)": {
+    "file": "AmazonAdsAPIDSPAdvertisingDealsContract_prod_3p.json",
+    "modules": [
+      "v1/advertising_deals.py"
+    ],
+    "sha256": "6d7de92fb6e3e7e88c058040f3f96637147fd6a0d013cabd5e00f815582d9fb2",
+    "size": 35362,
+    "url": "https://d1y2lf8k3vrkfu.cloudfront.net/openapi/en-us/dest/AmazonAdsAPIDSPAdvertisingDealsContract_prod_3p.json"
   }
 }
