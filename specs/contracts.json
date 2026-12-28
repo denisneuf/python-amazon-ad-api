@@ -1412,5 +1412,14 @@
     "modules": [
       "v1/buyer_seats.py"
     ]
+  },
+  "Amazon Ads API v1 - CampaignForecasts": {
+    "url": "https://d1y2lf8k3vrkfu.cloudfront.net/openapi/en-us/dest/AmazonAdsAPIALLCampaignForecastsContract_prod_3p.json",
+    "file": "AmazonAdsAPIALLCampaignForecastsContract_prod_3p.json",
+    "sha256": "a3e03cbbb4ae180892b43888460efd0df9d8dab114eaac34620386cfad22fcee",
+    "size": 128063,
+    "modules": [
+      "v1/campaign_forecasts.py"
+    ]
   }
 }

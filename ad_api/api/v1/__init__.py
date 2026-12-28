@@ -9,8 +9,7 @@ from .brand_store_edition_publish_versions import BrandStoreEditionPublishVersio
 from .brand_stores import BrandStores
 from .branded_keywords_pricings import BrandedKeywordsPricings
 from .buyer_seats import BuyerSeats
-from .branded_keywords_pricings import BrandedKeywordsPricings
-from .buyer_seats import BuyerSeats
+from .campaign_forecasts import CampaignForecasts
 from .brand_store_editions import BrandStoreEditions
 from .brand_store_pages import BrandStorePages
 from .reports import Reports
@@ -38,6 +37,7 @@ __all__ = [
     "BrandStores",
     "BrandedKeywordsPricings",
     "BuyerSeats",
+    "CampaignForecasts",
     "BrandStoreEditions",
     "BrandStorePages",
     "Reports",
