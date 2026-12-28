@@ -1106,5 +1106,257 @@
     "sha256": "4bec39a030ab1446ae7c960f427aff2cf5c8aa4e1521c8ed7008b27e576b7942",
     "size": 96570,
     "url": "https://d1y2lf8k3vrkfu.cloudfront.net/openapi/en-us/dest/WorkflowManagementService_prod_3p.json"
+  },
+  "Amazon Ads API v1 - AdExtensions (Sponsored Products)": {
+    "file": "AmazonAdsAPISPAdExtensionsContract_prod_3p.json",
+    "modules": [
+      "v1/ad_extensions.py"
+    ],
+    "sha256": "251b200f519a6cc4cbdc27188a4c906f9debc59c65143cb5c2a24384d0b21478",
+    "size": 37002,
+    "url": "https://d1y2lf8k3vrkfu.cloudfront.net/openapi/en-us/dest/AmazonAdsAPISPAdExtensionsContract_prod_3p.json"
+  },
+  "Amazon Ads API v1 - AdExtensions (SP Global)": {
+    "file": "AmazonAdsAPISPGLOBALAdExtensionsContract_prod_3p.json",
+    "modules": [
+      "v1/ad_extensions.py"
+    ],
+    "sha256": "8cab429c9f4cc840041f4af1a09bebb84a016a870d98e4e51125d805e8a1fddd",
+    "size": 28935,
+    "url": "https://d1y2lf8k3vrkfu.cloudfront.net/openapi/en-us/dest/AmazonAdsAPISPGLOBALAdExtensionsContract_prod_3p.json"
+  },
+  "Amazon Ads API v1 - AdExtensions (Sponsored Brands)": {
+    "file": "AmazonAdsAPISBAdExtensionsContract_prod_3p.json",
+    "modules": [
+      "v1/ad_extensions.py"
+    ],
+    "sha256": "6bd75d335d54113b5c704263005bb0a47d0f5ffb26e1d0c41e6b2105da6b0e07",
+    "size": 28488,
+    "url": "https://d1y2lf8k3vrkfu.cloudfront.net/openapi/en-us/dest/AmazonAdsAPISBAdExtensionsContract_prod_3p.json"
+  },
+  "Amazon Ads API v1 - AdGroups (Sponsored Products)": {
+    "file": "AmazonAdsAPISPAdGroupsContract_prod_3p.json",
+    "modules": [
+      "v1/ad_groups.py"
+    ],
+    "sha256": "ee7827915d622432a64ffe44b65d231a2bb2719ed312cf03b9cf3b4ffe68e019",
+    "size": 41372,
+    "url": "https://d1y2lf8k3vrkfu.cloudfront.net/openapi/en-us/dest/AmazonAdsAPISPAdGroupsContract_prod_3p.json"
+  },
+  "Amazon Ads API v1 - AdGroups (SP Global)": {
+    "file": "AmazonAdsAPISPGLOBALAdGroupsContract_prod_3p.json",
+    "modules": [
+      "v1/ad_groups.py"
+    ],
+    "sha256": "aa46d71608688f1443184e07cf0b0dbc652ae365d3c57441e7b5aba0fd44301d",
+    "size": 45197,
+    "url": "https://d1y2lf8k3vrkfu.cloudfront.net/openapi/en-us/dest/AmazonAdsAPISPGLOBALAdGroupsContract_prod_3p.json"
+  },
+  "Amazon Ads API v1 - AdGroups (Sponsored Brands)": {
+    "file": "AmazonAdsAPISBAdGroupsContract_prod_3p.json",
+    "modules": [
+      "v1/ad_groups.py"
+    ],
+    "sha256": "b0e27d6b95921be034354ac92678f1790ddaed180c86d8f7c63c5ee2c03e2e59",
+    "size": 34277,
+    "url": "https://d1y2lf8k3vrkfu.cloudfront.net/openapi/en-us/dest/AmazonAdsAPISBAdGroupsContract_prod_3p.json"
+  },
+  "Amazon Ads API v1 - AdGroups (Amazon DSP)": {
+    "file": "AmazonAdsAPIDSPAdGroupsContract_prod_3p.json",
+    "modules": [
+      "v1/ad_groups.py"
+    ],
+    "sha256": "8e131f5b8c82ef7129878c455d91ea62b5ab842c22081f9d2baaba14030bbe73",
+    "size": 64309,
+    "url": "https://d1y2lf8k3vrkfu.cloudfront.net/openapi/en-us/dest/AmazonAdsAPIDSPAdGroupsContract_prod_3p.json"
+  },
+  "Amazon Ads API v1 - AdGroups (Sponsored Television)": {
+    "file": "AmazonAdsAPISTAdGroupsContract_prod_3p.json",
+    "modules": [
+      "v1/ad_groups.py"
+    ],
+    "sha256": "dc490911fd6e559d90dde616985d35d54de4134652d07d94f3f928ab74daa1b8",
+    "size": 30851,
+    "url": "https://d1y2lf8k3vrkfu.cloudfront.net/openapi/en-us/dest/AmazonAdsAPISTAdGroupsContract_prod_3p.json"
+  },
+  "Amazon Ads API v1 - AdGroups (Sponsored Display)": {
+    "file": "AmazonAdsAPISDAdGroupsContract_prod_3p.json",
+    "modules": [
+      "v1/ad_groups.py"
+    ],
+    "sha256": "7cd131df7be948bd1728b3b2b013b5f5a8e7f86ad9d4b182bfab75d531988005",
+    "size": 35748,
+    "url": "https://d1y2lf8k3vrkfu.cloudfront.net/openapi/en-us/dest/AmazonAdsAPISDAdGroupsContract_prod_3p.json"
+  },
+  "Amazon Ads API v1 - Ads (Sponsored Products)": {
+    "file": "AmazonAdsAPISPAdsContract_prod_3p.json",
+    "modules": [
+      "v1/ads.py"
+    ],
+    "sha256": "eca987c850fa2d426d3d81c1ceaf4658aa2ca35c5d35d43c758b9d3cfd427a06",
+    "size": 45795,
+    "url": "https://d1y2lf8k3vrkfu.cloudfront.net/openapi/en-us/dest/AmazonAdsAPISPAdsContract_prod_3p.json"
+  },
+  "Amazon Ads API v1 - Ads (SP Global)": {
+    "file": "AmazonAdsAPISPGLOBALAdsContract_prod_3p.json",
+    "modules": [
+      "v1/ads.py"
+    ],
+    "sha256": "e0dd25fe0809d9997f739c83b8e71feeb75c0148571522a35b07e716667c03e5",
+    "size": 44576,
+    "url": "https://d1y2lf8k3vrkfu.cloudfront.net/openapi/en-us/dest/AmazonAdsAPISPGLOBALAdsContract_prod_3p.json"
+  },
+  "Amazon Ads API v1 - Ads (Sponsored Brands)": {
+    "file": "AmazonAdsAPISBAdsContract_prod_3p.json",
+    "modules": [
+      "v1/ads.py"
+    ],
+    "sha256": "77280596f4ec38291ae2440bc11938df058c1a79cab2f821ed85698e3842a093",
+    "size": 76660,
+    "url": "https://d1y2lf8k3vrkfu.cloudfront.net/openapi/en-us/dest/AmazonAdsAPISBAdsContract_prod_3p.json"
+  },
+  "Amazon Ads API v1 - Ads (Amazon DSP)": {
+    "file": "AmazonAdsAPIDSPAdsContract_prod_3p.json",
+    "modules": [
+      "v1/ads.py"
+    ],
+    "sha256": "eb8d9892a5754bc516fdded1aa7ecec847e4652b3f37fae800927d44d72bfc47",
+    "size": 106994,
+    "url": "https://d1y2lf8k3vrkfu.cloudfront.net/openapi/en-us/dest/AmazonAdsAPIDSPAdsContract_prod_3p.json"
+  },
+  "Amazon Ads API v1 - Ads (Sponsored Television)": {
+    "file": "AmazonAdsAPISTAdsContract_prod_3p.json",
+    "modules": [
+      "v1/ads.py"
+    ],
+    "sha256": "0613ef7352a959ad84618c9466a96a055f5289c430b8de0de1901960464ded69",
+    "size": 33920,
+    "url": "https://d1y2lf8k3vrkfu.cloudfront.net/openapi/en-us/dest/AmazonAdsAPISTAdsContract_prod_3p.json"
+  },
+  "Amazon Ads API v1 - Ads (Sponsored Display)": {
+    "file": "AmazonAdsAPISDAdsContract_prod_3p.json",
+    "modules": [
+      "v1/ads.py"
+    ],
+    "sha256": "234a1e947ccbfd538eebce51784f8ff6e0e4d9fabcf0a44b8ad7b549e075b093",
+    "size": 42324,
+    "url": "https://d1y2lf8k3vrkfu.cloudfront.net/openapi/en-us/dest/AmazonAdsAPISDAdsContract_prod_3p.json"
+  },
+  "Amazon Ads API v1 - Campaigns (Sponsored Products)": {
+    "file": "AmazonAdsAPISPCampaignsContract_prod_3p.json",
+    "modules": [
+      "v1/campaigns.py"
+    ],
+    "sha256": "3f49ca3918ad3097db1e8e6036f97772e56119ccfff163c3562cc19f74fe4c6b",
+    "size": 58205,
+    "url": "https://d1y2lf8k3vrkfu.cloudfront.net/openapi/en-us/dest/AmazonAdsAPISPCampaignsContract_prod_3p.json"
+  },
+  "Amazon Ads API v1 - Campaigns (SP Global)": {
+    "file": "AmazonAdsAPISPGLOBALCampaignsContract_prod_3p.json",
+    "modules": [
+      "v1/campaigns.py"
+    ],
+    "sha256": "017e94f989d14fdd26de25f53e90e35d193bb7b518c5d3f3c2d7473d646c9f01",
+    "size": 57433,
+    "url": "https://d1y2lf8k3vrkfu.cloudfront.net/openapi/en-us/dest/AmazonAdsAPISPGLOBALCampaignsContract_prod_3p.json"
+  },
+  "Amazon Ads API v1 - Campaigns (Sponsored Brands)": {
+    "file": "AmazonAdsAPISBCampaignsContract_prod_3p.json",
+    "modules": [
+      "v1/campaigns.py"
+    ],
+    "sha256": "dad02ddaa98bee1af7c7ebf1db927351196a1b88ed6c0752326cb6acb2ab7445",
+    "size": 52639,
+    "url": "https://d1y2lf8k3vrkfu.cloudfront.net/openapi/en-us/dest/AmazonAdsAPISBCampaignsContract_prod_3p.json"
+  },
+  "Amazon Ads API v1 - Campaigns (Amazon DSP)": {
+    "file": "AmazonAdsAPIDSPCampaignsContract_prod_3p.json",
+    "modules": [
+      "v1/campaigns.py"
+    ],
+    "sha256": "b94110394a00ed3a191af6007e4aa7a986ccbfbd62116e80f01e395be8ad8ff2",
+    "size": 60126,
+    "url": "https://d1y2lf8k3vrkfu.cloudfront.net/openapi/en-us/dest/AmazonAdsAPIDSPCampaignsContract_prod_3p.json"
+  },
+  "Amazon Ads API v1 - Campaigns (Sponsored Television)": {
+    "file": "AmazonAdsAPISTCampaignsContract_prod_3p.json",
+    "modules": [
+      "v1/campaigns.py"
+    ],
+    "sha256": "fc695d1fc0ebf485a557024ec99bcc8c3b100695f06b2a02de11c8cee57f53d0",
+    "size": 33439,
+    "url": "https://d1y2lf8k3vrkfu.cloudfront.net/openapi/en-us/dest/AmazonAdsAPISTCampaignsContract_prod_3p.json"
+  },
+  "Amazon Ads API v1 - Campaigns (Sponsored Display)": {
+    "file": "AmazonAdsAPISDCampaignsContract_prod_3p.json",
+    "modules": [
+      "v1/campaigns.py"
+    ],
+    "sha256": "e8acc835c859c24e7dd6458a5829ec6dc44e629cba33647fbd58d7e8225f67db",
+    "size": 40293,
+    "url": "https://d1y2lf8k3vrkfu.cloudfront.net/openapi/en-us/dest/AmazonAdsAPISDCampaignsContract_prod_3p.json"
+  },
+  "Amazon Ads API v1 - Recommendations (Sponsored Brands)": {
+    "file": "AmazonAdsAPISBRecommendationsContract_prod_3p.json",
+    "modules": [
+      "v1/recommendations.py"
+    ],
+    "sha256": "5047742159021c0dbcff5b424e16a72a9fa7636f6fb62cc8b7980c147ac253a6",
+    "size": 17817,
+    "url": "https://d1y2lf8k3vrkfu.cloudfront.net/openapi/en-us/dest/AmazonAdsAPISBRecommendationsContract_prod_3p.json"
+  },
+  "Amazon Ads API v1 - Targets (Sponsored Products)": {
+    "file": "AmazonAdsAPISPTargetsContract_prod_3p.json",
+    "modules": [
+      "v1/targets.py"
+    ],
+    "sha256": "be972d9e2c44fa7743127aa3ce21c6ff0240378aa2fa2a2422a56f3a2b444984",
+    "size": 59849,
+    "url": "https://d1y2lf8k3vrkfu.cloudfront.net/openapi/en-us/dest/AmazonAdsAPISPTargetsContract_prod_3p.json"
+  },
+  "Amazon Ads API v1 - Targets (SP Global)": {
+    "file": "AmazonAdsAPISPGLOBALTargetsContract_prod_3p.json",
+    "modules": [
+      "v1/targets.py"
+    ],
+    "sha256": "e0cda34da61f8b1ee291fde19598d46f166ec455cd13ce18cbd6fe6c29a93ac5",
+    "size": 62360,
+    "url": "https://d1y2lf8k3vrkfu.cloudfront.net/openapi/en-us/dest/AmazonAdsAPISPGLOBALTargetsContract_prod_3p.json"
+  },
+  "Amazon Ads API v1 - Targets (Sponsored Brands)": {
+    "file": "AmazonAdsAPISBTargetsContract_prod_3p.json",
+    "modules": [
+      "v1/targets.py"
+    ],
+    "sha256": "b45f0762a12c9a56a6b9f34eb612a4d29d64610f413c4d72dba2769ac0d645c5",
+    "size": 47483,
+    "url": "https://d1y2lf8k3vrkfu.cloudfront.net/openapi/en-us/dest/AmazonAdsAPISBTargetsContract_prod_3p.json"
+  },
+  "Amazon Ads API v1 - Targets (Amazon DSP)": {
+    "file": "AmazonAdsAPIDSPTargetsContract_prod_3p.json",
+    "modules": [
+      "v1/targets.py"
+    ],
+    "sha256": "1f9a5fc7324c8ea151b733607b3ce15a44c6f1f6d35d1ff40b4904e3635b806b",
+    "size": 142798,
+    "url": "https://d1y2lf8k3vrkfu.cloudfront.net/openapi/en-us/dest/AmazonAdsAPIDSPTargetsContract_prod_3p.json"
+  },
+  "Amazon Ads API v1 - Targets (Sponsored Television)": {
+    "file": "AmazonAdsAPISTTargetsContract_prod_3p.json",
+    "modules": [
+      "v1/targets.py"
+    ],
+    "sha256": "b3033e5c14c8abd9a794b7850aad2decda0da576e0375fe15d3a65c746b395a4",
+    "size": 32141,
+    "url": "https://d1y2lf8k3vrkfu.cloudfront.net/openapi/en-us/dest/AmazonAdsAPISTTargetsContract_prod_3p.json"
+  },
+  "Amazon Ads API v1 - Targets (Sponsored Display)": {
+    "file": "AmazonAdsAPISDTargetsContract_prod_3p.json",
+    "modules": [
+      "v1/targets.py"
+    ],
+    "sha256": "aec57cfb5bc50e9d0865fa9af7cc1d5fa95d8a755c96d7836c215e2439789ce5",
+    "size": 48142,
+    "url": "https://d1y2lf8k3vrkfu.cloudfront.net/openapi/en-us/dest/AmazonAdsAPISDTargetsContract_prod_3p.json"
   }
 }
