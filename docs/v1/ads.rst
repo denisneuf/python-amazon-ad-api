@@ -1,68 +1,85 @@
-Ads
-===
-
-Amazon Ads API v1 - unified Ads endpoints
-
-The product is selected in the request body with ``adProductFilter``, not in the
-URL. All four methods talk to ``/adsApi/v1/*/ads``.
-
-``AdCreate`` requires ``adProduct``, ``adType``, ``creative`` and ``state``.
-``creative`` carries exactly one of ``audioCreative``, ``displayCreative``,
-``videoCreative``, ``thirdPartyCreative``, ``componentCreative`` or
-``productCreative``, matching ``adType``.
-
-Documentation: https://advertising.amazon.com/API/docs/en-us/api-spec-v1-ads
-Specification: https://d1y2lf8k3vrkfu.cloudfront.net/openapi/en-us/dest/AmazonAdsAPIALLAdsContract_prod_3p.json
-
-.. rubric:: Account header
-
-``query_ads`` accepts ``account_id`` as a keyword argument, and so do the other
-three methods of this family. It is turned into the ``Amazon-Ads-AccountId``
-header and removed from ``kwargs`` before the call is built, so it never
-travels in the query string:
-
-.. code-block:: python
-
-    Ads(account='my_store', marketplace=Marketplaces.EU).query_ads(
-        body={...},
-        account_id='amzn1.ads-account.g.xxxxxxxxxxxxxxxxxxxxxxxx',
-    )
-
-The contract declares the header as optional on all four routes, alongside the
-client id, which is required and always sent, and the profile scope, which
-comes from the ``profile_id`` in the credentials. Without ``account_id`` the
-call goes out on the profile scope alone.
-
-.. rubric:: Endpoint map
+Ads API
+=======
 
 .. list-table::
-    :header-rows: 1
+   :header-rows: 0
+   :widths: 32 68
 
-    * - Path
-      - Operation
-      - Body requires
-    * - ``/adsApi/v1/create/ads``
-      - CreateAd
-      - ads
-    * - ``/adsApi/v1/delete/ads``
-      - DeleteAd
-      - adIds
-    * - ``/adsApi/v1/query/ads``
-      - QueryAd
-      - adProductFilter
-    * - ``/adsApi/v1/update/ads``
-      - UpdateAd
-      - ads
+   * - **Vendor docs**
+     - https://advertising.amazon.com/API/docs/en-us/api-spec-v1-ads
+   * - **Specification (All Ad Products)**
+     - `AmazonAdsAPIALLAdsContract_prod_3p.json <https://d1y2lf8k3vrkfu.cloudfront.net/openapi/en-us/dest/AmazonAdsAPIALLAdsContract_prod_3p.json>`_
+   * - **Specification (Sponsored Products)**
+     - `AmazonAdsAPISPAdsContract_prod_3p.json <https://d1y2lf8k3vrkfu.cloudfront.net/openapi/en-us/dest/AmazonAdsAPISPAdsContract_prod_3p.json>`_
+   * - **Specification (SP Global)**
+     - `AmazonAdsAPISPGLOBALAdsContract_prod_3p.json <https://d1y2lf8k3vrkfu.cloudfront.net/openapi/en-us/dest/AmazonAdsAPISPGLOBALAdsContract_prod_3p.json>`_
+   * - **Specification (Sponsored Brands)**
+     - `AmazonAdsAPISBAdsContract_prod_3p.json <https://d1y2lf8k3vrkfu.cloudfront.net/openapi/en-us/dest/AmazonAdsAPISBAdsContract_prod_3p.json>`_
+   * - **Specification (Amazon DSP)**
+     - `AmazonAdsAPIDSPAdsContract_prod_3p.json <https://d1y2lf8k3vrkfu.cloudfront.net/openapi/en-us/dest/AmazonAdsAPIDSPAdsContract_prod_3p.json>`_
+   * - **Specification (Sponsored Television)**
+     - `AmazonAdsAPISTAdsContract_prod_3p.json <https://d1y2lf8k3vrkfu.cloudfront.net/openapi/en-us/dest/AmazonAdsAPISTAdsContract_prod_3p.json>`_
+   * - **Specification (Sponsored Display)**
+     - `AmazonAdsAPISDAdsContract_prod_3p.json <https://d1y2lf8k3vrkfu.cloudfront.net/openapi/en-us/dest/AmazonAdsAPISDAdsContract_prod_3p.json>`_
+   * - **Class**
+     - ``ad_api.api.v1.ads.Ads``
 
-.. currentmodule:: ad_api.api.v1
+Ad operations.
 
-.. autosummary::
-    :toctree: ads/
-    :nosignatures:
+The All Ad Products, Sponsored Products, Sponsored Brands and
+Sponsored Display contracts declare ``Amazon-Ads-AccountId`` as
+optional, ``Amazon-Ads-ClientId`` as required and
+``Amazon-Advertising-API-Scope`` as optional; the SP Global and
+Amazon DSP contracts require ``Amazon-Ads-AccountId`` and
+``Amazon-Ads-ClientId`` and declare no Scope; the Sponsored
+Television contract requires ``Amazon-Ads-ClientId`` and
+``Amazon-Advertising-API-Scope`` and declares no AccountId. The
+methods carry no ``headers=`` marking: pass ``account_id`` as a
+method argument and it is sent as ``Amazon-Ads-AccountId``.
 
-    Ads
-    Ads.delete_ads
-    Ads.create_ads
-    Ads.query_ads
-    Ads.update_ads
+The Amazon DSP contract has no delete operation: it declares only
+create, query and update.
 
+.. autoclass:: ad_api.api.v1.ads.Ads
+   :noindex:
+   :no-members:
+
+.. _v1-ads-create-ads:
+
+create_ads
+----------
+
+POST /adsApi/v1/create/ads -- CreateAd
+
+.. automethod:: ad_api.api.v1.ads.Ads.create_ads
+   :noindex:
+
+.. _v1-ads-delete-ads:
+
+delete_ads
+----------
+
+POST /adsApi/v1/delete/ads -- DeleteAd
+
+.. automethod:: ad_api.api.v1.ads.Ads.delete_ads
+   :noindex:
+
+.. _v1-ads-query-ads:
+
+query_ads
+---------
+
+POST /adsApi/v1/query/ads -- QueryAd
+
+.. automethod:: ad_api.api.v1.ads.Ads.query_ads
+   :noindex:
+
+.. _v1-ads-update-ads:
+
+update_ads
+----------
+
+POST /adsApi/v1/update/ads -- UpdateAd
+
+.. automethod:: ad_api.api.v1.ads.Ads.update_ads
+   :noindex:

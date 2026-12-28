@@ -11,13 +11,13 @@ class ScheduleBasedBidOptimizationRules(Client):
 
     Methods
     -------
-    create_optimization_rules(**kwargs)
+    create_optimization_rules(\*\*kwargs)
         Creates a new optimization rule.
-    update_optimization_rules(**kwargs)
+    update_optimization_rules(\*\*kwargs)
         Updates an existing optimization rule.
-    associate_optimization_rules_with_campaign(campaignId, **kwargs)
+    associate_optimization_rules_with_campaign(campaignId, \*\*kwargs)
         Associates an optimization rule with a campaign.
-    searches_optimization_rules(**kwargs)
+    searches_optimization_rules(\*\*kwargs)
         Searches for optimization rules that match the specified criteria.
     """
 

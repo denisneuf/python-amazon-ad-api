@@ -1,105 +1,242 @@
 Amazon Ads API v1
 =================
 
-The unified generation: the v1 endpoints live under ``/adsApi/v1/`` and are
-**not** split by product. Every call targets the same resource and the product is
-selected in the request body through ``adProductFilter``. This supersedes the
-per-product v3 endpoints (``/sp/...``, ``/sb/...``, ``/sd/...``).
+Amazon Ads API v1 reference by entity, in Amazon's order. What the v1
+tree of the vendor publishes against what this library implements.
 
-The contracts behind each resource, as published by Amazon:
+**Coverage**
 
 .. list-table::
-    :header-rows: 1
+   :header-rows: 1
+   :widths: 40 16 16
 
-    * - Resource
-      - Documentation
-      - OpenAPI
-    * - Campaigns
-      - `api-spec-v1-campaigns <https://advertising.amazon.com/API/docs/en-us/api-spec-v1-campaigns>`_
-      - `AmazonAdsAPIALLCampaignsContract_prod_3p.json <https://d1y2lf8k3vrkfu.cloudfront.net/openapi/en-us/dest/AmazonAdsAPIALLCampaignsContract_prod_3p.json>`_
-    * - Ad Groups
-      - `api-spec-v1-adgroups <https://advertising.amazon.com/API/docs/en-us/api-spec-v1-adgroups>`_
-      - `AmazonAdsAPIALLAdGroupsContract_prod_3p.json <https://d1y2lf8k3vrkfu.cloudfront.net/openapi/en-us/dest/AmazonAdsAPIALLAdGroupsContract_prod_3p.json>`_
-    * - Ads
-      - `api-spec-v1-ads <https://advertising.amazon.com/API/docs/en-us/api-spec-v1-ads>`_
-      - `AmazonAdsAPIALLAdsContract_prod_3p.json <https://d1y2lf8k3vrkfu.cloudfront.net/openapi/en-us/dest/AmazonAdsAPIALLAdsContract_prod_3p.json>`_
-    * - Targets
-      - `api-spec-v1-targets <https://advertising.amazon.com/API/docs/en-us/api-spec-v1-targets>`_
-      - `AmazonAdsAPIALLTargetsContract_prod_3p.json <https://d1y2lf8k3vrkfu.cloudfront.net/openapi/en-us/dest/AmazonAdsAPIALLTargetsContract_prod_3p.json>`_
-    * - Ad Extensions
-      - `api-spec-v1-adextensions <https://advertising.amazon.com/API/docs/en-us/api-spec-v1-adextensions>`_
-      - `AmazonAdsAPIALLAdExtensionsContract_prod_3p.json <https://d1y2lf8k3vrkfu.cloudfront.net/openapi/en-us/dest/AmazonAdsAPIALLAdExtensionsContract_prod_3p.json>`_
-    * - Advertiser Accounts
-      - `api-spec-v1-advertiseraccounts <https://advertising.amazon.com/API/docs/en-us/api-spec-v1-advertiseraccounts>`_
-      - `AmazonAdsAPIALLAdvertiserAccountsContract_prod_3p.json <https://d1y2lf8k3vrkfu.cloudfront.net/openapi/en-us/dest/AmazonAdsAPIALLAdvertiserAccountsContract_prod_3p.json>`_
-    * - Ad Associations
-      - `api-spec-v1-adassociations <https://advertising.amazon.com/API/docs/en-us/api-spec-v1-adassociations>`_
-      - `AmazonAdsAPIALLAdAssociationsContract_prod_3p.json <https://d1y2lf8k3vrkfu.cloudfront.net/openapi/en-us/dest/AmazonAdsAPIALLAdAssociationsContract_prod_3p.json>`_
-    * - Brand Store Edition Publish Versions
-      - `api-spec-v1-brandstoreeditionpublishversions <https://advertising.amazon.com/API/docs/en-us/api-spec-v1-brandstoreeditionpublishversions>`_
-      - `AmazonAdsAPIALLBrandStoreEditionPublishVersionsContract_prod_3p.json <https://d1y2lf8k3vrkfu.cloudfront.net/openapi/en-us/dest/AmazonAdsAPIALLBrandStoreEditionPublishVersionsContract_prod_3p.json>`_
-    * - Brand Stores
-      - `api-spec-v1-brandstores <https://advertising.amazon.com/API/docs/en-us/api-spec-v1-brandstores>`_
-      - `AmazonAdsAPIALLBrandStoresContract_prod_3p.json <https://d1y2lf8k3vrkfu.cloudfront.net/openapi/en-us/dest/AmazonAdsAPIALLBrandStoresContract_prod_3p.json>`_
-    * - Brand Store Editions
-      - `api-spec-v1-brandstoreeditions <https://advertising.amazon.com/API/docs/en-us/api-spec-v1-brandstoreeditions>`_
-      - `AmazonAdsAPIALLBrandStoreEditionsContract_prod_3p.json <https://d1y2lf8k3vrkfu.cloudfront.net/openapi/en-us/dest/AmazonAdsAPIALLBrandStoreEditionsContract_prod_3p.json>`_
-    * - Brand Store Pages
-      - `api-spec-v1-brandstorepages <https://advertising.amazon.com/API/docs/en-us/api-spec-v1-brandstorepages>`_
-      - `AmazonAdsAPIALLBrandStorePagesContract_prod_3p.json <https://d1y2lf8k3vrkfu.cloudfront.net/openapi/en-us/dest/AmazonAdsAPIALLBrandStorePagesContract_prod_3p.json>`_
-    * - Reports
-      - `api-spec-v1-reports <https://advertising.amazon.com/API/docs/en-us/api-spec-v1-reports>`_
-      - `AmazonAdsAPIALLReportsContract_prod_3p.json <https://d1y2lf8k3vrkfu.cloudfront.net/openapi/en-us/dest/AmazonAdsAPIALLReportsContract_prod_3p.json>`_
-    * - Labels
-      - `api-spec-v1-labels <https://advertising.amazon.com/API/docs/en-us/api-spec-v1-labels>`_
-      - `AmazonAdsAPIALLLabelsContract_prod_3p.json <https://d1y2lf8k3vrkfu.cloudfront.net/openapi/en-us/dest/AmazonAdsAPIALLLabelsContract_prod_3p.json>`_
-    * - Manager Accounts
-      - `api-spec-v1-manageraccounts <https://advertising.amazon.com/API/docs/en-us/api-spec-v1-manageraccounts>`_
-      - `AmazonAdsAPIALLManagerAccountsContract_prod_3p.json <https://d1y2lf8k3vrkfu.cloudfront.net/openapi/en-us/dest/AmazonAdsAPIALLManagerAccountsContract_prod_3p.json>`_
-    * - Recommendations
-      - `api-spec-v1-recommendations <https://advertising.amazon.com/API/docs/en-us/api-spec-v1-recommendations>`_
-      - `AmazonAdsAPIALLRecommendationsContract_prod_3p.json <https://d1y2lf8k3vrkfu.cloudfront.net/openapi/en-us/dest/AmazonAdsAPIALLRecommendationsContract_prod_3p.json>`_
-    * - Selling Accounts
-      - `api-spec-v1-sellingaccounts <https://advertising.amazon.com/API/docs/en-us/api-spec-v1-sellingaccounts>`_
-      - `AmazonAdsAPIALLSellingAccountsContract_prod_3p.json <https://d1y2lf8k3vrkfu.cloudfront.net/openapi/en-us/dest/AmazonAdsAPIALLSellingAccountsContract_prod_3p.json>`_
-    * - Label Object Associations
-      - `api-spec-v1-labelobjectassociations <https://advertising.amazon.com/API/docs/en-us/api-spec-v1-labelobjectassociations>`_
-      - `AmazonAdsAPIALLLabelObjectAssociationsContract_prod_3p.json <https://d1y2lf8k3vrkfu.cloudfront.net/openapi/en-us/dest/AmazonAdsAPIALLLabelObjectAssociationsContract_prod_3p.json>`_
-    * - Geo Locations
-      - `api-spec-v1-geolocations <https://advertising.amazon.com/API/docs/en-us/api-spec-v1-geolocations>`_
-      - `AmazonAdsAPIALLGeoLocationsContract_prod_3p.json <https://d1y2lf8k3vrkfu.cloudfront.net/openapi/en-us/dest/AmazonAdsAPIALLGeoLocationsContract_prod_3p.json>`_
-    * - Location Indexes
-      - `api-spec-v1-locationindexes <https://advertising.amazon.com/API/docs/en-us/api-spec-v1-locationindexes>`_
-      - `AmazonAdsAPIALLLocationIndexesContract_prod_3p.json <https://d1y2lf8k3vrkfu.cloudfront.net/openapi/en-us/dest/AmazonAdsAPIALLLocationIndexesContract_prod_3p.json>`_
-    * - Recommendation Types
-      - `api-spec-v1-recommendationtypes <https://advertising.amazon.com/API/docs/en-us/api-spec-v1-recommendationtypes>`_
-      - `AmazonAdsAPIALLRecommendationTypesContract_prod_3p.json <https://d1y2lf8k3vrkfu.cloudfront.net/openapi/en-us/dest/AmazonAdsAPIALLRecommendationTypesContract_prod_3p.json>`_
-    * - Portfolios
-      - `api-spec-v1-portfolios <https://advertising.amazon.com/API/docs/en-us/api-spec-v1-portfolios>`_
-      - `AmazonAdsAPIALLPortfoliosContract_prod_3p.json <https://d1y2lf8k3vrkfu.cloudfront.net/openapi/en-us/dest/AmazonAdsAPIALLPortfoliosContract_prod_3p.json>`_
+   * - Measure
+     - Count
+     - Percentage
+   * - Entities complete
+     - 51 of 51
+     - 100 %
+   * - Operations implemented
+     - 108 of 108
+     - 100 %
 
-..  toctree::
-    :caption: Table of Contents
-    :maxdepth: 2
+Every entity the vendor tree publishes is implemented and documented
+below.
 
-    v1/campaigns
-    v1/ad_groups
-    v1/ads
-    v1/targets
-    v1/ad_extensions
-    v1/advertiser_accounts
-    v1/ad_associations
-    v1/brand_store_edition_publish_versions
-    v1/brand_stores
-    v1/brand_store_editions
-    v1/brand_store_pages
-    v1/reports
-    v1/labels
-    v1/manager_accounts
-    v1/recommendations
-    v1/selling_accounts
-    v1/label_object_associations
-    v1/geo_locations
-    v1/location_indexes
-    v1/recommendation_types
-    v1/portfolios
+**Coverage by entity**
+
+.. list-table::
+   :header-rows: 1
+   :widths: 55 25 20
+
+   * - Entity
+     - Implemented / Operations
+     - Status
+   * - :doc:`AdAssociations <v1/ad-associations>`
+     - 4 / 4
+     - complete
+   * - :doc:`AdExtensions <v1/ad-extensions>`
+     - 3 / 3
+     - complete
+   * - :doc:`AdGroups <v1/ad-groups>`
+     - 4 / 4
+     - complete
+   * - :doc:`Ads <v1/ads>`
+     - 4 / 4
+     - complete
+   * - :doc:`AdvertiserAccounts <v1/advertiser-accounts>`
+     - 3 / 3
+     - complete
+   * - :doc:`AdvertisingDealTargets <v1/advertising-deal-targets>`
+     - 3 / 3
+     - complete
+   * - :doc:`AdvertisingDeals <v1/advertising-deals>`
+     - 7 / 7
+     - complete
+   * - :doc:`BrandStoreEditionPublishVersions <v1/brand-store-edition-publish-versions>`
+     - 2 / 2
+     - complete
+   * - :doc:`BrandStoreEditions <v1/brand-store-editions>`
+     - 1 / 1
+     - complete
+   * - :doc:`BrandStorePages <v1/brand-store-pages>`
+     - 1 / 1
+     - complete
+   * - :doc:`BrandStores <v1/brand-stores>`
+     - 1 / 1
+     - complete
+   * - :doc:`BrandedKeywordsPricings <v1/branded-keywords-pricings>`
+     - 1 / 1
+     - complete
+   * - :doc:`BuyerSeats <v1/buyer-seats>`
+     - 2 / 2
+     - complete
+   * - :doc:`CampaignForecasts <v1/campaign-forecasts>`
+     - 1 / 1
+     - complete
+   * - :doc:`Campaigns <v1/campaigns>`
+     - 4 / 4
+     - complete
+   * - :doc:`CommitmentSpends <v1/commitment-spends>`
+     - 1 / 1
+     - complete
+   * - :doc:`Commitments <v1/commitments>`
+     - 5 / 5
+     - complete
+   * - :doc:`DealAdvertiserAccessEntries <v1/deal-advertiser-access-entries>`
+     - 3 / 3
+     - complete
+   * - :doc:`DealAdvertiserAccesses <v1/deal-advertiser-accesses>`
+     - 3 / 3
+     - complete
+   * - :doc:`DealAvailses <v1/deal-availses>`
+     - 1 / 1
+     - complete
+   * - :doc:`DealPerformances <v1/deal-performances>`
+     - 1 / 1
+     - complete
+   * - :doc:`DealPlanningMetricses <v1/deal-planning-metricses>`
+     - 1 / 1
+     - complete
+   * - :doc:`DealPreferences <v1/deal-preferences>`
+     - 2 / 2
+     - complete
+   * - :doc:`Events <v1/events>`
+     - 1 / 1
+     - complete
+   * - :doc:`GeoLocations <v1/geo-locations>`
+     - 1 / 1
+     - complete
+   * - :doc:`KeywordReservationValidations <v1/keyword-reservation-validations>`
+     - 1 / 1
+     - complete
+   * - :doc:`LabelObjectAssociations <v1/label-object-associations>`
+     - 1 / 1
+     - complete
+   * - :doc:`Labels <v1/labels>`
+     - 1 / 1
+     - complete
+   * - :doc:`LocationIndexes <v1/location-indexes>`
+     - 4 / 4
+     - complete
+   * - :doc:`ManagerAccounts <v1/manager-accounts>`
+     - 3 / 3
+     - complete
+   * - :doc:`Portfolios <v1/portfolios>`
+     - 3 / 3
+     - complete
+   * - :doc:`Publishers <v1/publishers>`
+     - 1 / 1
+     - complete
+   * - :doc:`RecommendationTypes <v1/recommendation-types>`
+     - 1 / 1
+     - complete
+   * - :doc:`Recommendations <v1/recommendations>`
+     - 3 / 3
+     - complete
+   * - :doc:`Reports <v1/reports>`
+     - 3 / 3
+     - complete
+   * - :doc:`ReservedTargetPricings <v1/reserved-target-pricings>`
+     - 1 / 1
+     - complete
+   * - :doc:`Sellers <v1/sellers>`
+     - 1 / 1
+     - complete
+   * - :doc:`SellingAccounts <v1/selling-accounts>`
+     - 1 / 1
+     - complete
+   * - :doc:`StreamSubscriptions <v1/stream-subscriptions>`
+     - 4 / 4
+     - complete
+   * - :doc:`SupplierAdProductPrices <v1/supplier-ad-product-prices>`
+     - 1 / 1
+     - complete
+   * - :doc:`SupplierAdProducts <v1/supplier-ad-products>`
+     - 1 / 1
+     - complete
+   * - :doc:`SupplierProposalDestinations <v1/supplier-proposal-destinations>`
+     - 1 / 1
+     - complete
+   * - :doc:`SupplierProposals <v1/supplier-proposals>`
+     - 3 / 3
+     - complete
+   * - :doc:`SupplierProposedDealForecasts <v1/supplier-proposed-deal-forecasts>`
+     - 1 / 1
+     - complete
+   * - :doc:`SupplierProposedDealHistoricalVersions <v1/supplier-proposed-deal-historical-versions>`
+     - 1 / 1
+     - complete
+   * - :doc:`SupplierProposedDealRevisions <v1/supplier-proposed-deal-revisions>`
+     - 2 / 2
+     - complete
+   * - :doc:`SupplierProposedDeals <v1/supplier-proposed-deals>`
+     - 3 / 3
+     - complete
+   * - :doc:`SupplierPublishers <v1/supplier-publishers>`
+     - 1 / 1
+     - complete
+   * - :doc:`SupplierTargetItems <v1/supplier-target-items>`
+     - 1 / 1
+     - complete
+   * - :doc:`Suppliers <v1/suppliers>`
+     - 1 / 1
+     - complete
+   * - :doc:`Targets <v1/targets>`
+     - 4 / 4
+     - complete
+
+.. toctree::
+   :hidden:
+
+   AdAssociations <v1/ad-associations>
+   AdExtensions <v1/ad-extensions>
+   AdGroups <v1/ad-groups>
+   Ads <v1/ads>
+   AdvertiserAccounts <v1/advertiser-accounts>
+   AdvertisingDealTargets <v1/advertising-deal-targets>
+   AdvertisingDeals <v1/advertising-deals>
+   BrandStoreEditionPublishVersions <v1/brand-store-edition-publish-versions>
+   BrandStoreEditions <v1/brand-store-editions>
+   BrandStorePages <v1/brand-store-pages>
+   BrandStores <v1/brand-stores>
+   BrandedKeywordsPricings <v1/branded-keywords-pricings>
+   BuyerSeats <v1/buyer-seats>
+   CampaignForecasts <v1/campaign-forecasts>
+   Campaigns <v1/campaigns>
+   CommitmentSpends <v1/commitment-spends>
+   Commitments <v1/commitments>
+   DealAdvertiserAccessEntries <v1/deal-advertiser-access-entries>
+   DealAdvertiserAccesses <v1/deal-advertiser-accesses>
+   DealAvailses <v1/deal-availses>
+   DealPerformances <v1/deal-performances>
+   DealPlanningMetricses <v1/deal-planning-metricses>
+   DealPreferences <v1/deal-preferences>
+   Events <v1/events>
+   GeoLocations <v1/geo-locations>
+   KeywordReservationValidations <v1/keyword-reservation-validations>
+   LabelObjectAssociations <v1/label-object-associations>
+   Labels <v1/labels>
+   LocationIndexes <v1/location-indexes>
+   ManagerAccounts <v1/manager-accounts>
+   Portfolios <v1/portfolios>
+   Publishers <v1/publishers>
+   RecommendationTypes <v1/recommendation-types>
+   Recommendations <v1/recommendations>
+   Reports <v1/reports>
+   ReservedTargetPricings <v1/reserved-target-pricings>
+   Sellers <v1/sellers>
+   SellingAccounts <v1/selling-accounts>
+   StreamSubscriptions <v1/stream-subscriptions>
+   SupplierAdProductPrices <v1/supplier-ad-product-prices>
+   SupplierAdProducts <v1/supplier-ad-products>
+   SupplierProposalDestinations <v1/supplier-proposal-destinations>
+   SupplierProposals <v1/supplier-proposals>
+   SupplierProposedDealForecasts <v1/supplier-proposed-deal-forecasts>
+   SupplierProposedDealHistoricalVersions <v1/supplier-proposed-deal-historical-versions>
+   SupplierProposedDealRevisions <v1/supplier-proposed-deal-revisions>
+   SupplierProposedDeals <v1/supplier-proposed-deals>
+   SupplierPublishers <v1/supplier-publishers>
+   SupplierTargetItems <v1/supplier-target-items>
+   Suppliers <v1/suppliers>
+   Targets <v1/targets>

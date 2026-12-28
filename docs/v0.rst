@@ -1,47 +1,161 @@
 Amazon Ads API v0
 =================
 
-.. warning::
+Amazon Ads API v0 reference by family, in Amazon's order. What the v0
+tree of the vendor publishes against what this library implements: every
+callable entry is implemented. Entries count callable vendor-tree
+entries only: index and group nodes and retired or deprecated entries
+are not counted.
 
-    **Legacy, on the path to deprecation.** These are product-specific APIs that
-    predate the v1 domain model. New code should target :doc:`v1`. The vendor
-    states it in its own words, `v0 overview`_.
+**Coverage**
 
-.. _`v0 overview`: https://advertising.amazon.com/API/docs/en-us/reference/v0-overview
+.. list-table::
+   :header-rows: 1
+   :widths: 40 16 16
 
-The entries below are the ones this library covers, in the order the vendor
-publishes them. The vendor sidebar has more entries than these; the whole tree,
-implemented or not, is on :doc:`v0/not_implemented`.
+   * - Measure
+     - Count
+     - Percentage
+   * - Entries of the vendor tree (callable)
+     - 181
+     - 100 %
+   * - Families complete
+     - 27 of 29
+     - 100 %
+
+The other two families, Stores and Posts, have been retired by Amazon:
+Posts was discontinued in June-July 2025, and Stores is no longer
+served. That is why they are not counted among the 181 callable
+entries and are not implemented; every family Amazon still serves is
+complete.
+
+**Coverage by family**
+
+.. list-table::
+   :header-rows: 1
+   :widths: 55 25 20
+
+   * - Family
+     - Implemented / Entries
+     - Status
+   * - :doc:`Accounts <v0/accounts>`
+     - 7 / 7
+     - complete
+   * - :doc:`Reporting <v0/reporting>`
+     - 5 / 5
+     - complete
+   * - :doc:`Ads data manager <v0/ads_data_manager>`
+     - 17 / 17
+     - complete
+   * - :doc:`Exports <v0/exports>`
+     - 1 / 1
+     - complete
+   * - :doc:`Retail Ad Service <v0/retail-ad-service>`
+     - 5 / 5
+     - complete
+   * - :doc:`Sponsored Products <v0/sponsored-products>`
+     - 23 / 23
+     - complete
+   * - :doc:`Sponsored Brands <v0/sponsored-brands>`
+     - 28 / 28
+     - complete
+   * - :doc:`Sponsored Display <v0/sponsored-display>`
+     - 17 / 17
+     - complete
+   * - :doc:`Sponsored TV <v0/sponsored-tv>`
+     - 9 / 9
+     - complete
+   * - :doc:`Amazon DSP <v0/dsp>`
+     - 35 / 35
+     - complete
+   * - :doc:`Amazon Marketing Cloud <v0/amc>`
+     - 5 / 5
+     - complete
+   * - :doc:`Amazon Marketing Stream <v0/amazon-marketing-stream>`
+     - 2 / 2
+     - complete
+   * - :doc:`Amazon Attribution <v0/amazon-attribution>`
+     - 1 / 1
+     - complete
+   * - :doc:`Billing & invoices <v0/billing-and-invoices>`
+     - 2 / 2
+     - complete
+   * - :doc:`Portfolios <v0/portfolios>`
+     - 2 / 2
+     - complete
+   * - :doc:`Recommendations & insights <v0/recommendations-and-insights>`
+     - 4 / 4
+     - complete
+   * - :doc:`Brand Home <v0/brand-home>`
+     - 2 / 2
+     - complete
+   * - :doc:`Stores <v0/stores>`
+     - —
+     - retired
+   * - :doc:`Posts <v0/posts>`
+     - —
+     - retired
+   * - :doc:`Assets <v0/assets>`
+     - 1 / 1
+     - complete
+   * - :doc:`Products <v0/products/index>`
+     - 2 / 2
+     - complete
+   * - :doc:`Discovery <v0/discovery/index>`
+     - 2 / 2
+     - complete
+   * - :doc:`Pre-moderation <v0/pre-moderation>`
+     - 1 / 1
+     - complete
+   * - :doc:`Moderation <v0/moderation>`
+     - 1 / 1
+     - complete
+   * - :doc:`Change history <v0/change-history>`
+     - 1 / 1
+     - complete
+   * - :doc:`Ad library <v0/ad-library>`
+     - 1 / 1
+     - complete
+   * - :doc:`Media Planning <v0/media-planning/index>`
+     - 3 / 3
+     - complete
+   * - :doc:`Localization <v0/localization/index>`
+     - 2 / 2
+     - complete
+   * - :doc:`Data provider <v0/data-provider/index>`
+     - 2 / 2
+     - complete
 
 .. toctree::
-    :maxdepth: 3
+   :hidden:
+   :maxdepth: 2
 
-    Accounts <v0/accounts>
-    Reporting <v0/reporting>
-    Ads Data Manager <v0/ads_data_manager>
-    Exports <api/exports>
-    Retail Ad Service <v0/retail_ad_service>
-    Sponsored Products <v0/sponsored_products>
-    Sponsored Brands <v0/sponsored_brands>
-    Sponsored Display <v0/sponsored_display>
-    Sponsored TV <v0/sponsored_tv>
-    Amazon DSP <v0/amazon_dsp>
-    Amazon Marketing Cloud <v0/amazon_marketing_cloud>
-    Amazon Marketing Stream <v0/amazon_marketing_stream>
-    Amazon Attribution <api/attribution>
-    Billing & invoices <v0/billing>
-    Portfolios <v0/portfolios>
-    Recommendations & insights <v0/recommendations>
-    Assets <api/creative_assets>
-    Products <v0/products>
-    Brand Home <v0/brand_home>
-    Change history <api/history>
-    Pre-moderation <api/pre_moderation>
-    Moderation <api/moderation>
-    Ad library <api/ad_library>
-    Discovery <v0/discovery>
-    Media Planning <v0/media_planning>
-    Data provider <v0/data_provider>
-    Localization <v0/localization>
-    Coverage <v0/not_implemented>
-    Full Vendor tree <v0/full_vendor_tree>
+   Accounts <v0/accounts>
+   Reporting <v0/reporting>
+   Ads data manager <v0/ads_data_manager>
+   Exports <v0/exports>
+   Retail Ad Service <v0/retail-ad-service>
+   Sponsored Products <v0/sponsored-products>
+   Sponsored Brands <v0/sponsored-brands>
+   Sponsored Display <v0/sponsored-display>
+   Sponsored TV <v0/sponsored-tv>
+   Amazon DSP <v0/dsp>
+   Amazon Marketing Cloud <v0/amc>
+   Amazon Marketing Stream <v0/amazon-marketing-stream>
+   Amazon Attribution <v0/amazon-attribution>
+   Billing & invoices <v0/billing-and-invoices>
+   Portfolios <v0/portfolios>
+   Recommendations & insights <v0/recommendations-and-insights>
+   Brand Home <v0/brand-home>
+   Stores <v0/stores>
+   Posts <v0/posts>
+   Assets <v0/assets>
+   Products <v0/products/index>
+   Discovery <v0/discovery/index>
+   Pre-moderation <v0/pre-moderation>
+   Moderation <v0/moderation>
+   Change history <v0/change-history>
+   Ad library <v0/ad-library>
+   Media Planning <v0/media-planning/index>
+   Localization <v0/localization/index>
+   Data provider <v0/data-provider/index>

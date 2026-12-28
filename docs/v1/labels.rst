@@ -1,55 +1,35 @@
-Labels
-======
+Labels API
+==========
 
-Amazon Ads API v1 - unified Labels endpoints
+.. list-table::
+   :header-rows: 0
+   :widths: 32 68
 
-Documentation: https://advertising.amazon.com/API/docs/en-us/api-spec-v1-labels
-Specification: https://d1y2lf8k3vrkfu.cloudfront.net/openapi/en-us/dest/AmazonAdsAPIALLLabelsContract_prod_3p.json
+   * - **Vendor docs**
+     - https://advertising.amazon.com/API/docs/en-us/api-spec-v1-labels
+   * - **Specification (All Ad Products)**
+     - `AmazonAdsAPIALLLabelsContract_prod_3p.json <https://d1y2lf8k3vrkfu.cloudfront.net/openapi/en-us/dest/AmazonAdsAPIALLLabelsContract_prod_3p.json>`_
+   * - **Class**
+     - ``ad_api.api.v1.labels.Labels``
 
-Labels has a single route and it is read only: the contract declares no
-create, update or delete.
+Labels: query.
 
-    POST /adsApi/v1/query/labels
+Headers: marked AccountId only, as the contract declares ``Amazon-Ads-
+AccountId`` and ``Amazon-Ads-ClientId`` as required, with no Scope.
+Tested on 2026-12-28: the query answered 401 with an account carrying
+profile, account and manager identifiers and with a Scope-only account,
+a permissions answer and no 200 yet.
 
-The required member is not the ``adProductFilter`` the other v1 families
-carry, but ``labelObjectTypeFilter``, and it takes exactly one value:
+.. autoclass:: ad_api.api.v1.labels.Labels
+   :noindex:
+   :no-members:
 
-    AD_GROUP, CAMPAIGN, DEAL, INVENTORY_GROUP
+.. _v1-labels-query-labels:
 
-A body without it is a rejected request rather than an empty answer, so every
-call needs that member even when the other filters are left out.
+query_labels
+------------
 
-The remaining filters are all optional, and each takes its own list:
+POST /adsApi/v1/query/labels -- QueryLabel
 
-    adProductFilter      exactly one AdProduct
-    labelIdFilter        1 to 50 ids
-    labelNameFilter      1 to 10 names
-    maxResults           1 to 1000, default 100
-
-.. warning::
-
-    ``DEAL`` and ``INVENTORY_GROUP`` are deal-domain object types. A Sponsored
-    Ads seller profile answers ``401`` on the deal domain, the same way it does
-    on the DSP families, so only ``CAMPAIGN`` and ``AD_GROUP`` can be exercised
-    here.
-
-.. warning::
-
-    The route answers ``401 Unauthorized`` with
-    ``Customer <account> is not authorized to access account`` on a Sponsored
-    Ads seller profile, even though ``campaign_view`` is declared as
-    sufficient. The sibling families that do answer with the same permission
-    (campaigns, ad groups, ads, targets) suggest the family itself is not
-    enabled for such a profile rather than the permission being missing.
-
-    The call is built from the contract and verified offline; it has not been
-    exercised against the service from this account.
-
-.. currentmodule:: ad_api.api.v1
-
-.. autosummary::
-    :toctree: labels/
-    :nosignatures:
-
-    Labels
-    Labels.query_labels
+.. automethod:: ad_api.api.v1.labels.Labels.query_labels
+   :noindex:
