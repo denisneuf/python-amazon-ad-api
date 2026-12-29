@@ -2,7 +2,8 @@ Reporting
 =========
 
 Version 3 reporting, brand metrics, brand benchmarks, store insights
-and marketing mix modeling.
+and marketing mix modeling. For a complete runnable script, see
+:doc:`/reporting-example`.
 
 .. list-table::
    :header-rows: 1

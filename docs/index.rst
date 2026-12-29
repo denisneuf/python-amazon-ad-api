@@ -19,6 +19,7 @@ easy-to-use interface over both API versions Amazon publishes:
    v0
    v1
    disclaimer
+   reporting-example
 
 .. note::
    The Sponsored Brands 4.0 contract is covered end to end, including budget

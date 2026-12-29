@@ -101,3 +101,9 @@ in the logs:
     result = ads_api_v1.Campaigns(debug=True).query_campaigns(
         body={"adProductFilter": {"include": ["SPONSORED_PRODUCTS"]}}
     )
+
+A worked example
+----------------
+
+:doc:`reporting-example` is a complete script: request a Sponsored
+Products report, poll it, download it and write it as CSV.
