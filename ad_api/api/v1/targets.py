@@ -63,6 +63,12 @@ class Targets(Client):
         Returns (200)
             | **totalResults** (int) : [optional] int32
 
+        For ``INTEGRAL_AD_SCIENCE_CONTEXTUAL_AVOIDANCE`` targets, the
+        ``integralAdScienceContextualAvoidance`` detail object may include
+        optional ``avoidanceVertical`` (list<string>, max 500 items): the
+        unique identifier of the IAS contextual vertical avoidance segment,
+        alongside ``avoidanceSegments``.
+
         Headers
             | **Amazon-Ads-ClientId** (string) : [required] The identifier of a client associated with a 'Login with Amazon' account.
             | **Amazon-Advertising-API-Scope** (string) : [optional] The identifier of a profile associated with the advertiser account. Use GET method on Profiles resource to list profiles associated with the access token passed in the HTTP Authorization header and choose profile id profileId from the response to pass it as input.
@@ -166,6 +172,12 @@ class Targets(Client):
         (e.g., ``doubleVerifyBrandSafety``, ``integralAdScienceViewability``,
         ``comscoreContextual``, ``peer39BrandSafety``, ``adelaideAuMediaQuality``,
         ``barometerGenres``, etc.).
+
+        For ``INTEGRAL_AD_SCIENCE_CONTEXTUAL_AVOIDANCE``, the
+        ``integralAdScienceContextualAvoidance`` detail object may include
+        optional ``avoidanceVertical`` (list<string>, max 500 items): the
+        unique identifier of the IAS contextual vertical avoidance segment,
+        alongside ``avoidanceSegments``.
 
         Example of the envelope::
 

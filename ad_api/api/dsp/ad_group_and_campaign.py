@@ -710,6 +710,10 @@ class DspAdGroupAndCampaign(Client):
                  - object
                  - **Yes**
                  - Targeting criteria.
+               * - targetingSettings.thirdPartySellerSupplierType
+                 - string
+                 - No
+                 - Optional. Enum: DIRECT_AND_RESOLD, DIRECT_ONLY.
                * - creativeIds
                  - array[string]
                  - No
@@ -898,6 +902,10 @@ class DspAdGroupAndCampaign(Client):
                  - object
                  - No
                  - Targeting criteria.
+               * - targetingSettings.thirdPartySellerSupplierType
+                 - string
+                 - No
+                 - Optional. Enum: DIRECT_AND_RESOLD, DIRECT_ONLY.
                * - creativeIds
                  - array[string]
                  - No
@@ -1253,6 +1261,9 @@ class DspAdGroupAndCampaign(Client):
                * - targeting
                  - object
                  - Targeting criteria.
+               * - targetingSettings.thirdPartySellerSupplierType
+                 - string
+                 - Optional. Enum: DIRECT_AND_RESOLD, DIRECT_ONLY.
                * - createdAt
                  - string
                  - Creation timestamp.

@@ -22,8 +22,8 @@
     "modules": [
       "dsp/ad_group_and_campaign.py"
     ],
-    "sha256": "ff9fb90437ccc5855e16cc3932920bf99a0ab30197fe8be4d9d21b60bb293548",
-    "size": 102947,
+    "sha256": "03e9fba8e425458ecae7211d2b176a364af09cb11c75c0ab97dd14e57a241a88",
+    "size": 103535,
     "url": "https://d1y2lf8k3vrkfu.cloudfront.net/openapi/en-us/dest/AdGroupandCampaign-V1_prod_3p.json"
   },
   "Ad library": {
@@ -40,8 +40,8 @@
     "modules": [
       "ads_data_manager.py"
     ],
-    "sha256": "2d00257f35306d3902a7d1aa0021890f2f614ed59e1a5940f162f16dda18409c",
-    "size": 116042,
+    "sha256": "814c8f582fc706e2f294af4838e8d9920cb88b6d83cfa113d625a3efa0150e61",
+    "size": 116259,
     "url": "https://d1y2lf8k3vrkfu.cloudfront.net/openapi/en-us/dest/AdsDataManager_prod_3p.json"
   },
   "Advertising accounts": {
@@ -94,8 +94,8 @@
       "v1/selling_accounts.py",
       "v1/targets.py"
     ],
-    "sha256": "3260f0b8b888f7296866779913c43e80892b3a38dcf1422956a41f657882c1b1",
-    "size": 1352644,
+    "sha256": "b5572065554d95b398bcb498bd357dee2af05cf23dbb85848a22d2ea50c34c8c",
+    "size": 1353176,
     "url": "https://d1y2lf8k3vrkfu.cloudfront.net/openapi/en-us/dest/AmazonAdsAPIALLMerged_prod_3p.json"
   },
   "Amazon Ads API v1 - Ad associations": {
@@ -274,8 +274,8 @@
     "modules": [
       "v1/targets.py"
     ],
-    "sha256": "df3209c454cf112b982d50cba5785442f181561d72e3397b4a8314b2980b9169",
-    "size": 199083,
+    "sha256": "647e9bdff4e36d299eb4e9be79f98248bd2e44d2eabeef18adb5189a4964f7ab",
+    "size": 199439,
     "url": "https://d1y2lf8k3vrkfu.cloudfront.net/openapi/en-us/dest/AmazonAdsAPIALLTargetsContract_prod_3p.json"
   },
   "Amazon Attribution": {
@@ -454,8 +454,8 @@
     "modules": [
       "dsp/conversion_tracking_products.py"
     ],
-    "sha256": "57305321c3733bd18f437e7b99f74116a930033554836ad14ab9d68c7059ec7f",
-    "size": 21415,
+    "sha256": "65f58e32081e0e1e41be1569d742b970698725d1b2fc42756735e0638b2d3b86",
+    "size": 21653,
     "url": "https://d1y2lf8k3vrkfu.cloudfront.net/openapi/en-us/dest/CampaignConversionTracking-Products-V1_prod_3p.json"
   },
   "Conversions": {
